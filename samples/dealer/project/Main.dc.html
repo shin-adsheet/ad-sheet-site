@@ -49,8 +49,23 @@ body{margin:0;background:#f6f1e8}
 @media (max-width:900px){.nav{display:none}.hd .btn{margin-left:auto}}
 
 /* ファーストビュー */
-.fv{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 70% 30%,#fff7ea 0%,#f6f1e8 55%,#efe6d6 100%)}
-.fv::before{content:"";position:absolute;right:-12%;top:-30%;width:70vw;max-width:820px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd9b8 0%,rgba(255,217,184,0) 68%);pointer-events:none}
+.fv{position:relative;overflow:hidden;background:#0e2238;color:#fff}
+.fv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,22,38,.92) 0%,rgba(9,22,38,.62) 42%,rgba(9,22,38,.08) 75%),linear-gradient(0deg,rgba(9,22,38,.55) 0%,rgba(9,22,38,0) 40%);pointer-events:none}
+.fvbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;transform:scale(1.08);animation:fvz 12s ease-out both}
+@keyframes fvz{to{transform:scale(1)}}
+.fv .fvg{z-index:2}
+.fv .fvp{color:#d3dde8}
+.fv .fvh em{color:#ffb07a}
+.fv .badge{background:#ff7a2f}
+.fv .badge i{background:#fff}
+.fv .spec li{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fv .spec .v{color:#fff}
+.fv .spec .k{color:#c6d3e0}
+.fv .note,.fv .vnote{color:#b9c7d6}
+.fv .chips span{color:#d3dde8}
+.fv .cname{color:#13202e}
+.fv .btn.line{color:#fff !important;border-color:rgba(255,255,255,.7)}
+.fv .stage::after{background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0))}
 .fvg{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
 @media (max-width:860px){.fvg{grid-template-columns:minmax(0,1fr)}.fvv{order:-1}}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:800}
@@ -107,27 +122,65 @@ body{margin:0;background:#f6f1e8}
 @keyframes wave{from{transform:scale(.4);opacity:.9}to{transform:scale(1.6);opacity:0}}
 
 /* 360度 */
-.sp{background:var(--navy);color:#eaf1f8}
+.sp{position:relative;background:radial-gradient(110% 80% at 50% 0%,#1d3756 0%,#0e2238 55%,#0a1828 100%);color:#eaf1f8;transition:background .8s ease}
+.sp.night{background:radial-gradient(110% 80% at 50% 0%,#0d1830 0%,#050b16 60%,#03070e 100%)}
 .sp .eb{color:#ffb489}
 .sp .lead{color:#b8c7d6}
-.spg{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center}
-@media (max-width:860px){.spg{grid-template-columns:minmax(0,1fr)}}
-.spbox{position:relative;border-radius:26px;background:radial-gradient(90% 70% at 50% 60%,#ffffff 0%,#dfe7ef 100%);padding:16px}
-.spin{width:100%;aspect-ratio:582/299;background-size:600% 600%;background-repeat:no-repeat;background-position:0 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.spin:active{cursor:grabbing}
-.spin.c-mint{background-image:url(/_blob/29c25f566612a37918656498bbbdc30a)}
-.spin.c-pearl{background-image:url(/_blob/f2b5f757b43d062b7cc6da8cacec1a97)}
-.spin.c-sun{background-image:url(/_blob/02b38ac777d1c5e996c1c21b445302e8)}
-.spin.c-sky{background-image:url(/_blob/c4c1ada827fb37cb3826020f2e9a6277)}
-.drag{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(14,34,56,.8);color:#fff;font-size:12px;font-weight:800;pointer-events:none}
+.spg{margin-top:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(18px,3vw,36px);align-items:center}
+@media (max-width:960px){.spg{grid-template-columns:minmax(0,1fr)}}
+.spst{position:relative;aspect-ratio:25/16;width:100%}
+@media (max-width:640px){.spst{aspect-ratio:1/1}}
+.spst canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}
+.spst .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .6s ease;pointer-events:none}
+.spst.on .pst{opacity:0}
+.spname{position:absolute;left:4px;top:0;margin:0;font-size:14px;font-weight:800;color:#fff}
+.spname small{display:block;font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:.2em;color:#ffb489}
+.drag{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(5,12,22,.6);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none}
 .drag svg{animation:sway 1.8s ease-in-out infinite}
-@keyframes sway{50%{transform:translateX(5px)}}
-.spl{margin:0;padding:0;list-style:none}
-.spl li{display:flex;gap:12px;padding:14px 0;border-top:1px solid #23395a;font-size:15px}
-.spl li:first-child{border-top:0}
-.spl b{flex:none;width:28px;height:28px;border-radius:8px;background:#ff7a2f;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:14px}
-.spchips{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.spchips .cname2{margin-left:auto;font-size:13px;font-weight:800}
+.spside .lb{margin:18px 0 8px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#9fb3c8}
+.spside .lb:first-child{margin-top:0}
+.spchips{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp .cbtn{box-shadow:0 0 0 1px rgba(255,255,255,.35);border-color:#0e2238}
+.sp .cbtn[aria-pressed="true"]{box-shadow:0 0 0 2px #ff7a2f}
+.dn{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08)}
+.dn button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;background:transparent;color:#c9d6e3;font:inherit;font-size:14px;font-weight:800;cursor:pointer;transition:all .25s}
+.dn button[aria-pressed="true"]{background:#fff;color:#0e2238}
+.pts3{display:grid;gap:8px}
+.pt3{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#eaf1f8;font:inherit;text-align:left;cursor:pointer;transition:all .25s}
+.pt3:hover{background:rgba(255,255,255,.09)}
+.pt3 .no{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,122,47,.18);color:#ffb489;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:700;font-size:14px}
+.pt3 b{display:block;font-size:15px}
+.pt3 small{display:block;font-size:12px;font-weight:500;color:#9fb3c8;line-height:1.5}
+.pt3[aria-pressed="true"]{background:#ff7a2f;border-color:#ff7a2f}
+.pt3[aria-pressed="true"] .no{background:#fff;color:#c4500f}
+.pt3[aria-pressed="true"] small{color:#ffe3d1}
+.ptinfo{margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.22);font-size:14px;color:#d3dde8;min-height:84px}
+.ptinfo p{margin:0}
+.sp .note{color:#8fa3b8}
+/* 写真 */
+.shp{margin-top:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:18px;align-items:stretch}
+@media (max-width:860px){.shp{grid-template-columns:minmax(0,1fr)}}
+.shp figure{margin:0;position:relative;border-radius:24px;overflow:hidden;min-height:260px}
+.shp figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.shp figure:hover img{transform:scale(1.04)}
+.shp figcaption{position:absolute;left:14px;bottom:12px;right:14px;margin:0;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.staff{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--cream);border:1px solid var(--line)}
+.staff img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;display:block}
+.staff .tx{padding:18px 20px 20px}
+.staff .k{margin:0;font-size:12px;font-weight:800;color:var(--sun-dk);letter-spacing:.1em}
+.staff .nm{margin:2px 0 0;font-size:20px;font-weight:800}
+.staff .nm small{margin-left:6px;font-size:11px;font-weight:700;color:var(--sub)}
+.staff .q{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.fam{position:relative;min-height:clamp(360px,44vw,540px);display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.fam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+@supports (animation-timeline: view()){.fam img{animation:famz linear both;animation-timeline:view()}}
+@keyframes famz{from{transform:scale(1.14)}to{transform:scale(1)}}
+.fam::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,34,56,.85) 0%,rgba(14,34,56,.25) 50%,rgba(14,34,56,0) 75%)}
+.fam .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(32px,5vw,56px)}
+.fam .eb{color:#ffb489}
+.fam h2{margin:10px 0 0;font-size:clamp(28px,4.4vw,52px);line-height:1.3;font-weight:800}
+.fam p.t{margin:12px 0 0;color:#dce5ee}
+.fam .cap{position:absolute;right:14px;top:12px;margin:0;font-size:10px;color:rgba(255,255,255,.8);z-index:1}
 
 /* 道を走る帯 */
 .road{position:relative;height:clamp(110px,16vw,170px);background:linear-gradient(#f6f1e8 0 62%,#2b3440 62% 100%);overflow:hidden}
@@ -250,12 +303,13 @@ body{margin:0;background:#f6f1e8}
 <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#0e2238"></circle><circle cx="18" cy="21" r="7" fill="#ff7a2f"></circle><path d="M6 24h24" stroke="#f6f1e8" stroke-width="2.4" stroke-linecap="round"></path><path d="M18 8v4M9 12l2.6 2.6M27 12l-2.6 2.6" stroke="#ffb489" stroke-width="2.2" stroke-linecap="round"></path></svg>
 <span><b>ひなたモータース</b><small>みなと店</small></span>
 </a>
-<nav class="nav" aria-label="ページ内リンク"><a href="#feat">特長</a><a href="#spin">360度</a><a href="#pay">お支払い例</a><a href="#shop">お店</a></nav>
+<nav class="nav" aria-label="ページ内リンク"><a href="#feat">特長</a><a href="#spin">3Dで見る</a><a href="#pay">お支払い例</a><a href="#shop">お店</a></nav>
 <a class="btn" href="#book" data-track="cta_click" data-label="header">試乗を予約</a>
 </div>
 </header>
 
 <section id="top" class="fv">
+<img class="fvbg" src="/_blob/a396b39bb682c83ab925109921bbe703" alt="" width="1345" height="896" fetchpriority="high" />
 <div class="wrap fvg">
 <div class="fvt">
 <p class="badge"><i></i>新型 HINATA 試乗車あります</p>
@@ -278,7 +332,7 @@ body{margin:0;background:#f6f1e8}
 <p class="cname"><small>BODY COLOR</small>{{cname}}</p>
 </div>
 <div class="chips"><span>色を変える</span><sc-for list="{{colors}}" as="c" hint-placeholder-count="4"><button class="cbtn" type="button" style="--c: {{c.hex}}" aria-label="{{c.name}}にする" aria-pressed="{{c.on}}" onClick="{{c.pick}}"></button></sc-for></div>
-<p class="vnote">画像はイメージです</p>
+<p class="vnote">画像はイメージです（背景の写真はAIで作成）</p>
 </div>
 </div>
 </section>
@@ -311,20 +365,27 @@ body{margin:0;background:#f6f1e8}
 
 <div class="road" aria-hidden="true"><p class="rtxt">週末の試乗は、いつもの道で。</p><div class="rcar"><img loading="lazy" decoding="async" src="/_blob/c9b7e3eadffbfe5817e957f7fccd8dd7" alt="" width="1600" height="660" /></div></div>
 
-<section id="spin" class="sec sp">
+<section id="spin" class="{{spCls}}">
 <div class="wrap">
-<p class="eb rv">360° VIEW</p>
-<h2 class="h2 rv">ぐるっと回して、<br class="sp" />好きな角度から。</h2>
-<p class="lead rv">指で左右になぞると、<wbr />車が回ります。</p>
+<p class="eb rv">3D SHOWROOM</p>
+<h2 class="h2 rv">回して、塗り替えて、<br class="sp" />夜の顔も見られる。</h2>
+<p class="lead rv">色を選ぶと、その場で塗り替わります。<wbr />見どころを押すと、<wbr />カメラがその場所へ移動します。</p>
 <div class="spg">
-<div class="spbox rv"><div class="spin {{spinCls}}" role="img" aria-label="架空の車HINATAを回して見られる360度ビュー" onPointerDown="{{spinDown}}"></div><p class="drag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"></path></svg>ドラッグで回せます</p></div>
-<div>
-<ul class="spl">
-<li><b>1</b><span>スライドドアは両側。<wbr />狭い駐車場でも、<wbr />子どもの乗り降りがしやすい</span></li>
-<li><b>2</b><span>運転席から見渡しやすい、<wbr />大きめの窓</span></li>
-<li><b>3</b><span>4色から選べるボディカラー</span></li>
-</ul>
-<div class="spchips"><sc-for list="{{spinSw}}" as="c" hint-placeholder-count="4"><button class="cbtn" type="button" style="--c: {{c.hex}}" aria-label="{{c.name}}にする" aria-pressed="{{c.on}}" onClick="{{c.pick}}"></button></sc-for><span class="cname2">{{spinName}}</span></div>
+<div class="{{spStage}}">
+<img class="pst" src="/_blob/a2f12ec5a365cbe5dfc5064b023a1dce" alt="" width="1000" height="640" loading="lazy" decoding="async" />
+<canvas role="img" aria-label="回転台の上の架空の車HINATAを、回して見られる3Dモデル"></canvas>
+<p class="spname"><small>BODY COLOR</small>{{spinName}}</p>
+<p class="drag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"></path></svg>ドラッグで回せます</p>
+</div>
+<div class="spside">
+<p class="lb">ボディカラー</p>
+<div class="spchips"><sc-for list="{{spinSw}}" as="c" hint-placeholder-count="4"><button class="cbtn" type="button" style="--c: {{c.hex}}" aria-label="{{c.name}}にする" aria-pressed="{{c.on}}" onClick="{{c.pick}}"></button></sc-for></div>
+<p class="lb">時間帯</p>
+<div class="dn" role="group" aria-label="時間帯を選ぶ"><button type="button" aria-pressed="{{dayOn}}" onClick="{{setDayV}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>昼</button><button type="button" aria-pressed="{{nightOn}}" onClick="{{setNightV}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>夜</button></div>
+<p class="lb">見どころ</p>
+<div class="pts3"><sc-for list="{{spots}}" as="p" hint-placeholder-count="4"><button class="pt3" type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><span class="no">{{p.no}}</span><span><b>{{p.t}}</b><small>{{p.s}}</small></span></button></sc-for></div>
+<div class="ptinfo" aria-live="polite"><p>{{spotText}}</p></div>
+<p class="note">3Dは架空の車のイメージです。安全機能の作動には条件があります。過信せず、安全運転を。</p>
 </div>
 </div>
 </div>
@@ -362,6 +423,12 @@ body{margin:0;background:#f6f1e8}
 </div>
 </section>
 
+<section class="fam">
+<img src="/_blob/eaf06b85fdcbd9fc91d3abf5ad34297f" alt="販売店のテーブルで、スタッフの説明を笑顔で聞く家族" width="1009" height="672" loading="lazy" decoding="async" />
+<div class="wrap"><p class="eb">FOR FAMILY</p><h2>家族みんなで、<br />試乗へ。</h2><p class="t">キッズスペースと、<wbr />チャイルドシートの貸し出しがあります。</p></div>
+<p class="cap">写真はAIで作成したイメージです</p>
+</section>
+
 <section id="book" class="sec bk">
 <div class="wrap">
 <p class="eb rv">TEST DRIVE</p>
@@ -390,7 +457,11 @@ body{margin:0;background:#f6f1e8}
 <section id="shop" class="sec shop">
 <div class="wrap">
 <p class="eb rv">SHOP</p>
-<h2 class="h2 rv">みなと店へのアクセス</h2>
+<h2 class="h2 rv">みなと店で、<br class="sp" />お待ちしています</h2>
+<div class="shp">
+<figure class="rv"><img src="/_blob/65a143d8c8db57b41f8c169c1348a640" alt="キッズスペースのある、明るい商談スペース" width="1009" height="672" loading="lazy" decoding="async" /><figcaption>キッズスペースのある商談スペース（写真はAIで作成したイメージです）</figcaption></figure>
+<div class="staff rv"><img src="/_blob/8a110e6f7990527d8ff4238c86b80fad" alt="ネイビーのジャケットを着た男性スタッフ" width="582" height="726" loading="lazy" decoding="async" /><div class="tx"><p class="k">試乗の担当</p><p class="nm">森 健太<small>架空のスタッフです</small></p><p class="q">乗り心地は、家族で乗ってみるのがいちばんです。チャイルドシートも用意してお待ちしています。</p></div></div>
+</div>
 <div class="shg">
 <div class="map rv"><svg viewBox="0 0 560 360" role="img" aria-label="駅からお店までの道のりを示した簡単な地図"><rect width="560" height="360" fill="#eef3f6"></rect><path d="M0 250 H560" stroke="#fff" stroke-width="28"></path><path d="M380 0 V360" stroke="#fff" stroke-width="22"></path><path d="M0 110 H560" stroke="#fff" stroke-width="14"></path><rect x="40" y="40" width="120" height="50" rx="8" fill="#d9e8f5"></rect><text x="100" y="72" text-anchor="middle" font-size="16" font-weight="800" fill="#0e2238">みなと駅</text><path class="route" d="M100 92 V250 H380 V170" fill="none" stroke="#ff7a2f" stroke-width="5" stroke-linecap="round"></path><g class="pin2"><path d="M380 168 c-16 0 -26 -12 -26 -26 c0 -16 12 -26 26 -26 s26 10 26 26 c0 14 -10 26 -26 26 z" fill="#0e2238"></path><circle cx="380" cy="142" r="9" fill="#ff7a2f"></circle></g><rect x="410" y="128" width="130" height="40" rx="8" fill="#fff"></rect><text x="475" y="154" text-anchor="middle" font-size="15" font-weight="800" fill="#0e2238">ひなたモータース</text><text x="230" y="240" text-anchor="middle" font-size="14" font-weight="800" fill="#506070">徒歩7分</text></svg></div>
 <dl class="shl rv">
@@ -426,42 +497,45 @@ body{margin:0;background:#f6f1e8}
 </div>
 </x-dc>
 
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8150}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { color: 'sun', prev: '', spinC: 'sun', spinOn: false, down: 30, n: 60, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
-    this._frame = 0;
+    this.state = { color: 'sun', prev: '', spinC: 'sun', night: false, spot: -1, v3d: 'wait', down: 30, n: 60, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
   }
 
   componentDidMount() {
-    this._alive = true;
-    const sp = document.querySelector('.hm .spin');
-    if (!sp) return;
-    this.setFrame(0);
+    if (window.__DC_SSR) return;
+    const box = document.querySelector('.hm .spst');
+    if (!box) return;
+    const cv = box.querySelector('canvas');
+    const go = () => {
+      try {
+        if (!window.LP3D || !window.LP3D.ok()) throw new Error('no webgl');
+        this._v = window.LP3D.dealer(cv, { color: this.state.spinC });
+        if (this.state.night) this._v.setNight(true);
+        if (this.state.spot >= 0) this._v.focus(this.state.spot);
+        this.setState({ v3d: 'on' });
+      } catch (e) { this.setState({ v3d: 'off' }); }
+    };
+    const load = () => {
+      if (window.LP3D) { go(); return; }
+      const sc = document.createElement('script');
+      sc.src = '/_blob/cf3587e0e9fb69f12859e43bf7cd0b42';
+      sc.async = true;
+      sc.onload = go;
+      sc.onerror = () => this.setState({ v3d: 'off' });
+      document.head.appendChild(sc);
+    };
     if ('IntersectionObserver' in window) {
-      this._io = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          this._vis = e.isIntersecting;
-          if (e.isIntersecting && !this.state.spinOn) this.setState({ spinOn: true });
-        });
-      }, { rootMargin: '600px 0px' });
-      this._io.observe(sp);
-    } else { this._vis = true; this.setState({ spinOn: true }); }
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce) this._t = setInterval(() => { if (this._alive && this._vis && !this._drag && !this._hold) this.setFrame(this._frame + 1); }, 110);
+      this._io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this._io.disconnect(); load(); } }, { rootMargin: '700px' });
+      this._io.observe(box);
+    } else load();
   }
 
   componentWillUnmount() {
-    this._alive = false;
-    if (this._t) clearInterval(this._t);
     if (this._io) this._io.disconnect();
-  }
-
-  setFrame(i) {
-    this._frame = ((i % 36) + 36) % 36;
-    const el = document.querySelector('.hm .spin');
-    if (el) el.style.backgroundPosition = (this._frame % 6) * 20 + '% ' + Math.floor(this._frame / 6) * 20 + '%';
+    if (this._v) this._v.dispose();
   }
 
   renderVals() {
@@ -471,7 +545,14 @@ class Component extends DCLogic {
     const name = (id) => (COL.find((c) => c[0] === id) || COL[0])[1];
     const heroes = COL.map((c) => ({ src: SRC[c[0]], cls: s.color === c[0] ? 'on' : (s.prev === c[0] ? 'pv' : '') }));
     const colors = COL.map((c) => ({ name: c[1], hex: c[2], on: s.color === c[0] ? 'true' : 'false', pick: () => { if (this.state.color !== c[0]) this.setState({ prev: this.state.color, color: c[0] }); } }));
-    const spinSw = COL.map((c) => ({ name: c[1], hex: c[2], on: s.spinC === c[0] ? 'true' : 'false', pick: () => { this._hold = false; this.setState({ spinC: c[0] }); } }));
+    const spinSw = COL.map((c) => ({ name: c[1], hex: c[2], on: s.spinC === c[0] ? 'true' : 'false', pick: () => { if (this.state.spinC === c[0]) return; this.setState({ spinC: c[0] }); if (this._v) this._v.setColor(c[0]); } }));
+    const SP = [
+      ['1', '両側スライドドア', '狭い駐車場でも', '左右どちらも、スライドドア。となりの車との間がせまい駐車場でも、子どもが乗り降りしやすい。'],
+      ['2', 'フラットな荷室', 'ベビーカーも週末の買い物も', '3列目をたためば、荷室は奥までフラット。床が低く、重い荷物も載せやすい高さです。'],
+      ['3', '小回り 4.9m', 'Uターンや車庫入れに', '最小回転半径は4.9m（架空の車の仕様）。地面の円は、ハンドルをいっぱいに切って回ったときの大きさのイメージです。'],
+      ['4', 'ぶつかる前に知らせる', '前の車や歩行者を見張る', '前方の車や歩行者に近づきすぎると、音と表示でお知らせします。作動には条件があります。過信せず、安全運転を。']
+    ];
+    const spots = SP.map((p, i) => ({ no: p[0], t: p[1], s: p[2], on: s.spot === i ? 'true' : 'false', pick: () => { const v = this.state.spot === i ? -1 : i; this.setState({ spot: v }); if (this._v) this._v.focus(v); } }));
 
     // お支払い例（元利均等・実質年率3.9%）
     const price = 2480000;
@@ -517,16 +598,10 @@ class Component extends DCLogic {
 
     return {
       heroes: heroes, colors: colors, cname: name(s.color), heroAlt: '架空の車HINATA（' + name(s.color) + '）を斜め前から見た画像',
-      spinSw: spinSw, spinName: name(s.spinC), spinCls: s.spinOn ? 'c-' + s.spinC : '',
-      spinDown: (e) => {
-        const el = e.currentTarget || e.target;
-        this._drag = true; this._hold = true;
-        const sx = e.clientX, f0 = this._frame;
-        try { el.setPointerCapture(e.pointerId); } catch (err) {}
-        const mv = (ev) => this.setFrame(f0 - Math.round((ev.clientX - sx) / 9));
-        const up = () => { this._drag = false; el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
-        el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-      },
+      spinSw: spinSw, spinName: name(s.spinC), spots: spots, spotText: s.spot >= 0 ? SP[s.spot][3] : '見どころを押すと、カメラがその場所へ移動します。もう一度押すと、全体の眺めに戻ります。',
+      spCls: 'sec sp' + (s.night ? ' night' : ''), spStage: 'spst' + (s.v3d === 'on' ? ' on' : ''),
+      dayOn: s.night ? 'false' : 'true', nightOn: s.night ? 'true' : 'false',
+      setDayV: () => { this.setState({ night: false }); if (this._v) this._v.setNight(false); }, setNightV: () => { this.setState({ night: true }); if (this._v) this._v.setNight(true); },
       downM: s.down, downS: s.down === 0 ? 'なし' : s.down + '万円', downY: fmt(down), setDown: (e) => this.setState({ down: Number(e.target.value) }),
       ns: ns, n: n, nS: n + '回', years: n / 12,
       monthly: fmt(monthly), first: fmt(first), fee: fmt(total - principal), total: fmt(total), grand: fmt(total + down),

@@ -56,8 +56,49 @@ body{margin:0;background:#fffbea}
 .stats b small{font-family:'Noto Sans JP',sans-serif;font-weight:800;font-size:12px}
 .stats span{display:block;font-size:12px;font-weight:800;color:var(--sub)}
 .fva{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px}
-.ill{position:relative;max-width:440px;margin:0 auto;width:100%}
-.ill svg{display:block;width:100%;height:auto}
+.ill{position:relative;max-width:560px;margin:0 auto;width:100%;padding:14px 10px 24px}
+.frm{border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:10px 10px 0 var(--ink);transform:rotate(1.5deg);background:#fff}
+.frm img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.stk{position:absolute;margin:0;width:96px;height:96px;border-radius:50%;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Dela Gothic One',sans-serif;font-size:18px;line-height:1.15;animation:wob 4s ease-in-out infinite}
+.stk.s1{left:-6px;top:-4px;background:#fff;transform:rotate(-10deg)}
+.stk.s2{right:-4px;bottom:0;background:var(--ink);color:var(--yel);animation-delay:-2s}
+@keyframes wob{50%{transform:rotate(6deg) scale(1.04)}}
+.ill .cap{position:absolute;left:24px;bottom:0;margin:0;font-size:10px;color:var(--ink)}
+/* 3D 倉庫 */
+.ins{background:var(--ink);color:#fff}
+.ins .eb{background:var(--yel);border-color:var(--yel)}
+.ins .lead{color:#c9ccd1}
+.insg{margin-top:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:18px;align-items:center}
+@media (max-width:900px){.insg{grid-template-columns:minmax(0,1fr)}}
+.wh3{position:relative;aspect-ratio:10/7;width:100%;border:3px solid #fff;border-radius:22px;background:#fff4c4;overflow:hidden;transition:background .8s}
+.wh3.night{background:#1a2133}
+.wh3 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}
+.wh3 .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .6s}
+.wh3.on .pst{opacity:0}
+.wh3 .hint{position:absolute;left:12px;bottom:10px;margin:0;padding:4px 12px;border-radius:999px;background:var(--ink);color:var(--yel);font-size:12px;font-weight:800;pointer-events:none}
+.zb{display:grid;gap:8px}
+.zb button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 14px;border-radius:14px;border:2.5px solid #fff;background:transparent;color:#fff;font:inherit;font-size:15px;font-weight:800;text-align:left;cursor:pointer;transition:transform .15s,background .2s}
+.zb button:hover{transform:translateX(3px)}
+.zb button i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--ink);font-style:normal;display:flex;align-items:center;justify-content:center;font-family:'Dela Gothic One',sans-serif;font-size:14px}
+.zb button small{display:block;font-size:11px;font-weight:700;color:#c9ccd1}
+.zb button[aria-pressed="true"]{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+.zb button[aria-pressed="true"] i{background:var(--ink);color:var(--yel)}
+.zb button[aria-pressed="true"] small{color:#5b4a00}
+.zinf{margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px;color:#dfe2e6;min-height:90px}
+.zinf p{margin:0}
+.dnt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding:5px;border-radius:999px;border:2px solid #fff}
+.dnt button{min-height:42px;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.dnt button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.dph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(20px,3vw,32px);max-width:340px}
+.dph figure{margin:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.dph img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 25%}
+.dph figcaption{padding:6px 10px;font-size:11px;font-weight:700;color:var(--sub)}
+.coord{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:2.5px solid var(--ink);border-radius:18px;background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.coord img{width:120px;height:120px;border-radius:14px;object-fit:cover;object-position:50% 25%}
+.coord b{display:block;font-size:15px}
+.coord small{display:block;font-size:11px;color:var(--sub)}
+.coord p{margin:6px 0 0;font-size:13.5px;color:var(--sub)}
+@media (max-width:420px){.coord{grid-template-columns:84px minmax(0,1fr)}.coord img{width:84px;height:84px}}
 .belt{animation:belt 1.2s linear infinite}
 @keyframes belt{to{transform:translateX(-40px)}}
 .pk{animation:pk 2.4s ease-in-out infinite}
@@ -212,7 +253,7 @@ body{margin:0;background:#fffbea}
 <div class="fva"><a class="btn" href="#apply" data-track="cta_click" data-label="fv">かんたん応募（1分）</a><a class="btn ln" href="#apply" data-track="line_add" data-label="fv">LINEで相談</a></div>
 <p class="note">※時給・条件はお仕事によって異なります（架空の例です）。</p>
 </div>
-<div class="ill" aria-hidden="true"><svg viewBox="0 0 420 300"><rect x="0" y="200" width="420" height="34" fill="#1f2328"></rect><g class="belt"><g fill="#ffd23f"><rect x="0" y="212" width="20" height="10"></rect><rect x="40" y="212" width="20" height="10"></rect><rect x="80" y="212" width="20" height="10"></rect><rect x="120" y="212" width="20" height="10"></rect><rect x="160" y="212" width="20" height="10"></rect><rect x="200" y="212" width="20" height="10"></rect><rect x="240" y="212" width="20" height="10"></rect><rect x="280" y="212" width="20" height="10"></rect><rect x="320" y="212" width="20" height="10"></rect><rect x="360" y="212" width="20" height="10"></rect><rect x="400" y="212" width="20" height="10"></rect><rect x="440" y="212" width="20" height="10"></rect></g></g><g class="pk"><rect x="330" y="150" width="56" height="50" rx="4" fill="#fff" stroke="#1f2328" stroke-width="3"></rect><path d="M330 166h56M358 150v16" stroke="#1f2328" stroke-width="3"></path></g><g class="pk p2"><rect x="330" y="160" width="44" height="40" rx="4" fill="#ff7b39" stroke="#1f2328" stroke-width="3"></rect></g><g class="pk p3"><rect x="330" y="146" width="50" height="54" rx="4" fill="#fff" stroke="#1f2328" stroke-width="3"></rect><path d="M330 162h50" stroke="#1f2328" stroke-width="3"></path></g><circle cx="110" cy="70" r="26" fill="#fff" stroke="#1f2328" stroke-width="3"></circle><path d="M86 62 C88 44 132 44 134 62 Z" fill="#ffd23f" stroke="#1f2328" stroke-width="3"></path><circle cx="102" cy="74" r="3" fill="#1f2328"></circle><circle cx="118" cy="74" r="3" fill="#1f2328"></circle><path d="M104 84 Q110 89 116 84" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round"></path><rect x="80" y="98" width="60" height="70" rx="14" fill="#2fa66a" stroke="#1f2328" stroke-width="3"></rect><path d="M138 112 L176 136" stroke="#1f2328" stroke-width="12" stroke-linecap="round"></path><path d="M138 112 L176 136" stroke="#2fa66a" stroke-width="6" stroke-linecap="round"></path><rect x="86" y="166" width="20" height="34" fill="#1f2328"></rect><rect x="114" y="166" width="20" height="34" fill="#1f2328"></rect><g class="arm"><rect x="250" y="30" width="20" height="100" fill="#1f2328"></rect><rect x="236" y="110" width="80" height="16" rx="6" fill="#ffd23f" stroke="#1f2328" stroke-width="3"></rect></g></svg></div>
+<div class="ill"><div class="frm"><img src="/_blob/a3fff9bc4e11899c8cd620372d10350c" alt="黄色いベストを着て、倉庫の棚の前で笑顔で話す2人" width="1009" height="672" fetchpriority="high" /></div><p class="stk s1">未経験<br />OK</p><p class="stk s2">週3日<br />から</p><p class="cap">写真はAIで作成したイメージです</p></div>
 </div>
 <div class="tick" aria-hidden="true"><div><span>ピッキング</span><span>検品</span><span>梱包</span><span>部品の組み立て</span><span>フォークリフト</span><span>仕分け</span><span>日勤のみ</span><span>寮あり</span><span>ピッキング</span><span>検品</span><span>梱包</span><span>部品の組み立て</span><span>フォークリフト</span><span>仕分け</span><span>日勤のみ</span><span>寮あり</span></div></div>
 </section>
@@ -234,9 +275,26 @@ body{margin:0;background:#fffbea}
 <div class="ico"><svg width="54" height="54" viewBox="0 0 40 40" fill="none" stroke="#1f2328" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{resIcon}}"></path></svg></div>
 <h3 class="dg">{{resName}}</h3>
 <p>{{resText}}</p>
-<div class="row"><a class="btn" href="#jobs" onClick="{{showMatch}}" data-track="cta_click" data-label="quiz">このお仕事を見る</a><button class="again" type="button" onClick="{{restart}}">もう一度</button></div>
+<div class="row"><a class="btn" href="#inside" onClick="{{showMatch}}" data-track="cta_click" data-label="quiz">職場を3Dで見る</a><button class="again" type="button" onClick="{{restart}}">もう一度</button></div>
 </div>
 </sc-if>
+</div>
+</div>
+</section>
+
+<section id="inside" class="sec ins">
+<div class="wrap">
+<p class="eb rv">倉庫の中</p>
+<h2 class="h2 dg rv">はたらく場所を、<br class="sp" />のぞいてみる</h2>
+<p class="lead rv">お仕事を選ぶと、<wbr />その場所へカメラが移動します。<wbr />夜勤の時間帯の様子も見られます。</p>
+<div class="insg">
+<div class="{{whCls}}"><img class="pst" src="/_blob/b52a797db82e43769a7761168b91c8c3" alt="" width="1000" height="700" loading="lazy" decoding="async" /><canvas role="img" aria-label="倉庫の中の様子を表した3Dの模型"></canvas><p class="hint">ドラッグで回せます</p></div>
+<div>
+<div class="zb" role="group" aria-label="お仕事を選ぶ"><sc-for list="{{zbs}}" as="z" hint-placeholder-count="4"><button type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}"><i>{{z.n}}</i><span>{{z.t}}<small>{{z.s}}</small></span></button></sc-for></div>
+<div class="zinf" aria-live="polite"><p>{{zInfo}}</p></div>
+<div class="dnt" role="group" aria-label="時間帯"><button type="button" aria-pressed="{{dayOn3}}" onClick="{{setDay3}}">日勤</button><button type="button" aria-pressed="{{nightOn}}" onClick="{{setNight3}}">夜勤</button></div>
+<p class="note" style="color: #aab0b8">3Dは架空の倉庫のイメージです。</p>
+</div>
 </div>
 </div>
 </section>
@@ -280,6 +338,7 @@ body{margin:0;background:#fffbea}
 <div class="wrap">
 <p class="eb rv">1日の流れ</p>
 <h2 class="h2 dg rv">ピッキングの1日（例）</h2>
+<div class="dph"><figure class="rv"><img src="/_blob/3223c70bc4b50b4033cd7e61889abf72" alt="段ボールを抱えて笑顔の男性" width="567" height="710" loading="lazy" decoding="async" /><figcaption>写真はイメージ（AIで作成）</figcaption></figure><figure class="rv"><img src="/_blob/188dff1a5989981e71a0ee04b2578376" alt="検品台の前で微笑む女性" width="567" height="710" loading="lazy" decoding="async" /><figcaption>写真はイメージ（AIで作成）</figcaption></figure></div>
 <ol class="dl">
 <li class="rv"><span class="t">8:45</span><h3>出勤・朝礼</h3><p>その日の作業量と、担当を確認します。</p></li>
 <li class="rv"><span class="t">9:00</span><h3>ピッキング</h3><p>端末に出たリストを見て、商品を棚から集めます。</p></li>
@@ -290,7 +349,7 @@ body{margin:0;background:#fffbea}
 <div class="voice">
 <div class="vs rv"><b>働く人の声（素材待ち）</b>実際に働いている方へのインタビューを、ご本人の了承を得て載せる枠です。</div>
 <div class="vs rv"><b>職場の写真（素材待ち）</b>実際の職場の写真を載せる枠です。人が写る場合は掲載の了承を得ます。</div>
-<div class="vs rv"><b>担当者からひとこと（素材待ち）</b>応募後にやりとりする担当者の紹介を載せる枠です。</div>
+<div class="coord rv"><img src="/_blob/0c919e6db6f1bb948cb7d21e61e32421" alt="笑顔の女性コーディネーター" width="567" height="710" loading="lazy" decoding="async" /><div><b>担当コーディネーター</b><small>写真はAIで作成した架空の人物です</small><p>面談では、通勤のしかたや働ける曜日をゆっくり伺います。気になることは、なんでも聞いてください。</p></div></div>
 </div>
 </div>
 </section>
@@ -334,11 +393,45 @@ body{margin:0;background:#fffbea}
 </div>
 </x-dc>
 
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8100}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { q: 0, ans: [], job: 0, hrs: 8, dys: 5, night: false, flt: [false, false, false, false], wish: [false, false, false, false, false], nm: '', tel: '', err: false, sent: false, faq: 0 };
+    this.state = { q: 0, ans: [], job: 0, zone: -1, v3d: 'wait', hrs: 8, dys: 5, night: false, flt: [false, false, false, false], wish: [false, false, false, false, false], nm: '', tel: '', err: false, sent: false, faq: 0 };
+  }
+
+  componentDidMount() {
+    if (window.__DC_SSR) return;
+    const box = document.querySelector('.rc .wh3');
+    if (!box) return;
+    const cv = box.querySelector('canvas');
+    const go = () => {
+      try {
+        if (!window.LP3D || !window.LP3D.ok()) throw new Error('no webgl');
+        this._v = window.LP3D.recruit(cv);
+        if (this.state.night) this._v.setNight(true);
+        if (this.state.zone >= 0) this._v.setZone(this.state.zone);
+        this.setState({ v3d: 'on' });
+      } catch (e) { this.setState({ v3d: 'off' }); }
+    };
+    const load = () => {
+      if (window.LP3D) { go(); return; }
+      const sc = document.createElement('script');
+      sc.src = '/_blob/ac1f4cb2d753121af00ed6ab8180caf1';
+      sc.async = true;
+      sc.onload = go;
+      sc.onerror = () => this.setState({ v3d: 'off' });
+      document.head.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) {
+      this._io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this._io.disconnect(); load(); } }, { rootMargin: '700px' });
+      this._io.observe(box);
+    } else load();
+  }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    if (this._v) this._v.dispose();
   }
 
   renderVals() {
@@ -353,6 +446,12 @@ class Component extends DCLogic {
     const a = s.ans;
     const res = a.length < 3 ? null : (a[2] === 0 && a[0] === 0 ? 'fork' : (a[0] === 0 ? 'pick' : (a[1] === 0 ? 'build' : 'check')));
     const answer = (v) => () => { const n = this.state.ans.concat([v]); this.setState({ ans: n, q: Math.min(3, this.state.q + 1) }); };
+    const ZB = [
+      ['ピッキング', '棚から商品を集める', '端末に出たリストを見ながら、棚の間を歩いて商品を集めます。台車を押して歩くので、体を動かすのが好きな方に。'],
+      ['検品・梱包', '確かめて、箱に詰める', '作業台で、商品に傷がないかを確かめて箱に詰めます。立ったままの作業が中心ですが、座ってできる台もあります。'],
+      ['組み立て', 'ラインで部品をつける', 'ベルトで流れてくる製品に、決まった手順で部品を取りつけます。手順は最初に先輩が教えます。'],
+      ['フォークリフト', '荷物をパレットごと運ぶ', 'パレットに載った荷物を、トラックや棚へ運びます。フォークリフトの資格が必要です（取得の支援があるお仕事もあります）。']
+    ];
     const JW = [['ピッキング', 1350], ['検品・梱包', 1300], ['組み立て', 1400], ['フォークリフト', 1550]];
     const wageJobs = JW.map((j, i) => ({ t: j[0], w: j[1].toLocaleString('ja-JP'), on: s.job === i ? 'true' : 'false', pick: () => this.setState({ job: i }) }));
     const wage = JW[s.job][1];
@@ -387,9 +486,14 @@ class Component extends DCLogic {
       qDots: [0, 1, 2].map((i) => ({ cls: i <= qi ? 'on' : '' })),
       resName: res ? R[res][0] : '', resText: res ? R[res][1] : '', resIcon: res ? R[res][2] : '',
       restart: () => this.setState({ q: 0, ans: [] }),
-      showMatch: () => { const map = { pick: 0, check: 1, build: 2, fork: 3 }; if (res) this.setState({ job: map[res] }); },
+      showMatch: () => { const map = { pick: 0, check: 1, build: 2, fork: 3 }; if (res) { const z = map[res]; this.setState({ job: z, zone: z, night: res === 'fork' ? this.state.night : this.state.night }); if (this._v) this._v.setZone(z); } },
+      zbs: ZB.map((z, i) => ({ n: i + 1, t: z[0], s: z[1], on: s.zone === i ? 'true' : 'false', pick: () => { const v = this.state.zone === i ? -1 : i; this.setState({ zone: v, job: v >= 0 ? v : this.state.job }); if (this._v) this._v.setZone(v); } })),
+      zInfo: s.zone >= 0 ? ZB[s.zone][2] : 'お仕事を選ぶと、その場所へカメラが移動します。もう一度押すと、倉庫全体に戻ります。',
+      whCls: 'wh3' + (s.v3d === 'on' ? ' on' : '') + (s.night ? ' night' : ''),
+      dayOn3: s.night ? 'false' : 'true',
+      setDay3: () => { this.setState({ night: false }); if (this._v) this._v.setNight(false); }, setNight3: () => { this.setState({ night: true }); if (this._v) this._v.setNight(true); },
       wageJobs: wageJobs, wage: wage.toLocaleString('ja-JP'), hrs: s.hrs, dys: s.dys, setHrs: (e) => this.setState({ hrs: Number(e.target.value) }), setDys: (e) => this.setState({ dys: Number(e.target.value) }),
-      nightOn: s.night ? 'true' : 'false', toggleNight: () => this.setState({ night: !this.state.night }),
+      nightOn: s.night ? 'true' : 'false', toggleNight: () => { const n = !this.state.night; this.setState({ night: n }); if (this._v) this._v.setNight(n); },
       monthly: monthly.toLocaleString('ja-JP'), monthHrs: monthHrs, nightNote: s.night ? '深夜 約' + nightHrs + '時間 × 25%' : 'なし',
       filters: filters, jobList: jobList, noJob: jobList.length === 0,
       wish: wish, nm: s.nm, tel: s.tel, setNm: (e) => this.setState({ nm: e.target.value }), setTel: (e) => this.setState({ tel: e.target.value }),

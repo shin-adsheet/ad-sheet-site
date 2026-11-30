@@ -1,0 +1,33 @@
+{
+ "rc_team": [
+  "a3fff9bc4e11899c8cd620372d10350c",
+  "samples/recruit/assets/rc_team.webp",
+  "samples/recruit/rc_team.webp"
+ ],
+ "rc_coord": [
+  "0c919e6db6f1bb948cb7d21e61e32421",
+  "samples/recruit/assets/rc_coord.webp",
+  "samples/recruit/rc_coord.webp"
+ ],
+ "rc_worker": [
+  "3223c70bc4b50b4033cd7e61889abf72",
+  "samples/recruit/assets/rc_worker.webp",
+  "samples/recruit/rc_worker.webp"
+ ],
+ "rc_worker2": [
+  "188dff1a5989981e71a0ee04b2578376",
+  "samples/recruit/assets/rc_worker2.webp",
+  "samples/recruit/rc_worker2.webp"
+ ],
+ "lp3d": [
+  "ac1f4cb2d753121af00ed6ab8180caf1",
+  "lp3d/dist/lp3d.js",
+  "samples/lp3d.dbe429c1.js",
+  "dbe429c17c5ed2823a8056b0c26014a1"
+ ],
+ "wh_poster": [
+  "b52a797db82e43769a7761168b91c8c3",
+  "samples/recruit/assets/wh_poster.webp",
+  "samples/recruit/wh_poster.webp"
+ ]
+}

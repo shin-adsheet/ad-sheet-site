@@ -16,6 +16,10 @@ const TESTS = {
     const m0 = await txt(p, '#pay'); await p.locator('#down').fill('100'); await p.locator('#down').dispatchEvent('input'); await p.waitForTimeout(200);
     const m1 = await txt(p, '#pay');
     ok('dealer 支払いシミュレーター', m0 !== m1);
+    await p.locator('.pt3').nth(2).click(); await p.waitForTimeout(120);
+    ok('dealer 3Dの見どころ', (await p.locator('.pt3').nth(2).getAttribute('aria-pressed')) === 'true' && /4.9m/.test(await txt(p, '.ptinfo')));
+    await p.locator('.dn button').nth(1).click(); await p.waitForTimeout(120);
+    ok('dealer 夜に切り替え', (await p.locator('#spin').getAttribute('class')).includes('night'));
     ok('dealer 日付前は時間を出さない', (await p.locator('.slot').count()) === 0 && (await p.locator('.pickhint').count()) === 1);
     await p.locator('.day:not([disabled])').first().click(); await p.waitForTimeout(150);
     await p.locator('.slot:not([disabled])').first().click(); await p.waitForTimeout(150);
@@ -27,9 +31,9 @@ const TESTS = {
   },
   async clinic(p) {
     await p.locator('.ck').nth(0).click(); await p.locator('.ck').nth(2).click(); await p.waitForTimeout(150);
-    const body = await txt(p, '#check'); ok('clinic セルフチェックの数', /2\s*\/\s*6/.test(body) || (await p.locator('.ck[aria-pressed=true]').count()) === 2);
-    await p.locator('.area').nth(1).click(); await p.waitForTimeout(150);
-    ok('clinic 部位の切り替え', (await p.locator('.area').nth(1).getAttribute('aria-pressed')) === 'true');
+    ok('clinic セルフチェックの数', (await p.locator('.ck[aria-pressed=true]').count()) === 2 && (await txt(p, '.gauge .v')).startsWith('2'));
+    await p.locator('.zn').nth(1).click(); await p.waitForTimeout(150);
+    ok('clinic 3Dの場所の切り替え', (await p.locator('.zn').nth(1).getAttribute('aria-pressed')) === 'true' && /頭頂部/.test(await txt(p, '.zinfo')));
     const t0 = await txt(p, '#cost'); await p.locator('.opt').nth(2).click(); await p.waitForTimeout(150); const t1 = await txt(p, '#cost');
     ok('clinic 費用シミュレーター', t0 !== t1);
     ok('clinic 日付前は案内', (await p.locator('.tgn.pick').count()) === 1);
@@ -42,6 +46,10 @@ const TESTS = {
     ok('clinic 予約→完了表示（全角の電話番号も可）', (await p.locator('.done').count()) === 1);
   },
   async ec(p) {
+    await p.locator('.fbtn button').nth(1).click(); await p.waitForTimeout(120);
+    ok('ec 3Dの層を選ぶ', /アーチ/.test(await txt(p, '.fpanel h3')));
+    await p.locator('.gbtn').click(); await p.waitForTimeout(120);
+    ok('ec 着地の流れ', /着地の流れ/.test(await txt(p, '.fpanel h3')));
     const s0 = await txt(p, '#size'); await p.locator('#len').fill('290'); await p.locator('#len').dispatchEvent('input'); await p.waitForTimeout(150);
     const s1 = await txt(p, '#size'); ok('ec サイズ診断', s0 !== s1 && /XL/.test(s1), s1.slice(0, 40).replace(/\n/g, ' '));
     await p.locator('.sz').nth(2).click(); await p.locator('.set').nth(1).click(); await p.waitForTimeout(150);
@@ -54,7 +62,7 @@ const TESTS = {
   },
   async moving(p) {
     const r0 = await txt(p, '#sim'); await p.locator('.it').nth(2).click(); await p.locator('.it').nth(4).click(); await p.locator('.it').nth(6).click(); await p.waitForTimeout(150);
-    const r1 = await txt(p, '#sim'); ok('moving 荷物でトラックと料金が変わる', r0 !== r1);
+    const r1 = await txt(p, '#sim'); ok('moving 荷物でトラックと料金が変わる', r0 !== r1 && /%/.test(await txt(p, '.lbar')));
     await p.getByText('次へ進む').click(); await p.waitForTimeout(150);
     ok('moving 未選択はエラー', (await p.locator('.err').count()) > 0);
     await p.locator('#mo').selectOption({ index: 2 }); await p.locator('#pp').selectOption({ index: 1 }); await p.getByText('次へ進む').click(); await p.waitForTimeout(150);
@@ -66,6 +74,11 @@ const TESTS = {
   async recruit(p) {
     for (let i = 0; i < 3; i++) { await p.locator('.qa').first().click(); await p.waitForTimeout(150); }
     const r = await txt(p, '.qr h3'); ok('recruit 診断の結果', r.length > 0, r);
+    await p.locator('.zb button').nth(2).click(); await p.waitForTimeout(120);
+    ok('recruit 3Dの職場を選ぶ', /部品/.test(await txt(p, '.zinf')));
+    await p.locator('.dnt button').nth(1).click(); await p.waitForTimeout(120);
+    ok('recruit 夜勤に切り替え', (await p.locator('.wh3').getAttribute('class')).includes('night'));
+    await p.locator('.dnt button').nth(0).click(); await p.waitForTimeout(120);
     const m0 = await txt(p, '.pout'); await p.locator('.sw').click(); await p.waitForTimeout(150); const m1 = await txt(p, '.pout');
     ok('recruit 夜勤で月収の目安が増える', m0 !== m1);
     await p.locator('.fc').nth(1).click(); await p.waitForTimeout(150);
@@ -89,7 +102,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const errs = [];
       page.on('pageerror', (e) => errs.push(String(e).slice(0, 160)));
       page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 160)); });
-      await page.route('**/*', (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort()));
+      await page.route('**/*', (r) => (r.request().url().startsWith(base) && !/lp3d\./.test(r.request().url()) ? r.continue() : r.abort()));
       await page.goto(base + '/samples/' + slug + '/', { waitUntil: 'load' });
       await page.waitForTimeout(600);
       if (w === 390) { try { await TESTS[slug](page); } catch (e) { ok(slug + ' テスト中の例外', false, String(e).split('\n')[0].slice(0, 200)); } }

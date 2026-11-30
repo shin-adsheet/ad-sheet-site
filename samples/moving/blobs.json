@@ -1,0 +1,23 @@
+{
+ "mv_staff": [
+  "96e73ec9d84a00799dcb29497e308110",
+  "samples/moving/assets/mv_staff.webp",
+  "samples/moving/mv_staff.webp"
+ ],
+ "mv_family": [
+  "43f6c64180db79b5f83608f71edfd508",
+  "samples/moving/assets/mv_family.webp",
+  "samples/moving/mv_family.webp"
+ ],
+ "lp3d": [
+  "1e4aa7136d8c6c8c45c91f291f4f5d77",
+  "lp3d/dist/lp3d.js",
+  "samples/lp3d.7a64b996.js",
+  "7a64b996a76881c1210b91c1079a5570"
+ ],
+ "truck_poster": [
+  "8b5973e0ce937cab255e711827c21ca4",
+  "samples/moving/assets/truck_poster.webp",
+  "samples/moving/truck_poster.webp"
+ ]
+}

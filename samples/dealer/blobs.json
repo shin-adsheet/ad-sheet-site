@@ -19,29 +19,40 @@
   "samples/dealer/assets/hero_sky.webp",
   "samples/dealer/hero_sky.webp"
  ],
- "spin_mint": [
-  "29c25f566612a37918656498bbbdc30a",
-  "carlp/assets/spin_mint.webp",
-  "lp-car/spin_mint.webp"
- ],
- "spin_pearl": [
-  "f2b5f757b43d062b7cc6da8cacec1a97",
-  "carlp/assets/spin_pearl.webp",
-  "lp-car/spin_pearl.webp"
- ],
- "spin_sun": [
-  "02b38ac777d1c5e996c1c21b445302e8",
-  "carlp/assets/spin_sun.webp",
-  "lp-car/spin_sun.webp"
- ],
- "spin_sky": [
-  "c4c1ada827fb37cb3826020f2e9a6277",
-  "carlp/assets/spin_sky.webp",
-  "lp-car/spin_sky.webp"
- ],
  "side_mint": [
   "c9b7e3eadffbfe5817e957f7fccd8dd7",
   "carlp/assets/side_full_mint.webp",
   "lp-car/side_full_mint.webp"
+ ],
+ "dl_road": [
+  "a396b39bb682c83ab925109921bbe703",
+  "samples/dealer/assets/dl_road.webp",
+  "samples/dealer/dl_road.webp"
+ ],
+ "dl_showroom": [
+  "65a143d8c8db57b41f8c169c1348a640",
+  "samples/dealer/assets/dl_showroom.webp",
+  "samples/dealer/dl_showroom.webp"
+ ],
+ "dl_staff": [
+  "8a110e6f7990527d8ff4238c86b80fad",
+  "samples/dealer/assets/dl_staff.webp",
+  "samples/dealer/dl_staff.webp"
+ ],
+ "dl_family": [
+  "eaf06b85fdcbd9fc91d3abf5ad34297f",
+  "samples/dealer/assets/dl_family.webp",
+  "samples/dealer/dl_family.webp"
+ ],
+ "lp3d": [
+  "cf3587e0e9fb69f12859e43bf7cd0b42",
+  "lp3d/dist/lp3d.js",
+  "samples/lp3d.f52578b3.js",
+  "f52578b3b45d2be8014fae2d0ffe0249"
+ ],
+ "car_poster": [
+  "a2f12ec5a365cbe5dfc5064b023a1dce",
+  "samples/dealer/assets/car_poster.webp",
+  "samples/dealer/car_poster.webp"
  ]
 }

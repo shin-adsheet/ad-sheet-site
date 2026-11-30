@@ -1,0 +1,1 @@
+{"name":"lp3d","private":true,"type":"module","dependencies":{"esbuild":"^0.24.2","three":"^0.181.2"}}
