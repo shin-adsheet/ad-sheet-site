@@ -95,7 +95,7 @@
         attrs[name] = interp(a.value, scope);
       }
     }
-    var src = n.content || n;
+    var src = (n.content && n.content.childNodes) ? n.content : n; // canvas にも content（文字列）がある環境があるため
     out.push({ tag: tag, ns: n.namespaceURI || HTML_NS, attrs: attrs, on: on, kids: renderKids(src.childNodes, scope, []) });
   }
 
@@ -181,7 +181,7 @@
         var name = n.attributes[j].name;
         if (/^on[a-z]+$/i.test(name)) set[name.slice(2).toLowerCase()] = 1;
       }
-      collectEvents((n.content || n).childNodes, set);
+      collectEvents(((n.content && n.content.childNodes) ? n.content : n).childNodes, set);
     }
     return set;
   }
