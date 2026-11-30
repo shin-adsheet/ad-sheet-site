@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>工場・倉庫のお仕事｜ひだまりスタッフ（制作サンプル）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Noto+Sans+JP:wght@500;800&amp;display=swap" />
+<style>
+body{margin:0;background:#fffbea}
+.rc *{box-sizing:border-box}
+.rc{--ink:#1f2328;--sub:#5b6168;--line:#ece3c4;--yel:#ffd23f;--yel-dk:#e0ad00;--cream:#fffbea;--grn:#2fa66a;--org:#ff7b39;font-family:'Noto Sans JP',system-ui,sans-serif;font-weight:500;color:var(--ink);font-size:16px;line-height:1.8;letter-spacing:.03em;-webkit-text-size-adjust:100%;line-break:strict}
+.rc h1,.rc h2,.rc h3{word-break:keep-all;overflow-wrap:anywhere}.rc p,.rc li,.rc dt,.rc dd,.rc td,.rc th,.rc button span{overflow-wrap:anywhere}@supports (word-break:auto-phrase){.rc p,.rc li,.rc dt,.rc dd,.rc td,.rc th,.rc button span{word-break:auto-phrase}}
+.dg{font-family:'Dela Gothic One','Noto Sans JP',sans-serif;font-weight:400;letter-spacing:.02em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){br.pc{display:none}}
+@media (min-width:641px){br.sp{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 28px;border:3px solid var(--ink);border-radius:14px;background:var(--yel);color:var(--ink) !important;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.btn.ln{background:#06c755;color:#fff !important}
+.btn:focus-visible,.qa:focus-visible,.fc:focus-visible,.job:focus-visible,.tg:focus-visible,.fq:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
+.eb{display:inline-block;margin:0;padding:4px 12px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;font-weight:800}
+.h2{margin:14px 0 0;font-size:clamp(27px,4.6vw,46px);line-height:1.35}
+.lead{margin:12px 0 0;color:var(--sub)}
+.sec{padding:clamp(64px,8vw,108px) 0}
+.note{margin:12px 0 0;font-size:12px;line-height:1.75;color:var(--sub)}
+.smp{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--ink);color:#fff;font-size:12px;font-weight:800}
+.smp a{color:var(--yel);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+
+.hd{position:sticky;top:0;z-index:40;background:rgba(255,251,234,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.hdin{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:18px}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:800}
+.nav a{text-decoration:none;color:var(--ink)}
+.hd .btn{min-height:44px;padding:0 16px;font-size:14px;box-shadow:3px 3px 0 var(--ink);border-width:2px}
+@media (max-width:900px){.nav{display:none}.hd .btn{margin-left:auto}}
+
+/* FV */
+.fv{position:relative;overflow:hidden;background:var(--yel)}
+.fv::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#e8b900 1.4px,transparent 1.4px);background-size:18px 18px;opacity:.55}
+.fvg{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(36px,5vw,64px)}
+@media (max-width:860px){.fvg{grid-template-columns:minmax(0,1fr)}}
+.fvh{margin:0;font-size:clamp(38px,7vw,74px);line-height:1.18}
+.fvh span{display:inline-block;padding:0 .12em;background:#fff;border:3px solid var(--ink);border-radius:10px;transform:rotate(-2deg);margin:4px 0}
+.fvh span.b{transform:rotate(1.5deg);background:var(--ink);color:var(--yel)}
+.fvp{margin:16px 0 0;font-size:clamp(15px,1.8vw,18px);font-weight:800}
+.stats{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.stats li{padding:12px 10px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;text-align:center}
+.stats b{display:block;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(18px,5vw,24px);line-height:1.2;white-space:nowrap}
+.stats b small{font-family:'Noto Sans JP',sans-serif;font-weight:800;font-size:12px}
+.stats span{display:block;font-size:12px;font-weight:800;color:var(--sub)}
+.fva{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px}
+.ill{position:relative;max-width:440px;margin:0 auto;width:100%}
+.ill svg{display:block;width:100%;height:auto}
+.belt{animation:belt 1.2s linear infinite}
+@keyframes belt{to{transform:translateX(-40px)}}
+.pk{animation:pk 2.4s ease-in-out infinite}
+.pk.p2{animation-delay:.8s}.pk.p3{animation-delay:1.6s}
+@keyframes pk{0%{transform:translateX(0)}100%{transform:translateX(-120px)}}
+.arm{transform-origin:300px 120px;animation:arm 2.4s ease-in-out infinite}
+@keyframes arm{50%{transform:rotate(-14deg)}}
+.tick{position:relative;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--ink)}
+.tick div{display:flex;gap:28px;width:max-content;padding:10px 0;animation:tick 26s linear infinite;color:var(--yel);font-weight:800;font-size:15px;white-space:nowrap}
+.tick span::before{content:"●";margin-right:8px;color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* 診断 */
+.qz{background:#fff}
+.qbox{margin-top:clamp(28px,4vw,44px);max-width:760px;margin-left:auto;margin-right:auto;padding:clamp(20px,3vw,32px);border:3px solid var(--ink);border-radius:22px;background:var(--cream);box-shadow:8px 8px 0 var(--ink)}
+.qn{margin:0;font-size:14px;font-weight:800;color:var(--sub)}
+.qn b{color:var(--ink)}
+.qdots{display:flex;gap:6px;margin-top:8px}
+.qdots i{width:36px;height:8px;border-radius:4px;background:#e6dcb8}
+.qdots i.on{background:var(--ink)}
+.qq{margin:16px 0 0;font-size:clamp(20px,3vw,26px);line-height:1.5}
+.qas{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qa{min-height:70px;padding:10px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font:inherit;font-size:16px;font-weight:800;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.qa:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.qr{text-align:center;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.qr .k{margin:0;font-size:14px;font-weight:800;color:var(--sub)}
+.qr h3{margin:6px 0 0;font-size:clamp(28px,5vw,40px);line-height:1.3}
+.qr .ico{width:96px;height:96px;margin:10px auto 0;border:3px solid var(--ink);border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center}
+.qr p{margin:10px 0 0;color:var(--sub)}
+.qr .row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:16px}
+.again{min-height:52px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-weight:800;cursor:pointer}
+
+/* 月収 */
+.pay{background:var(--cream)}
+.pg{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+.pin{padding:22px;border:3px solid var(--ink);border-radius:20px;background:#fff}
+.pin .lb{display:flex;justify-content:space-between;align-items:baseline;margin:0;font-weight:800}
+.pin .lb + .lb,.pin .rng + .lb{margin-top:14px}
+.pin .v{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:22px}
+.rng{width:100%;margin:8px 0 0;accent-color:#1f2328;height:32px}
+.jobsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.jobsel button{min-height:50px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer;line-height:1.3}
+.jobsel button small{display:block;font-size:11px;color:var(--sub)}
+.jobsel button[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.jobsel button[aria-pressed="true"] small{color:#e8e1c4}
+.night{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;font-weight:800}
+.sw{position:relative;width:60px;height:34px;border:2.5px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;padding:0;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:var(--ink);transition:left .2s}
+.sw[aria-pressed="true"]{background:var(--yel)}
+.sw[aria-pressed="true"] i{left:29px}
+.pout{padding:24px;border:3px solid var(--ink);border-radius:20px;background:var(--ink);color:#fff}
+.pout .k{margin:0;font-size:13px;font-weight:800;color:#d8d3bd}
+.pout .v{margin:6px 0 0;line-height:1;color:var(--yel);white-space:nowrap}
+.pout .v .dg{font-size:clamp(40px,10.5vw,72px)}
+.pout .v small{font-size:18px;font-weight:800;color:#fff;margin-left:4px}
+.calc{margin:14px 0 0;padding:12px 0 0;border-top:1px solid #3a3f46;font-size:14px;color:#e2ddc8}
+.calc p{margin:2px 0 0;display:flex;justify-content:space-between;gap:12px}
+.pout .w{margin:12px 0 0;font-size:12px;color:#c9c4ad;line-height:1.7}
+
+/* 求人 */
+.jobs{background:#fff}
+.flt{margin-top:clamp(24px,4vw,36px);display:flex;flex-wrap:wrap;gap:8px}
+.fc{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.fc[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.jl{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.jl{grid-template-columns:minmax(0,1fr)}}
+.job{position:relative;padding:20px;border:3px solid var(--ink);border-radius:18px;background:var(--cream);animation:pop .35s ease}
+.job .area{margin:0;font-size:12px;font-weight:800;color:var(--sub)}
+.job h3{margin:4px 0 0;font-size:19px;line-height:1.45}
+.job .wage{margin:8px 0 0;font-size:15px;font-weight:800}
+.job .wage b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:26px}
+.job .tags{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.job .tags li{padding:2px 10px;border-radius:6px;background:#fff;border:1.5px solid var(--ink);font-size:12px;font-weight:800}
+.job .tags li.g{background:#dff3e8;border-color:#2fa66a;color:#1b6e44}
+.empty{padding:24px;border:2px dashed var(--ink);border-radius:16px;text-align:center;font-weight:800}
+
+/* 1日の流れ */
+.day{background:var(--cream)}
+.dl{margin:clamp(28px,4vw,44px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.dl{grid-template-columns:minmax(0,1fr)}}
+.dl li{position:relative;padding:18px;border:3px solid var(--ink);border-radius:18px;background:#fff}
+.dl .t{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--yel);border:2px solid var(--ink);font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:16px}
+.dl h3{margin:10px 0 0;font-size:17px}
+.dl p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+
+.voice{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.voice{grid-template-columns:minmax(0,1fr)}}
+.vs{min-height:140px;padding:18px;border:2.5px dashed var(--ink);border-radius:18px;background:repeating-linear-gradient(135deg,#fffdf3 0 12px,#fff8dc 12px 24px);font-size:14px;color:var(--sub)}
+.vs b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+
+/* 応募 */
+.ap{background:var(--yel)}
+.af{margin-top:clamp(28px,4vw,44px);max-width:720px;margin-left:auto;margin-right:auto;padding:clamp(18px,3vw,30px);border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.af .lb{margin:0 0 8px;font-weight:800;font-size:14px}
+.af .lb small,.fld label small{margin-left:6px;padding:1px 8px;border-radius:6px;background:#ffe3d3;color:#c24a10;font-size:11px}
+.tgs{display:flex;flex-wrap:wrap;gap:8px}
+.tg{min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.tg[aria-pressed="true"]{background:var(--ink);color:var(--yel)}
+.fld{margin-top:14px}
+.fld label{display:block;font-size:14px;font-weight:800}
+.fld input{display:block;width:100%;margin-top:6px;min-height:54px;padding:0 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.fld input:focus{outline:none;box-shadow:0 0 0 3px #ffd23f}
+.af .btn{width:100%;margin-top:18px}
+.err{margin:6px 0 0;font-size:13px;font-weight:800;color:#c0301c}
+.done{margin-top:16px;padding:18px;border:3px solid var(--grn);border-radius:16px;background:#e9f7ef;font-weight:800}
+.done p{margin:6px 0 0;font-weight:500;font-size:14px}
+
+.fql{margin-top:clamp(24px,4vw,36px);display:grid;gap:10px}
+.fqi{border:2.5px solid var(--ink);border-radius:14px;background:#fff}
+.fq{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 16px;border:0;background:none;font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer;color:var(--ink)}
+.fq b{flex:none;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:18px}
+.fq i{margin-left:auto;font-style:normal;font-size:22px}
+.fqa{margin:0;padding:0 16px 16px 46px;color:var(--sub);font-size:15px}
+.co{margin:clamp(24px,4vw,36px) 0 0;display:grid}
+.co > div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 0;border-top:2px solid var(--line);font-size:14px}
+.co dt{font-weight:800;color:var(--sub)}
+.co dd{margin:0}
+.ft{padding:28px 20px 120px;background:var(--ink);color:#c9c4ad;font-size:12px;line-height:1.8;text-align:center}
+.ft a{color:#fff}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(255,251,234,.97);border-top:2px solid var(--ink)}
+.bar p{margin:0;font-size:12px;font-weight:800;line-height:1.35;color:var(--sub)}
+.bar p b{display:block;font-size:15px;color:var(--ink)}
+.bar .btn{margin-left:auto;min-height:50px;padding:0 18px;font-size:15px;box-shadow:3px 3px 0 var(--ink);border-width:2.5px}
+@media (min-width:981px){.bar{left:auto;right:20px;bottom:20px;border:2.5px solid var(--ink);border-radius:16px;padding:8px 8px 8px 18px;box-shadow:5px 5px 0 var(--ink)}}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+@keyframes rv{from{opacity:0;transform:translateY(26px) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.rc *,.rc *::before,.rc *::after{animation:none !important;transition:none !important}}
+.rc .nw{white-space:nowrap}
+.rc footer a{white-space:nowrap}
+</style>
+</helmet>
+<div class="rc">
+
+<p class="smp">制作サンプル（架空の会社・架空の求人です）<a href="/samples/">サンプル一覧へ</a></p>
+
+<header class="hd">
+<div class="hdin">
+<a class="logo dg" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="#ffd23f" stroke="#1f2328" stroke-width="2.5"></circle><path d="M17 4v4M17 26v4M4 17h4M26 17h4M8 8l3 3M23 23l3 3M26 8l-3 3M11 23l-3 3" stroke="#1f2328" stroke-width="2.2" stroke-linecap="round"></path></svg>ひだまりスタッフ</a>
+<nav class="nav" aria-label="ページ内リンク"><a href="#quiz">お仕事診断</a><a href="#pay">月収の目安</a><a href="#jobs">お仕事一覧</a><a href="#apply">応募</a></nav>
+<a class="btn" href="#apply" data-track="cta_click" data-label="header">応募する</a>
+</div>
+</header>
+
+<section id="top" class="fv">
+<div class="wrap fvg">
+<div>
+<h1 class="fvh dg"><span>週3日から</span><br /><span class="b">はじめる</span><br />倉庫のお仕事</h1>
+<p class="fvp">未経験の方も、<wbr />まずは軽作業から。<wbr />工場・倉庫のお仕事を紹介する派遣会社です。</p>
+<ul class="stats"><li><b>1,350<small>円〜</small></b><span>時給の例</span></li><li><b>週3<small>日〜</small></b><span>シフト相談</span></li><li><b>寮<small>あり</small></b><span>一部のお仕事</span></li></ul>
+<div class="fva"><a class="btn" href="#apply" data-track="cta_click" data-label="fv">かんたん応募（1分）</a><a class="btn ln" href="#apply" data-track="line_add" data-label="fv">LINEで相談</a></div>
+<p class="note">※時給・条件はお仕事によって異なります（架空の例です）。</p>
+</div>
+<div class="ill" aria-hidden="true"><svg viewBox="0 0 420 300"><rect x="0" y="200" width="420" height="34" fill="#1f2328"></rect><g class="belt"><g fill="#ffd23f"><rect x="0" y="212" width="20" height="10"></rect><rect x="40" y="212" width="20" height="10"></rect><rect x="80" y="212" width="20" height="10"></rect><rect x="120" y="212" width="20" height="10"></rect><rect x="160" y="212" width="20" height="10"></rect><rect x="200" y="212" width="20" height="10"></rect><rect x="240" y="212" width="20" height="10"></rect><rect x="280" y="212" width="20" height="10"></rect><rect x="320" y="212" width="20" height="10"></rect><rect x="360" y="212" width="20" height="10"></rect><rect x="400" y="212" width="20" height="10"></rect><rect x="440" y="212" width="20" height="10"></rect></g></g><g class="pk"><rect x="330" y="150" width="56" height="50" rx="4" fill="#fff" stroke="#1f2328" stroke-width="3"></rect><path d="M330 166h56M358 150v16" stroke="#1f2328" stroke-width="3"></path></g><g class="pk p2"><rect x="330" y="160" width="44" height="40" rx="4" fill="#ff7b39" stroke="#1f2328" stroke-width="3"></rect></g><g class="pk p3"><rect x="330" y="146" width="50" height="54" rx="4" fill="#fff" stroke="#1f2328" stroke-width="3"></rect><path d="M330 162h50" stroke="#1f2328" stroke-width="3"></path></g><circle cx="110" cy="70" r="26" fill="#fff" stroke="#1f2328" stroke-width="3"></circle><path d="M86 62 C88 44 132 44 134 62 Z" fill="#ffd23f" stroke="#1f2328" stroke-width="3"></path><circle cx="102" cy="74" r="3" fill="#1f2328"></circle><circle cx="118" cy="74" r="3" fill="#1f2328"></circle><path d="M104 84 Q110 89 116 84" fill="none" stroke="#1f2328" stroke-width="3" stroke-linecap="round"></path><rect x="80" y="98" width="60" height="70" rx="14" fill="#2fa66a" stroke="#1f2328" stroke-width="3"></rect><path d="M138 112 L176 136" stroke="#1f2328" stroke-width="12" stroke-linecap="round"></path><path d="M138 112 L176 136" stroke="#2fa66a" stroke-width="6" stroke-linecap="round"></path><rect x="86" y="166" width="20" height="34" fill="#1f2328"></rect><rect x="114" y="166" width="20" height="34" fill="#1f2328"></rect><g class="arm"><rect x="250" y="30" width="20" height="100" fill="#1f2328"></rect><rect x="236" y="110" width="80" height="16" rx="6" fill="#ffd23f" stroke="#1f2328" stroke-width="3"></rect></g></svg></div>
+</div>
+<div class="tick" aria-hidden="true"><div><span>ピッキング</span><span>検品</span><span>梱包</span><span>部品の組み立て</span><span>フォークリフト</span><span>仕分け</span><span>日勤のみ</span><span>寮あり</span><span>ピッキング</span><span>検品</span><span>梱包</span><span>部品の組み立て</span><span>フォークリフト</span><span>仕分け</span><span>日勤のみ</span><span>寮あり</span></div></div>
+</section>
+
+<section id="quiz" class="sec qz">
+<div class="wrap">
+<p class="eb rv">お仕事診断</p>
+<h2 class="h2 dg rv">3つの質問で、<br class="sp" />合いそうな仕事がわかる</h2>
+<div class="qbox rv" aria-live="polite">
+<sc-if value="{{inQuiz}}" hint-placeholder-val="{{true}}">
+<p class="qn">質問 <b>{{qNo}}</b> / 3</p>
+<div class="qdots"><sc-for list="{{qDots}}" as="d" hint-placeholder-count="3"><i class="{{d.cls}}"></i></sc-for></div>
+<h3 class="qq">{{qText}}</h3>
+<div class="qas"><button class="qa" type="button" onClick="{{ansA}}">{{qA}}</button><button class="qa" type="button" onClick="{{ansB}}">{{qB}}</button></div>
+</sc-if>
+<sc-if value="{{showResult}}" hint-placeholder-val="{{false}}">
+<div class="qr">
+<p class="k">あなたに合いそうなのは</p>
+<div class="ico"><svg width="54" height="54" viewBox="0 0 40 40" fill="none" stroke="#1f2328" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{resIcon}}"></path></svg></div>
+<h3 class="dg">{{resName}}</h3>
+<p>{{resText}}</p>
+<div class="row"><a class="btn" href="#jobs" onClick="{{showMatch}}" data-track="cta_click" data-label="quiz">このお仕事を見る</a><button class="again" type="button" onClick="{{restart}}">もう一度</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="pay" class="sec pay">
+<div class="wrap">
+<p class="eb rv">月収の目安</p>
+<h2 class="h2 dg rv">働き方を選ぶと、<br class="sp" />月収の目安が出ます</h2>
+<div class="pg">
+<div class="pin rv">
+<p class="lb">お仕事</p>
+<div class="jobsel"><sc-for list="{{wageJobs}}" as="j" hint-placeholder-count="4"><button type="button" aria-pressed="{{j.on}}" onClick="{{j.pick}}">{{j.t}}<small>時給 {{j.w}}円</small></button></sc-for></div>
+<label class="lb" for="hrs">1日の勤務<span class="v">{{hrs}}時間</span></label>
+<input id="hrs" class="rng" type="range" min="4" max="8" step="1" value="{{hrs}}" onInput="{{setHrs}}" />
+<label class="lb" for="dys">週の日数<span class="v">{{dys}}日</span></label>
+<input id="dys" class="rng" type="range" min="2" max="5" step="1" value="{{dys}}" onInput="{{setDys}}" />
+<div class="night"><span>夜勤（22時〜5時）も入る</span><button class="sw" type="button" aria-pressed="{{nightOn}}" aria-label="夜勤も入る" onClick="{{toggleNight}}"><i></i></button></div>
+</div>
+<div class="pout rv" aria-live="polite">
+<p class="k">月収の目安（税金・社会保険料を引く前）</p>
+<p class="v"><span class="dg">{{monthly}}</span><small>円</small></p>
+<div class="calc"><p><span>時給</span><span>{{wage}}円</span></p><p><span>1か月の勤務</span><span>{{monthHrs}}時間（4.3週で計算）</span></p><p><span>深夜の割増</span><span>{{nightNote}}</span></p></div>
+<p class="w">あくまで目安です。実際のお給料は、勤務日数・残業・交通費の有無などで変わります。深夜（22時〜5時）の時間は、時給が25%以上増えます。</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="jobs" class="sec jobs">
+<div class="wrap">
+<p class="eb rv">お仕事一覧</p>
+<h2 class="h2 dg rv">条件で、しぼりこみ</h2>
+<div class="flt" role="group" aria-label="条件でしぼる"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button class="fc" type="button" aria-pressed="{{f.on}}" onClick="{{f.toggle}}">{{f.t}}</button></sc-for></div>
+<div class="jl"><sc-for list="{{jobList}}" as="j" hint-placeholder-count="4"><article class="job"><p class="area">{{j.area}}</p><h3>{{j.t}}</h3><p class="wage">時給 <b>{{j.w}}</b> 円〜</p><ul class="tags"><sc-for list="{{j.tags}}" as="g" hint-placeholder-count="3"><li class="{{g.cls}}">{{g.t}}</li></sc-for></ul></article></sc-for></div>
+<sc-if value="{{noJob}}" hint-placeholder-val="{{false}}"><p class="empty">この条件のお仕事は、いまありません。条件を減らしてみてください。</p></sc-if>
+<p class="note">※架空の求人です。</p>
+</div>
+</section>
+
+<section class="sec day">
+<div class="wrap">
+<p class="eb rv">1日の流れ</p>
+<h2 class="h2 dg rv">ピッキングの1日（例）</h2>
+<ol class="dl">
+<li class="rv"><span class="t">8:45</span><h3>出勤・朝礼</h3><p>その日の作業量と、担当を確認します。</p></li>
+<li class="rv"><span class="t">9:00</span><h3>ピッキング</h3><p>端末に出たリストを見て、商品を棚から集めます。</p></li>
+<li class="rv"><span class="t">12:00</span><h3>お昼休憩</h3><p>休憩室で60分。電子レンジもあります。</p></li>
+<li class="rv"><span class="t">13:00</span><h3>検品・梱包</h3><p>集めた商品を確認して、箱に詰めます。</p></li>
+<li class="rv"><span class="t">17:30</span><h3>終業</h3><p>残業は少なめ。日によってはあります。</p></li>
+</ol>
+<div class="voice">
+<div class="vs rv"><b>働く人の声（素材待ち）</b>実際に働いている方へのインタビューを、ご本人の了承を得て載せる枠です。</div>
+<div class="vs rv"><b>職場の写真（素材待ち）</b>実際の職場の写真を載せる枠です。人が写る場合は掲載の了承を得ます。</div>
+<div class="vs rv"><b>担当者からひとこと（素材待ち）</b>応募後にやりとりする担当者の紹介を載せる枠です。</div>
+</div>
+</div>
+</section>
+
+<section id="apply" class="sec ap">
+<div class="wrap">
+<p class="eb rv">かんたん応募</p>
+<h2 class="h2 dg rv">応募は1分。<br class="sp" />面談で、くわしく相談</h2>
+<div class="af rv">
+<sc-if value="{{showForm}}" hint-placeholder-val="{{true}}">
+<p class="lb">気になるお仕事（いくつでも）<small>必須</small></p>
+<div class="tgs"><sc-for list="{{wish}}" as="w" hint-placeholder-count="5"><button class="tg" type="button" aria-pressed="{{w.on}}" onClick="{{w.toggle}}">{{w.t}}</button></sc-for></div>
+<div class="fld"><label for="rnm">お名前<small>必須</small></label><input id="rnm" type="text" autocomplete="name" value="{{nm}}" onInput="{{setNm}}" /></div>
+<div class="fld"><label for="rtel">電話番号<small>必須</small></label><input id="rtel" type="tel" autocomplete="tel" inputmode="tel" value="{{tel}}" onInput="{{setTel}}" /></div>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p class="err">{{errText}}</p></sc-if>
+<button class="btn" type="button" onClick="{{submit}}" data-track="cta_click" data-label="apply">この内容で応募する</button>
+<p class="note">応募のあと、担当者から面談の日程をご連絡します。いただいた情報は、お仕事の紹介のためだけに使います。</p>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div class="done" role="status">これは制作サンプルです。<p>入力内容はどこにも送信されていません。本番では、ここで応募が完了し、担当者から連絡が届きます。</p></div></sc-if>
+</div>
+</div>
+</section>
+
+<section class="sec" style="background: #fff">
+<div class="wrap">
+<p class="eb rv">よくある質問</p>
+<h2 class="h2 dg rv">気になることQ&amp;A</h2>
+<div class="fql"><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><div class="fqi"><button class="fq" type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}"><b>Q</b><span>{{f.q}}</span><i aria-hidden="true">{{f.sign}}</i></button><sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p class="fqa">{{f.a}}</p></sc-if></div></sc-for></div>
+<dl class="co rv">
+<div><dt>会社名</dt><dd>株式会社ひだまりスタッフ<span class="nw">（架空）</span></dd></div>
+<div><dt>許可番号</dt><dd>労働者派遣事業（本番では許可番号を記載します）</dd></div>
+<div><dt>所在地</dt><dd>○○県○○市○○町1-2-3<span class="nw">（架空）</span></dd></div>
+</dl>
+</div>
+</section>
+
+<footer class="ft"><p>ひだまりスタッフは架空の会社です。求人・時給は制作サンプル用の例です。<br />このページは、LP制作の見本として <a href="/samples/">しんのWeb広告セカンドオピニオン</a> が作成しました。</p></footer>
+
+<div class="bar"><p><b>応募は1分</b>面談で条件を相談</p><a class="btn" href="#apply" data-track="cta_click" data-label="bar">応募する</a></div>
+
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: 0, ans: [], job: 0, hrs: 8, dys: 5, night: false, flt: [false, false, false, false], wish: [false, false, false, false, false], nm: '', tel: '', err: false, sent: false, faq: 0 };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const Q = [['体を動かすのは好き？', 'けっこう好き', '動くのは苦手'], ['細かい作業は得意？', '得意なほう', '苦手かも'], ['夜の時間帯も働ける？', '働ける', '日中だけがいい']];
+    const R = {
+      pick: ['ピッキング・仕分け', '倉庫の中を歩いて、リストの商品を集めるお仕事。体を動かすのが好きな方に向いています。', 'M6 14h28v20H6zM6 14l4-8h20l4 8M16 22h8'],
+      check: ['検品・梱包', '商品に傷がないかを確かめて、箱に詰めるお仕事。座ってできる作業もあります。', 'M8 8h24v24H8zM14 20l4 4 8-8'],
+      build: ['部品の組み立て', 'ラインで、決まった手順どおりに部品を取りつけるお仕事。細かい作業が得意な方に。', 'M20 6l12 7v14l-12 7-12-7V13zM20 20v14M20 20l12-7M20 20L8 13'],
+      fork: ['フォークリフト（夜勤あり）', '荷物をフォークリフトで運ぶお仕事。資格取得の支援があるお仕事もあります。', 'M6 30h18V14h-8l-6 8v8zM24 8v22M24 26h10M10 34m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M20 34m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0']
+    };
+    const a = s.ans;
+    const res = a.length < 3 ? null : (a[2] === 0 && a[0] === 0 ? 'fork' : (a[0] === 0 ? 'pick' : (a[1] === 0 ? 'build' : 'check')));
+    const answer = (v) => () => { const n = this.state.ans.concat([v]); this.setState({ ans: n, q: Math.min(3, this.state.q + 1) }); };
+    const JW = [['ピッキング', 1350], ['検品・梱包', 1300], ['組み立て', 1400], ['フォークリフト', 1550]];
+    const wageJobs = JW.map((j, i) => ({ t: j[0], w: j[1].toLocaleString('ja-JP'), on: s.job === i ? 'true' : 'false', pick: () => this.setState({ job: i }) }));
+    const wage = JW[s.job][1];
+    const monthHrs = Math.round(s.hrs * s.dys * 4.3);
+    const nightHrs = s.night ? Math.round(Math.min(s.hrs, 7) * s.dys * 4.3) : 0;
+    const monthly = Math.round((wage * monthHrs + wage * 0.25 * nightHrs) / 100) * 100;
+    const FL = ['日勤のみ', '寮あり', '未経験OK', '週3日からOK'];
+    const filters = FL.map((t, i) => ({ t: t, on: s.flt[i] ? 'true' : 'false', toggle: () => { const f = this.state.flt.slice(); f[i] = !f[i]; this.setState({ flt: f }); } }));
+    const JOBS = [
+      ['○○市・物流センター', '通販商品のピッキング', 1350, ['日勤のみ', '未経験OK', '週3日からOK']],
+      ['○○町・食品工場', 'お弁当の検品・梱包', 1300, ['日勤のみ', '未経験OK']],
+      ['○○市・部品工場', '車の部品の組み立て', 1400, ['寮あり', '未経験OK']],
+      ['○○港・倉庫', 'フォークリフトでの荷物の運搬', 1550, ['寮あり']],
+      ['○○市・家電の倉庫', '入荷した商品の仕分け', 1350, ['日勤のみ', '週3日からOK']]
+    ];
+    const act = FL.filter((t, i) => s.flt[i]);
+    const jobList = JOBS.filter((j) => act.every((t) => j[3].indexOf(t) >= 0)).map((j) => ({ area: j[0], t: j[1], w: j[2].toLocaleString('ja-JP'), tags: j[3].map((t) => ({ t: t, cls: t === '未経験OK' ? 'g' : '' })) }));
+    const WI = ['ピッキング', '検品・梱包', '組み立て', 'フォークリフト', 'まだ決めていない'];
+    const wish = WI.map((t, i) => ({ t: t, on: s.wish[i] ? 'true' : 'false', toggle: () => { const w = this.state.wish.slice(); w[i] = !w[i]; this.setState({ wish: w }); } }));
+    const telOk = /^0\d{9,10}$/.test(s.tel.replace(/[‐－ー\-\s]/g, '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248)));
+    const okWish = s.wish.some(Boolean), okNm = s.nm.trim().length > 0;
+    const FQ = [
+      ['未経験でも大丈夫ですか？', 'はい。最初は先輩と一緒に作業し、手順を覚えてから一人で担当します。'],
+      ['お給料はいつもらえますか？', '月末締めの翌月払いのほか、条件によっては週払いの制度も使えます（お仕事によります）。'],
+      ['面談はどこでしますか？', 'お近くの事業所か、スマホのビデオ通話で行います。'],
+      ['寮の費用は？', '寮費はお仕事によって異なります。面談のときに、金額と条件をくわしくお伝えします。']
+    ];
+    const faqs = FQ.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, exp: s.faq === i ? 'true' : 'false', sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) }));
+    const qi = Math.min(2, s.q);
+    return {
+      inQuiz: !res, showResult: !!res, qNo: qi + 1, qText: Q[qi][0], qA: Q[qi][1], qB: Q[qi][2], ansA: answer(0), ansB: answer(1),
+      qDots: [0, 1, 2].map((i) => ({ cls: i <= qi ? 'on' : '' })),
+      resName: res ? R[res][0] : '', resText: res ? R[res][1] : '', resIcon: res ? R[res][2] : '',
+      restart: () => this.setState({ q: 0, ans: [] }),
+      showMatch: () => { const map = { pick: 0, check: 1, build: 2, fork: 3 }; if (res) this.setState({ job: map[res] }); },
+      wageJobs: wageJobs, wage: wage.toLocaleString('ja-JP'), hrs: s.hrs, dys: s.dys, setHrs: (e) => this.setState({ hrs: Number(e.target.value) }), setDys: (e) => this.setState({ dys: Number(e.target.value) }),
+      nightOn: s.night ? 'true' : 'false', toggleNight: () => this.setState({ night: !this.state.night }),
+      monthly: monthly.toLocaleString('ja-JP'), monthHrs: monthHrs, nightNote: s.night ? '深夜 約' + nightHrs + '時間 × 25%' : 'なし',
+      filters: filters, jobList: jobList, noJob: jobList.length === 0,
+      wish: wish, nm: s.nm, tel: s.tel, setNm: (e) => this.setState({ nm: e.target.value }), setTel: (e) => this.setState({ tel: e.target.value }),
+      err: s.err && !(okWish && okNm && telOk), errText: !okWish ? '気になるお仕事を1つ以上選んでください' : (!okNm ? 'お名前を入れてください' : '電話番号を、数字10〜11けたで入れてください'),
+      submit: () => { if (!(okWish && okNm && telOk)) { this.setState({ err: true }); return; } this.setState({ sent: true, err: false }); },
+      showForm: !s.sent, sent: s.sent, faqs: faqs
+    };
+  }
+}
+</script>
+</body>
+</html>
