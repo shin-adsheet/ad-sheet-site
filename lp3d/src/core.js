@@ -69,7 +69,9 @@ export class Stage {
     this.canvas = canvas;
     this.o = Object.assign({ fov: 30, az: 0.6, el: 0.15, dist: 8, target: [0, 0, 0], minEl: -0.15, maxEl: 1.35, minDist: 3, maxDist: 20, drag: true, auto: 0, env: 0.8, exposure: 1.05, pixelRatio: 1.75, shadows: false }, o);
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.o.pixelRatio));
+    // 等倍の画面（よくあるPCのモニター）では、1.5倍で描いて縮める。細い線や布の目のちらつきが消える。重ければ _adapt が等倍に戻す
+    const dpr = window.devicePixelRatio || 1; this._ss = dpr < 1.4 && !!window.matchMedia && matchMedia('(pointer:fine)').matches;
+    r.setPixelRatio(Math.min(this._ss ? 1.5 : dpr, this.o.pixelRatio));
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = this.o.exposure;
@@ -200,8 +202,8 @@ export class Stage {
   }
   // 重い端末では、描く細かさを少しずつ下げる（省電力で30コマに抑えられているだけなら、1.5倍までで止める）
   _adapt(raw) {
-    if (raw > 300) return; this._fn = (this._fn || 0) + 1; this._fm = (this._fm === undefined ? raw : this._fm * 0.92 + raw * 0.08); if (this._fn < 40) return;
-    const pr = this.renderer.getPixelRatio(), lo = this._fm > 42 ? 1 : this._fm > 25 ? Math.min(1.5, window.devicePixelRatio || 1) : pr; if (pr > lo + 0.01) this.renderer.setPixelRatio(Math.max(lo, pr - 0.4)); this._fn = 0;
+    if (raw > 300) return; this._fn = (this._fn || 0) + 1; this._fm = (this._fm === undefined ? raw : this._fm * 0.92 + raw * 0.08); if (this._fn < (this._ss ? 24 : 40)) return;
+    const pr = this.renderer.getPixelRatio(), lo = this._fm > 42 ? 1 : this._fm > (this._ss ? 19 : 25) ? Math.min(1.5, window.devicePixelRatio || 1) : pr; if (pr > lo + 0.01) this.renderer.setPixelRatio(Math.max(lo, pr - (this._ss ? 0.5 : 0.4))); this._fn = 0;
   }
   stop() { if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0; }
   tick(dt) {

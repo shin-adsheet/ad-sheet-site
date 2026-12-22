@@ -267,7 +267,7 @@ class Component extends DCLogic {
         if (this._demo !== false && !Object.values(this.state.on).some(Boolean)) { this._demo = true; ['fridge', 'washer', 'bed'].forEach((k, i) => { this._dm = this._dm || []; this._dm.push(setTimeout(() => { if (this._demo && !this.state.on[k]) this.toggle(k, true); }, 1300 + i * 1900)); }); }
       } catch (e) { this.setState({ v3d: 'off', list: true }); }
     };
-    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/904bec66af3ab3fdc0d0b4c9e8e83328'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
+    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/dd5ce019737d378a688c1a1b8d763182'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 800 }); else setTimeout(boot, 250);
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); (this._dm || []).forEach(clearTimeout); if (this._v) this._v.dispose(); }
