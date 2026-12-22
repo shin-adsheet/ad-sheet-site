@@ -17,7 +17,7 @@ class Component extends DCLogic {
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1500), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
     if (flat) { let t = 0; const st = [0, 0.29, 0.53, 0.76, 0.97]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 4800); }
     const go = async () => { try { if (!window.LP3D || !window.LP3D.ok()) throw 0; this._v = await window.LP3D.ecInsole(pin.querySelector('canvas'), { p: this._p }); this._v.bindLabels([...pin.querySelectorAll('.lb')]); this._v.jump(this._p); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } };
-    const boot = () => { const s = document.createElement('script'); s.src = '/assets/js/samples/ec3d.e1a6bde3.js'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
+    const boot = () => { const s = document.createElement('script'); s.src = '/assets/js/samples/ec3d.84a920ca.js'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); if (this._v) this._v.dispose(); }
