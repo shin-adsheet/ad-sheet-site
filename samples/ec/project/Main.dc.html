@@ -42,7 +42,7 @@ body{margin:0;background:#0f1215}
 /* ---- 3Dの物語 ---- */
 .story{position:relative;height:600vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 70% at 68% 46%,#232a31 0,#14181c 48%,#0f1215 100%)}
-.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .7s}.pin.on .po{opacity:0}
+.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .2s}.pin.on .po{opacity:0}
 .ov{position:absolute;z-index:3;left:clamp(18px,5.5vw,90px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .16s,visibility .16s,transform .16s}
 .ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
 .hero{bottom:clamp(40px,10vh,104px)}
@@ -72,7 +72,7 @@ body{margin:0;background:#0f1215}
 .ra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%}
 .ra div{position:absolute;right:clamp(18px,6vw,100px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
 .ra h2{font-size:clamp(36px,5vw,78px);line-height:1.2}.ra p{margin-top:18px;color:#c3cac6}
-@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra div{left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
+@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra::after{content:"";position:absolute;left:0;right:0;top:0;height:74.4%;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,#000 97%)}.ra div{z-index:1;left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
 
 /* ---- サイズ ---- */
 .sz{position:relative;background:var(--l);color:var(--k);padding:clamp(66px,9vw,130px) 0;overflow:hidden}
@@ -153,7 +153,7 @@ body{margin:0;background:#0f1215}
 </div></header>
 
 <section id="top" class="story"><div class="{{pinCls}}">
-<div class="po"><picture><source media="(max-width: 760px)" srcset="/_blob/552436c426cd3dae3681cbfe4c203260" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 760px)" srcset="/_blob/7f2fa5043c1eb4ee96b0f76941590fab" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="インソールの3D。4つの層への分解、裏側のフレーム、靴の中に入る様子、走るときの体重の移り方を順に見せます"></canvas>
 <div class="lbs" aria-hidden="true"><sc-for list="{{labels}}" as="l" hint-placeholder-count="4"><div class="lb"><div><b>{{l.t}}</b><small>{{l.s}}</small></div></div></sc-for></div>
 <div class="ov hero {{heroOn}}"><p class="nm n">FOOTFRAME<small>ランニング用インソール</small></p><h1><span>靴の中に、</span><span>骨組みを。</span></h1><div class="r"><a class="btn" href="#buy" data-track="cta_click" data-label="fv">サイズを選んで買う</a><p><b class="n">4,980</b>円（税込）<br />8,000円以上で送料無料</p></div></div>
@@ -162,7 +162,7 @@ body{margin:0;background:#0f1215}
 <i class="gb"></i>
 </div></section>
 
-<section class="ra"><img src="/_blob/bc6940fd2f7d2171d421aa250cc5b1eb" alt="雨の橋の上を走る足もと。水しぶきと、ライム色の靴紐" width="1536" height="1024" loading="lazy" decoding="async" /><div><h2>ぬれた朝も、<br />靴の中で<br />すべりにくい。</h2><p>足がふれる面は、細かい凹凸のある編み地。汗や雨でぬれても、足と靴の間でずれにくいようにしています。</p></div></section>
+<section class="ra"><img src="/_blob/a28d0a9898b4da264737c1f6bb653c78" alt="雨の橋の上を走る足もと。水しぶきと、ライム色の靴紐" width="1536" height="1024" loading="lazy" decoding="async" /><div><h2>ぬれた朝も、<br />靴の中で<br />すべりにくい。</h2><p>足がふれる面は、細かい凹凸のある編み地。汗や雨でぬれても、足と靴の間でずれにくいようにしています。</p></div></section>
 
 <section id="size" class="sz"><div class="w szg">
 <div><h2>かかとから、<br />いちばん長い指まで。</h2><p class="q"><span class="n">{{lenS}}</span>cm</p><label class="cap" for="len" style="color: #2b3315">足の長さを動かしてください</label><input id="len" class="rg" type="range" min="220" max="295" step="5" value="{{len}}" style="--v: {{lenP}}" onInput="{{setLen}}" />
@@ -180,12 +180,12 @@ body{margin:0;background:#0f1215}
 <div><h3>FOOTFRAME</h3><svg viewBox="8 56 504 104" aria-hidden="true"><path d="M14 150h492" stroke="#b9c0b4" stroke-width="2"></path><path d="M22 74c-6 30 0 60 22 72h70c40-4 60-34 104-34 34 0 50 26 92 34h-40c-60 4-90 4-150 4H44C18 146 8 110 22 74z" fill="#b7f000" stroke="#0f1215" stroke-width="3" stroke-linejoin="round"></path><path d="M22 74c6 34 24 52 64 54 52 2 78-44 130-44 46 0 66 44 122 48 60 4 118-10 158-26 8 4 6 12-2 16-40 18-96 30-158 26-58-4-78-46-122-46-48 0-78 46-130 44-42-2-58-26-62-72z" fill="#0f1215"></path></svg><dl><div><dt>支える部分</dt><dd>硬いフレーム＋フォーム＋ジェル</dd></div><div><dt>土ふまず</dt><dd>高さ18mmのアーチ</dd></div><div><dt>かかと</dt><dd>深さ13mmのカップ</dd></div><div><dt>厚み</dt><dd>つま先 4mm ／ かかと 9mm</dd></div></dl></div>
 </div><p class="cap">左は、一般的なランニングシューズの付属品を想定した例です。右は架空の商品の数値です。</p></div></section>
 
-<section id="how" class="hw"><img src="/_blob/dc196cf1c2fc56ef561a169100666339" alt="黒いランニングシューズに、ライム色のフレームのインソールを差し込む手" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><div class="w"><h2>いまの靴に、そのまま。</h2><ol><li><span class="n">1</span><div><b>もとの中敷きを抜く</b><small>はがれない靴には使えません。</small></div></li><li><span class="n">2</span><div><b>重ねて、長ければ切る</b><small>裏の線に沿って、つま先だけ。</small></div></li><li><span class="n">3</span><div><b>かかとから押し込む</b><small>奥まで入ったら、立って確かめます。</small></div></li></ol></div></div></section>
+<section id="how" class="hw"><img src="/_blob/f2f18a9a3a58d3fdf674d52d55a24e15" alt="黒いランニングシューズに、ライム色のフレームのインソールを差し込む手" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><div class="w"><h2>いまの靴に、そのまま。</h2><ol><li><span class="n">1</span><div><b>もとの中敷きを抜く</b><small>はがれない靴には使えません。</small></div></li><li><span class="n">2</span><div><b>重ねて、長ければ切る</b><small>裏の線に沿って、つま先だけ。</small></div></li><li><span class="n">3</span><div><b>かかとから押し込む</b><small>奥まで入ったら、立って確かめます。</small></div></li></ol></div></div></section>
 
-<section class="rt"><div class="im"><img src="/_blob/c27dd67688004a9c0bd5491d41e8522a" alt="夜明けの川沿いを走る女性" width="1024" height="1536" loading="lazy" decoding="async" /></div><div class="tx"><p class="d"><span class="n">30</span><span>日間、<br />返品できます</span></p><h2>合わなければ、<br />切る前に返してください。</h2><p>到着から30日以内で、切っていないものが対象です。返送料はお客様のご負担です。まずは家の中で、いつもの靴に入れて立ってみてください。</p></div></section>
+<section class="rt"><div class="im"><img src="/_blob/c95a2cafc72d5bd7332e6bd2c4582838" alt="夜明けの川沿いを走る女性" width="1024" height="1536" loading="lazy" decoding="async" /></div><div class="tx"><p class="d"><span class="n">30</span><span>日間、<br />返品できます</span></p><h2>合わなければ、<br />切る前に返してください。</h2><p>到着から30日以内で、切っていないものが対象です。返送料はお客様のご負担です。まずは家の中で、いつもの靴に入れて立ってみてください。</p></div></section>
 
 <section id="buy" class="by"><div class="w byg">
-<div class="gal"><div class="m"><img class="ct {{g0}}" src="/_blob/120aaa495f24c55ca9d8b803f5b72d89" alt="FOOTFRAMEの表側" width="1200" height="960" loading="lazy" decoding="async" /><img class="ct {{g1}}" src="/_blob/c7e30ba4286ade2355137f1102cd53a7" alt="FOOTFRAMEの裏側。ライム色のフレームと六角の穴" width="1200" height="960" loading="lazy" decoding="async" /><img class="ct {{g2}}" src="/_blob/06a4aa86d345103b4ec3a1d261879dfc" alt="4つの層に分けたところ" width="1200" height="960" loading="lazy" decoding="async" /><img class="{{g3}}" src="/_blob/dc196cf1c2fc56ef561a169100666339" alt="靴に入れるところ" width="1536" height="1024" loading="lazy" decoding="async" /></div>
+<div class="gal"><div class="m"><img class="ct {{g0}}" src="/_blob/fd20acc3e46d4b7924da9e63b76987c8" alt="FOOTFRAMEの表側" width="1200" height="960" loading="lazy" decoding="async" /><img class="ct {{g1}}" src="/_blob/4c167ce18b3c1dc7e40f24c424b9f5a6" alt="FOOTFRAMEの裏側。ライム色のフレームと六角の穴" width="1200" height="960" loading="lazy" decoding="async" /><img class="ct {{g2}}" src="/_blob/465073f640dfdde14ac0161f2ba3a5cb" alt="4つの層に分けたところ" width="1200" height="960" loading="lazy" decoding="async" /><img class="{{g3}}" src="/_blob/f2f18a9a3a58d3fdf674d52d55a24e15" alt="靴に入れるところ" width="1536" height="1024" loading="lazy" decoding="async" /></div>
 <div class="t"><sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4"><button type="button" aria-pressed="{{t.on}}" aria-label="{{t.a}}" onClick="{{t.pick}}"><img src="{{t.src}}" alt="" width="300" height="240" loading="lazy" decoding="async" /></button></sc-for></div></div>
 <div><h2 class="n">FOOTFRAME</h2><p class="sb">ランニング用インソール（左右1組）</p><p class="pr"><span class="n">4,980</span>円<small>（税込）</small></p>
 <div class="f"><p>サイズ<a href="#size">足の長さから選ぶ</a></p><div class="szs"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button type="button" class="sz1" aria-pressed="{{z.on}}" onClick="{{z.pick}}"><b class="n">{{z.t}}</b><small>{{z.s}}</small></button></sc-for></div></div>
@@ -204,7 +204,7 @@ body{margin:0;background:#0f1215}
 <sc-if value="{{confirm}}"><div class="modal" role="dialog" aria-modal="true" aria-label="注文内容の確認"><div class="mbox"><h3>ご注文内容の確認</h3><dl><dt>商品</dt><dd>FOOTFRAME（{{szT}}サイズ）</dd><dt>数量</dt><dd>{{setT}} × {{qty}}</dd><dt>お支払い合計</dt><dd><b>{{total}}円</b>（税込・送料{{ship}}）</dd><dt>お支払い</dt><dd>クレジットカード（注文の確定時）／コンビニ払い（注文から7日以内）</dd><dt>お届け</dt><dd>ご注文から3〜5日で発送</dd><dt>返品</dt><dd>到着から30日以内、切っていないものに限り返品できます（返送料はお客様負担）。切ったあと・使ったあとの返品はできません。</dd><dt>定期購入</dt><dd>なし（1回きりのご購入です）</dd></dl><button class="btn" type="button" onClick="{{placeOrder}}">この内容で注文を確定する</button><button class="back" type="button" onClick="{{closeConfirm}}">戻って内容を変える</button></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7140}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -216,13 +216,13 @@ class Component extends DCLogic {
     this._CH = [[0, 0.07], [0.19, 0.37], [0.46, 0.59], [0.68, 0.80], [0.89, 1.0]]; this._p = 0; this._el = story;
     const flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
     this._apply = (p) => { this._p = p; pin.style.setProperty('--p', p.toFixed(4)); if (this._v) this._v.setProgress(p); let c = 0; for (let i = 1; i < 5; i++) if (p > (this._CH[i - 1][1] + this._CH[i][0]) / 2) c = i; if (c !== this.state.ch) this.setState({ ch: c }); };
-    this._scroll = () => { this._t = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight; if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)))); const so = r.bottom < 66, b = buy.getBoundingClientRect(), bar = r.bottom < vh * 0.4 && !(b.top < vh * 0.7 && b.bottom > vh * 0.3); if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
+    this._scroll = () => { this._t = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight; if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)))); const so = !this.state.flat && r.bottom < vh - 2, b = buy.getBoundingClientRect(), bar = r.bottom < vh * 0.4 && !(b.top < vh * 0.7 && b.bottom > vh * 0.3); if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
     this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); };
     window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1500), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
     if (flat) { let t = 0; const st = [0, 0.29, 0.53, 0.76, 0.97]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 4800); }
     const go = async () => { try { if (!window.LP3D || !window.LP3D.ok()) throw 0; this._v = await window.LP3D.ecInsole(pin.querySelector('canvas'), { p: this._p }); this._v.bindLabels([...pin.querySelectorAll('.lb')]); this._v.jump(this._p); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } };
-    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/e53a3d1b7b64a53262a3ce5abb2680ba'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
+    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/654a42bb4b9941a5e5ca3cffd4237b97'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); if (this._v) this._v.dispose(); }
@@ -244,8 +244,8 @@ class Component extends DCLogic {
     const SZ = [['S', 220, 240, 250], ['M', 245, 260, 270], ['L', 265, 280, 290], ['XL', 285, 295, 305]], ri = Math.max(0, SZ.findIndex((z) => s.len >= z[1] && s.len <= z[2])), rec = SZ[ri], cut = rec[2] - s.len;
     const SETS = [['1足', '左右1組', 4980], ['2足セット', '1足あたり4,480円', 8960]], sub = SETS[s.set][2] * s.qty, fee = sub >= 8000 ? 0 : 550;
     const FQ = [['どの靴にも入りますか？', 'もとの中敷きを外して入れ替えるタイプです。中敷きが外せない靴、スパイクには使えません。'], ['サイズが合わなかったら？', '切っていなければ、到着から30日以内に返品できます（返送料はお客様負担）。'], ['洗えますか？', '手洗いで、陰干ししてください。洗濯機・乾燥機は使えません。'], ['どのくらいで交換しますか？', '走る距離によります。フォームがへこんだまま戻らなくなったら、交換の目安です。']];
-    const k = 2.62, x0 = 34, y0 = 214, PO = ['/_blob/8bce4aff12a134b767342edf5a350cc8', '/_blob/4a32d42940480c62fd1a05ad3a24108d', '/_blob/6d3d38be8086a1211c8dd71f361939a7', '/_blob/9a81485197bc2122258322aa05e2f8fa', '/_blob/9e1c3b94ec79264e667a4cbc93919e85'], L = s.len, fx = x0 + 5 * k; const toe = (t, y, r) => ({ x: (fx + L * t * k).toFixed(1), y: (y0 + y * L / 265 * k).toFixed(1), a: (r * 1.18 * L / 265 * k).toFixed(1), b: (r * L / 265 * k).toFixed(1) });
-    const TH = ['/_blob/120aaa495f24c55ca9d8b803f5b72d89', '/_blob/c7e30ba4286ade2355137f1102cd53a7', '/_blob/06a4aa86d345103b4ec3a1d261879dfc', '/_blob/dc196cf1c2fc56ef561a169100666339'], TA = ['表側', '裏側', '分解したところ', '靴に入れるところ'];
+    const k = 2.62, x0 = 34, y0 = 214, PO = ['/_blob/94abaeea80318b57140eab9ea9bad779', '/_blob/860c0b1f7812c28f36bcf041f354c82c', '/_blob/c1750b61ef6d728596aca33cac3271e4', '/_blob/d011df5c9a34cb125e1e4f03357727fb', '/_blob/92a24f2a35522e106810e84029372ad0'], L = s.len, fx = x0 + 5 * k; const toe = (t, y, r) => ({ x: (fx + L * t * k).toFixed(1), y: (y0 + y * L / 265 * k).toFixed(1), a: (r * 1.18 * L / 265 * k).toFixed(1), b: (r * L / 265 * k).toFixed(1) });
+    const TH = ['/_blob/fd20acc3e46d4b7924da9e63b76987c8', '/_blob/4c167ce18b3c1dc7e40f24c424b9f5a6', '/_blob/465073f640dfdde14ac0161f2ba3a5cb', '/_blob/f2f18a9a3a58d3fdf674d52d55a24e15'], TA = ['表側', '裏側', '分解したところ', '靴に入れるところ'];
     const goCh = (i) => () => { const q = [0, 0.29, 0.53, 0.75, 0.96][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - window.innerHeight), behavior: 'smooth' }); };
     return {
       flatCls: s.flat ? 'flat' : '', hdCls: s.so ? 'so' : '', fbCls: s.bar ? 'on' : '', pinCls: 'pin' + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0], heroOn: s.ch === 0 ? 'on' : '',

@@ -40,7 +40,7 @@ body{margin:0;background:#ffe014}
 
 /* ---- 体験 ---- */
 .fv{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:640px;overflow:hidden;background:var(--y)}.flat .fv{height:860px}.flat .hd{position:relative}
-.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po{pointer-events:none;transition:opacity .4s}.fv .po img{width:100%;height:100%;object-fit:cover}.fv.on .po{opacity:0}
+.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po{pointer-events:none;transition:opacity .15s}.fv .po img{width:100%;height:100%;object-fit:cover}.fv.on .po{opacity:0}
 .ttl{position:absolute;z-index:3;left:clamp(18px,3.6vw,54px);top:46%;transform:translateY(-54%);width:46%;pointer-events:none}.ttl a,.ttl button{pointer-events:auto}
 .ttl h1{font-size:min(7.5vw,15vh,118px);line-height:1.14}.ttl h1 span{display:block;white-space:nowrap}
 .ttl .t{margin-top:20px;font-weight:900;font-size:clamp(16px,1.35vw,20px);line-height:1.75}
@@ -120,7 +120,7 @@ body{margin:0;background:#ffe014}
 .ls .wg{text-align:right;font-weight:900;line-height:1.2}.ls .wg .dg{font-size:clamp(40px,4.4vw,62px);line-height:1.05;letter-spacing:-.05em;margin-right:4px}.ls .wg small{display:block;font-size:14px}
 .ls .kp{min-width:150px;min-height:50px;margin-top:14px;padding:0 14px;border:4px solid var(--k);background:#fff;font-weight:900;font-size:15px}.ls .kp[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
 .ls li.no{height:54px;background:#e2dfd2}.ls li.no .im{transform:translateY(120%);opacity:0}.ls li.no .bd > *:not(h3),.ls li.no .wg{visibility:hidden}.ls li .nn{display:none}.ls li.no .nn{display:block;position:absolute;right:14px;top:0;line-height:54px;font-weight:900;font-size:14px}.ls li.no h3{position:absolute;left:14px;top:0;line-height:54px;font-size:18px;opacity:.55}
-@media (max-width:860px){.ls li{grid-template-columns:minmax(0,1fr) minmax(0,42%);height:292px;align-items:start;padding-top:18px}.ls .im{grid-column:2;grid-row:1;height:150px;align-self:start}.ls .im img{max-height:146px}.ls .bd{grid-column:1/3;grid-row:1}.ls .bd h3,.ls .bd .ar{max-width:56%}.ls .bd .ds{max-width:56%;font-size:13px;line-height:1.65}.ls .wg{grid-column:1/3;grid-row:2;display:flex;align-items:flex-end;justify-content:space-between;text-align:left;margin-top:12px}.ls .wg .dg{font-size:42px}.ls li.no{padding-top:0}.ls .kp{margin:0;min-width:134px;padding:0 8px}}
+@media (max-width:860px){.ls li{grid-template-columns:minmax(0,1fr) minmax(0,42%);height:304px;align-items:start;padding-top:18px}.ls .im{grid-column:2;grid-row:1;height:150px;align-self:start}.ls .im img{max-height:146px}.ls .bd{grid-column:1/3;grid-row:1}.ls .bd h3,.ls .bd .ar{max-width:56%}.ls .bd .ds{max-width:56%;font-size:13px;line-height:1.65}.ls .bd .tg{max-width:58%;line-height:1.6;word-break:keep-all}.ls .wg{grid-column:1/3;grid-row:2;display:flex;align-items:flex-end;justify-content:space-between;text-align:left;margin-top:12px}.ls .wg .dg{font-size:42px}.ls li.no{padding-top:0}.ls .kp{margin:0;min-width:134px;padding:0 8px}}
 
 /* ---- 相談 ---- */
 .ct{background:#cfe0ff;padding:clamp(60px,8vw,116px) 0}
@@ -200,14 +200,14 @@ body{margin:0;background:#ffe014}
 <div class="fb {{fbCls}}"><p>時給<b>1,300円から</b></p><a class="btn" href="#apply" data-track="cta_click" data-label="bar">応募する</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7137}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { g: 'idle', left: 30, score: 0, no: 1, order: [2, 5, 11], done: [], miss: 0, v3d: 'wait', flat: false, so: false, bar: false, sp: false, job: 0, week: [1, 1, 1, 1, 1, 0, 0], over: false, hrs: 8, night: false, flt: [0, 0, 0, 0], wish: [0, 0, 0, 0, 0, 0], log: [0], typing: false, nm: '', tel: '', err: false, sent: false };
     this.NM = ['マグカップ', '本のセット', 'くまの人形', '水筒', 'ボール', 'ヘッドホン', 'くつの箱', 'Tシャツ', 'せっけん', 'ミニカー', '目ざまし', 'サボテン'];
     this.JB = [['ピッキング', '○○市・通販の倉庫', '端末の指示どおりに、棚から商品を集めます。9:00〜17:30。', 1350, ['日勤だけ', '未経験から', '週3日から'], '__B_job0__'], ['検品・梱包', '○○町・雑貨の倉庫', '傷がないかを見て、箱につめます。座ってできる台もあります。', 1300, ['日勤だけ', '未経験から', '週3日から'], '__B_job1__'], ['組み立て', '○○市・おもちゃ工場', '流れてくる部品を、決まった順番で取りつけます。2交代。', 1400, ['寮あり', '未経験から'], '__B_job2__'], ['フォークリフト', '○○港・輸入品の倉庫', '荷物をパレットごと運びます。資格が必要です。夜勤あり。', 1550, ['寮あり'], '__B_job3__'], ['仕分け', '○○市・家電の倉庫', '届いた箱を、行き先ごとに積み分けます。13:00〜21:00。', 1350, ['日勤だけ', '未経験から', '週3日から', '寮あり'], '__B_job4__']];
-    this.QA = [['電話が苦手です。応募できますか？', 'できます。面談の日程は、メッセージでもやりとりできます。電話番号は、連絡がつかないときだけ使います。'], ['髪の色や、ピアスは？', '職場によります。食品を扱う倉庫では、ピアスを外していただきます。髪の色は、自由な職場が多めです。'], ['途中でやめたくなったら？', '契約の更新のときに終えられます。更新の前でも、まずは私たちに話してください。職場に直接言わなくて大丈夫です。'], ['お給料は、いつもらえますか？', '月末締めの翌月払いです。急ぎのときは、働いた分の一部を週ごとに受け取れる仕事もあります。'], ['何歳まで働けますか？', '年齢の上限はありません。深夜の仕事とフォークリフトだけは、法律で18歳以上の方に限られます。'], ['寮のお金は？', '仕事によって違います。面談のときに、家賃、光熱費、引かれる金額を、紙でお見せします。']];
+    this.QA = [['電話が苦手です。応募できますか？', 'できます。面談の日程は、メッセージでもやりとりできます。電話番号は、連絡がつかないときだけ使います。'], ['髪の色や、ピアスは？', '職場によります。食品を扱う倉庫では、ピアスを外していただきます。髪の色は、自由な職場が多めです。'], ['途中でやめたくなったら？', '契約の更新のときに終えられます。更新の前でも、まずは私たちに話してください。職場に直接言わなくて大丈夫です。'], ['お給料は、いつもらえますか？', '月末締めの翌月払いです。急ぎのときは、働いた分の一部を週ごとに受け取れる仕事もあります。'], ['何歳まで働けますか？', '年齢の上限はありません。18歳未満の方には、深夜（22時〜5時）の仕事はご紹介していません。'], ['寮のお金は？', '仕事によって違います。面談のときに、家賃、光熱費、引かれる金額を、紙でお見せします。']];
   }
   code(i) { return 'ABC'[Math.floor(i / 4)] + '-' + (i % 4 + 1); }
   pick3(prev) { const a = []; while (a.length < 3) { const i = Math.floor(Math.random() * 12); if (a.indexOf(i) < 0 && (prev || []).indexOf(i) < 0) a.push(i); } return a; }
@@ -225,7 +225,7 @@ class Component extends DCLogic {
   componentDidMount() {
     if (window.__DC_SSR) return;
     const root = document.querySelector('.rc'), fv = root.querySelector('.fv'), form = root.querySelector('.ap'), flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
-    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = fv.getBoundingClientRect(), f = form.getBoundingClientRect(), so = r.bottom < 80, bar = r.bottom < vh * 0.5 && !(f.top < vh * 0.8 && f.bottom > vh * 0.2), sp = window.innerWidth <= 860; if (so !== this.state.so || bar !== this.state.bar || sp !== this.state.sp) this.setState({ so: so, bar: bar, sp: sp }); };
+    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = fv.getBoundingClientRect(), f = form.getBoundingClientRect(), so = r.top < -36, bar = r.bottom < vh * 0.5 && !(f.top < vh * 0.8 && f.bottom > vh * 0.2), sp = window.innerWidth <= 860; if (so !== this.state.so || bar !== this.state.bar || sp !== this.state.sp) this.setState({ so: so, bar: bar, sp: sp }); };
     this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); }; window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
     const go = async () => { try { if (!window.LP3D || !window.LP3D.ok()) throw 0; if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('900 40px "Noto Sans JP"', 'A'), new Promise((r) => setTimeout(r, 400))]); this._v = await window.LP3D.pickGame(fv.querySelector('canvas'), { onPick: (i) => this.pick(i) }); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } };
     const boot = () => { const s = document.createElement('script'); s.src = '__B_js3d__'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };

@@ -47,9 +47,9 @@ export async function ecInsole(canvas, opts = {}) {
   const rn = (a, b, n, f) => Array.from({ length: n }, (_, i) => f(a + (b - a) * i / (n - 1))); const LC = [0, 1, 2, 3, 4].map((i) => .405 + i * .052);
   P.shoeL = tubes([...LC.flatMap((t, i) => [rn(1.02, 2.12, 9, (a) => onUp(t + (a - 1.57) * .012, a, .0026)), ...(i < 4 ? [rn(0, 1, 9, (u) => onUp(t + u * .052, 1.06 + u * 1.02, .0042 * Math.sin(Math.PI * u) + .002)), rn(0, 1, 9, (u) => onUp(t + u * .052, 2.08 - u * 1.02, .0052 * Math.sin(Math.PI * u) + .002))] : [])])], .0017);
   P.shoeS = tubes([rn(.36, .665, 14, (t) => onUp(t, 1.0, .0006)), rn(.36, .665, 14, (t) => onUp(t, 2.14, .0006)), rn(1.0, 2.14, 9, (a) => onUp(.665, a, .0006)), rn(.985, .60, 18, (t) => onUp(t, .34 + .5 * ss(.99, .72, t), .0006)), rn(.985, .60, 18, (t) => onUp(t, 2.80 - .5 * ss(.99, .72, t), .0006)), rn(.03, .30, 14, (t) => onUp(t, .16 + .5 * ss(.30, .05, t), .0006)), rn(.03, .30, 14, (t) => onUp(t, 2.98 - .5 * ss(.30, .05, t), .0006))], .0009);
-  const S = 10, root = new THREE.Group(); scene.add(root); const kt = knitTex(); kt.repeat.set(26, 26); const sp = speckTex(); sp.repeat.set(5, 5);
+  const S = 10, root = new THREE.Group(); scene.add(root); const kt = knitTex(); kt.repeat.set(26, 26); kt.anisotropy = 16; const sp = speckTex(); sp.repeat.set(5, 5);
   const UP = { t: { value: 0 }, on: { value: 0 } };
-  const cover = new THREE.MeshPhysicalMaterial({ color: '#1d2025', roughness: 0.96, bumpMap: kt, bumpScale: 2.2, sheen: 0.22, sheenRoughness: 0.6, sheenColor: new THREE.Color('#7f8a9a'), envMapIntensity: 0.55 });
+  const cover = new THREE.MeshPhysicalMaterial({ color: '#1d2025', roughness: 0.96, bumpMap: kt, bumpScale: 1.5, sheen: 0.22, sheenRoughness: 0.6, sheenColor: new THREE.Color('#7f8a9a'), envMapIntensity: 0.55 });
   cover.onBeforeCompile = (s) => { Object.assign(s.uniforms, { gT: UP.t, gO: UP.on }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 lp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nlp=(modelMatrix*vec4(position,1.)).xyz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
     varying vec3 lp;uniform float gT,gO;
     float bl(vec2 q,vec2 c,vec2 r){vec2 d=(q-c)/r;return exp(-dot(d,d));}

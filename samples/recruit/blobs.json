@@ -1,98 +1,98 @@
 {
  "po": [
-  "7a80cc512cc056a8b6969ebf1a99f159",
+  "63782caddfca5e3e243bc51b86e1292b",
   "samples/recruit/assets/po.webp",
-  "samples/recruit/po.7a80cc.webp",
-  "7a80cc512cc056a8b6969ebf1a99f159"
+  "samples/recruit/po.8241d0.webp",
+  "8241d0181e775c6d1d550c4cfde5250a"
  ],
  "po_sp": [
-  "4d5e9d18180e774c754b5b2af918adb7",
+  "fa7f128acbbc29bab9705d7cb9c91add",
   "samples/recruit/assets/po_sp.webp",
-  "samples/recruit/po_sp.4d5e9d.webp",
-  "4d5e9d18180e774c754b5b2af918adb7"
+  "samples/recruit/po_sp.068204.webp",
+  "0682041b925a97d3498981ea3bef688d"
  ],
  "goods": [
-  "bae8d17eceabcdaf18ae6958746f5706",
+  "cb8d219ba19e275fdc53c7f3dc5593c5",
   "samples/recruit/assets/goods.webp",
   "samples/recruit/goods.bae8d1.webp",
   "bae8d17eceabcdaf18ae6958746f5706"
  ],
  "job0": [
-  "d16b4d432dbccfa736a571f7d765b7a0",
+  "f8de0cfaf3d101716eec0c207caa42a7",
   "samples/recruit/assets/job0.webp",
-  "samples/recruit/job0.d16b4d.webp",
-  "d16b4d432dbccfa736a571f7d765b7a0"
+  "samples/recruit/job0.d75a16.webp",
+  "d75a16a8fc87a7f1e069ee22079b13e0"
  ],
  "job1": [
-  "14cec966318906a7a2f76184e2de7a63",
+  "d75e36d916a8b49eda1b8289b800ab4f",
   "samples/recruit/assets/job1.webp",
-  "samples/recruit/job1.14cec9.webp",
-  "14cec966318906a7a2f76184e2de7a63"
+  "samples/recruit/job1.b1d707.webp",
+  "b1d7070091be732900b75b0d20453a83"
  ],
  "job2": [
-  "7a77a3bd0b8437c06abb4793bd4af1f3",
+  "e82c0d796241cdb8ec3a59e26317ccbf",
   "samples/recruit/assets/job2.webp",
-  "samples/recruit/job2.7a77a3.webp",
-  "7a77a3bd0b8437c06abb4793bd4af1f3"
+  "samples/recruit/job2.0b6448.webp",
+  "0b6448a348c15130958614b564ea8dc2"
  ],
  "job3": [
-  "cfb5388b46077ceb9e6cb4cddca9188c",
+  "ccd93721e24b2cd247abeefff4cde4b4",
   "samples/recruit/assets/job3.webp",
-  "samples/recruit/job3.cfb538.webp",
-  "cfb5388b46077ceb9e6cb4cddca9188c"
+  "samples/recruit/job3.edc1e0.webp",
+  "edc1e0387d58d126a61db2fd2bc49a76"
  ],
  "job4": [
-  "2a91996ddce0ab5f14ecac4a7af263fe",
+  "e484bb79f93908a2d1d9cc5ead90b739",
   "samples/recruit/assets/job4.webp",
-  "samples/recruit/job4.2a9199.webp",
-  "2a91996ddce0ab5f14ecac4a7af263fe"
+  "samples/recruit/job4.7d8c30.webp",
+  "7d8c308ec86e2f5e7f1aea43b6a7d2cd"
  ],
  "morning": [
-  "cb11903ddb14483c388947ad95750ec1",
+  "8149294bd5f707c355ad91264acb6079",
   "samples/recruit/assets/morning.webp",
   "samples/recruit/morning.cb1190.webp",
   "cb11903ddb14483c388947ad95750ec1"
  ],
  "pick": [
-  "0d3d5c7b55c33f217ff36c65f7ff58df",
+  "377dd31aca94ae80dfadf77dcd991ebb",
   "samples/recruit/assets/pick.webp",
   "samples/recruit/pick.0d3d5c.webp",
   "0d3d5c7b55c33f217ff36c65f7ff58df"
  ],
  "lunch": [
-  "64b7f567f1281d66a3d33d76aecfa575",
+  "6b27688b7313d365a7615067b9834c2d",
   "samples/recruit/assets/lunch.webp",
   "samples/recruit/lunch.64b7f5.webp",
   "64b7f567f1281d66a3d33d76aecfa575"
  ],
  "leave": [
-  "be1c1469b78dec19e825798ac974f4c5",
+  "753134989da5dd9c8ded739f3dc1ee04",
   "samples/recruit/assets/leave.webp",
   "samples/recruit/leave.be1c14.webp",
   "be1c1469b78dec19e825798ac974f4c5"
  ],
  "man": [
-  "7c83c58e1a523208b525c751653262e6",
+  "4f97620d2399d2e14d3e21283b400596",
   "samples/recruit/assets/man.webp",
   "samples/recruit/man.7c83c5.webp",
   "7c83c58e1a523208b525c751653262e6"
  ],
  "woman": [
-  "5a443bdc8239e7e4db3609c04cf89b52",
+  "ed28eb3a27cae2ea10314739c7d6d763",
   "samples/recruit/assets/woman.webp",
   "samples/recruit/woman.5a443b.webp",
   "5a443bdc8239e7e4db3609c04cf89b52"
  ],
  "coord": [
-  "3356750e8343c408d2c82d911d43ade7",
+  "2e42f5c9b836cac3add6e62dafd9acdd",
   "samples/recruit/assets/coord.webp",
   "samples/recruit/coord.335675.webp",
   "3356750e8343c408d2c82d911d43ade7"
  ],
  "js3d": [
-  "99934c53aba3be8ce16ce60191c3b979",
+  "a0c3977336972c5a8a0a26b64172e3bf",
   "lp3d/dist/recruit3d.js",
-  "samples/recruit3d.99934c53.js",
-  "99934c53aba3be8ce16ce60191c3b979"
+  "samples/recruit3d.2f8984f5.js",
+  "2f8984f5cc31f78a8109f958509797e9"
  ]
 }

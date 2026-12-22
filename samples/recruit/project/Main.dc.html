@@ -40,7 +40,7 @@ body{margin:0;background:#ffe014}
 
 /* ---- 体験 ---- */
 .fv{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:640px;overflow:hidden;background:var(--y)}.flat .fv{height:860px}.flat .hd{position:relative}
-.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po{pointer-events:none;transition:opacity .4s}.fv .po img{width:100%;height:100%;object-fit:cover}.fv.on .po{opacity:0}
+.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po{pointer-events:none;transition:opacity .15s}.fv .po img{width:100%;height:100%;object-fit:cover}.fv.on .po{opacity:0}
 .ttl{position:absolute;z-index:3;left:clamp(18px,3.6vw,54px);top:46%;transform:translateY(-54%);width:46%;pointer-events:none}.ttl a,.ttl button{pointer-events:auto}
 .ttl h1{font-size:min(7.5vw,15vh,118px);line-height:1.14}.ttl h1 span{display:block;white-space:nowrap}
 .ttl .t{margin-top:20px;font-weight:900;font-size:clamp(16px,1.35vw,20px);line-height:1.75}
@@ -50,7 +50,7 @@ body{margin:0;background:#ffe014}
 .sl .h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-weight:900;font-size:15px;line-height:1.5}.sl .tm{font-size:92px;line-height:.8;letter-spacing:-.05em}.sl .tm small{font-size:20px;margin-left:4px;letter-spacing:0}
 .sl .br{height:14px;margin:14px 0 4px;border:3px solid var(--k);background:#fff}.sl .br i{display:block;height:100%;background:var(--b);transform-origin:0 0;animation:tb 30s linear forwards}@keyframes tb{to{transform:scaleX(0)}}
 .sl li{position:relative;display:grid;grid-template-columns:96px 72px 1fr;align-items:center;gap:12px;min-height:82px;border-bottom:3px dashed #c9c6b8;font-weight:900;font-size:17px;line-height:1.4}.sl li:last-child{border:0}
-.sl li .c{font-size:36px;line-height:1}.gi{display:block;width:100%;aspect-ratio:1;background:url(/_blob/bae8d17eceabcdaf18ae6958746f5706) 0 0/1200% 100% no-repeat}
+.sl li .c{font-size:36px;line-height:1}.gi{display:block;width:100%;aspect-ratio:1;background:url(/_blob/cb8d219ba19e275fdc53c7f3dc5593c5) 0 0/1200% 100% no-repeat}
 .sl li.ok > *{opacity:.22}.sl li.ok::after{content:"済";position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(-12deg);width:56px;height:56px;border:4px solid var(--r);border-radius:50%;color:var(--r);font-family:'Dela Gothic One',sans-serif;font-size:27px;line-height:48px;text-align:center;animation:st .22s}@keyframes st{from{transform:translateY(-50%) rotate(8deg) scale(1.8);opacity:0}}
 .sl.m0 ul{animation:s0 .3s}.sl.m1 ul{animation:s1 .3s}@keyframes s0{25%{transform:translateX(-9px)}60%{transform:translateX(7px)}}@keyframes s1{25%{transform:translateX(-9px)}60%{transform:translateX(7px)}}
 .rs h2{font-size:clamp(30px,3.4vw,50px);line-height:1.25}.rs .big{font-size:clamp(90px,10vw,150px);line-height:.9;letter-spacing:-.05em}.rs .big small{font-size:.3em;margin-left:6px;letter-spacing:0}.rs p{margin-top:10px;font-weight:900}.rs p.cap{font-weight:500}.rs .btn{margin-top:16px}.rs .ag{display:block;width:100%;min-height:52px;margin-top:6px;border:0;background:none;font-weight:900;text-decoration:underline;text-underline-offset:5px}
@@ -120,7 +120,7 @@ body{margin:0;background:#ffe014}
 .ls .wg{text-align:right;font-weight:900;line-height:1.2}.ls .wg .dg{font-size:clamp(40px,4.4vw,62px);line-height:1.05;letter-spacing:-.05em;margin-right:4px}.ls .wg small{display:block;font-size:14px}
 .ls .kp{min-width:150px;min-height:50px;margin-top:14px;padding:0 14px;border:4px solid var(--k);background:#fff;font-weight:900;font-size:15px}.ls .kp[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
 .ls li.no{height:54px;background:#e2dfd2}.ls li.no .im{transform:translateY(120%);opacity:0}.ls li.no .bd > *:not(h3),.ls li.no .wg{visibility:hidden}.ls li .nn{display:none}.ls li.no .nn{display:block;position:absolute;right:14px;top:0;line-height:54px;font-weight:900;font-size:14px}.ls li.no h3{position:absolute;left:14px;top:0;line-height:54px;font-size:18px;opacity:.55}
-@media (max-width:860px){.ls li{grid-template-columns:minmax(0,1fr) minmax(0,42%);height:292px;align-items:start;padding-top:18px}.ls .im{grid-column:2;grid-row:1;height:150px;align-self:start}.ls .im img{max-height:146px}.ls .bd{grid-column:1/3;grid-row:1}.ls .bd h3,.ls .bd .ar{max-width:56%}.ls .bd .ds{max-width:56%;font-size:13px;line-height:1.65}.ls .wg{grid-column:1/3;grid-row:2;display:flex;align-items:flex-end;justify-content:space-between;text-align:left;margin-top:12px}.ls .wg .dg{font-size:42px}.ls li.no{padding-top:0}.ls .kp{margin:0;min-width:134px;padding:0 8px}}
+@media (max-width:860px){.ls li{grid-template-columns:minmax(0,1fr) minmax(0,42%);height:304px;align-items:start;padding-top:18px}.ls .im{grid-column:2;grid-row:1;height:150px;align-self:start}.ls .im img{max-height:146px}.ls .bd{grid-column:1/3;grid-row:1}.ls .bd h3,.ls .bd .ar{max-width:56%}.ls .bd .ds{max-width:56%;font-size:13px;line-height:1.65}.ls .bd .tg{max-width:58%;line-height:1.6;word-break:keep-all}.ls .wg{grid-column:1/3;grid-row:2;display:flex;align-items:flex-end;justify-content:space-between;text-align:left;margin-top:12px}.ls .wg .dg{font-size:42px}.ls li.no{padding-top:0}.ls .kp{margin:0;min-width:134px;padding:0 8px}}
 
 /* ---- 相談 ---- */
 .ct{background:#cfe0ff;padding:clamp(60px,8vw,116px) 0}
@@ -154,7 +154,7 @@ body{margin:0;background:#ffe014}
 <header class="hd {{hdCls}}"><div class="hdin"><a class="lg dg" href="#top"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="9" fill="#14161c"></circle><path d="M18 1v6M18 29v6M1 18h6M29 18h6M6 6l4 4M26 26l4 4M30 6l-4 4M10 26l-4 4" stroke="#14161c" stroke-width="4"></path></svg>ひだまりスタッフ</a><nav aria-label="ページ内リンク"><a href="#day">1日の流れ</a><a href="#pay">給与明細</a><a href="#jobs">求人</a><a href="#ask">質問</a></nav><a class="btn" href="#apply" data-track="cta_click" data-label="header">応募する</a></div></header>
 
 <section id="top" class="{{fvCls}}">
-<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/4d5e9d18180e774c754b5b2af918adb7" /><img src="/_blob/7a80cc512cc056a8b6969ebf1a99f159" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/fa7f128acbbc29bab9705d7cb9c91add" /><img src="/_blob/63782caddfca5e3e243bc51b86e1292b" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="倉庫の棚の3D。棚の商品を押すと、手前の段ボールに入ります"></canvas>
 <sc-if value="{{idle}}" hint-placeholder-val="{{true}}"><div class="ttl"><h1><span>30秒だけ、</span><span>働いてみる。</span></h1><p class="t">伝票の商品を、棚から箱へ。<br />倉庫のピッキングを体験できます。</p><div class="go"><button class="btn" type="button" data-track="game_start" onClick="{{start}}">体験をはじめる</button><a href="#jobs">先に求人を見る</a></div></div><div class="go2 sp"><button class="btn" type="button" data-track="game_start" onClick="{{start}}">体験をはじめる</button><a class="lk" href="#jobs">先に求人を見る</a></div><p class="hint">棚の商品を押すと、箱に入ります</p></sc-if>
 <sc-if value="{{play}}"><div class="sl {{mis}}"><div class="h"><span>出荷伝票 No.{{no}}<br />{{score}}点、箱に入れた</span><span class="tm dg" aria-live="off">{{left}}<small>秒</small></span></div><div class="br"><i></i></div><ul><sc-for list="{{order}}" as="o" hint-placeholder-count="3"><li class="{{o.c}}"><span class="c dg">{{o.k}}</span><i class="gi" style="background-position: {{o.bp}} 0"></i><span>{{o.t}}</span></li></sc-for></ul></div></sc-if>
@@ -163,14 +163,14 @@ body{margin:0;background:#ffe014}
 </section>
 
 <section id="day" class="mgw"><div class="w"><div class="mg">
-<div class="kk k1"><div class="in"><img src="/_blob/cb11903ddb14483c388947ad95750ec1" alt="朝の倉庫で、両手を上げて体操をする4人" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
+<div class="kk k1"><div class="in"><img src="/_blob/8149294bd5f707c355ad91264acb6079" alt="朝の倉庫で、両手を上げて体操をする4人" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
 <div class="kk k0"><div class="in"><h2>ある日の、<br />8時間。</h2></div></div>
-<div class="kk k2"><div class="in"><img src="/_blob/0d3d5c7b55c33f217ff36c65f7ff58df" alt="棚の間で、端末を見ながら箱から商品を取り出す男性" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
+<div class="kk k2"><div class="in"><img src="/_blob/377dd31aca94ae80dfadf77dcd991ebb" alt="棚の間で、端末を見ながら箱から商品を取り出す男性" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
 <div class="kk k3"><div class="in"></div></div>
 <div class="kk k4"><div class="in"></div></div>
-<div class="kk k5"><div class="in"><img src="/_blob/64b7f567f1281d66a3d33d76aecfa575" alt="休憩室で、お弁当を食べながら笑う3人" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
-<div class="kk k6"><div class="in"><img src="/_blob/be1c1469b78dec19e825798ac974f4c5" alt="夕焼けの中、手を振って帰る女性" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
-<img class="cu a" src="/_blob/7c83c58e1a523208b525c751653262e6" alt="ヘルメットをかぶり、クリップボードを持って上を指さす先輩" width="792" height="1497" loading="lazy" decoding="async" /><img class="cu b" src="/_blob/5a443bdc8239e7e4db3609c04cf89b52" alt="段ボールを抱えて笑う女性" width="902" height="1525" loading="lazy" decoding="async" />
+<div class="kk k5"><div class="in"><img src="/_blob/6b27688b7313d365a7615067b9834c2d" alt="休憩室で、お弁当を食べながら笑う3人" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
+<div class="kk k6"><div class="in"><img src="/_blob/753134989da5dd9c8ded739f3dc1ee04" alt="夕焼けの中、手を振って帰る女性" width="1536" height="1024" loading="lazy" decoding="async" /></div></div>
+<img class="cu a" src="/_blob/4f97620d2399d2e14d3e21283b400596" alt="ヘルメットをかぶり、クリップボードを持って上を指さす先輩" width="792" height="1497" loading="lazy" decoding="async" /><img class="cu b" src="/_blob/ed28eb3a27cae2ea10314739c7d6d763" alt="段ボールを抱えて笑う女性" width="902" height="1525" loading="lazy" decoding="async" />
 <sc-for list="{{comic}}" as="m" hint-placeholder-count="12"><div class="{{m.c}}" style="left: {{m.x}}; top: {{m.y}}; width: {{m.w}}; height: {{m.h}}; font-size: {{m.f}}; transform: {{m.r}}; color: {{m.cl}}"><sc-if value="{{m.d}}"><span class="dg">{{m.d}}</span></sc-if><span>{{m.t}}</span></div></sc-for>
 </div><p class="cap">写真の人物は、AIで作成した架空の人物です。1日の流れは一例です。</p></div></section>
 
@@ -189,9 +189,9 @@ body{margin:0;background:#ffe014}
 <p class="cap" style="margin-top: 12px">すべて架空の求人です。</p></div></section>
 
 <section id="ask" class="ct"><div class="w ctg"><h2>聞きにくいことから、<br />どうぞ。</h2><div class="ch"><sc-for list="{{asks}}" as="a" hint-placeholder-count="6"><button type="button" disabled="{{a.no}}" onClick="{{a.ask}}">{{a.t}}</button></sc-for></div>
-<div class="cb"><div class="hh"><img src="/_blob/3356750e8343c408d2c82d911d43ade7" alt="" width="104" height="104" loading="lazy" decoding="async" /><div>相談係<small>架空の人物です（AIで作成した写真）</small></div></div><div class="lgz" aria-live="polite"><sc-for list="{{log}}" as="m" hint-placeholder-count="3"><div class="{{m.c}}"><p>{{m.t}}</p></div></sc-for><sc-if value="{{typing}}"><div class="ms1"><p class="dt"><i></i><i></i><i></i></p></div></sc-if></div></div></div></section>
+<div class="cb"><div class="hh"><img src="/_blob/2e42f5c9b836cac3add6e62dafd9acdd" alt="" width="104" height="104" loading="lazy" decoding="async" /><div>相談係<small>架空の人物です（AIで作成した写真）</small></div></div><div class="lgz" aria-live="polite"><sc-for list="{{log}}" as="m" hint-placeholder-count="3"><div class="{{m.c}}"><p>{{m.t}}</p></div></sc-for><sc-if value="{{typing}}"><div class="ms1"><p class="dt"><i></i><i></i><i></i></p></div></sc-if></div></div></div></section>
 
-<section id="apply" class="ap"><div class="w"><h2>履歴書は、<br />まだいりません。</h2><div class="apg"><img class="im" src="/_blob/7c83c58e1a523208b525c751653262e6" alt="" width="792" height="1497" loading="lazy" decoding="async" style="aspect-ratio: 1 / 1.06; object-fit: cover; object-position: 50% 0" />
+<section id="apply" class="ap"><div class="w"><h2>履歴書は、<br />まだいりません。</h2><div class="apg"><img class="im" src="/_blob/4f97620d2399d2e14d3e21283b400596" alt="" width="792" height="1497" loading="lazy" decoding="async" style="aspect-ratio: 1 / 1.06; object-fit: cover; object-position: 50% 0" />
 <div class="af"><sc-if value="{{form}}" hint-placeholder-val="{{true}}"><p class="lb">気になる仕事<small>必須</small></p><div class="ws"><sc-for list="{{wish}}" as="w" hint-placeholder-count="6"><button type="button" aria-pressed="{{w.on}}" onClick="{{w.tg}}">{{w.t}}</button></sc-for></div>
 <label class="lb" for="rnm">お名前<small>必須</small></label><input id="rnm" type="text" autocomplete="name" value="{{nm}}" onInput="{{setNm}}" /><label class="lb" for="rtel">電話番号<small>必須</small></label><input id="rtel" type="tel" autocomplete="tel" inputmode="tel" value="{{tel}}" onInput="{{setTel}}" />
 <sc-if value="{{err}}"><p class="err" role="alert">{{errT}}</p></sc-if><button class="btn" type="button" data-track="cta_click" data-label="apply" onClick="{{submit}}">この内容で応募する</button><p class="cap">担当者から、面談の日程をご連絡します。いただいた情報は、仕事の紹介だけに使います。</p></sc-if>
@@ -200,14 +200,14 @@ body{margin:0;background:#ffe014}
 <div class="fb {{fbCls}}"><p>時給<b>1,300円から</b></p><a class="btn" href="#apply" data-track="cta_click" data-label="bar">応募する</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8600}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7137}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { g: 'idle', left: 30, score: 0, no: 1, order: [2, 5, 11], done: [], miss: 0, v3d: 'wait', flat: false, so: false, bar: false, sp: false, job: 0, week: [1, 1, 1, 1, 1, 0, 0], over: false, hrs: 8, night: false, flt: [0, 0, 0, 0], wish: [0, 0, 0, 0, 0, 0], log: [0], typing: false, nm: '', tel: '', err: false, sent: false };
     this.NM = ['マグカップ', '本のセット', 'くまの人形', '水筒', 'ボール', 'ヘッドホン', 'くつの箱', 'Tシャツ', 'せっけん', 'ミニカー', '目ざまし', 'サボテン'];
-    this.JB = [['ピッキング', '○○市・通販の倉庫', '端末の指示どおりに、棚から商品を集めます。9:00〜17:30。', 1350, ['日勤だけ', '未経験から', '週3日から'], '/_blob/d16b4d432dbccfa736a571f7d765b7a0'], ['検品・梱包', '○○町・雑貨の倉庫', '傷がないかを見て、箱につめます。座ってできる台もあります。', 1300, ['日勤だけ', '未経験から', '週3日から'], '/_blob/14cec966318906a7a2f76184e2de7a63'], ['組み立て', '○○市・おもちゃ工場', '流れてくる部品を、決まった順番で取りつけます。2交代。', 1400, ['寮あり', '未経験から'], '/_blob/7a77a3bd0b8437c06abb4793bd4af1f3'], ['フォークリフト', '○○港・輸入品の倉庫', '荷物をパレットごと運びます。資格が必要です。夜勤あり。', 1550, ['寮あり'], '/_blob/cfb5388b46077ceb9e6cb4cddca9188c'], ['仕分け', '○○市・家電の倉庫', '届いた箱を、行き先ごとに積み分けます。13:00〜21:00。', 1350, ['日勤だけ', '未経験から', '週3日から', '寮あり'], '/_blob/2a91996ddce0ab5f14ecac4a7af263fe']];
-    this.QA = [['電話が苦手です。応募できますか？', 'できます。面談の日程は、メッセージでもやりとりできます。電話番号は、連絡がつかないときだけ使います。'], ['髪の色や、ピアスは？', '職場によります。食品を扱う倉庫では、ピアスを外していただきます。髪の色は、自由な職場が多めです。'], ['途中でやめたくなったら？', '契約の更新のときに終えられます。更新の前でも、まずは私たちに話してください。職場に直接言わなくて大丈夫です。'], ['お給料は、いつもらえますか？', '月末締めの翌月払いです。急ぎのときは、働いた分の一部を週ごとに受け取れる仕事もあります。'], ['何歳まで働けますか？', '年齢の上限はありません。深夜の仕事とフォークリフトだけは、法律で18歳以上の方に限られます。'], ['寮のお金は？', '仕事によって違います。面談のときに、家賃、光熱費、引かれる金額を、紙でお見せします。']];
+    this.JB = [['ピッキング', '○○市・通販の倉庫', '端末の指示どおりに、棚から商品を集めます。9:00〜17:30。', 1350, ['日勤だけ', '未経験から', '週3日から'], '/_blob/f8de0cfaf3d101716eec0c207caa42a7'], ['検品・梱包', '○○町・雑貨の倉庫', '傷がないかを見て、箱につめます。座ってできる台もあります。', 1300, ['日勤だけ', '未経験から', '週3日から'], '/_blob/d75e36d916a8b49eda1b8289b800ab4f'], ['組み立て', '○○市・おもちゃ工場', '流れてくる部品を、決まった順番で取りつけます。2交代。', 1400, ['寮あり', '未経験から'], '/_blob/e82c0d796241cdb8ec3a59e26317ccbf'], ['フォークリフト', '○○港・輸入品の倉庫', '荷物をパレットごと運びます。資格が必要です。夜勤あり。', 1550, ['寮あり'], '/_blob/ccd93721e24b2cd247abeefff4cde4b4'], ['仕分け', '○○市・家電の倉庫', '届いた箱を、行き先ごとに積み分けます。13:00〜21:00。', 1350, ['日勤だけ', '未経験から', '週3日から', '寮あり'], '/_blob/e484bb79f93908a2d1d9cc5ead90b739']];
+    this.QA = [['電話が苦手です。応募できますか？', 'できます。面談の日程は、メッセージでもやりとりできます。電話番号は、連絡がつかないときだけ使います。'], ['髪の色や、ピアスは？', '職場によります。食品を扱う倉庫では、ピアスを外していただきます。髪の色は、自由な職場が多めです。'], ['途中でやめたくなったら？', '契約の更新のときに終えられます。更新の前でも、まずは私たちに話してください。職場に直接言わなくて大丈夫です。'], ['お給料は、いつもらえますか？', '月末締めの翌月払いです。急ぎのときは、働いた分の一部を週ごとに受け取れる仕事もあります。'], ['何歳まで働けますか？', '年齢の上限はありません。18歳未満の方には、深夜（22時〜5時）の仕事はご紹介していません。'], ['寮のお金は？', '仕事によって違います。面談のときに、家賃、光熱費、引かれる金額を、紙でお見せします。']];
   }
   code(i) { return 'ABC'[Math.floor(i / 4)] + '-' + (i % 4 + 1); }
   pick3(prev) { const a = []; while (a.length < 3) { const i = Math.floor(Math.random() * 12); if (a.indexOf(i) < 0 && (prev || []).indexOf(i) < 0) a.push(i); } return a; }
@@ -225,10 +225,10 @@ class Component extends DCLogic {
   componentDidMount() {
     if (window.__DC_SSR) return;
     const root = document.querySelector('.rc'), fv = root.querySelector('.fv'), form = root.querySelector('.ap'), flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
-    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = fv.getBoundingClientRect(), f = form.getBoundingClientRect(), so = r.bottom < 80, bar = r.bottom < vh * 0.5 && !(f.top < vh * 0.8 && f.bottom > vh * 0.2), sp = window.innerWidth <= 860; if (so !== this.state.so || bar !== this.state.bar || sp !== this.state.sp) this.setState({ so: so, bar: bar, sp: sp }); };
+    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = fv.getBoundingClientRect(), f = form.getBoundingClientRect(), so = r.top < -36, bar = r.bottom < vh * 0.5 && !(f.top < vh * 0.8 && f.bottom > vh * 0.2), sp = window.innerWidth <= 860; if (so !== this.state.so || bar !== this.state.bar || sp !== this.state.sp) this.setState({ so: so, bar: bar, sp: sp }); };
     this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); }; window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
     const go = async () => { try { if (!window.LP3D || !window.LP3D.ok()) throw 0; if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('900 40px "Noto Sans JP"', 'A'), new Promise((r) => setTimeout(r, 400))]); this._v = await window.LP3D.pickGame(fv.querySelector('canvas'), { onPick: (i) => this.pick(i) }); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } };
-    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/99934c53aba3be8ce16ce60191c3b979'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
+    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/a0c3977336972c5a8a0a26b64172e3bf'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 800 }); else setTimeout(boot, 250);
   }
   componentDidUpdate() { const l = document.querySelector('.rc .lgz'); const n = this.state.log.length + (this.state.typing ? 0.5 : 0); if (l && n !== this._ln) { if (this._ln !== undefined) l.scrollTop = l.scrollHeight; this._ln = n; } }

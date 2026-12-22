@@ -41,7 +41,7 @@ body{margin:0;background:#a9def8}
 /* ---- 部屋 ---- */
 .tp{position:relative}
 .fv{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:680px;overflow:hidden;background:var(--s)}
-.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po img{width:100%;height:100%;object-fit:cover}.fv .po{transition:opacity .5s;pointer-events:none}.fv.on .po{opacity:0}
+.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po img{width:100%;height:100%;object-fit:cover}.fv .po{transition:opacity .2s;pointer-events:none}.fv.on .po{opacity:0}
 .cl{position:absolute;top:0;left:0;height:62px;width:170px;fill:#fff;opacity:.9;animation:cl 70s linear infinite}.cl.b{top:150px;width:110px;animation-duration:96s;animation-delay:-50s;opacity:.7}.cl.c{top:88px;width:210px;animation-duration:120s;animation-delay:-84s;opacity:.75}
 @keyframes cl{from{transform:translateX(-240px)}to{transform:translateX(105vw)}}
 .ttl{position:absolute;z-index:3;left:clamp(18px,3.4vw,52px);top:clamp(86px,11.6vh,112px);pointer-events:none}
@@ -153,14 +153,14 @@ body{margin:0;background:#a9def8}
 <div class="mv {{flatCls}}">
 <p class="smp"><span>制作サンプル<span class="pc">（架空の引越会社です）</span></span><a href="/samples/">サンプル一覧へ</a></p>
 <header class="hd {{hdCls}}"><div class="hdin">
-<a class="lg" href="#top"><img src="/_blob/a3290a3d0a4e5cbec1eb5af37a67fb59" alt="" width="200" height="200" />ことり引越センター</a>
+<a class="lg" href="#top"><img src="/_blob/5d508c023243285aae23a9ca4d143b79" alt="" width="200" height="200" />ことり引越センター</a>
 <nav aria-label="ページ内リンク"><a href="#road">準備の道のり</a><a href="#season">混む時期</a><a href="#plan">プラン</a><a href="#faq">質問</a></nav>
 <p class="tel">お電話の見積もり<b>0120-XXX-XXX</b></p>
 </div></header>
 
 <div class="tp"><section id="top"><div class="{{fvCls}}">
 <svg class="cl" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl b" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl c" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg>
-<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/e0a9fca12b18b11c980669fd5ca5cb09" /><img src="/_blob/712d7ac90cf4159fd9b36023b356836d" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/6352fa5c489cf7000730daa322c4d410" /><img src="/_blob/f6935929b5df66fb3a28c791d63d24f1" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="家具の置かれた部屋と、道に停まった引っ越しトラックの3D。家具を押すと、ことりが荷台まで運びます"></canvas>
 <div class="ttl"><h1><span>家具を押すと、</span><span>料金がわかる。</span></h1><p>ことりが荷台に積んで、<br />トラックの大きさと料金の目安を出します。</p></div>
 <div class="bub {{bump}}" aria-hidden="true"><p>{{say}}</p></div>
@@ -183,24 +183,24 @@ body{margin:0;background:#a9def8}
 <svg class="pc" viewBox="0 0 1160 1600" aria-hidden="true"><path d="M1230 140H2700M-90 1420H-1500" fill="none" stroke="#5c7084" stroke-width="104"></path><path d="M1256 140H2700M-116 1420H-1500" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="30 26"></path><path d="M1240 140H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H-100" fill="none" stroke="#5c7084" stroke-width="104"></path><path class="ln" d="M1240 140H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H-100" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="30 26"></path></svg>
 <svg class="sp" viewBox="0 0 92 1400" preserveAspectRatio="none" aria-hidden="true"><path d="M46-20C46 60 34 90 34 160S60 300 60 380 32 520 32 600 60 740 60 820 34 960 34 1040 58 1180 58 1260 46 1360 46 1440" fill="none" stroke="#5c7084" stroke-width="54" vector-effect="non-scaling-stroke"></path><path class="ln" d="M46-20C46 60 34 90 34 160S60 300 60 380 32 520 32 600 60 740 60 820 34 960 34 1040 58 1180 58 1260 46 1360 46 1440" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" vector-effect="non-scaling-stroke"></path></svg>
 <sc-for list="{{stops}}" as="s" hint-placeholder-count="7"><div class="sn {{s.ps}}" style="left: {{s.x}}; top: {{s.y}}"><span class="d">{{s.d}}</span><h3>{{s.h}}</h3><p>{{s.t}}</p></div></sc-for>
-<img class="car" src="/_blob/1974567058dcdca6f3f8733a0ab1838d" alt="" width="700" height="286" loading="lazy" decoding="async" />
+<img class="car" src="/_blob/3afbc2a4562a06c0d44c832bb49b21ee" alt="" width="700" height="286" loading="lazy" decoding="async" />
 </div></div></section>
 
 <section id="season" class="se"><div class="w"><div class="seh"><h2>3月は、<br />箱の山がいちばん高い。</h2><div class="sei" aria-live="polite"><b>{{monT}}</b><p>{{monS}}</p></div></div>
-<div class="stk"><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><button type="button" aria-pressed="{{m.on}}" aria-label="{{m.a}}" onClick="{{m.pick}}"><sc-if value="{{m.sel}}"><img src="/_blob/2ea34877433901f0d879646e2007cb1d" alt="" width="200" height="200" /></sc-if><sc-for list="{{m.bx}}" as="q" hint-placeholder-count="4"><i></i></sc-for><span>{{m.t}}</span></button></sc-for></div></div>
+<div class="stk"><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><button type="button" aria-pressed="{{m.on}}" aria-label="{{m.a}}" onClick="{{m.pick}}"><sc-if value="{{m.sel}}"><img src="/_blob/3c6cc9592f7b27abf3c968b1c0b8c84b" alt="" width="200" height="200" /></sc-if><sc-for list="{{m.bx}}" as="q" hint-placeholder-count="4"><i></i></sc-for><span>{{m.t}}</span></button></sc-for></div></div>
 <div class="sef"><div class="w">箱の数は、一般的な混み具合の傾向をまとめた目安です。地域や曜日で変わります。</div></div></section>
 
 <section id="plan" class="pl"><div class="w"><h2>どこまで、<br class="sp" />ことりに頼む？</h2>
 <div class="tb"><sc-for list="{{plans}}" as="p" hint-placeholder-count="3"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.t}}<small>{{p.p}}</small></button></sc-for></div>
-<div class="wh"><p class="hf me">あなた <b>{{cntMe}}</b></p><p class="hf bi">ことり <b>{{cntBi}}</b><img src="/_blob/ef1d381a6b4d0109b016eab63bcf536a" alt="" width="240" height="200" loading="lazy" decoding="async" /></p><ul class="tw" style="--m: {{twM}}"><sc-for list="{{tasks}}" as="t" hint-placeholder-count="6"><li style="--x: {{t.x}}; --n: {{t.n}}">{{t.t}}</li></sc-for></ul></div>
+<div class="wh"><p class="hf me">あなた <b>{{cntMe}}</b></p><p class="hf bi">ことり <b>{{cntBi}}</b><img src="/_blob/2719b8c23253ab9508367065a3d7674d" alt="" width="240" height="200" loading="lazy" decoding="async" /></p><ul class="tw" style="--m: {{twM}}"><sc-for list="{{tasks}}" as="t" hint-placeholder-count="6"><li style="--x: {{t.x}}; --n: {{t.n}}">{{t.t}}</li></sc-for></ul></div>
 <p class="cap">金額は、いま選んでいる荷物での目安です。プランは見積もりのあとでも変えられます。</p></div></section>
 
-<section class="ph"><img src="/_blob/0bf7d838006252f3a259b5d6d4ed6c41" alt="水色のポロシャツのスタッフ2人が、ソファを紺色の厚い毛布で包んでいる。壁と床には水色の保護材" width="1536" height="1024" loading="lazy" decoding="async" /><h2>運ぶ前に、まず包みます。</h2><div class="nts"><p class="nt" style="left: 47%; top: 12%"><b>壁・床・エレベーター</b>通り道は、先に保護材でおおいます</p><p class="nt" style="left: 60%; top: 52%"><b>家具は毛布で</b>角までくるんでから持ち上げます</p></div></section>
+<section class="ph"><img src="/_blob/600ac8e7db6c492d607a374ea27587fb" alt="水色のポロシャツのスタッフ2人が、ソファを紺色の厚い毛布で包んでいる。壁と床には水色の保護材" width="1536" height="1024" loading="lazy" decoding="async" /><h2>運ぶ前に、まず包みます。</h2><div class="nts"><p class="nt" style="left: 47%; top: 12%"><b>壁・床・エレベーター</b>通り道は、先に保護材でおおいます</p><p class="nt" style="left: 60%; top: 52%"><b>家具は毛布で</b>角までくるんでから持ち上げます</p></div></section>
 
-<section class="nk"><img src="/_blob/8866e509cc5318ac327923878d2f85cf" alt="夕日の入る新しい部屋で、段ボールをテーブルにして中華そばを食べる3人家族" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><h2>最初の夜に<br />要るものは、<br />最後に積む。</h2><ul><li>カーテンと、布団</li><li>トイレットペーパー、タオル</li><li>充電器と、常備薬</li><li>やかんと、箸と、いつものラーメン</li></ul></div></section>
+<section class="nk"><img src="/_blob/e9b487a72f1a88143ac88fdeec4eedd3" alt="夕日の入る新しい部屋で、段ボールをテーブルにして中華そばを食べる3人家族" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><h2>最初の夜に<br />要るものは、<br />最後に積む。</h2><ul><li>カーテンと、布団</li><li>トイレットペーパー、タオル</li><li>充電器と、常備薬</li><li>やかんと、箸と、いつものラーメン</li></ul></div></section>
 
 <section id="estimate" class="fm"><div class="w fmg">
-<div><h2>この荷物で、<br />見積もる。</h2><p class="ld">入力は1分ほど。見積もりのあとに断っても、費用はかかりません。</p><div class="cr {{carCls}}"><img src="/_blob/e4aa9d2f231c6fa310af664a65f3ee85" alt="" width="640" height="320" loading="lazy" decoding="async" /></div></div>
+<div><h2>この荷物で、<br />見積もる。</h2><p class="ld">入力は1分ほど。見積もりのあとに断っても、費用はかかりません。</p><div class="cr {{carCls}}"><img src="/_blob/8aa14270f07557b8ba5944d79e3481b7" alt="" width="640" height="320" loading="lazy" decoding="async" /></div></div>
 <div class="sl"><p class="no"><span>無料見積もりの依頼</span><span>{{stepT}}</span></p>
 <dl class="sm"><div><dt>荷物</dt><dd>{{sumItems}}</dd></div><div><dt>トラック</dt><dd>{{truck}}（{{crew}}）</dd></div><div><dt>目安</dt><dd><b>{{price}}円</b>　{{sumCond}}</dd></div></dl>
 <div class="st">
@@ -217,7 +217,7 @@ body{margin:0;background:#a9def8}
 <div class="fb {{fbCls}}"><p>{{truck}}<b>{{price}}円</b></p><a class="btn" href="#estimate" data-track="cta_click" data-label="bar">見積もりを頼む</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7590}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -256,7 +256,7 @@ class Component extends DCLogic {
     const root = document.querySelector('.mv'), fv = root.querySelector('.fv'), cv = fv.querySelector('canvas'), bub = root.querySelector('.bub'), map = root.querySelector('.map'), car = map.querySelector('.car'), form = root.querySelector('.fm'), flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
     // 道とトラック
     const road = (p) => { const svg = [...map.querySelectorAll('svg')].find((e) => getComputedStyle(e).display !== 'none'); if (!svg) return; const ln = svg.querySelector('.ln'), L = ln.getTotalLength(), vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect(), kx = r.width / vb.width, ky = r.height / vb.height, d = 0.04 + p * 0.92, a = ln.getPointAtLength(L * d), b = ln.getPointAtLength(L * d + 6), w = car.offsetWidth, h = car.offsetHeight, an = Math.atan2((b.y - a.y) * ky, (b.x - a.x) * kx) * 180 / Math.PI; car.style.transform = 'translate(' + (a.x * kx - w / 2).toFixed(1) + 'px,' + (a.y * ky - h / 2).toFixed(1) + 'px) rotate(' + an.toFixed(1) + 'deg)'; const wide = vb.width > 500, ps = (wide ? [.10, .20, .315, .42, .56, .66, .765] : [.06, .20, .34, .48, .63, .77, .90]).filter((q) => d > q).length; if (ps !== this.state.pass) this.setState({ pass: ps }); };
-    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = map.getBoundingClientRect(); if (!flat && r.top < vh && r.bottom > 0) road(Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height))); const so = root.querySelector('#top').getBoundingClientRect().bottom < 80, f = form.getBoundingClientRect(), fb = !(f.top < vh * 0.75 && f.bottom > vh * 0.2); if (so !== this.state.so || fb !== this.state.fb) this.setState({ so: so, fb: fb }); };
+    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = map.getBoundingClientRect(); if (!flat && r.top < vh && r.bottom > 0) road(Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height))); const so = root.querySelector('#top').getBoundingClientRect().top < -36, f = form.getBoundingClientRect(), fb = !(f.top < vh * 0.75 && f.bottom > vh * 0.2); if (so !== this.state.so || fb !== this.state.fb) this.setState({ so: so, fb: fb }); };
     this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); }; window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); car.addEventListener('load', this._on); this._scroll(); road(0); if (flat) { let q = 0; this._auto = setInterval(() => { q = (q + 0.0016) % 1; road(q); }, 33); }
     // 部屋の3D
     const go = async () => {
@@ -267,7 +267,7 @@ class Component extends DCLogic {
         if (this._demo !== false && !Object.values(this.state.on).some(Boolean)) { this._demo = true; ['fridge', 'washer', 'bed'].forEach((k, i) => { this._dm = this._dm || []; this._dm.push(setTimeout(() => { if (this._demo && !this.state.on[k]) this.toggle(k, true); }, 1300 + i * 1900)); }); }
       } catch (e) { this.setState({ v3d: 'off', list: true }); }
     };
-    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/10acba50fd1f5fb3c47477fe13a94119'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
+    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/904bec66af3ab3fdc0d0b4c9e8e83328'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 800 }); else setTimeout(boot, 250);
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); (this._dm || []).forEach(clearTimeout); if (this._v) this._v.dispose(); }

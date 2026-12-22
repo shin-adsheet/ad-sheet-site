@@ -1,60 +1,60 @@
 {
  "js3d": [
-  "cb7cd8975ad78997dfee6f02c5d01e5c",
+  "b9953d4207c63f7878a324aac6907e60",
   "lp3d/dist/clinic3d.js",
   "samples/clinic3d.cb7cd897.js",
   "cb7cd8975ad78997dfee6f02c5d01e5c"
  ],
  "hero": [
-  "d706b2043adb707b02401221deee11be",
+  "41a6789db8aa3d351392e29c80d60ea9",
   "samples/clinic/assets/hero.webp",
   "samples/clinic/hero.d706b2.webp",
   "d706b2043adb707b02401221deee11be"
  ],
  "leaf1": [
-  "3a0896042f224e04a50e4ef458d2b5c3",
+  "a10556e17bd800c7b9ffef6d6c9627aa",
   "samples/clinic/assets/leaf1.webp",
   "samples/clinic/leaf1.3a0896.webp",
   "3a0896042f224e04a50e4ef458d2b5c3"
  ],
  "leaf2": [
-  "1f1cf9da267ff4a93b31e301a01f02c4",
+  "427b241f4c9f2e6bbafeb59512a17771",
   "samples/clinic/assets/leaf2.webp",
   "samples/clinic/leaf2.1f1cf9.webp",
   "1f1cf9da267ff4a93b31e301a01f02c4"
  ],
  "head_po": [
-  "da1b949878eb15457e7701275a1ae019",
+  "438cf9f2803405777fd730b5d213c6cc",
   "samples/clinic/assets/head_po.webp",
   "samples/clinic/head_po.da1b94.webp",
   "da1b949878eb15457e7701275a1ae019"
  ],
  "skin_po": [
-  "0bcfd0f62728e2859bfa0d92324c33fd",
+  "c4eca7701d27655fe4a7d6c2ead006fe",
   "samples/clinic/assets/skin_po.webp",
   "samples/clinic/skin_po.0bcfd0.webp",
   "0bcfd0f62728e2859bfa0d92324c33fd"
  ],
  "room": [
-  "ddcb904e8d1dbc4c12f151b3282e6128",
+  "d6507b776c6debe14a44fc6b8356857b",
   "samples/clinic/assets/room.webp",
   "samples/clinic/room.ddcb90.webp",
   "ddcb904e8d1dbc4c12f151b3282e6128"
  ],
  "talk": [
-  "062da42f82ee7119c2099259189db69a",
+  "b306631896d98b0ddf9506f573bcd53a",
   "samples/clinic/assets/talk.webp",
   "samples/clinic/talk.062da4.webp",
   "062da42f82ee7119c2099259189db69a"
  ],
  "doctor": [
-  "736d3bb1afbf8670191cc4597f21a3be",
+  "24aaaa7e6c0bcd6189499e21b1a7d938",
   "samples/clinic/assets/doctor.webp",
   "samples/clinic/doctor.736d3b.webp",
   "736d3bb1afbf8670191cc4597f21a3be"
  ],
  "online": [
-  "8648afa38ba748255f82d12dcb26e7d8",
+  "27f8961aef1e8054ecc3e18f728fe9e5",
   "samples/clinic/assets/online.webp",
   "samples/clinic/online.8648af.webp",
   "8648afa38ba748255f82d12dcb26e7d8"

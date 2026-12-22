@@ -41,7 +41,7 @@ body{margin:0;background:#a9def8}
 /* ---- 部屋 ---- */
 .tp{position:relative}
 .fv{position:relative;height:calc(100vh - 34px);height:calc(100svh - 34px);min-height:680px;overflow:hidden;background:var(--s)}
-.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po img{width:100%;height:100%;object-fit:cover}.fv .po{transition:opacity .5s;pointer-events:none}.fv.on .po{opacity:0}
+.fv canvas,.fv .po{position:absolute;inset:0;width:100%;height:100%;display:block}.fv .po img{width:100%;height:100%;object-fit:cover}.fv .po{transition:opacity .2s;pointer-events:none}.fv.on .po{opacity:0}
 .cl{position:absolute;top:0;left:0;height:62px;width:170px;fill:#fff;opacity:.9;animation:cl 70s linear infinite}.cl.b{top:150px;width:110px;animation-duration:96s;animation-delay:-50s;opacity:.7}.cl.c{top:88px;width:210px;animation-duration:120s;animation-delay:-84s;opacity:.75}
 @keyframes cl{from{transform:translateX(-240px)}to{transform:translateX(105vw)}}
 .ttl{position:absolute;z-index:3;left:clamp(18px,3.4vw,52px);top:clamp(86px,11.6vh,112px);pointer-events:none}
@@ -217,7 +217,7 @@ body{margin:0;background:#a9def8}
 <div class="fb {{fbCls}}"><p>{{truck}}<b>{{price}}円</b></p><a class="btn" href="#estimate" data-track="cta_click" data-label="bar">見積もりを頼む</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7590}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -256,7 +256,7 @@ class Component extends DCLogic {
     const root = document.querySelector('.mv'), fv = root.querySelector('.fv'), cv = fv.querySelector('canvas'), bub = root.querySelector('.bub'), map = root.querySelector('.map'), car = map.querySelector('.car'), form = root.querySelector('.fm'), flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
     // 道とトラック
     const road = (p) => { const svg = [...map.querySelectorAll('svg')].find((e) => getComputedStyle(e).display !== 'none'); if (!svg) return; const ln = svg.querySelector('.ln'), L = ln.getTotalLength(), vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect(), kx = r.width / vb.width, ky = r.height / vb.height, d = 0.04 + p * 0.92, a = ln.getPointAtLength(L * d), b = ln.getPointAtLength(L * d + 6), w = car.offsetWidth, h = car.offsetHeight, an = Math.atan2((b.y - a.y) * ky, (b.x - a.x) * kx) * 180 / Math.PI; car.style.transform = 'translate(' + (a.x * kx - w / 2).toFixed(1) + 'px,' + (a.y * ky - h / 2).toFixed(1) + 'px) rotate(' + an.toFixed(1) + 'deg)'; const wide = vb.width > 500, ps = (wide ? [.10, .20, .315, .42, .56, .66, .765] : [.06, .20, .34, .48, .63, .77, .90]).filter((q) => d > q).length; if (ps !== this.state.pass) this.setState({ pass: ps }); };
-    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = map.getBoundingClientRect(); if (!flat && r.top < vh && r.bottom > 0) road(Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height))); const so = root.querySelector('#top').getBoundingClientRect().bottom < 80, f = form.getBoundingClientRect(), fb = !(f.top < vh * 0.75 && f.bottom > vh * 0.2); if (so !== this.state.so || fb !== this.state.fb) this.setState({ so: so, fb: fb }); };
+    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = map.getBoundingClientRect(); if (!flat && r.top < vh && r.bottom > 0) road(Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height))); const so = root.querySelector('#top').getBoundingClientRect().top < -36, f = form.getBoundingClientRect(), fb = !(f.top < vh * 0.75 && f.bottom > vh * 0.2); if (so !== this.state.so || fb !== this.state.fb) this.setState({ so: so, fb: fb }); };
     this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); }; window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); car.addEventListener('load', this._on); this._scroll(); road(0); if (flat) { let q = 0; this._auto = setInterval(() => { q = (q + 0.0016) % 1; road(q); }, 33); }
     // 部屋の3D
     const go = async () => {

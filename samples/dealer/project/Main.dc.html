@@ -36,7 +36,7 @@ body{margin:0;background:#fffaf1}
 .hd{position:sticky;top:0;z-index:50;height:0}
 .hdin{display:flex;align-items:center;gap:22px;height:66px;padding:0 clamp(16px,3vw,36px);color:var(--ink);transition:background .4s,box-shadow .4s}
 .hd.solid .hdin{background:rgba(255,250,241,.94);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.hd.night .hdin{color:#fff}
+.hd.night .hdin{color:#fff}.hd.night nav,.hd.night .lg{text-shadow:0 0 12px rgba(24,16,40,.75)}
 .lg{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;line-height:1.15;font-size:16px}
 .lg small{display:block;font-size:11px;font-weight:700;opacity:.75}
 .hd nav{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:700}.hd nav a{text-decoration:none}
@@ -48,7 +48,7 @@ body{margin:0;background:#fffaf1}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--ink)}
 .pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pin .po img{width:100%;height:100%;object-fit:cover;display:block}
-.pin .po{transition:opacity .8s}.pin.on .po{opacity:0;pointer-events:none}
+.pin .po{transition:opacity .2s}.pin.on .po{opacity:0;pointer-events:none}
 .pin canvas{opacity:0}.pin.on canvas{opacity:1}
 .ov{position:absolute;z-index:3;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s,transform .16s;transform:translateY(26px)}
 .ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
@@ -65,7 +65,7 @@ body{margin:0;background:#fffaf1}
 .clk{position:absolute;z-index:3;left:clamp(18px,6vw,96px);top:clamp(78px,12vh,130px);line-height:.86;transition:color .6s,opacity .5s;pointer-events:none}
 .clk b{display:block;font-size:clamp(72px,12vw,184px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .clk span{display:inline-block;margin-top:16px;padding:5px 14px;border-radius:11px;background:#fff;color:var(--ink);font-size:clamp(14px,1.3vw,18px);font-weight:900;line-height:1.5}
-.pin.c0 .clk{opacity:0}.pin.c3 .clk,.pin.c4 .clk,.pin.c4 .dots{color:#fff}
+.pin.c0 .clk{opacity:0}.pin.lt .clk,.pin.dk .dots{color:#fff}
 .card{left:clamp(18px,6vw,96px);bottom:clamp(40px,9vh,92px);width:min(430px,calc(100vw - 36px));padding:28px 28px 24px;border-radius:26px;background:#fff;box-shadow:0 30px 60px -34px rgba(10,25,50,.6)}
 .card h2{font-size:clamp(25px,2.5vw,36px);line-height:1.32;letter-spacing:-.02em}
 .card p.t{margin-top:10px;font-size:15px;color:var(--sub)}
@@ -81,7 +81,7 @@ body{margin:0;background:#fffaf1}
 .story{height:560vh}
 .hero{top:78px;margin-top:0}.hero h1{font-size:clamp(40px,12.6vw,60px)}.hero .nm{margin-bottom:12px;font-size:12px}.hero .ld{display:none}.hero .btn{position:fixed;left:18px;right:18px;bottom:86px;margin:0}
 .ov.hero .btn{position:absolute;left:0;right:0;top:calc(100svh - 250px);bottom:auto}
-.clk{top:74px}.clk b{font-size:86px}.clk span{margin-top:10px}
+.clk{top:74px}.clk b{font-size:86px}.clk span{margin-top:10px}.pin.lt:not(.dk) .clk{color:var(--ink)}
 .card{left:12px;right:12px;width:auto;bottom:18px;padding:22px 20px 18px;border-radius:24px}.card h2{font-size:26px}.card .sp1 .n{font-size:40px}
 .dots{right:10px;top:auto;bottom:calc(50% + 10px);transform:none;display:none}}
 /* 高さがとても大きい画面（一覧で見せるとき）は、固定せずに自動で進める */
@@ -100,7 +100,7 @@ body{margin:0;background:#fffaf1}
 /* ---- 色のスタジオ ---- */
 .st{position:relative;background:var(--bg,#f6bf4e);transition:background .7s;overflow:hidden}
 .stv{position:relative;height:min(92vh,860px);min-height:600px}.flat .stv{height:800px}
-.stv canvas,.stv .po{position:absolute;inset:0;width:100%;height:100%}.stv .po{object-fit:cover;transition:opacity .6s}.stv.on .po{opacity:0}
+.stv canvas,.stv .po{position:absolute;inset:0;width:100%;height:100%}.stv .po{object-fit:cover;transition:opacity .2s}.stv.on .po{opacity:0}
 .sth{position:absolute;z-index:2;left:0;right:0;top:clamp(34px,7vh,72px);pointer-events:none}
 .sth h2{font-size:clamp(34px,5vw,72px);line-height:1.18;letter-spacing:-.03em}
 .sth p{margin-top:6px;font-weight:700}
@@ -234,7 +234,7 @@ body{margin:0;background:#fffaf1}
 
 <section id="top" class="story">
 <div class="{{pinCls}}">
-<div class="po"><picture><source media="(max-width: 720px)" srcset="/_blob/ef38100d6a130666f41efba56fe081c4" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 720px)" srcset="/_blob/7f3b5b4103f95d94608506e88cc30eb3" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="架空の車HINATAと過ごす1日の3D。朝の海沿い、保育園の送り、買い物、せまい道、夜の帰り道へと進みます"></canvas>
 <div class="ov hero {{heroOn}}">
 <p class="nm"><b class="n">HINATA</b>新型の試乗車、あります</p>
@@ -250,11 +250,11 @@ body{margin:0;background:#fffaf1}
 </div>
 </section>
 
-<section class="nt"><img src="/_blob/a690a1c652b70a8d5a911fe2924962eb" alt="雨上がりの夜、明かりのついた住宅街に帰ってきたHINATA" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><h2>おかえり。</h2><p>送って、買って、曲がって、帰る。<br />いつもの1日のために、つくった車です。</p></div></section>
+<section class="nt"><img src="/_blob/127d836ddd6331771169f0b3ab81928a" alt="雨上がりの夜、明かりのついた住宅街に帰ってきたHINATA" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><h2>おかえり。</h2><p>送って、買って、曲がって、帰る。<br />いつもの1日のために、つくった車です。</p></div></section>
 
 <section id="color" class="st" style="--bg: {{stBg}}">
 <div class="{{stCls}}">
-<img class="po" src="/_blob/2570f595e28bcdfb4b64bfda9ce3909d" alt="" width="1440" height="810" loading="lazy" decoding="async" />
+<img class="po" src="/_blob/888ff1a44a556877eb7cff41900e9411" alt="" width="1440" height="810" loading="lazy" decoding="async" />
 <canvas role="img" aria-label="架空の車HINATAを、色を変えながら回して見られる3D"></canvas>
 <div class="sth"><div class="w"><h2>どの色で、帰る？</h2><p>指でなぞると、ぐるっと回せます。</p></div></div>
 <div class="stc"><div class="w">
@@ -266,11 +266,11 @@ body{margin:0;background:#fffaf1}
 </section>
 
 <section class="sz"><div class="w szg">
-<div class="ph"><img src="/_blob/7ef2bf40e347f61c1ce94e75de06c606" alt="スライドドアを開けて、チャイルドシートの子どものベルトを直す母親" width="1024" height="1536" loading="lazy" decoding="async" /></div>
+<div class="ph"><img src="/_blob/193e7ebaeb9b1516b662d8c24b26dcb1" alt="スライドドアを開けて、チャイルドシートの子どものベルトを直す母親" width="1024" height="1536" loading="lazy" decoding="async" /></div>
 <div>
 <h2>広いのは、中。<br />外は、せまい道の<br class="sp" />サイズ。</h2>
 <p class="t">車の横幅は1.73m。試乗のときに、ご自宅の駐車場の寸法をお持ちいただければ、入るかどうかを一緒に確かめます。</p>
-<div class="dim"><img src="/_blob/caf686abf6c8c53c9d8ee4caeccd5603" alt="HINATAを真横から見た図" width="1400" height="590" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto" />
+<div class="dim"><img src="/_blob/77ea257041f9eb692e63862c079a2efe" alt="HINATAを真横から見た図" width="1400" height="590" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto" />
 <svg viewBox="0 0 1400 90" aria-hidden="true"><g stroke="#13243a" stroke-width="3" fill="none"><path d="M29 10v44M1371 10v44M29 32h1342"></path><path d="M45 22l-16 10 16 10M1355 22l16 10-16 10"></path></g></svg></div>
 <dl class="dl"><div><dt>長さ</dt><dd class="n">4.23<small>m</small></dd></div><div><dt>横幅</dt><dd class="n">1.73<small>m</small></dd></div><div><dt>高さ</dt><dd class="n">1.75<small>m</small></dd></div><div><dt>乗れる人数</dt><dd class="n">5<small>人</small></dd></div></dl>
 <p class="cap" style="margin-top: 14px">架空の車の数値です。写真はAIで作成したイメージです。</p>
@@ -315,11 +315,11 @@ body{margin:0;background:#fffaf1}
 </svg></div>
 </div></section>
 
-<section id="shop" class="sh"><img class="bg" src="/_blob/04447d20962c23655a84026396d64d94" alt="ミント色のHINATAが置かれた、明るいガラス張りの店内" width="1536" height="1024" loading="lazy" decoding="async" />
+<section id="shop" class="sh"><img class="bg" src="/_blob/e8090f4d0e4fdaed7d3d48f2cab88551" alt="ミント色のHINATAが置かれた、明るいガラス張りの店内" width="1536" height="1024" loading="lazy" decoding="async" />
 <div class="w shp"><div class="shc">
 <div class="inf"><h2>キッズスペースの横で、<br class="pc" />ゆっくり話せます。</h2>
 <dl><dt>場所</dt><dd>みなと市中央3-1-1（架空の住所）<br />駐車場8台、うち試乗用2台</dd><dt>営業時間</dt><dd>10:00〜18:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>設備</dt><dd>キッズスペース、おむつ交換台、授乳室、チャイルドシートの貸し出し</dd></dl></div>
-<div class="ps"><p class="bb">試乗のあとに、その場で契約をお願いすることはありません。乗った感じを、まず持ち帰ってください。</p><img src="/_blob/8821f3946b9d2d2903f7e276076a4f43" alt="車のキーを持って案内する販売スタッフ" width="800" height="1200" loading="lazy" decoding="async" /><p class="who">森 健太<small>試乗の担当（架空の人物・AI画像）</small></p></div>
+<div class="ps"><p class="bb">試乗のあとに、その場で契約をお願いすることはありません。乗った感じを、まず持ち帰ってください。</p><img src="/_blob/fdcc04ba8a9dd9a626f3604be3660e54" alt="車のキーを持って案内する販売スタッフ" width="800" height="1200" loading="lazy" decoding="async" /><p class="who">森 健太<small>試乗の担当（架空の人物・AI画像）</small></p></div>
 </div></div></section>
 
 <section id="book" class="bk"><div class="w">
@@ -343,16 +343,16 @@ body{margin:0;background:#fffaf1}
 
 <section class="fq"><div class="w fqg"><h2>来る前に、<br class="pc" />よく聞かれること</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><li><button type="button" class="fqb" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div></section>
 
-<section class="ls"><img src="/_blob/fbad1d624dfcf77d491fcb3895193563" alt="朝の海辺で、HINATAの横に立つ5人の家族" width="1536" height="1024" loading="lazy" decoding="async" /><div class="w"><h2>次の週末、<br class="sp" />乗りに来ませんか。</h2><a class="btn" href="#book" data-track="cta_click" data-label="last">試乗の日時を選ぶ</a></div></section>
+<section class="ls"><img src="/_blob/d7612f95f22260628eb86dbae807cec5" alt="朝の海辺で、HINATAの横に立つ5人の家族" width="1536" height="1024" loading="lazy" decoding="async" /><div class="w"><h2>次の週末、<br class="sp" />乗りに来ませんか。</h2><a class="btn" href="#book" data-track="cta_click" data-label="last">試乗の日時を選ぶ</a></div></section>
 <footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。ひなたモータース・HINATA・スタッフ・住所・金額・仕様は、すべて架空のものです。</p><p>人物・店内・車の写真はAIで作成したイメージです。運転支援の図はイメージで、作動には条件があります。過信せず、安全運転をお願いします。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb {{fbCls}}"><a class="btn" href="#book" data-track="cta_click" data-label="bar">試乗の日時を選ぶ</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10224}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { ch: 0, v3d: 'wait', s3d: 'wait', flat: false, solid: false, bar: false, moved: false, color: 'sun', view: 0, door: false, grade: 0, down: 40, n: 60, course: 0, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
+    this.state = { ch: 0, lite: false, dusk: false, v3d: 'wait', s3d: 'wait', flat: false, solid: false, bar: false, moved: false, color: 'sun', view: 0, door: false, grade: 0, down: 40, n: 60, course: 0, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
   }
   componentDidMount() {
     if (window.__DC_SSR) return;
@@ -368,18 +368,18 @@ class Component extends DCLogic {
       this._p = p; pin.style.setProperty('--p', p.toFixed(4));
       this._clk();
       if (this._v) this._v.setProgress(p);
-      const c = chOf(p), mv = p > 0.012; if (c !== this.state.ch || mv !== this.state.moved) this.setState({ ch: c, moved: mv });
+      const c = chOf(p), mv = p > 0.012, lt = p > 0.692, dk = p > 0.845; if (c !== this.state.ch || mv !== this.state.moved || lt !== this.state.lite || dk !== this.state.dusk) this.setState({ ch: c, moved: mv, lite: lt, dusk: dk });
     };
     this._scroll = () => {
       this._tick = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight;
       if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))));
-      const solid = r.bottom < 70, bar = r.bottom < vh * 0.4; if (solid !== this.state.solid || bar !== this.state.bar) this.setState({ solid: solid, bar: bar });
+      const solid = !this.state.flat && r.bottom < vh - 2, bar = r.bottom < vh * 0.4; if (solid !== this.state.solid || bar !== this.state.bar) this.setState({ solid: solid, bar: bar });
     };
     this._on = () => { if (!this._tick) this._tick = requestAnimationFrame(this._scroll); };
     window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
     if (flat) { let t = 0; const st = [0.03, 0.30, 0.55, 0.78, 0.96]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 5200); }
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
-    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/3184a3154d81045e0ac5c275bb9e37d9'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
+    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/f077c2c62b1381f37c15fffbdf99245c'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
     const boot = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; this._v = await window.LP3D.dealerDrive(pin.querySelector('canvas'), { color: this.state.color, p: this._p }); this._v.jump(this._p); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } }, () => this.setState({ v3d: 'off' }));
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
     const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); load(async () => { try { if (!window.LP3D.ok()) throw 0; this._s = await window.LP3D.dealerStudio(stv.querySelector('canvas'), { color: this.state.color }); this.setState({ s3d: 'on' }); } catch (e) { this.setState({ s3d: 'off' }); } }, () => this.setState({ s3d: 'off' })); }, { rootMargin: '900px' }); io.observe(stv); this._io = io;
@@ -409,11 +409,11 @@ class Component extends DCLogic {
     const slots = TM.map((t, ti) => { const off = !sel || ((s.day * 7 + ti * 3 + (sel.d.getDay() === 6 ? 2 : 0)) % 5) === 0; return { t: t, s: off ? '満席' : '空き', off: off, on: b(s.slot === ti), pick: () => this.setState({ slot: ti, sent: false }) }; });
     const telOk = /^0\d{9,10}$/.test(s.tel.replace(/[‐－ー\-\s]/g, '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248))), nmOk = s.nm.trim().length > 0;
     const FQ = [['試乗だけでも大丈夫ですか？', 'はい。試乗だけでもお気軽にどうぞ。その場でのご契約をお願いすることはありません。'], ['運転免許証は必要ですか？', '必要です。試乗の前に確認させていただきます。'], ['子どもを連れて行けますか？', '一緒に乗れます。チャイルドシートの貸し出しもありますので、予約のときにお知らせください。'], ['予約の変更はできますか？', 'お電話か、予約完了のメールに書かれた連絡先から変更できます。']];
-    const PO = ['/_blob/f4c4437cf60629468f81d5ba55d7b8a2', '/_blob/48eab5a36c672ebf85117f76ededcb8b', '/_blob/16539b9b547b1e2dfa257eb4ab060434', '/_blob/12db23d54bca6472cb0202075c644d20', '/_blob/c01d6b6f9d65ca0dfda720608fd21146'], TK = { sun: '/_blob/f3f5ebf8da2cd4bc5faae7c59a963671', mint: '/_blob/6ece99659df522c257d4516a97a3fdfa', pearl: '/_blob/0fcb7cea82c1da74269070b819acf07d', sky: '/_blob/74bc0b14c029bdda5e12a4d70440d141' };
+    const PO = ['/_blob/53c82907ad6be658fea416c69fd33e95', '/_blob/972fed40feffe7becab8ad786e604061', '/_blob/e178a4f84109a362430d0dc471adccec', '/_blob/2a55264bfc201b00d918b9965a0ddf37', '/_blob/8bcaea484ac34f7bb6b9bf61d8a0b3bb'], TK = { sun: '/_blob/cf5e7b1aaca5926f52aa83837b60c152', mint: '/_blob/e093cc698555ef0cfabbe95c16c38774', pearl: '/_blob/2e373de2a0e6d056af3ec0e5b406739c', sky: '/_blob/90bfe5fc2943caba6253873b6e98664a' };
     const dl = sel ? (sel.d.getMonth() + 1) + '月' + sel.n + '日（' + sel.w + '）' : '日にち未定';
     const go = (i) => () => { const q = [0, 0.30, 0.55, 0.78, 0.97][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el.story, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - window.innerHeight), behavior: 'smooth' }); };
     return {
-      flatCls: s.flat ? 'flat' : '', hdCls: (s.solid ? 'solid' : '') + (!s.solid && s.ch === 4 ? ' night' : ''), pinCls: 'pin c' + s.ch + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0],
+      flatCls: s.flat ? 'flat' : '', hdCls: (s.solid ? 'solid' : '') + (!s.solid && s.dusk ? ' night' : ''), pinCls: 'pin c' + s.ch + (s.lite ? ' lt' : '') + (s.dusk ? ' dk' : '') + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0],
       heroOn: s.ch === 0 ? 'on' : '', goOp: s.moved || s.flat ? 0 : 1, place: s.ch ? CH[s.ch - 1][6] : '海沿いの道', fbCls: s.bar ? 'on' : '',
       chs: CH.map((c, i) => ({ h: c[0], t: c[1], v: c[2], u: c[3], k: c[4], note: c[5], on: s.ch === i + 1 ? 'on' : '' })),
       dots: ['出発', '保育園', '買い物', 'せまい道', '夜道'].map((t, i) => ({ t: t, on: b(s.ch === i), go: go(i) })),

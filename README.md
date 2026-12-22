@@ -46,7 +46,8 @@ node qa.js      # 動作チェック
 | `samples/<名前>/blobs.json` | 画像・3Dの対応表（Claude Design のアセットID、元ファイル、公開パス、md5） |
 | `samples/tools/put.py` ・ `samples/gen.py` | 画像・3Dの登録と、`Main.dc.html` の書き出し |
 | `lp3d/blender/` | 3Dモデルの元（Python版Blenderで作る。`models/*_raw.glb` を書き出す） |
-| `lp3d/glb.mjs` | モデルを軽くして `models/*.glb` にする |
+| `lp3d/glb.mjs` | モデルを軽くして `models/*.glb` にする（街・引っ越し・倉庫は `NW=0.2 node glb.mjs models/street_raw.glb models/street.glb 0.0015` の設定） |
+| `lp3d/test/` | 3Dの場面を撮る道具。`recruit_jobs.cjs`＝求人の絵、`recruit_poster.cjs`・`moving_sprites.cjs`・`ec_gallery.cjs`＝静止画、`shot.cjs`＝1場面だけの確認 |
 | `lp3d/src/` | ページごとの3D（`drive`・`studio`＝車、`head`・`skin`＝クリニック、`insole3d`＝EC、`room3d`＝引っ越し、`pick3d`＝採用） |
 | `lp3d/build.mjs` | `dist/<名前>3d.js` にまとめる |
 | `site_build/smp_test.js` | 5ページの操作テスト（3Dあり・なし、スマホ・PC） |
@@ -55,3 +56,6 @@ node qa.js      # 動作チェック
 
 直すときの順番：`Main.src.html` を編集 → `python3 samples/gen.py <名前>` → `cd site_build && node build.js && node smp_test.js <名前>`。
 3Dを直したときは、先に `cd lp3d && node build.mjs <名前>` → `python3 samples/tools/put.py <名前> js3d`。
+人形・家具・街の部品を直したときは、その前に `python3 lp3d/blender/toykit.py export`（引っ越し・倉庫）と `python3 lp3d/blender/streetkit.py export`（街）→ `glb.mjs`。
+見た目が変わったら、静止画（po など）と一覧の動画（`node film.js <名前>`）・サムネイル（`node smp_thumbs.js`）・OGP（`node og/render_samples.js`）も撮り直す。
+iPhone の Safari は canvas の `filter`（ぼかし）に対応していないので、3Dのテクスチャを作るときに使わない。

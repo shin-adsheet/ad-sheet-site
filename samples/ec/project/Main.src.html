@@ -42,7 +42,7 @@ body{margin:0;background:#0f1215}
 /* ---- 3Dの物語 ---- */
 .story{position:relative;height:600vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 70% at 68% 46%,#232a31 0,#14181c 48%,#0f1215 100%)}
-.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .7s}.pin.on .po{opacity:0}
+.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .2s}.pin.on .po{opacity:0}
 .ov{position:absolute;z-index:3;left:clamp(18px,5.5vw,90px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .16s,visibility .16s,transform .16s}
 .ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
 .hero{bottom:clamp(40px,10vh,104px)}
@@ -72,7 +72,7 @@ body{margin:0;background:#0f1215}
 .ra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%}
 .ra div{position:absolute;right:clamp(18px,6vw,100px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
 .ra h2{font-size:clamp(36px,5vw,78px);line-height:1.2}.ra p{margin-top:18px;color:#c3cac6}
-@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra div{left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
+@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra::after{content:"";position:absolute;left:0;right:0;top:0;height:74.4%;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,#000 97%)}.ra div{z-index:1;left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
 
 /* ---- サイズ ---- */
 .sz{position:relative;background:var(--l);color:var(--k);padding:clamp(66px,9vw,130px) 0;overflow:hidden}
@@ -204,7 +204,7 @@ body{margin:0;background:#0f1215}
 <sc-if value="{{confirm}}"><div class="modal" role="dialog" aria-modal="true" aria-label="注文内容の確認"><div class="mbox"><h3>ご注文内容の確認</h3><dl><dt>商品</dt><dd>FOOTFRAME（{{szT}}サイズ）</dd><dt>数量</dt><dd>{{setT}} × {{qty}}</dd><dt>お支払い合計</dt><dd><b>{{total}}円</b>（税込・送料{{ship}}）</dd><dt>お支払い</dt><dd>クレジットカード（注文の確定時）／コンビニ払い（注文から7日以内）</dd><dt>お届け</dt><dd>ご注文から3〜5日で発送</dd><dt>返品</dt><dd>到着から30日以内、切っていないものに限り返品できます（返送料はお客様負担）。切ったあと・使ったあとの返品はできません。</dd><dt>定期購入</dt><dd>なし（1回きりのご購入です）</dd></dl><button class="btn" type="button" onClick="{{placeOrder}}">この内容で注文を確定する</button><button class="back" type="button" onClick="{{closeConfirm}}">戻って内容を変える</button></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7140}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -216,7 +216,7 @@ class Component extends DCLogic {
     this._CH = [[0, 0.07], [0.19, 0.37], [0.46, 0.59], [0.68, 0.80], [0.89, 1.0]]; this._p = 0; this._el = story;
     const flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
     this._apply = (p) => { this._p = p; pin.style.setProperty('--p', p.toFixed(4)); if (this._v) this._v.setProgress(p); let c = 0; for (let i = 1; i < 5; i++) if (p > (this._CH[i - 1][1] + this._CH[i][0]) / 2) c = i; if (c !== this.state.ch) this.setState({ ch: c }); };
-    this._scroll = () => { this._t = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight; if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)))); const so = r.bottom < 66, b = buy.getBoundingClientRect(), bar = r.bottom < vh * 0.4 && !(b.top < vh * 0.7 && b.bottom > vh * 0.3); if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
+    this._scroll = () => { this._t = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight; if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)))); const so = !this.state.flat && r.bottom < vh - 2, b = buy.getBoundingClientRect(), bar = r.bottom < vh * 0.4 && !(b.top < vh * 0.7 && b.bottom > vh * 0.3); if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
     this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); };
     window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1500), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };

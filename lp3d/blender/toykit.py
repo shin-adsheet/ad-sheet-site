@@ -190,6 +190,22 @@ def wheel_t():
     for k in range(6): a = k * math.pi / 3; i.cyl(.016, .20, (math.cos(a) * .185, 0, math.sin(a) * .185), GREY, 8, 'Y', .004)
     return i.done()
 
+def brim(r0, ln, z0, th=.014, cy=0, spread=64, drop=.030, lift=.026):
+    """帽子のつば。頭に沿った半円から前へのびて、左右が少し下がる"""
+    nu, nt = 7, 25; V, F = [], []
+    for side in (1, 0):
+        for i in range(nu):
+            u = i / (nu - 1)
+            for k in range(nt):
+                t = math.radians(-spread + 2 * spread * k / (nt - 1)); ext = ln * max(0, math.cos(t * 90 / (spread + 4))) ** .75; rho = r0 - .012 + u * (ext + .012); edge = 1 - max(0, (u - .72) / .28) ** 2 * .85
+                V.append((rho * math.sin(t), cy - rho * math.cos(t), z0 + lift * u * math.cos(t) - drop * math.sin(t) ** 2 + (th / 2 if side else -th / 2) * edge))
+    at = lambda s_, i, k: s_ * nu * nt + i * nt + k
+    for i in range(nu - 1):
+        for k in range(nt - 1): F.append((at(0, i, k), at(0, i + 1, k), at(0, i + 1, k + 1), at(0, i, k + 1))); F.append((at(1, i, k), at(1, i, k + 1), at(1, i + 1, k + 1), at(1, i + 1, k)))
+    for k in range(nt - 1): F.append((at(0, nu - 1, k), at(1, nu - 1, k), at(1, nu - 1, k + 1), at(0, nu - 1, k + 1))); F.append((at(0, 0, k), at(0, 0, k + 1), at(1, 0, k + 1), at(1, 0, k)))
+    for i in range(nu - 1): F.append((at(0, i, 0), at(1, i, 0), at(1, i + 1, 0), at(0, i + 1, 0))); F.append((at(0, i, nt - 1), at(0, i + 1, nt - 1), at(1, i + 1, nt - 1), at(1, i, nt - 1)))
+    o = mesh_obj('brim', V, F); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); shade_smooth(o, 70); return o
+
 # ---- 人（おもちゃの体形。原点は足もと、正面は -Y） ------------------------------------------
 def person_parts():
     out = []; SKIN = '#f6cfae'
@@ -198,6 +214,7 @@ def person_parts():
     for x in (-.125, .125): h.ball(1, (x, -.185, 1.150), '#f4a58e', 14, (.030, .010, .018))
     h.pipe([(-.040, -.214, 1.142), (-.022, -.219, 1.130), (0, -.221, 1.126), (.022, -.219, 1.130), (.040, -.214, 1.142)], .0065, '#a4503c', 6); h.ball(.020, (0, -.218, 1.175), '#eebb98', 12)
     for x in (-.212, .212): h.ball(1, (x, .0, 1.185), SKIN, 14, (.026, .035, .045))
+    h.cyl(.062, .16, (0, .004, .985), '#efc29d', 20, 'Z', .02)
     out.append(h.done())
     zz = [.40, .44, .54, .66, .78, .88, .95, .985]; t = Item('p_torso'); t.surf(loft(zz, [.155, .172, .178, .172, .168, .160, .125, .075], [.112, .126, .132, .128, .122, .112, .088, .06], [0] * 8, None, 3.0, 36, True, True, 3), WHITE); out.append(t.done())     # 色はJSで変える
     v = Item('p_vest'); L = loft([.47, .52, .62, .74, .85, .93], [.186, .190, .187, .182, .174, .150], [.139, .144, .141, .136, .127, .108], [0] * 6, None, 3.0, 36, False, False, 1); v.surf(L, '#ffd23a')
@@ -206,7 +223,7 @@ def person_parts():
     hd = Item('p_hand'); hd.ball(.052, (0, -.018, -.315), SKIN, 16); out.append(hd.done())
     l = Item('p_leg'); l.pipe([(0, 0, .02), (0, 0, -.10), (0, 0, -.30)], [.078, .078, .066], WHITE, 16); out.append(l.done())
     sh = Item('p_shoe'); sh.box((.125, .215, .095), (0, -.030, -.375), WHITE, .042, 4); sh.box((.130, .222, .030), (0, -.030, -.412), OFF, .012, 2); out.append(sh.done())
-    cp = Item('p_cap'); cp.surf(loft([1.255, 1.29, 1.34, 1.39, 1.425, 1.445], [.226, .230, .217, .180, .118, .05], [.222, .226, .213, .176, .114, .05], [0] * 6, None, 2.2, 40, True, False, 3), WHITE); cp.box((.27, .20, .022), (0, -.265, 1.272), WHITE, .010, 3, (8, 0, 0)); cp.ball(.018, (0, 0, 1.452), WHITE, 12); out.append(cp.done())
+    cp = Item('p_cap'); cp.surf(loft([1.268, 1.305, 1.352, 1.400, 1.434, 1.453], [.227, .231, .218, .181, .119, .05], [.223, .227, .214, .177, .115, .05], [0] * 6, None, 2.2, 40, True, False, 3), WHITE); cp.put(brim(.222, .150, 1.292), WHITE); cp.ball(.018, (0, 0, 1.460), WHITE, 12); out.append(cp.done())
     hm = Item('p_helmet'); hm.surf(loft([1.265, 1.30, 1.36, 1.42, 1.465, 1.49], [.240, .244, .232, .190, .122, .05], [.240, .244, .232, .190, .122, .05], [0] * 6, None, 2.1, 40, True, False, 3), YEL); hm.surf(loft([1.255, 1.268], [.262, .256], [.275, .268], [0] * 2, [-.012] * 2, 2.1, 40, False, False, 1), YEL); hm.box((.05, .40, .04), (0, 0, 1.462), WHITE, .018, 3); out.append(hm.done())
     h1 = Item('p_hairM'); h1.surf(loft([1.17, 1.20, 1.27, 1.31], [.212, .221, .224, .200], [.186, .196, .208, .19], [0] * 4, [.036, .030, .020, .015], 2.3, 40, True, False, 2), '#2c211b'); out.append(h1.done())
     ht = Item('p_hairTop'); ht.surf(loft([1.255, 1.29, 1.34, 1.40, 1.435, 1.45], [.226, .230, .220, .175, .110, .04], [.214, .220, .214, .176, .112, .04], [0] * 6, [.022, .014, .006, 0, 0, 0], 2.3, 40, True, False, 3), WHITE)
@@ -227,7 +244,7 @@ def bird():
     for k, a in enumerate((-16, 0, 16)): b.ball(1, (math.sin(math.radians(a)) * .06, .315, -.10), '#2f86cf', 14, (.034, .135, .020))
     out.append(b.done())
     w = Item('bird_wing'); w.ball(1, (0, .02, -.105), '#2f86cf', 20, (.030, .092, .150)); w.ball(1, (.004, .05, -.165), '#1f6fb6', 16, (.026, .055, .100)); out.append(w.done())
-    c = Item('bird_cap'); c.surf(loft([.165, .19, .235, .275, .305, .32], [.232, .236, .214, .165, .10, .04], [.236, .240, .218, .168, .10, .04], [0] * 6, [.01] * 6, 2.1, 40, True, False, 3), WHITE); c.box((.25, .17, .022), (0, -.265, .176), BLUE, .010, 3, (8, 0, 0)); c.surf(loft([.168, .194], [.2365, .2400], [.2405, .2440], [0] * 2, [.01] * 2, 2.1, 40, False, False, 1), BLUE); out.append(c.done())
+    c = Item('bird_cap'); c.surf(loft([.165, .19, .235, .275, .305, .32], [.232, .236, .214, .165, .10, .04], [.236, .240, .218, .168, .10, .04], [0] * 6, [.01] * 6, 2.1, 40, True, False, 3), WHITE); c.put(brim(.232, .130, .190, cy=.01, lift=.006), BLUE); c.surf(loft([.168, .194], [.2365, .2400], [.2405, .2440], [0] * 2, [.01] * 2, 2.1, 40, False, False, 1), BLUE); out.append(c.done())
     return out
 
 # ---- 街なみ ---------------------------------------------------------------------------------
