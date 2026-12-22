@@ -27,374 +27,198 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;900&amp;family=Barlow+Condensed:wght@600;800&amp;display=swap" />
 <style>
-body{margin:0;background:#0d0f12}
-.ec *{box-sizing:border-box}
-.ec{--bk:#0d0f12;--bk2:#171a1f;--bk3:#22262d;--ink:#f3f5f7;--sub:#a3abb5;--lime:#c8ff3d;--lime-dk:#9bd400;--line:#2c3139;font-family:'Noto Sans JP',system-ui,sans-serif;font-weight:500;color:var(--ink);font-size:16px;line-height:1.8;letter-spacing:.03em;-webkit-text-size-adjust:100%;line-break:strict;background:var(--bk)}
-.ec h1,.ec h2,.ec h3{word-break:keep-all;overflow-wrap:anywhere}.ec p,.ec li,.ec dt,.ec dd,.ec td,.ec th,.ec button span{overflow-wrap:anywhere}@supports (word-break:auto-phrase){.ec p,.ec li,.ec dt,.ec dd,.ec td,.ec th,.ec button span{word-break:auto-phrase}}
-.bc{font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;letter-spacing:.02em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-@media (max-width:640px){br.pc{display:none}}
-@media (min-width:641px){br.sp{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border:0;border-radius:6px;background:var(--lime);color:#0d0f12 !important;font:inherit;font-size:17px;font-weight:900;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s}
-.btn:hover{transform:translateY(-2px);background:#d7ff6b}
-.btn.gh{background:transparent;color:var(--ink) !important;border:1.5px solid #4a515c}
-.btn:focus-visible,.hs:focus-visible,.sz:focus-visible,.col:focus-visible,.qb:focus-visible,.fq:focus-visible,.set:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.eb{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.2em;color:var(--lime)}
-.h2{margin:8px 0 0;font-size:clamp(28px,4.6vw,50px);font-weight:900;line-height:1.3}
-.lead{margin:14px 0 0;color:var(--sub)}
-.sec{padding:clamp(64px,8vw,112px) 0}
-.note{margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--sub)}
-.smp{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--lime);color:#0d0f12;font-size:12px;font-weight:900}
-.smp a{color:#0d0f12;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html{scroll-padding-top:64px}
+body{margin:0;background:#0f1215}
+.ab *{box-sizing:border-box}
+.ab{--k:#0f1215;--k2:#1a1e23;--w:#eef1ea;--g:#98a19c;--l:#b7f000;--ld:#4d6600;font-family:'Noto Sans JP',system-ui,-apple-system,'Hiragino Sans',sans-serif;font-weight:500;color:var(--w);font-size:16px;line-height:1.85;letter-spacing:.02em;-webkit-text-size-adjust:100%;line-break:strict;overflow-x:clip;background:var(--k)}
+.ab h1,.ab h2,.ab h3{margin:0;font-weight:900;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"palt"}
+.ab p{margin:0}
+@supports (word-break:auto-phrase){.ab p,.ab li,.ab dd,.ab td{word-break:auto-phrase}}
+.ab a{color:inherit}:where(.ab) button{font:inherit;color:inherit;cursor:pointer}
+.n{font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;letter-spacing:-.01em}
+.ab :focus-visible{outline:3px solid #6fb4ff;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+@media (max-width:760px){.pc{display:none !important}}
+@media (min-width:761px){.sp{display:none !important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:62px;padding:0 34px;border:0;background:var(--l);color:var(--k) !important;font-weight:900;font-size:17px;text-decoration:none;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:background .2s}
+.btn:hover{background:#d2ff36}
+.cap{font-size:12px;line-height:1.75;color:var(--g)}
+.smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:#000;color:#c5cbc4;font-size:12px}
+.smp a{color:var(--l);text-underline-offset:3px;white-space:nowrap}
+.hd{position:sticky;top:0;z-index:50;height:0}
+.hdin{display:flex;align-items:center;gap:26px;height:62px;padding:0 clamp(16px,3vw,40px)}
+.hd.so .hdin{background:rgba(15,18,21,.94)}
+.lg{display:flex;align-items:center;gap:10px;font-size:25px;text-decoration:none;line-height:1}
+.hd nav{margin-left:auto;display:flex;gap:26px;font-size:14px}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--l)}
+.hd .btn{min-height:42px;padding:0 20px;font-size:14px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+@media (max-width:900px){.hd nav{display:none}.hd .btn{margin-left:auto}}
 
-.hd{position:sticky;top:0;z-index:40;background:rgba(13,15,18,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hdin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:22px}
-.logo i{width:10px;height:22px;background:var(--lime);transform:skewX(-14deg)}
-.nav{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:900}
-.nav a{text-decoration:none;color:var(--ink)}
-.hd .btn{min-height:42px;padding:0 16px;font-size:14px}
-@media (max-width:900px){.nav{display:none}.hd .btn{margin-left:auto}}
+/* ---- 3Dの物語 ---- */
+.story{position:relative;height:600vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 70% at 68% 46%,#232a31 0,#14181c 48%,#0f1215 100%)}
+.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .7s}.pin.on .po{opacity:0}
+.ov{position:absolute;z-index:3;left:clamp(18px,5.5vw,90px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .16s,visibility .16s,transform .16s}
+.ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
+.hero{bottom:clamp(40px,10vh,104px)}
+.hero h1{font-size:clamp(52px,8.6vw,136px);line-height:1.04;letter-spacing:-.055em}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .nm{display:block;margin-bottom:18px;font-size:clamp(26px,2.6vw,40px);line-height:1;color:var(--l)}.hero .nm small{margin-left:12px;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--w)}
+.hero .r{display:flex;align-items:center;gap:26px;margin-top:30px;flex-wrap:wrap}.hero .r p{font-size:14px;line-height:1.6}.hero .r p b{font-size:30px;line-height:1}
+.sc{bottom:clamp(40px,10vh,104px);width:min(430px,42vw)}
+.sc .no{display:block;font-size:clamp(100px,13vw,200px);line-height:.78;color:transparent;-webkit-text-stroke:2px var(--l)}
+.sc h2{margin-top:26px;font-size:clamp(30px,3.4vw,52px);line-height:1.24}
+.sc p.t{margin-top:14px;font-size:15px;color:#c3cac6}
+.sc .fx{display:flex;gap:30px;margin-top:20px}.sc .fx div{font-size:12px;color:var(--g);line-height:1.5}.sc .fx b{display:block;font-size:44px;line-height:1;color:var(--w)}.sc .fx b small{font-size:18px;margin-left:3px}
+.lbs{position:absolute;inset:0;z-index:2;pointer-events:none}.lb{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.lb::before{content:"";position:absolute;right:100%;top:0;width:58px;height:2px;background:var(--l)}.lb{margin-left:-300px}.lb div{position:absolute;right:62px;top:-15px;text-align:right;line-height:1.35}.lb b{display:block;font-size:16px;font-weight:900}.lb small{font-size:12px;color:#c3cac6}
+.lb{margin-left:0}
+.gs{position:absolute;z-index:3;right:clamp(16px,2.4vw,36px);top:50%;transform:translateY(-50%);display:grid;gap:2px}.gs button{width:44px;height:44px;border:0;background:none;font-size:18px;color:#6d766f;transition:color .3s}.gs button[aria-current=true]{color:var(--l);font-size:30px}
+.gb{position:absolute;z-index:4;left:0;bottom:0;height:6px;width:100%;background:var(--l);transform:scaleX(var(--p,0));transform-origin:0 0}
+@media (max-width:760px){
+.story{height:540vh}.hero{left:18px;right:18px;bottom:54px}.hero h1{font-size:clamp(48px,15.6vw,68px)}.hero .nm{margin-bottom:10px}.hero .r{gap:12px;margin-top:18px}.hero .btn{width:100%}
+.sc{left:18px;right:18px;width:auto;bottom:24px}.sc .no{font-size:80px;-webkit-text-stroke-width:1.5px}.sc h2{margin-top:14px;font-size:30px}.sc p.t{margin-top:8px;font-size:14px;line-height:1.75}.sc .fx{margin-top:12px}.sc .fx b{font-size:36px}
+.gs{display:none}.lb b{font-size:13px}.lb small{display:none}.lb::before{width:20px}.lb div{right:25px;top:-9px}}
+.flat .story{height:auto}.flat .pin{position:relative;height:880px;min-height:0}.flat .hd{position:relative}
+@media (max-width:760px){.flat .pin{height:844px}}
 
-/* FV */
-.fv{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 70% 40%,#1e2a12 0%,#0d0f12 60%)}
-.fv::before{content:"FOOTFRAME";position:absolute;left:-2%;bottom:-4%;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(90px,19vw,260px);line-height:1;color:rgba(200,255,61,.05);letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
-.fvg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(40px,6vw,88px)}
-@media (max-width:860px){.fvg{grid-template-columns:minmax(0,1fr)}.fvv{order:-1}}
-.kick{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:1px solid #3b4250;border-radius:4px;font-size:13px;font-weight:900;color:var(--sub)}
-.kick b{color:var(--lime)}
-.fvh{margin:14px 0 0;font-size:clamp(34px,4vw,52px);font-weight:900;line-height:1.18;letter-spacing:-.01em}
-.fvh .hl{background:linear-gradient(transparent 62%,rgba(200,255,61,.45) 62%)}
-.pname{margin:14px 0 0;font-size:clamp(24px,3vw,32px);color:var(--lime)}
-.pname small{margin-left:8px;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:900;color:var(--ink)}
-.fvp{margin:10px 0 0;color:var(--sub)}
-.price{margin:18px 0 0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.price .bc{font-size:46px;line-height:1}
-.price small{font-size:14px;font-weight:900}
-.price .tx{font-size:12px;color:var(--sub)}
-.perks{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.perks li{padding:5px 12px;border-radius:4px;background:var(--bk3);font-size:13px;font-weight:900}
-.fva{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+/* ---- 雨の朝 ---- */
+.ra{position:relative;height:min(100vh,900px);min-height:560px;overflow:hidden;background:#000}.flat .ra{height:820px}
+.ra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%}
+.ra div{position:absolute;right:clamp(18px,6vw,100px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
+.ra h2{font-size:clamp(36px,5vw,78px);line-height:1.2}.ra p{margin-top:18px;color:#c3cac6}
+@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra div{left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
 
-/* 分解図 */
-.fvv{position:relative}
-.pshot{position:relative;max-width:560px;margin:0 auto;aspect-ratio:1/1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(200,255,61,.25),0 60px 120px -40px rgba(155,212,0,.45);animation:pin 1.4s cubic-bezier(.2,.8,.2,1) both}
-.pshot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);animation:pz 10s ease-out both}
-@keyframes pin{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
-@keyframes pz{to{transform:scale(1)}}
-.pshot .ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(200,255,61,.45);animation:spinr 40s linear infinite}
-@keyframes spinr{to{transform:rotate(360deg)}}
-.pcap{margin:10px 0 0;text-align:center;font-size:11px;color:var(--sub)}
-.lbl{position:absolute;right:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:var(--sub)}
-.lbl::before{content:"";width:34px;height:1px;background:#4a515c}
-.lbl b{color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-size:14px}
-.lbl.a{top:14%}.lbl.b{top:44%}.lbl.c{top:74%}
-.lbl{padding:6px 12px 6px 0;background:rgba(13,15,18,.7);border-radius:6px}
-@media (max-width:860px){.lbl{display:none}.xp{max-width:320px;margin:36px auto -110px}}
+/* ---- サイズ ---- */
+.sz{position:relative;background:var(--l);color:var(--k);padding:clamp(66px,9vw,130px) 0;overflow:hidden}
+.szg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,4vw,60px);align-items:center}
+.sz h2{font-size:clamp(36px,5vw,76px);line-height:1.18}
+.sz .q{margin-top:22px;font-weight:900;display:flex;align-items:baseline;gap:8px}.sz .q .n{font-size:clamp(76px,9vw,140px);line-height:.86}
+.rg{-webkit-appearance:none;appearance:none;display:block;width:100%;height:60px;margin:8px 0 0;background:none}
+.rg::-webkit-slider-runnable-track{height:10px;background:linear-gradient(90deg,var(--k) var(--v,50%),rgba(15,18,21,.24) var(--v,50%))}.rg::-moz-range-track{height:10px;background:rgba(15,18,21,.24)}.rg::-moz-range-progress{height:10px;background:var(--k)}
+.rg::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-18px;border:0;border-radius:50%;background:var(--k) radial-gradient(circle,#b7f000 0 8px,transparent 9px)}.rg::-moz-range-thumb{width:46px;height:46px;border:0;border-radius:50%;background:var(--k) radial-gradient(circle,#b7f000 0 8px,transparent 9px)}
+.an{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;margin-top:22px;padding:18px 22px;background:var(--k);color:var(--w)}.an .n{grid-row:span 2;font-size:88px;line-height:.86;color:var(--l)}.an b{font-weight:900;font-size:18px;line-height:1.5}.an small{font-size:13px;color:#c3cac6;line-height:1.6}
+.ftm svg{display:block;width:100%;height:auto;overflow:visible}
+.ftm path{transition:d .2s}
+@media (max-width:900px){.szg{grid-template-columns:minmax(0,1fr)}.ftm{margin:0 -14px 0 -8px}}
 
-/* 機能の図解 */
-.fn{background:var(--bk2)}
-.fng{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
-@media (max-width:860px){.fng{grid-template-columns:minmax(0,1fr)}}
-.ins3{position:relative;aspect-ratio:4/3;width:100%;border-radius:12px;background:radial-gradient(60% 60% at 50% 55%,rgba(200,255,61,.08),rgba(0,0,0,0) 70%)}
-.ins3 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}
-.ins3 .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .6s}
-.ins3.on .pst{opacity:0}
-.drag4{position:absolute;left:12px;bottom:10px;margin:0;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.2em;color:#6d7682;pointer-events:none}
-.fbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
-.fbtn button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border-radius:6px;border:1.5px solid #3b4250;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-align:left;transition:all .2s}
-.fbtn button b{color:var(--lime);font-size:15px}
-.fbtn button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--bk)}
-.fbtn button[aria-pressed="true"] b{color:var(--bk)}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:18px;border-radius:6px;border:1.5px solid var(--lime);background:transparent;color:var(--lime);font:inherit;font-weight:900;cursor:pointer;transition:all .2s}
-.gbtn .dt{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#9bd400,#ffd23f,#ff5a26)}
-.gbtn[aria-pressed="true"]{background:var(--lime);color:var(--bk)}
-.run{position:relative;min-height:clamp(340px,44vw,560px);display:flex;align-items:flex-end;overflow:hidden}
-.run img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-@supports (animation-timeline: view()){.run img{animation:runz linear both;animation-timeline:view()}}
-@keyframes runz{from{transform:scale(1.15) translateX(2%)}to{transform:scale(1) translateX(-1%)}}
-.run::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,15,18,.95) 0%,rgba(13,15,18,.35) 45%,rgba(13,15,18,.1) 100%)}
-.run .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(32px,5vw,64px)}
-.run h2{margin:10px 0 0;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-size:clamp(30px,5vw,60px);line-height:1.2;font-weight:800}
-.run p.t{margin:10px 0 0;max-width:460px;color:#c9d1da}
-.run .cap{position:absolute;right:14px;top:12px;margin:0;font-size:10px;color:rgba(255,255,255,.7);z-index:1}
-.gaitw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px;align-items:stretch;margin-top:clamp(28px,4vw,44px)}
-@media (max-width:860px){.gaitw{grid-template-columns:minmax(0,1fr)}}
-.gaitw .rph{position:relative;border-radius:10px;overflow:hidden;min-height:300px}
-.gaitw .rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gaitw .rph p{position:absolute;left:10px;bottom:8px;margin:0;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.gaitw .gait{margin-top:0}
-.sole{position:relative;max-width:300px;margin:0 auto;aspect-ratio:300/620}
-.sole svg{width:100%;height:100%;display:block}
-.hs{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
-.hs span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:auto;border-radius:50%;background:var(--bk);border:2px solid var(--lime);color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px}
-.hs::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(200,255,61,.35);animation:ping 2s ease-out infinite}
-@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
-.hs[aria-pressed="true"] span{background:var(--lime);color:var(--bk)}
-.fpanel{padding:26px;border-radius:10px;background:var(--bk);border:1px solid var(--line)}
-.fpanel .no{margin:0;font-size:56px;line-height:1;color:var(--lime)}
-.fpanel h3{margin:8px 0 0;font-size:24px;font-weight:900;line-height:1.4}
-.fpanel p{margin:10px 0 0;color:var(--sub)}
-.fnav{margin-top:18px;display:flex;gap:8px}
-.fnav button{flex:1;min-height:46px;border-radius:6px;border:1.5px solid #3b4250;background:transparent;color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+/* ---- くらべる ---- */
+.cp{background:var(--w);color:var(--k);padding:clamp(66px,9vw,130px) 0}
+.cp h2{font-size:clamp(32px,4.4vw,66px);line-height:1.24}
+.cpg{margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;border-top:4px solid var(--k)}
+.cpg > div{padding:24px clamp(12px,3vw,40px) 0 0}.cpg > div + div{padding-left:clamp(12px,3vw,40px);border-left:1px solid #b9c0b4}
+.cpg h3{font-size:clamp(17px,1.9vw,26px);line-height:1.4}.cpg svg{display:block;width:100%;height:auto;margin:16px 0 8px}
+.cpg dl{margin:0}.cpg dl div{padding:12px 0;border-top:1px solid #b9c0b4}.cpg dt{font-size:12px;color:#5b6459}.cpg dd{margin:0;font-weight:900;font-size:clamp(14px,1.4vw,18px);line-height:1.6}
+.cp .cap{margin-top:18px;color:#5b6459}
 
-/* 体重の移り方 */
-.gait{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:760px){.gait{grid-template-columns:minmax(0,1fr)}}
-.gc{padding:18px;border-radius:10px;background:var(--bk2);border:1px solid var(--line)}
-.gc svg{display:block;width:100%;height:auto;max-width:140px;margin:0 auto}
-.gc h3{margin:10px 0 0;font-size:17px;font-weight:900}
-.gc p{margin:4px 0 0;font-size:14px;color:var(--sub)}
-.heat{animation:heat 2.4s ease-in-out infinite}
-.heat.h2{animation-delay:.8s}.heat.h3{animation-delay:1.6s}
-@keyframes heat{0%,100%{opacity:.15}30%{opacity:.95}}
+/* ---- 入れ方 ---- */
+.hw{position:relative;background:#0b0d0f}
+.hw img{display:block;width:100%;height:min(94vh,900px);object-fit:cover;object-position:60% 50%}.flat .hw img{height:820px}
+.hw .tx{position:absolute;left:0;right:0;bottom:0;padding:120px 0 clamp(26px,5vh,56px);background:linear-gradient(0deg,#0b0d0f 22%,rgba(11,13,15,0))}
+.hw h2{font-size:clamp(34px,4.6vw,70px);line-height:1.2}
+.hw ol{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(16px,3vw,44px)}.hw li{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:start;border-top:2px solid var(--w);padding-top:12px}.hw li .n{font-size:52px;line-height:.9;color:var(--l)}.hw li b{font-weight:900;display:block;line-height:1.6}.hw li small{font-size:13px;color:#c3cac6;line-height:1.7;display:block}
+@media (max-width:760px){.hw img{height:430px;object-position:66% 50%}.hw .tx{position:static;padding:0 0 60px;margin-top:-70px;position:relative}.hw ol{grid-template-columns:minmax(0,1fr);gap:16px}}
 
-/* 声・データの枠 */
-.slots{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:860px){.slots{grid-template-columns:minmax(0,1fr)}}
-.slot{min-height:150px;padding:20px;border-radius:10px;border:1.5px dashed #3e4551;background:repeating-linear-gradient(135deg,#14171b 0 12px,#171a1f 12px 24px);color:var(--sub);font-size:14px}
-.slot b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+/* ---- 返品 ---- */
+.rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#39454f;color:#fff}
+.rt .im{position:relative;min-height:clamp(520px,90vh,900px)}.flat .rt .im{min-height:800px}.rt .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rt .tx{align-self:center;padding:clamp(40px,6vw,96px)}.rt .d{display:flex;align-items:flex-end;gap:12px;font-weight:900;line-height:1}.rt .d .n{font-size:clamp(150px,23vw,360px);line-height:.74;color:var(--l)}.rt .d span:last-child{font-size:clamp(22px,2.6vw,40px)}
+.rt h2{margin-top:36px;font-size:clamp(27px,3.1vw,46px);line-height:1.36}.rt p{margin-top:14px;color:#dbe2e6;font-size:15px}
+@media (max-width:760px){.rt{grid-template-columns:minmax(0,1fr)}.rt .im{min-height:0;aspect-ratio:4/5}.rt .tx{padding:44px 18px 56px}}
 
-/* 比較 */
-.cmpw{margin-top:clamp(28px,4vw,44px);overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
-.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
-.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
-.cmp thead th{background:var(--bk2);font-size:14px}
-.cmp tbody th{text-align:left;color:var(--sub);font-weight:900;width:9em}
-.cmp .pick{background:rgba(200,255,61,.08)}
-@media (max-width:640px){.cmp{min-width:0;font-size:13px;line-height:1.6}.cmp th,.cmp td{padding:10px 6px}.cmp tbody th{width:5.6em;padding-left:10px}.cmp thead th{font-size:12px}}
-.cmp thead .pick{color:var(--lime)}
-.dots{display:inline-flex;gap:3px}
-.dots i{width:10px;height:10px;border-radius:2px;background:#3b4250}
-.dots i.on{background:var(--lime)}
+/* ---- 買う ---- */
+.by{background:var(--w);color:var(--k);padding:clamp(56px,8vw,110px) 0}
+.byg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.gal{position:sticky;top:84px}.flat .gal{position:relative;top:0}.gal .m{position:relative;aspect-ratio:1/.8;background:#dfe4da;overflow:hidden}.gal .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.gal .m img.on{opacity:1}.gal .m img.ct{object-fit:contain;padding:4%}
+.gal .t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.gal .t button{position:relative;aspect-ratio:1/.8;padding:0;border:0;background:#dfe4da;overflow:hidden}.gal .t img{width:100%;height:100%;object-fit:cover;display:block}.gal .t button[aria-pressed=true]{outline:4px solid var(--k);outline-offset:-4px}
+.by h2{font-size:clamp(46px,5.4vw,80px);line-height:.95}.by .sb{margin-top:8px;font-weight:900;font-size:17px;line-height:1.6}
+.by .pr{margin-top:16px;display:flex;align-items:baseline;gap:6px}.by .pr .n{font-size:64px;line-height:1}.by .pr small{font-size:13px}
+.f{margin-top:22px}.f > p{display:flex;justify-content:space-between;font-weight:900;font-size:14px}.f > p a{font-weight:500;font-size:13px}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.sz1{min-height:70px;border:2px solid #b9c0b4;background:none;line-height:1.2}.sz1 b{display:block;font-size:28px}.sz1 small{font-size:11px;color:#5b6459}.sz1[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}.sz1[aria-pressed=true] small{color:#c3cac6}
+.sts{display:grid;gap:8px;margin-top:8px}.set{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:8px 16px;border:2px solid #b9c0b4;background:none;text-align:left}.set b{font-weight:900}.set small{display:block;font-size:12px;color:#5b6459}.set .n{font-size:26px}.set[aria-pressed=true]{border-color:var(--k);box-shadow:inset 8px 0 0 var(--k);padding-left:24px}
+.qt{display:flex;align-items:center;gap:0;margin-top:8px;border:2px solid var(--k);width:max-content}.qt button{width:56px;height:52px;border:0;background:none;font-size:24px;font-weight:900}.qt .n{min-width:54px;text-align:center;font-size:28px}
+.tt{margin-top:24px;padding-top:14px;border-top:4px solid var(--k)}.tt div{display:flex;justify-content:space-between;font-size:14px}.tt div:last-child{align-items:baseline;font-weight:900;font-size:16px}.tt div:last-child .n{font-size:46px;line-height:1.1}
+.by .btn{width:100%;margin-top:16px;min-height:72px;font-size:19px;background:var(--k);color:var(--l) !important}.by .btn:hover{background:#262c33}
+.by ul.nt{margin:16px 0 0;padding:0;list-style:none;font-size:13px}.by ul.nt li{padding:9px 0;border-top:1px solid #b9c0b4;display:flex;gap:14px}.by ul.nt b{flex:none;width:5em;font-weight:900}
+.done{margin-top:16px;padding:20px;background:var(--l);font-weight:900}.done p{font-weight:500;font-size:14px}
+@media (max-width:900px){.byg{grid-template-columns:minmax(0,1fr)}.gal{position:relative;top:0;margin:0 -18px}.gal .t{padding:0 8px}}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,9,.8);overflow:auto}
+.mbox{width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;color:var(--k);padding:26px clamp(18px,4vw,34px) 24px}.mbox h3{font-size:23px}.mbox dl{margin:14px 0 18px;display:grid;grid-template-columns:7em 1fr;font-size:14px;line-height:1.75}.mbox dt,.mbox dd{margin:0;padding:10px 0;border-top:1px solid #cdd3c8}.mbox dt{font-weight:900}.mbox dd b{font-size:21px}
+.mbox .btn{width:100%;background:var(--k);color:var(--l) !important}.mbox .back{display:block;width:100%;min-height:52px;margin-top:6px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){.mbox dl{grid-template-columns:5.6em 1fr;font-size:13px}}
 
-/* サイズ */
-.sz-g{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
-@media (max-width:860px){.sz-g{grid-template-columns:minmax(0,1fr)}}
-.szin{padding:24px;border-radius:10px;background:var(--bk2);border:1px solid var(--line)}
-.szin label{display:flex;justify-content:space-between;align-items:baseline;font-weight:900}
-.szin .v{font-size:36px;color:var(--lime);line-height:1}
-.rng{width:100%;margin:14px 0 4px;accent-color:#c8ff3d;height:32px}
-.szout{padding:24px;border-radius:10px;background:var(--lime);color:#0d0f12}
-.szout .k{margin:0;font-size:13px;font-weight:900}
-.szout .v{margin:4px 0 0;font-size:72px;line-height:1}
-.szout p{margin:6px 0 0;font-size:14px;font-weight:900}
-.foot{position:relative;height:110px;margin-top:10px}
-.foot svg{position:absolute;inset:0;width:100%;height:100%}
-
-/* 購入 */
-.buy{background:var(--bk2)}
-.byg{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-@media (max-width:860px){.byg{grid-template-columns:minmax(0,1fr)}}
-.pv{border-radius:10px;background:radial-gradient(circle at 50% 40%,#2a3420,#14171b);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:12%}
-.pv svg{width:100%;height:100%}
-.bf{display:grid;gap:18px}
-.bf .lb{margin:0 0 8px;font-size:14px;font-weight:900}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.sz,.col,.set{min-height:50px;padding:0 16px;border-radius:6px;border:1.5px solid #3b4250;background:var(--bk);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
-.sz[aria-pressed="true"],.col[aria-pressed="true"],.set[aria-pressed="true"]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
-.col{display:inline-flex;align-items:center;gap:8px}
-.col i{width:18px;height:18px;border-radius:50%;background:var(--c);border:1px solid #555}
-.set small{display:block;font-size:11px;color:var(--lime);line-height:1}
-.qty{display:inline-flex;align-items:center;border:1.5px solid #3b4250;border-radius:6px}
-.qb{width:50px;height:50px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}
-.qty output{min-width:44px;text-align:center;font-size:20px}
-.sum{padding:18px;border-radius:10px;background:var(--bk);border:1px solid var(--line)}
-.sum p{margin:0;display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
-.sum .t{margin-top:8px;font-size:15px;color:var(--ink);font-weight:900;align-items:baseline}
-.sum .t .bc{font-size:34px;color:var(--lime)}
-
-/* 確認画面 */
-.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:0}
-@media (min-width:700px){.modal{align-items:center;padding:20px}}
-.mbox{width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:24px 20px 28px;border-radius:16px 16px 0 0;background:#fff;color:#14171b;animation:up .35s cubic-bezier(.2,.9,.2,1)}
-@media (min-width:700px){.mbox{border-radius:16px}}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.mbox h3{margin:0;font-size:20px;font-weight:900}
-.mbox dl{margin:14px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;font-size:14px}
-.mbox dt{font-weight:900;color:#5a636e}
-.mbox dd{margin:0}
-.mbox .btn{width:100%;margin-top:18px;background:#0d0f12;color:#fff !important}
-.mbox .back{display:block;width:100%;margin-top:10px;min-height:48px;border:0;background:none;font:inherit;font-weight:900;color:#5a636e;cursor:pointer}
-.done{padding:16px;border-radius:10px;background:#e9f7d0;color:#14171b;font-weight:900}
-.done p{margin:6px 0 0;font-weight:500;font-size:14px}
-
-.fql{margin-top:clamp(24px,4vw,36px);border-top:1px solid var(--line)}
-.fqi{border-bottom:1px solid var(--line)}
-.fq{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 4px;border:0;background:none;font:inherit;font-size:16px;font-weight:900;text-align:left;cursor:pointer;color:var(--ink)}
-.fq b{flex:none;color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-size:20px}
-.fq i{margin-left:auto;font-style:normal;font-size:22px;color:var(--sub)}
-.fqa{margin:0;padding:0 4px 18px 30px;color:var(--sub);font-size:15px}
-.ft{padding:28px 20px 120px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;line-height:1.8;text-align:center}
-.ft a{color:var(--ink)}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(13,15,18,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.bar p{margin:0;font-size:12px;font-weight:900;line-height:1.3;color:var(--sub)}
-.bar p b{display:block;font-size:18px;color:var(--ink);font-family:'Barlow Condensed',sans-serif}
-.bar .btn{margin-left:auto;min-height:50px;padding:0 20px;font-size:15px}
-@media (min-width:981px){.bar{left:auto;right:20px;bottom:20px;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 18px}}
-@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
-@keyframes rv{from{opacity:0;transform:translateY(28px)}}
-@media (prefers-reduced-motion:reduce){.ec *,.ec *::before,.ec *::after{animation:none !important;transition:none !important}}
-.ec .nw{white-space:nowrap}
-.ec footer a{white-space:nowrap}
+.fq{background:var(--w);color:var(--k);padding:0 0 clamp(60px,8vw,110px)}
+.fqg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(24px,5vw,72px)}
+.fq h2{font-size:clamp(24px,2.4vw,34px)}.fq ul{margin:16px 0 0;padding:0;list-style:none;border-top:4px solid var(--k)}.fq li{border-bottom:1px solid #b9c0b4}.fq li button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 0;border:0;background:none;text-align:left;font-weight:900;line-height:1.6}.fq li i{font-style:normal;font-size:24px}.fq li p{padding:0 30px 20px 0;font-size:15px;color:#3d453f}
+.tk{margin:16px 0 0;border-top:4px solid var(--k);font-size:13px;line-height:1.75}.tk div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #b9c0b4}.tk dt{font-weight:900}.tk dd{margin:0}
+@media (max-width:900px){.fqg{grid-template-columns:minmax(0,1fr)}}
+.ft{padding:36px 0 120px;background:#000;color:#8d968f;font-size:12px;line-height:1.9;text-align:center}.ft a{color:#dfe5dc}
+.fb{position:fixed;z-index:45;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,18,21,.96);transform:translateY(110%);transition:transform .35s}.fb.on{transform:none}.fb p{font-size:12px;line-height:1.3;color:#c3cac6}.fb p b{display:block;font-size:24px;color:#fff}.fb .btn{flex:1;min-height:54px;padding:0 10px}
+@media (min-width:761px){.fb{display:none}}
+@media (prefers-reduced-motion:reduce){.ab *,.ab *::before,.ab *::after{animation:none !important;transition:none !important}}
+.ab .btn{font-weight:900}
 </style>
 </head>
 <body>
-<div id="dc-root"><div class="ec">
-
-<p class="smp">制作サンプル（架空のブランド・架空の商品です）<a href="/samples/">サンプル一覧へ</a></p>
-
-<header class="hd">
-<div class="hdin">
-<a class="logo bc" href="#top"><i></i>AOBA RUN</a>
-<nav class="nav" aria-label="ページ内リンク"><a href="#func">機能</a><a href="#compare">モデル比較</a><a href="#size">サイズ</a><a href="#buy">購入</a></nav>
+<div id="dc-root"><div class="ab ">
+<p class="smp"><span>制作サンプル<span class="pc">（架空のブランド・架空の商品です）</span><span class="sp">（架空の商品です）</span></span><a href="/samples/">サンプル一覧へ</a></p>
+<header class="hd "><div class="hdin">
+<a class="lg n" href="#top" aria-label="AOBA RUN"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h8L8 22zM14 22 26 0h8L22 22z" fill="#b7f000"></path></svg>AOBA RUN</a>
+<nav aria-label="ページ内リンク"><a href="#size">サイズ</a><a href="#compare">くらべる</a><a href="#how">入れ方</a><a href="#faq">質問</a></nav>
 <a class="btn" href="#buy" data-track="cta_click" data-label="header">購入する</a>
-</div>
-</header>
+</div></header>
 
-<section id="top" class="fv">
-<div class="wrap fvg">
-<div>
-<p class="kick"><b>NEW</b>ランニング用インソール</p>
-<h1 class="fvh">着地のぐらつきを、<br><span class="hl">足裏から</span>支える。</h1>
-<p class="pname bc">FOOTFRAME<small>フットフレーム</small></p>
-<p class="fvp">かかとを包むカップと、<wbr>土ふまずを支えるアーチで、<br class="pc">いつものシューズに入れるだけ。</p>
-<p class="price"><span class="bc">4,980</span><small>円</small><span class="tx">（税込・送料別）</span></p>
-<ul class="perks"><li>30日間 返品OK</li><li>4サイズ・2色</li><li>はさみでカットして調整</li></ul>
-<div class="fva"><a class="btn" href="#buy" data-track="cta_click" data-label="fv">サイズを選んで購入する</a><a class="btn gh" href="#size">サイズを診断する</a></div>
-</div>
-<div class="fvv">
-<div class="pshot"><img src="/assets/img/samples/ec/ec_insole.webp" alt="黒い生地にライムグリーンのパーツがついた、左右一対のインソール" width="726" height="726" fetchpriority="high"><span class="ring" aria-hidden="true"></span></div>
-<p class="lbl a"><b>01</b>ヒールカップ</p><p class="lbl b"><b>02</b>アーチサポート</p><p class="lbl c"><b>03</b>ジェルのクッション</p>
-<p class="pcap">写真はAIで作成したイメージです</p>
-</div>
-</div>
-</section>
+<section id="top" class="story"><div class="pin">
+<div class="po"><picture><source media="(max-width: 760px)" srcset="/assets/img/samples/ec/po_sp.552436.webp"><img src="/assets/img/samples/ec/po0.8bce4a.webp" alt="" width="1440" height="810" fetchpriority="high"></picture></div>
+<canvas role="img" aria-label="インソールの3D。4つの層への分解、裏側のフレーム、靴の中に入る様子、走るときの体重の移り方を順に見せます"></canvas>
+<div class="lbs" aria-hidden="true"><div class="lb"><div><b>表の布</b><small>すべりにくい編み地</small></div></div><div class="lb"><div><b>フォーム</b><small>全体のクッション</small></div></div><div class="lb"><div><b>フレーム</b><small>かかと〜土ふまず</small></div></div><div class="lb"><div><b>ジェル</b><small>着地の2か所</small></div></div></div>
+<div class="ov hero on"><p class="nm n">FOOTFRAME<small>ランニング用インソール</small></p><h1><span>靴の中に、</span><span>骨組みを。</span></h1><div class="r"><a class="btn" href="#buy" data-track="cta_click" data-label="fv">サイズを選んで買う</a><p><b class="n">4,980</b>円（税込）<br>8,000円以上で送料無料</p></div></div>
+<article class="ov sc "><span class="no n" aria-hidden="true">4</span><h2>4枚が、別々の仕事をする。</h2><p class="t">布がすべりを抑え、フォームが受け止め、フレームが形を保つ。ジェルは、着地のところにだけ。</p><div class="fx"><div><b class="n">1.3<small>mm</small></b>表の布</div><div><b class="n">82<small>g</small></b>片足の重さ（26.5cm）</div></div></article><article class="ov sc "><span class="no n" aria-hidden="true">16</span><h2>硬いのは、ここだけ。</h2><p class="t">かかとから土ふまずまでを、曲がりにくい殻で支えます。16個の六角の穴は、強さを残したまま軽くするため。</p><div class="fx"><div><b class="n">2.1<small>mm</small></b>フレームの厚み</div><div><b class="n">13<small>mm</small></b>かかとのカップの深さ</div></div></article><article class="ov sc "><span class="no n" aria-hidden="true">1</span><h2>入れるのは、1枚だけ。</h2><p class="t">もとの中敷きを抜いて、入れ替えます。つま先は薄いので、いつもの靴のサイズのままで履けます。</p><div class="fx"><div><b class="n">4<small>mm</small></b>つま先の厚み</div><div><b class="n">9<small>mm</small></b>かかとの厚み</div></div></article><article class="ov sc "><span class="no n" aria-hidden="true">0.2</span><h2>その一瞬を、4枚で受ける。</h2><p class="t">かかと、足の外側、指の付け根、親指。体重は、短い時間で足の裏を移っていきます。</p><div class="fx"><div><b class="n">4<small>か所</small></b>体重が乗るところ</div><div><b class="n">0.2<small>秒</small></b>足が地面についている時間の例</div></div><p class="cap" style="margin-top: 10px">色は体重の乗り方のイメージです。走り方や足の形で変わります。</p></article>
+<div class="gs"><button type="button" class="n" aria-current="true" aria-label="はじめへ">0</button><button type="button" class="n" aria-current="false" aria-label="4つの層へ">1</button><button type="button" class="n" aria-current="false" aria-label="フレームへ">2</button><button type="button" class="n" aria-current="false" aria-label="靴の中へ">3</button><button type="button" class="n" aria-current="false" aria-label="体重の移り方へ">4</button></div>
+<i class="gb"></i>
+</div></section>
 
-<section id="func" class="sec fn">
-<div class="wrap">
-<p class="eb rv">FUNCTION</p>
-<h2 class="h2 rv">4つの層で、<br class="sp">足裏を整える。</h2>
-<p class="lead rv">押した場所の層が光ります。<wbr>ドラッグで、裏返して見ることもできます。</p>
-<div class="fng">
-<div class="ins3"><img class="pst" src="/assets/img/samples/ec/ins_poster.webp" alt="" width="960" height="720" loading="lazy" decoding="async"><canvas role="img" aria-label="インソールを4つの層に分けた3Dモデル"></canvas><p class="drag4">DRAG TO ROTATE</p></div>
-<div class="fpanel rv" aria-live="polite">
-<div class="fbtn" role="group" aria-label="見たい場所を選ぶ"><button type="button" aria-pressed="false"><b class="bc">01</b>ヒールカップ</button><button type="button" aria-pressed="false"><b class="bc">02</b>アーチサポート</button><button type="button" aria-pressed="false"><b class="bc">03</b>曲がりやすいつま先</button><button type="button" aria-pressed="false"><b class="bc">04</b>カットライン</button></div>
-<p class="no bc">3D</p><h3>4つの層を、分けて見る</h3><p>ベース、ヒールカップとアーチ、ジェルのクッション、表面の生地。上の4つのボタンで、それぞれの場所を光らせて見られます。</p>
-<button class="gbtn" type="button" aria-pressed="false"><span class="dt"></span>着地の流れを見る</button>
-<p class="note">図はイメージです。</p>
-</div>
-</div>
-</div>
-</section>
+<section class="ra"><img src="/assets/img/samples/ec/foot.bc6940.webp" alt="雨の橋の上を走る足もと。水しぶきと、ライム色の靴紐" width="1536" height="1024" loading="lazy" decoding="async"><div><h2>ぬれた朝も、<br>靴の中で<br>すべりにくい。</h2><p>足がふれる面は、細かい凹凸のある編み地。汗や雨でぬれても、足と靴の間でずれにくいようにしています。</p></div></section>
 
-<section class="run">
-<img src="/assets/img/samples/ec/ec_run.webp" alt="夜明け前の街を走るランナーの足元" width="1345" height="896" loading="lazy" decoding="async">
-<div class="wrap"><p class="eb">EVERY MORNING</p><h2>いつもの道を、<br>いつものシューズで。</h2><p class="t">今のシューズの中敷きと入れ替えるだけ。<wbr>買い替えなくても始められます。</p></div>
-<p class="cap">写真はAIで作成したイメージです</p>
-</section>
+<section id="size" class="sz"><div class="w szg">
+<div><h2>かかとから、<br>いちばん長い指まで。</h2><p class="q"><span class="n">25.5</span>cm</p><label class="cap" for="len" style="color: #2b3315">足の長さを動かしてください</label><input id="len" class="rg" type="range" min="220" max="295" step="5" value="255" style="--v: 46.7%">
+<div class="an" aria-live="polite"><span class="n">M</span><b>つま先を、約5mm切ります</b><small>Mサイズは、足の長さ 24.5〜26.0cm 用です。靴の中の長さに合わせて調整してください。</small></div></div>
+<div class="ftm"><svg viewBox="14 66 866 396" role="img" aria-label="足の長さとインソールの大きさを重ねた図">
+<g stroke="#0f1215" stroke-width="2"><path d="M34.0 420V392"></path><path d="M60.2 420V406"></path><path d="M86.4 420V406"></path><path d="M112.6 420V406"></path><path d="M138.8 420V406"></path><path d="M165.0 420V392"></path><path d="M191.2 420V406"></path><path d="M217.4 420V406"></path><path d="M243.6 420V406"></path><path d="M269.8 420V406"></path><path d="M296.0 420V392"></path><path d="M322.2 420V406"></path><path d="M348.4 420V406"></path><path d="M374.6 420V406"></path><path d="M400.8 420V406"></path><path d="M427.0 420V392"></path><path d="M453.2 420V406"></path><path d="M479.4 420V406"></path><path d="M505.6 420V406"></path><path d="M531.8 420V406"></path><path d="M558.0 420V392"></path><path d="M584.2 420V406"></path><path d="M610.4 420V406"></path><path d="M636.6 420V406"></path><path d="M662.8 420V406"></path><path d="M689.0 420V392"></path><path d="M715.2 420V406"></path><path d="M741.4 420V406"></path><path d="M767.6 420V406"></path><path d="M793.8 420V406"></path><path d="M820.0 420V392"></path></g>
+<path d="M34.0 214.0L34.8 204.9L37.0 195.9L40.8 186.6L46.1 177.2L52.8 168.4L60.9 160.5L70.5 153.4L81.4 146.9L93.6 141.3L107.1 136.2L121.8 132.2L137.6 130.0L154.5 129.1L172.4 128.8L191.2 128.5L210.8 128.8L231.3 130.2L252.3 132.2L274.0 134.2L296.2 135.1L318.7 135.9L341.5 135.9L364.6 135.1L387.7 132.5L410.8 128.5L433.9 123.2L456.7 116.4L479.2 108.5L501.4 101.1L523.1 94.6L544.1 90.3L564.5 88.1L584.2 86.7L603.0 86.1L620.9 87.5L637.8 90.9L653.6 95.4L668.3 101.1L681.8 107.9L694.0 115.2L704.9 123.5L714.5 132.2L722.6 141.3L729.3 150.9L734.6 160.8L738.4 171.0L740.6 181.5L741.4 191.9L741.4 191.9L740.6 202.4L738.4 212.9L734.6 223.3L729.3 233.8L722.6 244.0L714.5 254.5L704.9 264.6L694.0 274.6L681.8 284.5L668.3 293.8L653.6 302.6L637.8 310.5L620.9 318.1L603.0 324.6L584.2 330.3L564.5 335.1L544.1 337.9L523.1 339.4L501.4 339.6L479.2 338.8L456.7 336.5L433.9 333.1L410.8 329.4L387.7 325.8L364.6 322.1L341.5 318.7L318.7 315.9L296.2 313.3L274.0 311.3L252.3 309.9L231.3 308.8L210.8 307.4L191.2 306.2L172.4 304.8L154.5 303.4L137.6 301.2L121.8 297.8L107.1 293.5L93.6 288.1L81.4 282.2L70.5 275.4L60.9 267.8L52.8 259.6L46.1 250.8L40.8 241.4L37.0 232.1L34.8 223.1L34.0 214.0Z" fill="#0f1215"></path><path d="M34.0 214.0L34.7 205.4L37.0 196.7L40.7 187.8L45.8 178.9L52.4 170.6L60.4 163.0L69.8 156.2L80.5 150.0L92.5 144.6L105.7 139.8L120.1 136.0L135.7 133.9L152.3 133.0L169.8 132.8L188.3 132.5L207.6 132.8L227.6 134.1L248.3 136.0L269.6 137.9L291.3 138.7L313.4 139.5L335.8 139.5L358.4 138.7L381.1 136.3L403.9 132.5L426.5 127.4L448.9 120.9L471.0 113.3L492.7 106.3L514.0 100.1L534.7 96.1L554.7 93.9L574.0 92.6L592.5 92.0L610.0 93.4L626.6 96.6L642.2 100.9L656.6 106.3L669.8 112.8L681.8 119.8L692.5 127.6L701.9 136.0L709.9 144.6L716.5 153.8L721.6 163.3L725.3 173.0L727.6 183.0L728.3 193.0L728.3 193.0L727.6 202.9L725.3 212.9L721.6 222.9L716.5 232.9L709.9 242.6L701.9 252.6L692.5 262.3L681.8 271.8L669.8 281.2L656.6 290.1L642.2 298.5L626.6 306.0L610.0 313.3L592.5 319.5L574.0 324.9L554.7 329.5L534.7 332.2L514.0 333.5L492.7 333.8L471.0 333.0L448.9 330.8L426.5 327.6L403.9 324.1L381.1 320.6L358.4 317.1L335.8 313.8L313.4 311.1L291.3 308.7L269.6 306.8L248.3 305.5L227.6 304.4L207.6 303.1L188.3 302.0L169.8 300.6L152.3 299.3L135.7 297.1L120.1 293.9L105.7 289.8L92.5 284.7L80.5 279.0L69.8 272.6L60.4 265.3L52.4 257.4L45.8 249.1L40.7 240.2L37.0 231.3L34.7 222.6L34.0 214.0Z" fill="none" stroke="#b7f000" stroke-width="3" stroke-dasharray="9 8"></path>
+<path d="M47.1 214.0L47.7 207.0L49.5 200.1L52.5 193.0L56.7 185.8L62.0 178.9L68.5 172.6L76.0 166.8L84.7 161.5L94.4 156.7L105.1 152.5L116.7 148.7L129.3 145.7L142.7 143.9L156.9 143.1L171.8 142.7L187.4 142.5L203.6 142.5L220.3 143.1L237.5 144.2L255.1 145.7L273.0 147.1L291.1 147.8L309.3 148.4L327.7 148.6L346.1 148.3L364.3 147.4L382.4 145.6L400.3 142.8L417.9 139.3L435.1 135.2L451.8 130.5L468.0 125.5L483.6 120.9L498.5 116.8L512.7 113.9L526.1 113.7L538.7 116.0L550.3 120.1L561.0 125.8L570.7 132.7L579.4 140.8L586.9 149.9L593.4 159.8L598.7 170.1L602.9 180.9L605.9 191.8L607.7 202.9L608.3 214.0L608.3 214.0L607.7 223.0L605.9 232.0L602.9 241.2L598.7 250.4L593.4 259.7L586.9 269.1L579.4 278.4L570.7 287.4L561.0 295.9L550.3 303.8L538.7 310.2L526.1 315.2L512.7 318.2L498.5 319.1L483.6 319.1L468.0 318.5L451.8 317.1L435.1 315.1L417.9 312.8L400.3 310.3L382.4 307.8L364.3 305.2L346.1 302.8L327.7 300.6L309.3 298.7L291.1 296.9L273.0 295.5L255.1 294.4L237.5 293.6L220.3 292.6L203.6 291.7L187.4 290.7L171.8 289.7L156.9 288.4L142.7 286.6L129.3 284.0L116.7 280.8L105.1 276.7L94.4 272.3L84.7 267.2L76.0 261.6L68.5 255.5L62.0 249.1L56.7 242.2L52.5 235.0L49.5 227.9L47.7 221.0L47.1 214.0Z" fill="#eef1ea" fill-opacity=".92"></path><ellipse cx="665.1" cy="153.5" rx="43.1" ry="36.6" fill="#eef1ea" fill-opacity=".92"></ellipse><ellipse cx="668.4" cy="209.0" rx="29.7" ry="25.2" fill="#eef1ea" fill-opacity=".92"></ellipse><ellipse cx="651.7" cy="246.8" rx="26.8" ry="22.7" fill="#eef1ea" fill-opacity=".92"></ellipse><ellipse cx="628.3" cy="277.0" rx="25.0" ry="21.2" fill="#eef1ea" fill-opacity=".92"></ellipse><ellipse cx="598.3" cy="299.7" rx="22.6" ry="19.2" fill="#eef1ea" fill-opacity=".92"></ellipse>
+<g font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="30" fill="#0f1215"><text x="26" y="452">0</text><text x="544" y="452">20</text><text x="675" y="452">25</text><text x="806" y="452">30cm</text></g></svg></div>
+</div></section>
 
-<section class="sec">
-<div class="wrap">
-<p class="eb rv">HOW IT WORKS</p>
-<h2 class="h2 rv">走るとき、<wbr>体重はこう移る。</h2>
-<p class="lead rv">着地から蹴り出しまで、<wbr>足裏で体重が移っていく様子のイメージです。</p>
-<div class="gaitw"><div class="rph rv"><img src="/assets/img/samples/ec/ec_runner.webp" alt="川沿いを走る女性ランナー" width="582" height="726" loading="lazy" decoding="async"><p>写真はAIで作成したイメージです</p></div>
-<div class="gait">
-<div class="gc rv"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M70 6 C106 6 120 44 116 96 C112 140 106 160 108 206 C110 240 98 254 70 254 C42 254 30 240 32 206 C34 160 28 140 24 96 C20 44 34 6 70 6 Z" fill="#1f242b"></path><ellipse class="heat" cx="70" cy="214" rx="30" ry="30" fill="#c8ff3d"></ellipse></svg><h3>1　着地</h3><p>かかとから着地。<wbr>ヒールカップが、<wbr>かかとのぶれを受け止めます。</p></div>
-<div class="gc rv"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M70 6 C106 6 120 44 116 96 C112 140 106 160 108 206 C110 240 98 254 70 254 C42 254 30 240 32 206 C34 160 28 140 24 96 C20 44 34 6 70 6 Z" fill="#1f242b"></path><ellipse class="heat h2" cx="78" cy="140" rx="26" ry="44" fill="#c8ff3d"></ellipse></svg><h3>2　体重が乗る</h3><p>足の外側から中央へ。<wbr>アーチが土ふまずを支えます。</p></div>
-<div class="gc rv"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M70 6 C106 6 120 44 116 96 C112 140 106 160 108 206 C110 240 98 254 70 254 C42 254 30 240 32 206 C34 160 28 140 24 96 C20 44 34 6 70 6 Z" fill="#1f242b"></path><ellipse class="heat h3" cx="62" cy="54" rx="34" ry="28" fill="#c8ff3d"></ellipse></svg><h3>3　蹴り出し</h3><p>指の付け根で蹴り出し。<wbr>つま先側は薄く、<wbr>曲がりやすい作りです。</p></div>
-</div>
-</div>
-<p class="note">※図はイメージです。走り方や足の形によって異なります。</p>
-</div>
-</section>
+<section id="compare" class="cp"><div class="w"><h2>いまの中敷きと、<br class="sp">どこがちがうか。</h2>
+<div class="cpg">
+<div><h3>靴についてくる中敷き</h3><svg viewBox="8 56 504 104" aria-hidden="true"><path d="M14 150h492" stroke="#b9c0b4" stroke-width="2"></path><path d="M30 146c-8-10-4-16 8-16h400c30 0 52 6 58 14 2 4-2 4-6 4H36z" fill="#8c958a"></path></svg><dl><div><dt>支える部分</dt><dd>やわらかいフォーム1枚</dd></div><div><dt>土ふまず</dt><dd>ほぼ平ら</dd></div><div><dt>かかと</dt><dd>浅いくぼみ</dd></div><div><dt>厚み</dt><dd>3〜5mm</dd></div></dl></div>
+<div><h3>FOOTFRAME</h3><svg viewBox="8 56 504 104" aria-hidden="true"><path d="M14 150h492" stroke="#b9c0b4" stroke-width="2"></path><path d="M22 74c-6 30 0 60 22 72h70c40-4 60-34 104-34 34 0 50 26 92 34h-40c-60 4-90 4-150 4H44C18 146 8 110 22 74z" fill="#b7f000" stroke="#0f1215" stroke-width="3" stroke-linejoin="round"></path><path d="M22 74c6 34 24 52 64 54 52 2 78-44 130-44 46 0 66 44 122 48 60 4 118-10 158-26 8 4 6 12-2 16-40 18-96 30-158 26-58-4-78-46-122-46-48 0-78 46-130 44-42-2-58-26-62-72z" fill="#0f1215"></path></svg><dl><div><dt>支える部分</dt><dd>硬いフレーム＋フォーム＋ジェル</dd></div><div><dt>土ふまず</dt><dd>高さ18mmのアーチ</dd></div><div><dt>かかと</dt><dd>深さ13mmのカップ</dd></div><div><dt>厚み</dt><dd>つま先 4mm ／ かかと 9mm</dd></div></dl></div>
+</div><p class="cap">左は、一般的なランニングシューズの付属品を想定した例です。右は架空の商品の数値です。</p></div></section>
 
-<section class="sec" style="padding-top: 0">
-<div class="wrap">
-<p class="eb rv">VOICE ・ DATA</p>
-<h2 class="h2 rv">お客様の声と、<wbr>試験データ</h2>
-<div class="slots">
-<div class="slot rv"><b>お客様の声（素材待ち）</b>実際にいただいたレビューを、掲載の許可をいただいたうえで載せる枠です。</div>
-<div class="slot rv"><b>評価の内訳（素材待ち）</b>ストアの平均評価と件数を、集計した日付と一緒に載せる枠です。</div>
-<div class="slot rv"><b>試験データ（素材待ち）</b>第三者機関などの試験結果を、試験の条件と一緒に載せる枠です。</div>
-</div>
-<p class="note">制作サンプルのため、声や数字は作らずに空けています。</p>
-</div>
-</section>
+<section id="how" class="hw"><img src="/assets/img/samples/ec/hands.dc196c.webp" alt="黒いランニングシューズに、ライム色のフレームのインソールを差し込む手" width="1536" height="1024" loading="lazy" decoding="async"><div class="tx"><div class="w"><h2>いまの靴に、そのまま。</h2><ol><li><span class="n">1</span><div><b>もとの中敷きを抜く</b><small>はがれない靴には使えません。</small></div></li><li><span class="n">2</span><div><b>重ねて、長ければ切る</b><small>裏の線に沿って、つま先だけ。</small></div></li><li><span class="n">3</span><div><b>かかとから押し込む</b><small>奥まで入ったら、立って確かめます。</small></div></li></ol></div></div></section>
 
-<section id="compare" class="sec fn">
-<div class="wrap">
-<p class="eb rv">MODELS</p>
-<h2 class="h2 rv">3つのモデルから選べます</h2>
-<div class="cmpw rv">
-<table class="cmp">
-<thead><tr><th scope="col"></th><th scope="col">LIGHT</th><th scope="col" class="pick">FOOTFRAME</th><th scope="col">TRAIL</th></tr></thead>
-<tbody>
-<tr><th scope="row">用途</th><td>ジョギング・普段使い</td><td class="pick">週2〜3回のランニング</td><td>山道・長い距離</td></tr>
-<tr><th scope="row">アーチの高さ</th><td><span class="dots"><i class="on"></i><i></i><i></i></span></td><td class="pick"><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
-<tr><th scope="row">厚み（かかと）</th><td>4mm</td><td class="pick">6mm</td><td>7mm</td></tr>
-<tr><th scope="row">重さ（Mサイズ・片足）</th><td>38g</td><td class="pick">52g</td><td>61g</td></tr>
-<tr><th scope="row">価格（税込）</th><td>3,480円</td><td class="pick">4,980円</td><td>5,980円</td></tr>
-</tbody>
-</table>
-</div>
-<p class="note">※架空の商品の仕様です。比べているのは、同じブランドの3モデルです。</p>
-</div>
-</section>
+<section class="rt"><div class="im"><img src="/assets/img/samples/ec/runner.c27dd6.webp" alt="夜明けの川沿いを走る女性" width="1024" height="1536" loading="lazy" decoding="async"></div><div class="tx"><p class="d"><span class="n">30</span><span>日間、<br>返品できます</span></p><h2>合わなければ、<br>切る前に返してください。</h2><p>到着から30日以内で、切っていないものが対象です。返送料はお客様のご負担です。まずは家の中で、いつもの靴に入れて立ってみてください。</p></div></section>
 
-<section id="size" class="sec">
-<div class="wrap">
-<p class="eb rv">SIZE</p>
-<h2 class="h2 rv">足の長さから、<br class="sp">サイズを診断</h2>
-<p class="lead rv">かかとから一番長い指の先まで（足長）を測って、<wbr>動かしてみてください。</p>
-<div class="sz-g">
-<div class="szin rv">
-<label for="len">足長<span class="v bc">25.5<small style="font-size: 16px"> cm</small></span></label>
-<input id="len" class="rng" type="range" min="220" max="295" step="5" value="255">
-<div class="foot" aria-hidden="true"><svg viewBox="0 0 400 110"><rect x="10" y="40" width="380" height="30" rx="15" fill="#22262d"></rect><rect x="10" y="40" width="193" height="30" rx="15" fill="#c8ff3d"></rect><g fill="#a3abb5" font-size="12" font-family="Barlow Condensed, sans-serif"><text x="10" y="96">22cm</text><text x="190" y="96">25.5cm</text><text x="360" y="96">29.5cm</text></g></svg></div>
-</div>
-<div class="szout rv" aria-live="polite"><p class="k">おすすめのサイズ</p><p class="v bc">M</p><p>足長 24.5〜26cm 向け</p><p style="font-weight: 500">境目のサイズなら、大きい方を選んで、つま先側をカットするのがおすすめです。</p></div>
-</div>
-</div>
-</section>
-
-<section id="buy" class="sec buy">
-<div class="wrap">
-<p class="eb rv">ORDER</p>
-<h2 class="h2 rv">サイズと色を選んで、<br class="sp">購入する</h2>
-<div class="byg">
-<div class="pv rv" aria-hidden="true"><svg viewBox="0 0 200 400"><path d="M100 10 C150 10 170 60 165 130 C160 190 150 220 152 280 C154 340 140 390 100 390 C60 390 46 340 48 280 C50 220 40 190 35 130 C30 60 50 10 100 10 Z" fill="#14171b" stroke="#c8ff3d" stroke-width="2"></path><path d="M100 236 C138 236 148 264 148 302 C148 350 134 382 100 382 C66 382 52 350 52 302 C52 264 62 236 100 236 Z" fill="none" stroke="#c8ff3d" stroke-width="3" opacity=".6"></path><text x="100" y="200" text-anchor="middle" fill="#c8ff3d" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" transform="rotate(-90 100 200)">FOOTFRAME</text></svg></div>
-<div class="bf rv">
-<div><p class="lb">サイズ</p><div class="row"><button class="sz" type="button" aria-pressed="false">S（22〜24）</button><button class="sz" type="button" aria-pressed="true">M（24.5〜26）</button><button class="sz" type="button" aria-pressed="false">L（26.5〜28）</button><button class="sz" type="button" aria-pressed="false">XL（28.5〜29.5）</button></div></div>
-<div><p class="lb">色</p><div class="row"><button class="col" type="button" style="--c: #14171b" aria-pressed="true"><i></i>ブラック</button><button class="col" type="button" style="--c: #9bd400" aria-pressed="false"><i></i>ライム</button></div></div>
-<div><p class="lb">セット</p><div class="row"><button class="set" type="button" aria-pressed="true"><small></small>1足</button><button class="set" type="button" aria-pressed="false"><small>1足あたり4,480円</small>2足セット</button></div></div>
-<div><p class="lb">数量</p><div class="qty"><button class="qb" type="button" aria-label="数量を減らす">−</button><output>1</output><button class="qb" type="button" aria-label="数量を増やす">＋</button></div></div>
-<div class="sum"><p><span>商品の合計</span><span>4,980円</span></p><p><span>送料</span><span>550円</span></p><p class="t"><span>お支払い合計（税込）</span><span><span class="bc">5,530</span>円</span></p></div>
-
+<section id="buy" class="by"><div class="w byg">
+<div class="gal"><div class="m"><img class="ct on" src="/assets/img/samples/ec/g_top.120aaa.webp" alt="FOOTFRAMEの表側" width="1200" height="960" loading="lazy" decoding="async"><img class="ct " src="/assets/img/samples/ec/g_back.c7e30b.webp" alt="FOOTFRAMEの裏側。ライム色のフレームと六角の穴" width="1200" height="960" loading="lazy" decoding="async"><img class="ct " src="/assets/img/samples/ec/g_ex.06a4aa.webp" alt="4つの層に分けたところ" width="1200" height="960" loading="lazy" decoding="async"><img class="" src="/assets/img/samples/ec/hands.dc196c.webp" alt="靴に入れるところ" width="1536" height="1024" loading="lazy" decoding="async"></div>
+<div class="t"><button type="button" aria-pressed="true" aria-label="表側"><img src="/assets/img/samples/ec/g_top.120aaa.webp" alt="" width="300" height="240" loading="lazy" decoding="async"></button><button type="button" aria-pressed="false" aria-label="裏側"><img src="/assets/img/samples/ec/g_back.c7e30b.webp" alt="" width="300" height="240" loading="lazy" decoding="async"></button><button type="button" aria-pressed="false" aria-label="分解したところ"><img src="/assets/img/samples/ec/g_ex.06a4aa.webp" alt="" width="300" height="240" loading="lazy" decoding="async"></button><button type="button" aria-pressed="false" aria-label="靴に入れるところ"><img src="/assets/img/samples/ec/hands.dc196c.webp" alt="" width="300" height="240" loading="lazy" decoding="async"></button></div></div>
+<div><h2 class="n">FOOTFRAME</h2><p class="sb">ランニング用インソール（左右1組）</p><p class="pr"><span class="n">4,980</span>円<small>（税込）</small></p>
+<div class="f"><p>サイズ<a href="#size">足の長さから選ぶ</a></p><div class="szs"><button type="button" class="sz1" aria-pressed="false"><b class="n">S</b><small>22.0〜24.0</small></button><button type="button" class="sz1" aria-pressed="true"><b class="n">M</b><small>24.5〜26.0</small></button><button type="button" class="sz1" aria-pressed="false"><b class="n">L</b><small>26.5〜28.0</small></button><button type="button" class="sz1" aria-pressed="false"><b class="n">XL</b><small>28.5〜29.5</small></button></div></div>
+<div class="f"><p>セット</p><div class="sts"><button type="button" class="set" aria-pressed="true"><span><b>1足</b><small>左右1組</small></span><span class="n">4,980円</span></button><button type="button" class="set" aria-pressed="false"><span><b>2足セット</b><small>1足あたり4,480円</small></span><span class="n">8,960円</span></button></div></div>
+<div class="f"><p>数量</p><div class="qt"><button type="button" aria-label="1つ減らす">−</button><span class="n" aria-live="polite">1</span><button type="button" aria-label="1つ増やす">＋</button></div></div>
+<div class="tt"><div><span>小計</span><span>4,980円</span></div><div><span>送料</span><span>550円</span></div><div><span>お支払い合計（税込）</span><span class="n">5,530円</span></div></div>
 <button class="btn" type="button" data-track="cta_click" data-label="buy">注文内容を確認する</button>
-<p class="note">次の画面で、注文内容・お支払い・お届け・返品の条件を確認してから確定します。</p>
-</div>
-</div>
-</div>
-</section>
 
-<section class="sec">
-<div class="wrap">
-<p class="eb rv">FAQ</p>
-<h2 class="h2 rv">よくある質問</h2>
-<div class="fql"><div class="fqi"><button class="fq" type="button" aria-expanded="true"><b>Q</b><span>どのシューズにも入りますか？</span><i aria-hidden="true">−</i></button><p class="fqa">もとの中敷きを外して入れ替えるタイプです。中敷きが外せないシューズには使えません。</p></div><div class="fqi"><button class="fq" type="button" aria-expanded="false"><b>Q</b><span>サイズが合わなかったら？</span><i aria-hidden="true">+</i></button></div><div class="fqi"><button class="fq" type="button" aria-expanded="false"><b>Q</b><span>洗えますか？</span><i aria-hidden="true">+</i></button></div><div class="fqi"><button class="fq" type="button" aria-expanded="false"><b>Q</b><span>どのくらいで交換するのがいいですか？</span><i aria-hidden="true">+</i></button></div></div>
-</div>
-</section>
+<ul class="nt"><li><b>お届け</b><span>ご注文から3〜5日で発送します</span></li><li><b>お支払い</b><span>クレジットカード、コンビニ払い</span></li><li><b>返品</b><span>到着から30日以内、切っていないもの</span></li></ul></div>
+</div></section>
 
-<footer class="ft"><p>AOBA RUN・FOOTFRAMEは架空のブランド・商品です。<br>特定商取引法に基づく表記／プライバシーポリシー（本番ではここにリンクが入ります）<br>このページは、LP制作の見本として <a href="/samples/">しんのWeb広告セカンドオピニオン</a> が作成しました。</p></footer>
-
-
-
-<div class="bar"><p>FOOTFRAME<b>5,530円</b></p><a class="btn" href="#buy" data-track="cta_click" data-label="bar">購入へ進む</a></div>
+<section id="faq" class="fq"><div class="w fqg"><div><h2>買う前の、よくある質問</h2><ul><li><button type="button" aria-expanded="true">どの靴にも入りますか？<i>−</i></button><p>もとの中敷きを外して入れ替えるタイプです。中敷きが外せない靴、スパイクには使えません。</p></li><li><button type="button" aria-expanded="false">サイズが合わなかったら？<i>+</i></button></li><li><button type="button" aria-expanded="false">洗えますか？<i>+</i></button></li><li><button type="button" aria-expanded="false">どのくらいで交換しますか？<i>+</i></button></li></ul></div>
+<div><h2>特定商取引法に基づく表記</h2><dl class="tk"><div><dt>販売業者</dt><dd>AOBA RUN（架空のブランド）</dd></div><div><dt>販売価格</dt><dd>商品の欄に税込で表示</dd></div><div><dt>送料</dt><dd>550円。8,000円以上で無料</dd></div><div><dt>支払時期</dt><dd>クレジットカードは注文の確定時、コンビニ払いは注文から7日以内</dd></div><div><dt>引渡時期</dt><dd>ご注文から3〜5日で発送</dd></div><div><dt>返品</dt><dd>到着から30日以内、切っていないものに限ります。返送料はお客様負担</dd></div></dl></div></div></section>
+<footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。AOBA RUN・FOOTFRAME・価格・数値は、すべて架空のものです。人物と使用場面の写真はAIで作成したイメージです。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
+<div class="fb "><p><b class="n">4,980円</b>税込</p><a class="btn" href="#buy" data-track="cta_click" data-label="bar">サイズを選んで買う</a></div>
 
 </div></div>
 <script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/sample-ec.js?v=300a8280e6" defer></script>
+<script src="/assets/js/sample-ec.js?v=2287e33d0b" defer></script>
 </body>
 </html>
