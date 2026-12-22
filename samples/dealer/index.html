@@ -50,7 +50,7 @@ body{margin:0;background:#fffaf1}
 .hd{position:sticky;top:0;z-index:50;height:0}
 .hdin{display:flex;align-items:center;gap:22px;height:66px;padding:0 clamp(16px,3vw,36px);color:var(--ink);transition:background .4s,box-shadow .4s}
 .hd.solid .hdin{background:rgba(255,250,241,.94);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.hd.night .hdin{color:#fff}
+.hd.night .hdin{color:#fff}.hd.night nav,.hd.night .lg{text-shadow:0 0 12px rgba(24,16,40,.75)}
 .lg{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;line-height:1.15;font-size:16px}
 .lg small{display:block;font-size:11px;font-weight:700;opacity:.75}
 .hd nav{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:700}.hd nav a{text-decoration:none}
@@ -62,7 +62,7 @@ body{margin:0;background:#fffaf1}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--ink)}
 .pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pin .po img{width:100%;height:100%;object-fit:cover;display:block}
-.pin .po{transition:opacity .8s}.pin.on .po{opacity:0;pointer-events:none}
+.pin .po{transition:opacity .2s}.pin.on .po{opacity:0;pointer-events:none}
 .pin canvas{opacity:0}.pin.on canvas{opacity:1}
 .ov{position:absolute;z-index:3;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s,transform .16s;transform:translateY(26px)}
 .ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
@@ -79,7 +79,7 @@ body{margin:0;background:#fffaf1}
 .clk{position:absolute;z-index:3;left:clamp(18px,6vw,96px);top:clamp(78px,12vh,130px);line-height:.86;transition:color .6s,opacity .5s;pointer-events:none}
 .clk b{display:block;font-size:clamp(72px,12vw,184px);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .clk span{display:inline-block;margin-top:16px;padding:5px 14px;border-radius:11px;background:#fff;color:var(--ink);font-size:clamp(14px,1.3vw,18px);font-weight:900;line-height:1.5}
-.pin.c0 .clk{opacity:0}.pin.c3 .clk,.pin.c4 .clk,.pin.c4 .dots{color:#fff}
+.pin.c0 .clk{opacity:0}.pin.lt .clk,.pin.dk .dots{color:#fff}
 .card{left:clamp(18px,6vw,96px);bottom:clamp(40px,9vh,92px);width:min(430px,calc(100vw - 36px));padding:28px 28px 24px;border-radius:26px;background:#fff;box-shadow:0 30px 60px -34px rgba(10,25,50,.6)}
 .card h2{font-size:clamp(25px,2.5vw,36px);line-height:1.32;letter-spacing:-.02em}
 .card p.t{margin-top:10px;font-size:15px;color:var(--sub)}
@@ -95,7 +95,7 @@ body{margin:0;background:#fffaf1}
 .story{height:560vh}
 .hero{top:78px;margin-top:0}.hero h1{font-size:clamp(40px,12.6vw,60px)}.hero .nm{margin-bottom:12px;font-size:12px}.hero .ld{display:none}.hero .btn{position:fixed;left:18px;right:18px;bottom:86px;margin:0}
 .ov.hero .btn{position:absolute;left:0;right:0;top:calc(100svh - 250px);bottom:auto}
-.clk{top:74px}.clk b{font-size:86px}.clk span{margin-top:10px}
+.clk{top:74px}.clk b{font-size:86px}.clk span{margin-top:10px}.pin.lt:not(.dk) .clk{color:var(--ink)}
 .card{left:12px;right:12px;width:auto;bottom:18px;padding:22px 20px 18px;border-radius:24px}.card h2{font-size:26px}.card .sp1 .n{font-size:40px}
 .dots{right:10px;top:auto;bottom:calc(50% + 10px);transform:none;display:none}}
 /* 高さがとても大きい画面（一覧で見せるとき）は、固定せずに自動で進める */
@@ -114,7 +114,7 @@ body{margin:0;background:#fffaf1}
 /* ---- 色のスタジオ ---- */
 .st{position:relative;background:var(--bg,#f6bf4e);transition:background .7s;overflow:hidden}
 .stv{position:relative;height:min(92vh,860px);min-height:600px}.flat .stv{height:800px}
-.stv canvas,.stv .po{position:absolute;inset:0;width:100%;height:100%}.stv .po{object-fit:cover;transition:opacity .6s}.stv.on .po{opacity:0}
+.stv canvas,.stv .po{position:absolute;inset:0;width:100%;height:100%}.stv .po{object-fit:cover;transition:opacity .2s}.stv.on .po{opacity:0}
 .sth{position:absolute;z-index:2;left:0;right:0;top:clamp(34px,7vh,72px);pointer-events:none}
 .sth h2{font-size:clamp(34px,5vw,72px);line-height:1.18;letter-spacing:-.03em}
 .sth p{margin-top:6px;font-weight:700}
@@ -357,6 +357,6 @@ body{margin:0;background:#fffaf1}
 <div class="fb "><a class="btn" href="#book" data-track="cta_click" data-label="bar">試乗の日時を選ぶ</a></div>
 </div></div>
 <script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/sample-dealer.js?v=64589c6b34" defer></script>
+<script src="/assets/js/sample-dealer.js?v=4944df70d7" defer></script>
 </body>
 </html>

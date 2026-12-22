@@ -3,7 +3,7 @@
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { ch: 0, v3d: 'wait', s3d: 'wait', flat: false, solid: false, bar: false, moved: false, color: 'sun', view: 0, door: false, grade: 0, down: 40, n: 60, course: 0, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
+    this.state = { ch: 0, lite: false, dusk: false, v3d: 'wait', s3d: 'wait', flat: false, solid: false, bar: false, moved: false, color: 'sun', view: 0, door: false, grade: 0, down: 40, n: 60, course: 0, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
   }
   componentDidMount() {
     if (window.__DC_SSR) return;
@@ -19,18 +19,18 @@ class Component extends DCLogic {
       this._p = p; pin.style.setProperty('--p', p.toFixed(4));
       this._clk();
       if (this._v) this._v.setProgress(p);
-      const c = chOf(p), mv = p > 0.012; if (c !== this.state.ch || mv !== this.state.moved) this.setState({ ch: c, moved: mv });
+      const c = chOf(p), mv = p > 0.012, lt = p > 0.692, dk = p > 0.845; if (c !== this.state.ch || mv !== this.state.moved || lt !== this.state.lite || dk !== this.state.dusk) this.setState({ ch: c, moved: mv, lite: lt, dusk: dk });
     };
     this._scroll = () => {
       this._tick = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight;
       if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))));
-      const solid = r.bottom < 70, bar = r.bottom < vh * 0.4; if (solid !== this.state.solid || bar !== this.state.bar) this.setState({ solid: solid, bar: bar });
+      const solid = !this.state.flat && r.bottom < vh - 2, bar = r.bottom < vh * 0.4; if (solid !== this.state.solid || bar !== this.state.bar) this.setState({ solid: solid, bar: bar });
     };
     this._on = () => { if (!this._tick) this._tick = requestAnimationFrame(this._scroll); };
     window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
     if (flat) { let t = 0; const st = [0.03, 0.30, 0.55, 0.78, 0.96]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 5200); }
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
-    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/assets/js/samples/dealer3d.3184a315.js'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
+    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/assets/js/samples/dealer3d.344efef8.js'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
     const boot = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; this._v = await window.LP3D.dealerDrive(pin.querySelector('canvas'), { color: this.state.color, p: this._p }); this._v.jump(this._p); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } }, () => this.setState({ v3d: 'off' }));
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
     const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); load(async () => { try { if (!window.LP3D.ok()) throw 0; this._s = await window.LP3D.dealerStudio(stv.querySelector('canvas'), { color: this.state.color }); this.setState({ s3d: 'on' }); } catch (e) { this.setState({ s3d: 'off' }); } }, () => this.setState({ s3d: 'off' })); }, { rootMargin: '900px' }); io.observe(stv); this._io = io;
@@ -60,11 +60,11 @@ class Component extends DCLogic {
     const slots = TM.map((t, ti) => { const off = !sel || ((s.day * 7 + ti * 3 + (sel.d.getDay() === 6 ? 2 : 0)) % 5) === 0; return { t: t, s: off ? '満席' : '空き', off: off, on: b(s.slot === ti), pick: () => this.setState({ slot: ti, sent: false }) }; });
     const telOk = /^0\d{9,10}$/.test(s.tel.replace(/[‐－ー\-\s]/g, '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248))), nmOk = s.nm.trim().length > 0;
     const FQ = [['試乗だけでも大丈夫ですか？', 'はい。試乗だけでもお気軽にどうぞ。その場でのご契約をお願いすることはありません。'], ['運転免許証は必要ですか？', '必要です。試乗の前に確認させていただきます。'], ['子どもを連れて行けますか？', '一緒に乗れます。チャイルドシートの貸し出しもありますので、予約のときにお知らせください。'], ['予約の変更はできますか？', 'お電話か、予約完了のメールに書かれた連絡先から変更できます。']];
-    const PO = ['/assets/img/samples/dealer/po0.f4c443.webp', '/assets/img/samples/dealer/po1.48eab5.webp', '/assets/img/samples/dealer/po2.16539b.webp', '/assets/img/samples/dealer/po3.12db23.webp', '/assets/img/samples/dealer/po4.c01d6b.webp'], TK = { sun: '/assets/img/samples/dealer/tk_sun.f3f5eb.webp', mint: '/assets/img/samples/dealer/tk_mint.6ece99.webp', pearl: '/assets/img/samples/dealer/tk_pearl.0fcb7c.webp', sky: '/assets/img/samples/dealer/tk_sky.74bc0b.webp' };
+    const PO = ['/assets/img/samples/dealer/po0.f4c443.webp', '/assets/img/samples/dealer/po1.48eab5.webp', '/assets/img/samples/dealer/po2.16539b.webp', '/assets/img/samples/dealer/po3.979f27.webp', '/assets/img/samples/dealer/po4.8ace65.webp'], TK = { sun: '/assets/img/samples/dealer/tk_sun.f3f5eb.webp', mint: '/assets/img/samples/dealer/tk_mint.6ece99.webp', pearl: '/assets/img/samples/dealer/tk_pearl.0fcb7c.webp', sky: '/assets/img/samples/dealer/tk_sky.74bc0b.webp' };
     const dl = sel ? (sel.d.getMonth() + 1) + '月' + sel.n + '日（' + sel.w + '）' : '日にち未定';
     const go = (i) => () => { const q = [0, 0.30, 0.55, 0.78, 0.97][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el.story, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - window.innerHeight), behavior: 'smooth' }); };
     return {
-      flatCls: s.flat ? 'flat' : '', hdCls: (s.solid ? 'solid' : '') + (!s.solid && s.ch === 4 ? ' night' : ''), pinCls: 'pin c' + s.ch + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0],
+      flatCls: s.flat ? 'flat' : '', hdCls: (s.solid ? 'solid' : '') + (!s.solid && s.dusk ? ' night' : ''), pinCls: 'pin c' + s.ch + (s.lite ? ' lt' : '') + (s.dusk ? ' dk' : '') + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0],
       heroOn: s.ch === 0 ? 'on' : '', goOp: s.moved || s.flat ? 0 : 1, place: s.ch ? CH[s.ch - 1][6] : '海沿いの道', fbCls: s.bar ? 'on' : '',
       chs: CH.map((c, i) => ({ h: c[0], t: c[1], v: c[2], u: c[3], k: c[4], note: c[5], on: s.ch === i + 1 ? 'on' : '' })),
       dots: ['出発', '保育園', '買い物', 'せまい道', '夜道'].map((t, i) => ({ t: t, on: b(s.ch === i), go: go(i) })),

@@ -8,7 +8,7 @@ class Component extends DCLogic {
   componentDidMount() {
     if (window.__DC_SSR) return;
     const root = document.querySelector('.lm'), fv = root.querySelector('.fv'), hv = root.querySelector('.arv'), sv = root.querySelector('.skv');
-    this._scroll = () => { this._tick = 0; const b = fv.getBoundingClientRect().bottom, so = b < 80, bar = b < 0; if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
+    this._scroll = () => { this._tick = 0; const q = fv.getBoundingClientRect(), so = q.top < -36, bar = q.bottom < 0; if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
     this._on = () => { if (!this._tick) this._tick = requestAnimationFrame(this._scroll); };
     window.addEventListener('scroll', this._on, { passive: true }); this._scroll();
     const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/assets/js/samples/clinic3d.cb7cd897.js'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };

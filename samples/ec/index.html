@@ -56,7 +56,7 @@ body{margin:0;background:#0f1215}
 /* ---- 3Dの物語 ---- */
 .story{position:relative;height:600vh}
 .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 70% at 68% 46%,#232a31 0,#14181c 48%,#0f1215 100%)}
-.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .7s}.pin.on .po{opacity:0}
+.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .2s}.pin.on .po{opacity:0}
 .ov{position:absolute;z-index:3;left:clamp(18px,5.5vw,90px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .16s,visibility .16s,transform .16s}
 .ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
 .hero{bottom:clamp(40px,10vh,104px)}
@@ -86,7 +86,7 @@ body{margin:0;background:#0f1215}
 .ra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%}
 .ra div{position:absolute;right:clamp(18px,6vw,100px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
 .ra h2{font-size:clamp(36px,5vw,78px);line-height:1.2}.ra p{margin-top:18px;color:#c3cac6}
-@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra div{left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
+@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra::after{content:"";position:absolute;left:0;right:0;top:0;height:74.4%;background:linear-gradient(180deg,rgba(0,0,0,0) 52%,#000 97%)}.ra div{z-index:1;left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
 
 /* ---- サイズ ---- */
 .sz{position:relative;background:var(--l);color:var(--k);padding:clamp(66px,9vw,130px) 0;overflow:hidden}
@@ -219,6 +219,6 @@ body{margin:0;background:#0f1215}
 
 </div></div>
 <script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/sample-ec.js?v=2287e33d0b" defer></script>
+<script src="/assets/js/sample-ec.js?v=39fb52c5d2" defer></script>
 </body>
 </html>
