@@ -1,9 +1,9 @@
 {
  "js3d": [
-  "f077c2c62b1381f37c15fffbdf99245c",
+  "15d2339013fc04f65fed5735a330823d",
   "lp3d/dist/dealer3d.js",
-  "samples/dealer3d.344efef8.js",
-  "344efef8a2e9189eae29b4a004b02101"
+  "samples/dealer3d.b990c656.js",
+  "b990c6563d73de8141e9350d8b1f7720"
  ],
  "po0": [
   "53c82907ad6be658fea416c69fd33e95",
@@ -24,10 +24,10 @@
   "16539b9b547b1e2dfa257eb4ab060434"
  ],
  "po3": [
-  "2a55264bfc201b00d918b9965a0ddf37",
+  "d432a0aa2bd594ee7c9f16d7f3bf35c1",
   "samples/dealer/assets/po3.webp",
-  "samples/dealer/po3.979f27.webp",
-  "979f277f6d5fa8de355cfb0e6e420214"
+  "samples/dealer/po3.72dd67.webp",
+  "72dd67c19cb87b5ff61d50a6adf3be59"
  ],
  "po4": [
   "8bcaea484ac34f7bb6b9bf61d8a0b3bb",
