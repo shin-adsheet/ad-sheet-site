@@ -190,12 +190,18 @@ export class Stage {
     this._last = performance.now();
     const loop = (now) => {
       this._raf = 0;
-      const dt = Math.min(0.05, (now - this._last) / 1000);
+      const raw = now - this._last, dt = Math.min(0.05, raw / 1000);
       this._last = now;
       this.tick(dt);
+      this._adapt(raw);
       if (this.visible && !document.hidden) this._raf = requestAnimationFrame(loop);
     };
     this._raf = requestAnimationFrame(loop);
+  }
+  // 重い端末では、描く細かさを少しずつ下げる（省電力で30コマに抑えられているだけなら、1.5倍までで止める）
+  _adapt(raw) {
+    if (raw > 300) return; this._fn = (this._fn || 0) + 1; this._fm = (this._fm === undefined ? raw : this._fm * 0.92 + raw * 0.08); if (this._fn < 40) return;
+    const pr = this.renderer.getPixelRatio(), lo = this._fm > 42 ? 1 : this._fm > 25 ? Math.min(1.5, window.devicePixelRatio || 1) : pr; if (pr > lo + 0.01) this.renderer.setPixelRatio(Math.max(lo, pr - 0.4)); this._fn = 0;
   }
   stop() { if (this._raf) cancelAnimationFrame(this._raf); this._raf = 0; }
   tick(dt) {

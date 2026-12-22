@@ -57,23 +57,23 @@ const IMG_FILES = {
 for (const [, [id, file, rel]] of Object.entries(CAR_BLOBS)) IMG_FILES[rel] = path.join(W, file);
 // 制作サンプル（/samples/〜）の画像
 const SAMPLES = [
-  { slug: 'dealer', title: '新型HINATA 試乗のご予約｜ひなたモータース みなと店（制作サンプル）', desc: '新車ディーラーの試乗予約LPの制作サンプルです。架空の販売店・架空の車で作っています。', label: '新車ディーラー', cv: '試乗の予約', name: '新型ミニバンの試乗予約', c: '#ff7a2f',
-    pts: ['回転台の上の3Dの車。色を選ぶとその場で塗り替わる', '昼と夜を切り替えると、ライトが点いて夜の顔に', '見どころを押すと、カメラがその場所へ移動', '頭金と回数で月々が変わる支払いシミュレーター'],
-    rule: '月々の金額のすぐ下に、頭金・回数・金利・支払総額をまとめて表示' },
-  { slug: 'clinic', title: 'AGA・薄毛の無料カウンセリング｜ルミエ ヘアクリニック（制作サンプル）', desc: 'クリニックのカウンセリング予約LPの制作サンプルです。架空のクリニックで、医療広告ガイドラインに沿って作っています。', label: '美容クリニック・AGA', cv: 'カウンセリングの予約', name: 'AGAの無料カウンセリング予約', c: '#1f6f66',
-    pts: ['気になる場所（生え際・頭頂部・全体）を、立体の頭の模型で示す3D', 'タップで数える6項目のセルフチェック', '治療と期間を選ぶ費用シミュレーター（最大額で表示）', '来院・オンラインを選べる予約'],
-    rule: '体験談・ビフォーアフター・最上級の表現は使わず、治療ごとに費用と主なリスクを並べて表示' },
-  { slug: 'ec', title: 'ランニング用インソール FOOTFRAME｜AOBA RUN 公式（制作サンプル）', desc: 'EC・スポーツ用品の通販LPの制作サンプルです。架空のブランド・架空の商品で作っています。', label: 'EC・スポーツ用品', cv: '購入', name: 'ランニング用インソールの通販', c: '#7fae00',
-    pts: ['4つの層に分けて見られる、インソールの3D', '着地の流れ（体重の移り方）を色で表示', '足の長さを動かすサイズ診断', '注文前の最終確認画面'],
+  { slug: 'dealer', title: '新型HINATA 試乗のご予約｜ひなたモータース みなと店（制作サンプル）', desc: '新車ディーラーの試乗予約LPの制作サンプルです。架空の販売店・架空の車で作っています。', label: '新車ディーラー', cv: '試乗の予約', name: '1日を、車と走るLP', c: '#ff6a2b', fg: '#14233a', bg: '#ffc93c',
+    read: 'スクロールすると、朝の送り迎えから夜の帰り道まで、車が3Dの街を走ります。スライドドア、荷室、小回りを、使う場面の中で見せる作りです。', play: ['色を変えると、背景まで変わる', '頭金と回数で、月々が変わる', '試乗コースを、地図で選ぶ'],
+    rule: '月々の金額と同じ欄に、回数・頭金・割賦手数料（実質年率）・支払総額を表示' },
+  { slug: 'clinic', title: 'AGA・薄毛の無料カウンセリング｜ルミエ ヘアクリニック（制作サンプル）', desc: 'クリニックのカウンセリング予約LPの制作サンプルです。架空のクリニックで、医療広告ガイドラインに沿って作っています。', label: '美容クリニック・AGA', cv: 'カウンセリングの予約', name: '髪のことを、静かに話すLP', c: '#1f4d3d', fg: '#f6f1e6', bg: '#1d3b30',
+    read: '髪を1本ずつ植えた頭の3Dで、気になる場所と様子を選べます。皮膚の断面では、毛が伸びて抜けて生え変わる流れを、時間を進めて見られます。', play: ['つまみを動かすと、髪がうすくなっていく', '毛の一生を、早送りで見る', '薬と期間を選ぶと、総額が出る'],
+    rule: '体験談・ビフォーアフター・最上級の表現は使わず、治療ごとに期間・費用・主なリスクを並べて表示' },
+  { slug: 'ec', title: 'ランニング用インソール FOOTFRAME｜AOBA RUN 公式（制作サンプル）', desc: 'EC・スポーツ用品の通販LPの制作サンプルです。架空のブランド・架空の商品で作っています。', label: 'EC・スポーツ用品', cv: '購入', name: '中身を、分解して見せるLP', c: '#7fa800', fg: '#0f1215', bg: '#b7f000',
+    read: 'インソールが4つの層に分かれ、裏返り、靴の中に入り、足の体重を受けるところまでを、1本の流れで見せます。', play: ['足の長さを動かすと、サイズと切る量が出る', '表・裏・分解の写真を切り替える', '注文の前に、最終確認の画面が出る'],
     rule: '最終確認画面に、数量・合計・支払い・お届け・返品・定期購入の有無を一度に表示' },
-  { slug: 'moving', title: '引越しの無料見積もり｜ことり引越センター（制作サンプル）', desc: '引越しの見積もり依頼LPの制作サンプルです。架空の引越会社で作っています。', label: '引っ越し', cv: '見積もりの依頼', name: '引越しの見積もり依頼', c: '#1a7fd4',
-    pts: ['選んだ家具や段ボールが、3Dの荷台に積まれていく', '荷物の量に合わせて、トラックの大きさと料金の目安が変わる', '月ごとの混み具合が分かるグラフ', '進み具合つきの3ステップ見積もりフォーム'],
-    rule: '料金は幅で表示し、エレベーター・階段・時期など金額が変わる条件を同じ画面に表示' },
-  { slug: 'recruit', title: '工場・倉庫のお仕事｜ひだまりスタッフ（制作サンプル）', desc: '採用・人材派遣の応募LPの制作サンプルです。架空の会社・架空の求人で作っています。', label: '採用・人材派遣', cv: '応募', name: '工場・倉庫のお仕事の応募', c: '#d9a400',
-    pts: ['3つの質問で合いそうな仕事が分かる診断', '倉庫の3D模型。仕事の場所へカメラが移動し、夜勤の様子も見られる', '働き方で変わる月収の目安（深夜の割増つき）', '1分で終わる、かんたん応募'],
-    rule: '月収は「税金・社会保険料を引く前の目安」と書き、深夜の割増の条件も表示' }
+  { slug: 'moving', title: '部屋の家具を押すと、引っ越し料金の目安がわかる｜ことり引越センター（制作サンプル）', desc: '引っ越しの見積もり依頼LPの制作サンプルです。架空の引越会社で作っています。', label: '引っ越し', cv: '見積もりの依頼', name: '部屋で遊ぶと、見積もりになるLP', c: '#1c86c9', fg: '#12304a', bg: '#a9def8',
+    read: '3Dの部屋で家具を押すと、ことりが荷台まで運びます。荷物の量でトラックが大きくなり、料金の目安も変わります。', play: ['押した家具が、そのまま見積もりに入る', '準備の道のりを、トラックが走る', '月を選ぶと、混み具合と料金が変わる'],
+    rule: '料金は幅で表示し、時期・距離・階段作業など、金額が変わる条件を同じ場所に表示' },
+  { slug: 'recruit', title: '30秒だけ、倉庫で働いてみる｜ひだまりスタッフ 求人（制作サンプル）', desc: '採用・人材派遣の応募LPの制作サンプルです。架空の会社・架空の求人で作っています。', label: '採用・人材派遣', cv: '応募', name: '応募の前に、働いてみるLP', c: '#c99700', fg: '#14161c', bg: '#ffe014',
+    read: '伝票の商品を棚から箱に入れる、30秒のピッキング体験から始まります。1日の流れは、写真のまんがで見せます。', play: ['棚の商品を押すと、箱に飛んでいく', '曜日と時間で、給与明細が変わる', '聞きにくい質問に、会話で答える'],
+    rule: '支給額は「税金・社会保険料を引く前の目安」と書き、時給・時間・深夜の割増を明細で表示' }
 ];
-for (const sm of SAMPLES) for (const k of ['sp', 'pc']) IMG_FILES[`samples/${sm.slug}_${k}.webp`] = path.join(B, 'samples_thumbs', `${sm.slug}_${k}.webp`);
+for (const sm of SAMPLES) { for (const k of ['sp', 'pc']) IMG_FILES[`samples/${sm.slug}_${k}.webp`] = path.join(B, 'samples_thumbs', `${sm.slug}_${k}.webp`); IMG_FILES[`samples/${sm.slug}.mp4`] = path.join(B, 'samples_film', `${sm.slug}.mp4`); IMG_FILES[`samples/${sm.slug}_film.webp`] = path.join(B, 'samples_film', `${sm.slug}.webp`); }
 for (const sm of SAMPLES) {
   const f = path.join(W, 'samples', sm.slug, 'blobs.json');
   if (!fs.existsSync(f)) continue;
@@ -408,128 +408,71 @@ function addToc(html) {
 }
 
 function samplesIndex() {
-  const ICON = {
-    phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
-    tap: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M15 11.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5.2-3l-1.6-2.8a1.5 1.5 0 0 1 2.6-1.5L9 15"/>',
-    form: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><path d="m14 16 1.5 1.5L19 14"/>',
-    rule: '<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-    motion: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
-    blank: '<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M9 12h6"/>'
-  };
-  const ic = (k) => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-  const cards = SAMPLES.map((sm, i) => `<article class="card rv" id="s-${sm.slug}" style="--c:${sm.c}">
-<a class="shot" href="/samples/${sm.slug}/" aria-label="${esc(sm.label)}のサンプルを開く">
-<span class="pc"><span class="bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="/assets/img/samples/${sm.slug}_pc.webp" alt="" width="1200" height="750"${i ? ' loading="lazy"' : ''} decoding="async"></span>
-<span class="sp"><img src="/assets/img/samples/${sm.slug}_sp.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></span>
-</a>
-<div class="info">
-<p class="no"><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(sm.label)}</span></p>
-<h2>${esc(sm.name)}</h2>
-<p class="cv">ゴール：<b>${esc(sm.cv)}</b></p>
-<ul class="pts">${sm.pts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-<p class="rule"><span>表示のルール</span>${esc(sm.rule)}</p>
-<a class="open" href="/samples/${sm.slug}/" data-track="sample_open" data-label="${sm.slug}">サンプルを開く<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 10h9M10 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-</div>
-</article>`).join('\n');
-  const common = [
-    ['phone', 'スマホから作る', '幅390pxの画面で組んでから、PCに広げています。指で押しやすいボタンの大きさ、文字の改行まで確認しています。'],
-    ['tap', '触って分かる3D', 'Three.jsで作ったリアルタイムの3Dを、ジャンルごとに入れています。シミュレーターや診断と連動して動きます。'],
-    ['form', '入力でつまずかない', 'エラーはその場で日本語で表示。全角の数字や、ハイフンのある電話番号もそのまま受け付けます。'],
-    ['rule', '表示ルールの一次チェック', '景品表示法・医療広告ガイドライン・特定商取引法など、ジャンルごとのルールを確認しながら作っています。'],
-    ['motion', '動きは控えめにもできる', '端末で「視差効果を減らす」をオンにしている人には、アニメーションを止めて表示します。'],
-    ['blank', '数字や口コミは作らない', '実績・お客様の声は「素材待ち」の枠にしています。人物や商品の写真は、AIで作った架空のものです。']
-  ].map(([k, h, t]) => `<li class="rv">${ic(k)}<h3>${h}</h3><p>${t}</p></li>`).join('');
+  const bands = SAMPLES.map((sm, i) => `<section class="bd${i % 2 ? ' rv' : ''}" id="s-${sm.slug}" style="--bg:${sm.bg};--fg:${sm.fg}">
+<div class="hdg"><p class="kd">${esc(sm.label)}</p><h2>${esc(sm.name)}</h2><p class="rd">${esc(sm.read)}</p></div>
+<div class="fm"><a href="/samples/${sm.slug}/" data-track="sample_open" data-label="${sm.slug}_film" aria-label="${esc(sm.label)}のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/${sm.slug}_film.webp" data-src="/assets/media/samples/${sm.slug}.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="mo"><h3>触ってほしいところ</h3><ul>${sm.play.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="ru"><b>表示の決めごと</b>${esc(sm.rule)}</p><a class="op" href="/samples/${sm.slug}/" data-track="sample_open" data-label="${sm.slug}">このLPを開く</a></div>
+</section>`).join('\n');
+  const RULES = [
+    ['スマホの画面から作る', '幅390pxで組んでから、PCに広げています。押しやすい大きさと、文の切れ目まで見ています。'],
+    ['3Dが動かない端末でも使える', '静止画に切り替わります。選ぶ、計算する、申し込むは、そのまま使えます。'],
+    ['動きを止められる', '端末で「視差効果を減らす」を入れている人には、アニメーションを止めて見せます。'],
+    ['業種ごとの表示ルールを確認する', '景品表示法、医療広告ガイドライン、特定商取引法などを確認しながら作っています。'],
+    ['数字と口コミは作らない', '実績の数字やお客様の声は載せていません。人物や商品の写真は、AIで作成した架空のものです。']
+  ].map(([h, t]) => `<div><dt>${h}</dt><dd>${t}</dd></div>`).join('');
   const css = `*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#0f1d1b;font-family:'Noto Sans JP',system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.85;letter-spacing:.03em;-webkit-text-size-adjust:100%;line-break:strict}
-h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere}
-p,li{overflow-wrap:anywhere}
-@supports (word-break:auto-phrase){p,li{word-break:auto-phrase}}
+html{scroll-padding-top:62px}
+body{margin:0;background:#fff;color:#0f1d1b;font-family:'Noto Sans JP',system-ui,sans-serif;font-weight:500;font-size:16px;line-height:1.85;letter-spacing:.02em;-webkit-text-size-adjust:100%;line-break:strict;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;font-weight:900;font-feature-settings:"palt"}
+@supports (word-break:auto-phrase){p,li,dd{word-break:auto-phrase}}
 a{color:inherit}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-.hd{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #dfe6e4}
-.hd .w{display:flex;align-items:center;gap:12px;min-height:62px}
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dfe6e4}
+.hd .w{display:flex;align-items:center;gap:12px;min-height:62px;max-width:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3}
-.brand img{width:34px;height:34px}
-.brand b{display:block;font-size:15px;font-weight:900}
-.brand small{display:block;font-size:11px;font-weight:700;color:#4b5b58}
-.hd .q{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#0f1d1b;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+.brand img{width:34px;height:34px}.brand b{display:block;font-size:15px;font-weight:900}.brand small{display:block;font-size:11px;font-weight:700;color:#4b5b58}
+.hd .q{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0f1d1b;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
 @media (max-width:520px){.brand small{display:none}.brand b{font-size:13px}}
 @media (min-width:521px){.brand br{display:none}}
-.hero{position:relative;overflow:hidden;padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);background-image:linear-gradient(#eef3f1 1px,transparent 1px),linear-gradient(90deg,#eef3f1 1px,transparent 1px);background-size:96px 32px;background-position:center top}
-.hero .w{position:relative}
-.fan{position:absolute;right:20px;top:50%;width:440px;height:420px;transform:translateY(-50%);pointer-events:none}
-.fan span{position:absolute;top:40px;width:128px;overflow:hidden;border:4px solid #0f1d1b;border-radius:20px;background:#0f1d1b;box-shadow:0 18px 32px -14px rgba(15,29,27,.45);animation:fan .9s cubic-bezier(.2,.9,.3,1.2) both}
-.fan img{display:block;width:100%;height:auto;border-radius:15px}
-@keyframes fan{from{opacity:0;transform:translateY(40px) rotate(0)}}
-@media (max-width:1060px){.fan{display:none}}
-.hero::after{content:"";position:absolute;inset:auto 0 0;height:80px;background:linear-gradient(transparent,#fff)}
-.eb{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 14px;border:1.5px solid #cfd9d6;border-radius:999px;background:#fff;font-size:13px;font-weight:700}
-.eb i{display:flex;gap:3px}.eb i span{width:8px;height:8px;border-radius:50%}
-.hero h1{margin:18px 0 0;font-size:clamp(32px,5.6vw,60px);line-height:1.3;font-weight:900;letter-spacing:-.01em}
-.hero h1 em{font-style:normal;color:#138275}
-.hero .lead{max-width:640px;margin:18px 0 0;color:#4b5b58}
-.jump{position:relative;z-index:1;margin:26px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #dfe6e4;border-radius:999px;background:#fff;text-decoration:none;font-size:14px;font-weight:700;transition:border-color .2s,transform .2s}
-.jump a::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.jump a:hover{border-color:var(--c);transform:translateY(-2px)}
-.list{display:grid;gap:clamp(64px,9vw,120px);padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(72px,10vw,128px)}
-.card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;scroll-margin-top:84px}
-.card:nth-child(even) .shot{order:2}
-@media (max-width:860px){.card{grid-template-columns:minmax(0,1fr)}.card:nth-child(even) .shot{order:0}}
-.shot{position:relative;display:block;padding:0 9% 7% 0;text-decoration:none}
-.shot::before{content:"";position:absolute;left:6%;right:2%;top:12%;bottom:0;border-radius:28px;background:color-mix(in srgb,var(--c) 14%,#fff);z-index:-1;transition:transform .35s}
-.pc{display:block;overflow:hidden;border:1px solid #dfe6e4;border-radius:14px;background:#fff;box-shadow:0 24px 48px -24px rgba(15,29,27,.35);transition:transform .35s}
-.pc .bar{display:flex;gap:6px;padding:9px 12px;background:#f4f8f7;border-bottom:1px solid #dfe6e4}
-.pc .bar i{width:9px;height:9px;border-radius:50%;background:#cfd9d6}
-.pc img{display:block;width:100%;height:auto}
-.sp{position:absolute;right:0;bottom:0;width:27%;overflow:hidden;border:5px solid #0f1d1b;border-radius:22px;background:#0f1d1b;box-shadow:0 20px 40px -16px rgba(15,29,27,.5);transition:transform .35s}
-.sp img{display:block;width:100%;height:auto;border-radius:16px}
-.shot:hover .pc{transform:translateY(-4px)}
-.shot:hover .sp{transform:translateY(-10px) rotate(-2deg)}
-.shot:hover::before{transform:scale(1.02)}
-.no{display:flex;align-items:center;gap:12px;margin:0;font-size:14px;font-weight:700}
-.no b{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 8px;border-radius:8px;background:var(--c);color:#fff;font-family:Lato,'Noto Sans JP',sans-serif;font-weight:900;font-size:15px;letter-spacing:.04em}
-.info h2{margin:12px 0 0;font-size:clamp(24px,3vw,32px);line-height:1.4;font-weight:900}
-.cv{margin:6px 0 0;font-size:14px;color:#4b5b58}
-.cv b{color:#0f1d1b}
-.pts{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.pts li{position:relative;padding-left:26px;font-size:15px;line-height:1.7}
-.pts li::before{content:"";position:absolute;left:2px;top:.45em;width:14px;height:14px;border-radius:4px;background:color-mix(in srgb,var(--c) 18%,#fff);box-shadow:inset 0 0 0 2px var(--c)}
-.rule{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:#f4f8f7;font-size:13px;line-height:1.75;color:#4b5b58}
-.rule span{display:block;margin-bottom:2px;font-size:12px;font-weight:900;color:#138275}
-.open{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:56px;padding:0 26px;border-radius:14px;background:#0f1d1b;color:#fff;text-decoration:none;font-weight:700;transition:background .2s,transform .2s}
-.open:hover{background:var(--c);transform:translateY(-2px)}
-.open svg{transition:transform .2s}.open:hover svg{transform:translateX(4px)}
-.cm{padding:clamp(64px,9vw,112px) 0;background:#f4f8f7}
-.cm h2,.ct h2{margin:0;font-size:clamp(26px,3.6vw,38px);line-height:1.4;font-weight:900}
-.cm .lead,.ct p{margin:12px 0 0;color:#4b5b58}
-.cg{margin:clamp(28px,4vw,44px) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:900px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.cg{grid-template-columns:minmax(0,1fr)}}
-.cg li{padding:22px;border:1px solid #dfe6e4;border-radius:18px;background:#fff}
-.cg svg{color:#138275}
-.cg h3{margin:10px 0 0;font-size:17px;line-height:1.5}
-.cg p{margin:6px 0 0;font-size:14px;line-height:1.8;color:#4b5b58}
-.ct{padding:clamp(64px,9vw,112px) 0;text-align:center}
-.ct .bt{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
-.ct .bt a{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:14px;border:1.5px solid #0f1d1b;text-decoration:none;font-weight:700}
-.ct .bt a.m{background:#138275;border-color:#138275;color:#fff}
-.ft{padding:28px 0 36px;border-top:1px solid #dfe6e4;font-size:12px;line-height:1.8;color:#4b5b58}
-.ft .lk{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0}
-.ft .lk a{white-space:nowrap}
-a:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
-@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 28%}}
-@keyframes rv{from{opacity:0;transform:translateY(28px)}}
+.hero{position:relative;padding:clamp(44px,6vw,84px) 0 0;overflow:hidden}
+.hero h1{font-size:clamp(42px,8.2vw,124px);line-height:1.12;letter-spacing:-.045em}
+.hero .lead{max-width:36em;margin-top:20px;font-size:clamp(15px,1.3vw,18px)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,24px);max-width:1160px;height:clamp(230px,27vw,400px);margin:clamp(30px,4vw,56px) auto 0;padding:0 clamp(18px,4vw,40px)}
+.row a{display:block;height:max-content;overflow:hidden;border-radius:clamp(12px,2vw,26px) clamp(12px,2vw,26px) 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.row a:nth-child(1),.row a:nth-child(5){margin-top:clamp(34px,5vw,72px)}.row a:nth-child(2),.row a:nth-child(4){margin-top:clamp(14px,2.2vw,32px)}.row a:hover{transform:translateY(-14px)}
+.row img{display:block;width:100%;height:auto}
+@media (max-width:620px){.row{grid-template-columns:repeat(5,38vw);gap:10px;height:290px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row a{margin-top:0 !important;border-radius:16px 16px 0 0}}
+.bd{--m:max(40px,calc((100vw - 1160px)/2));position:relative;display:grid;grid-template-columns:var(--m) minmax(0,320px) minmax(0,1fr);grid-template-rows:auto auto;gap:0 clamp(24px,4vw,60px);column-gap:0;align-items:center;padding:clamp(64px,8vw,120px) 0;background:var(--bg);color:var(--fg)}
+.bd.rv{grid-template-columns:minmax(0,1fr) minmax(0,320px) var(--m)}
+.hdg{grid-column:1/4;grid-row:1;margin:0 var(--m) clamp(24px,3vw,44px)}
+.kd{font-weight:900;font-size:clamp(15px,1.3vw,18px)}
+.hdg h2{margin-top:2px;font-size:clamp(32px,5.2vw,80px);line-height:1.2;letter-spacing:-.04em}
+.rd{max-width:44em;margin-top:14px;font-size:clamp(15px,1.25vw,17px)}
+.fm{position:relative;grid-column:3;grid-row:2;margin-left:clamp(28px,4.4vw,64px);max-width:1200px}.bd.rv .fm{grid-column:1;margin:0 clamp(28px,4.4vw,64px) 0 0}
+.fm video{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--bg);border-radius:18px 0 0 18px;outline:1px solid color-mix(in srgb,var(--fg) 22%,transparent)}.bd.rv .fm video{border-radius:0 18px 18px 0}
+.ps{position:absolute;right:26px;bottom:18px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#0f1d1b;color:#fff;cursor:pointer}.ps svg{fill:currentColor}.ps .b,.ps.off .a{display:none}.ps.off .b{display:block}
+.mo{grid-column:2;grid-row:2}
+.mo h3{font-size:16px}.mo li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 32%,transparent);font-weight:700;font-size:clamp(16px,1.35vw,19px);line-height:1.6}
+.ru{margin-top:18px;font-size:13px;line-height:1.8}.ru b{display:block;font-weight:900}
+.op{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:22px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:900;font-size:18px;transition:opacity .2s}.op:hover{opacity:.82}
+@media (max-width:900px){.bd,.bd.rv{display:block;padding:60px 18px 64px}.hdg{margin:0 0 24px}.bd .fm,.bd.rv .fm{margin:0 -18px 26px}.bd .fm video,.bd.rv .fm video{border-radius:0;outline-offset:-1px}.hdg h2{font-size:clamp(33px,9.4vw,52px)}}
+.cm{padding:clamp(64px,8vw,120px) 0}
+.cm h2,.ct h2{font-size:clamp(28px,4vw,56px);line-height:1.32;letter-spacing:-.03em}
+.cm dl{margin-top:clamp(22px,3vw,40px);border-top:3px solid #0f1d1b}.cm dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid #c9d3d0}.cm dt{font-weight:900;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+@media (max-width:700px){.cm dl div{grid-template-columns:minmax(0,1fr)}}
+.ct{padding:clamp(56px,7vw,100px) 0;background:#0f1d1b;color:#fff}
+.ct p{margin-top:12px}.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.bt a{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:2px solid #fff;border-radius:10px;text-decoration:none;font-weight:900}.bt a.m{background:#fff;color:#0f1d1b}
+.ft{padding:26px 0 40px;font-size:12px;line-height:1.8;color:#4b5b58}.ft .lk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.ft .lk a{white-space:nowrap}
+a:focus-visible,button:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}`;
-  const dots = SAMPLES.map((sm) => `<span style="background:${sm.c}"></span>`).join('');
   const LD = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'LP制作サンプル', url: ORIGIN + '/samples/', isPartOf: { '@type': 'WebSite', name: 'しんのWeb広告セカンドオピニオン', url: ORIGIN + '/' } };
   return `<!doctype html>
 <html lang="ja">
 <head>
-${headCommon({ title: 'LP制作サンプル（ジャンル別に5つ）｜しんのWeb広告セカンドオピニオン', desc: '新車ディーラー・美容クリニック・EC・引っ越し・採用の5ジャンルで作った、LPの制作サンプルです。シミュレーターや予約フォームを実際に操作できます。', url: ORIGIN + '/samples/', og: 'og-samples.png', site: 'しんのWeb広告セカンドオピニオン' })}
+${headCommon({ title: 'LP制作サンプル（ジャンル別に5つ）｜しんのWeb広告セカンドオピニオン', desc: '新車ディーラー・美容クリニック・EC・引っ越し・採用の5ジャンルで作った、LPの制作サンプルです。3Dやシミュレーター、予約フォームを実際に操作できます。', url: ORIGIN + '/samples/', og: 'og-samples.png', site: 'しんのWeb広告セカンドオピニオン' })}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Noto+Sans+JP:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
 <style>${css}</style>
 ${ldTag(LD)}
 </head>
@@ -539,32 +482,20 @@ ${ldTag(LD)}
 <a class="q" href="/inquiry/" data-track="cta_click" data-label="samples_header">お問い合わせ</a>
 </div></header>
 <main>
-<section class="hero"><div class="w">
-<p class="eb"><i>${dots}</i>LP制作サンプル</p>
-<h1>ジャンル別に、<br><em>5つのLP</em>を作りました。</h1>
-<p class="lead">架空の会社・架空の商品で作った制作サンプルです。3Dやシミュレーター、予約フォームは実際に操作できます。入力した内容は、どこにも送信されません。</p>
-<div class="fan" aria-hidden="true">${SAMPLES.map((sm, i) => `<span style="left:${i * 78}px;top:${[56, 26, 8, 26, 56][i]}px;transform:rotate(${(i - 2) * 5}deg);z-index:${i === 2 ? 3 : (i % 4 ? 2 : 1)};animation-delay:${i * 0.08}s"><img src="/assets/img/samples/${sm.slug}_sp.webp" alt="" width="540" height="1169"></span>`).join('')}</div>
-<ul class="jump">${SAMPLES.map((sm) => `<li><a href="#s-${sm.slug}" style="--c:${sm.c}">${esc(sm.label)}</a></li>`).join('')}</ul>
-</div></section>
-<div class="w list">
-${cards}
-</div>
-<section class="cm"><div class="w">
-<h2>どのサンプルにも、入れていること</h2>
-<p class="lead">見た目だけでなく、広告から来た人が迷わず申し込めるかを基準に作っています。</p>
-<ul class="cg">${common}</ul>
-</div></section>
-<section class="ct"><div class="w">
-<h2>広告やLPのご相談は、こちらから</h2>
-<p>お問い合わせフォームから受け付けています。</p>
-<div class="bt"><a class="m" href="/inquiry/" data-track="cta_click" data-label="samples_last">お問い合わせ</a><a href="/">広告のセカンドオピニオンについて</a></div>
-</div></section>
+<section class="hero"><div class="w"><h1>触れるLPを、<br>5つ作りました。</h1><p class="lead">架空の会社と商品で作った、制作サンプルです。3Dも、シミュレーターも、フォームも、そのまま触れます。入力した内容は、どこにも送信されません。</p></div>
+<nav class="row" aria-label="サンプルの一覧">${SAMPLES.map((sm, i) => `<a href="#s-${sm.slug}" aria-label="${esc(sm.label)}"><img src="/assets/img/samples/${sm.slug}_sp.webp" alt="" width="540" height="1169"${i < 3 ? '' : ' loading="lazy"'} decoding="async"></a>`).join('')}</nav></section>
+${bands}
+<section class="cm"><div class="w"><h2>5つとも、<br>同じ決めごとで作っています。</h2><dl>${RULES}</dl></div></section>
+<section class="ct"><div class="w"><h2>広告やLPのご相談は、こちらから</h2><p>お問い合わせフォームから受け付けています。</p><div class="bt"><a class="m" href="/inquiry/" data-track="cta_click" data-label="samples_last">お問い合わせ</a><a href="/">広告のセカンドオピニオンについて</a></div></div></section>
 </main>
 <footer class="ft"><div class="w">
 <p>このページのサンプルに出てくる会社・店舗・商品・人物・金額は、すべて架空のものです。実在の企業・商品とは関係ありません。</p>
 <p class="lk"><a href="/">トップページ</a><a href="/tool/">アドシート</a><a href="/privacy/">プライバシーポリシー</a><a href="/inquiry/">お問い合わせ</a></p>
 </div></footer>
-<script>document.addEventListener('click',function(e){var el=e.target.closest('[data-track]');if(!el)return;(window.dataLayer=window.dataLayer||[]).push({event:el.dataset.track,label:el.dataset.label||''});});</script>
+<script>(function(){document.addEventListener('click',function(e){var el=e.target.closest('[data-track]');if(!el)return;(window.dataLayer=window.dataLayer||[]).push({event:el.dataset.track,label:el.dataset.label||''});});
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[].slice.call(document.querySelectorAll('video[data-src]'));function set(v,on){v._want=on;var b=v.closest('.fm').querySelector('.ps');if(on){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){b.classList.add('off')});}else v.pause();b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'動画を止める':'動画を再生する');}
+vs.forEach(function(v){v._stop=rm;var b=v.closest('.fm').querySelector('.ps');if(rm)b.classList.add('off');b.addEventListener('click',function(){v._stop=!v.paused;set(v,v.paused);});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!v._stop)set(v,true);else if(!e.isIntersecting&&!v.paused)v.pause();});},{threshold:.35});vs.forEach(function(v){io.observe(v);});}})();</script>
 </body>
 </html>
 `;

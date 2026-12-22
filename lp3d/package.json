@@ -1,1 +1,1 @@
-{"name":"lp3d","private":true,"type":"module","dependencies":{"esbuild":"^0.24.2","three":"^0.181.2"}}
+{"name":"lp3d","private":true,"type":"module","dependencies":{"esbuild":"^0.24.2","three":"^0.181.2"},"devDependencies":{"@gltf-transform/cli":"^4.5.1","@gltf-transform/core":"^4.5.1","@gltf-transform/extensions":"^4.5.1","@gltf-transform/functions":"^4.5.1","meshoptimizer":"^1.3.0"}}

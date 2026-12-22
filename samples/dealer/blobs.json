@@ -1,58 +1,110 @@
 {
- "hero_mint": [
-  "8cb5322e430c53822a745d09ec51229c",
-  "samples/dealer/assets/hero_mint.webp",
-  "samples/dealer/hero_mint.webp"
+ "js3d": [
+  "3184a3154d81045e0ac5c275bb9e37d9",
+  "lp3d/dist/dealer3d.js",
+  "samples/dealer3d.3184a315.js",
+  "3184a3154d81045e0ac5c275bb9e37d9"
  ],
- "hero_pearl": [
-  "e6fb25ae201b73b3a883f1b2acb69ac7",
-  "samples/dealer/assets/hero_pearl.webp",
-  "samples/dealer/hero_pearl.webp"
+ "po0": [
+  "f4c4437cf60629468f81d5ba55d7b8a2",
+  "samples/dealer/assets/po0.webp",
+  "samples/dealer/po0.f4c443.webp",
+  "f4c4437cf60629468f81d5ba55d7b8a2"
  ],
- "hero_sun": [
-  "19220a93349a63710bd4c8822e17088f",
-  "samples/dealer/assets/hero_sun.webp",
-  "samples/dealer/hero_sun.webp"
+ "po1": [
+  "48eab5a36c672ebf85117f76ededcb8b",
+  "samples/dealer/assets/po1.webp",
+  "samples/dealer/po1.48eab5.webp",
+  "48eab5a36c672ebf85117f76ededcb8b"
  ],
- "hero_sky": [
-  "9bdb7b9c20e4f87ed0fb32ea9099713a",
-  "samples/dealer/assets/hero_sky.webp",
-  "samples/dealer/hero_sky.webp"
+ "po2": [
+  "16539b9b547b1e2dfa257eb4ab060434",
+  "samples/dealer/assets/po2.webp",
+  "samples/dealer/po2.16539b.webp",
+  "16539b9b547b1e2dfa257eb4ab060434"
  ],
- "side_mint": [
-  "c9b7e3eadffbfe5817e957f7fccd8dd7",
-  "carlp/assets/side_full_mint.webp",
-  "lp-car/side_full_mint.webp"
+ "po3": [
+  "12db23d54bca6472cb0202075c644d20",
+  "samples/dealer/assets/po3.webp",
+  "samples/dealer/po3.12db23.webp",
+  "12db23d54bca6472cb0202075c644d20"
  ],
- "dl_road": [
-  "a396b39bb682c83ab925109921bbe703",
-  "samples/dealer/assets/dl_road.webp",
-  "samples/dealer/dl_road.webp"
+ "po4": [
+  "c01d6b6f9d65ca0dfda720608fd21146",
+  "samples/dealer/assets/po4.webp",
+  "samples/dealer/po4.c01d6b.webp",
+  "c01d6b6f9d65ca0dfda720608fd21146"
  ],
- "dl_showroom": [
-  "65a143d8c8db57b41f8c169c1348a640",
-  "samples/dealer/assets/dl_showroom.webp",
-  "samples/dealer/dl_showroom.webp"
+ "po_sp": [
+  "ef38100d6a130666f41efba56fe081c4",
+  "samples/dealer/assets/po_sp.webp",
+  "samples/dealer/po_sp.ef3810.webp",
+  "ef38100d6a130666f41efba56fe081c4"
  ],
- "dl_staff": [
-  "8a110e6f7990527d8ff4238c86b80fad",
-  "samples/dealer/assets/dl_staff.webp",
-  "samples/dealer/dl_staff.webp"
+ "st_po": [
+  "2570f595e28bcdfb4b64bfda9ce3909d",
+  "samples/dealer/assets/st_po.webp",
+  "samples/dealer/st_po.2570f5.webp",
+  "2570f595e28bcdfb4b64bfda9ce3909d"
  ],
- "dl_family": [
-  "eaf06b85fdcbd9fc91d3abf5ad34297f",
-  "samples/dealer/assets/dl_family.webp",
-  "samples/dealer/dl_family.webp"
+ "side": [
+  "caf686abf6c8c53c9d8ee4caeccd5603",
+  "samples/dealer/assets/side.webp",
+  "samples/dealer/side.caf686.webp",
+  "caf686abf6c8c53c9d8ee4caeccd5603"
  ],
- "lp3d": [
-  "cf3587e0e9fb69f12859e43bf7cd0b42",
-  "lp3d/dist/lp3d.js",
-  "samples/lp3d.f52578b3.js",
-  "f52578b3b45d2be8014fae2d0ffe0249"
+ "tk_sun": [
+  "f3f5ebf8da2cd4bc5faae7c59a963671",
+  "samples/dealer/assets/tk_sun.webp",
+  "samples/dealer/tk_sun.f3f5eb.webp",
+  "f3f5ebf8da2cd4bc5faae7c59a963671"
  ],
- "car_poster": [
-  "a2f12ec5a365cbe5dfc5064b023a1dce",
-  "samples/dealer/assets/car_poster.webp",
-  "samples/dealer/car_poster.webp"
+ "tk_mint": [
+  "6ece99659df522c257d4516a97a3fdfa",
+  "samples/dealer/assets/tk_mint.webp",
+  "samples/dealer/tk_mint.6ece99.webp",
+  "6ece99659df522c257d4516a97a3fdfa"
+ ],
+ "tk_pearl": [
+  "0fcb7cea82c1da74269070b819acf07d",
+  "samples/dealer/assets/tk_pearl.webp",
+  "samples/dealer/tk_pearl.0fcb7c.webp",
+  "0fcb7cea82c1da74269070b819acf07d"
+ ],
+ "tk_sky": [
+  "74bc0b14c029bdda5e12a4d70440d141",
+  "samples/dealer/assets/tk_sky.webp",
+  "samples/dealer/tk_sky.74bc0b.webp",
+  "74bc0b14c029bdda5e12a4d70440d141"
+ ],
+ "night": [
+  "a690a1c652b70a8d5a911fe2924962eb",
+  "samples/dealer/assets/night.webp",
+  "samples/dealer/night.a690a1.webp",
+  "a690a1c652b70a8d5a911fe2924962eb"
+ ],
+ "child": [
+  "7ef2bf40e347f61c1ce94e75de06c606",
+  "samples/dealer/assets/child.webp",
+  "samples/dealer/child.7ef2bf.webp",
+  "7ef2bf40e347f61c1ce94e75de06c606"
+ ],
+ "showroom": [
+  "04447d20962c23655a84026396d64d94",
+  "samples/dealer/assets/showroom.webp",
+  "samples/dealer/showroom.04447d.webp",
+  "04447d20962c23655a84026396d64d94"
+ ],
+ "staff": [
+  "8821f3946b9d2d2903f7e276076a4f43",
+  "samples/dealer/assets/staff.webp",
+  "samples/dealer/staff.8821f3.webp",
+  "8821f3946b9d2d2903f7e276076a4f43"
+ ],
+ "family": [
+  "fbad1d624dfcf77d491fcb3895193563",
+  "samples/dealer/assets/family.webp",
+  "samples/dealer/family.fbad1d.webp",
+  "fbad1d624dfcf77d491fcb3895193563"
  ]
 }

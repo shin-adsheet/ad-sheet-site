@@ -1,33 +1,62 @@
 {
- "cl_hero": [
-  "9cd71a609e303974c15baae4781c2dde",
-  "samples/clinic/assets/cl_hero.webp",
-  "samples/clinic/cl_hero.webp"
+ "js3d": [
+  "cb7cd8975ad78997dfee6f02c5d01e5c",
+  "lp3d/dist/clinic3d.js",
+  "samples/clinic3d.cb7cd897.js",
+  "cb7cd8975ad78997dfee6f02c5d01e5c"
  ],
- "cl_room": [
-  "21a08e56a5f2dc9017e4a6fba8c2ce79",
-  "samples/clinic/assets/cl_room.webp",
-  "samples/clinic/cl_room.webp"
+ "hero": [
+  "d706b2043adb707b02401221deee11be",
+  "samples/clinic/assets/hero.webp",
+  "samples/clinic/hero.d706b2.webp",
+  "d706b2043adb707b02401221deee11be"
  ],
- "cl_online": [
-  "7ad5f7544e418df3c7297e26f0df0fa9",
-  "samples/clinic/assets/cl_online.webp",
-  "samples/clinic/cl_online.webp"
+ "leaf1": [
+  "3a0896042f224e04a50e4ef458d2b5c3",
+  "samples/clinic/assets/leaf1.webp",
+  "samples/clinic/leaf1.3a0896.webp",
+  "3a0896042f224e04a50e4ef458d2b5c3"
  ],
- "cl_doctor": [
-  "7c8e8d981e24e1e77be717d08ba56262",
-  "samples/clinic/assets/cl_doctor.webp",
-  "samples/clinic/cl_doctor.webp"
+ "leaf2": [
+  "1f1cf9da267ff4a93b31e301a01f02c4",
+  "samples/clinic/assets/leaf2.webp",
+  "samples/clinic/leaf2.1f1cf9.webp",
+  "1f1cf9da267ff4a93b31e301a01f02c4"
  ],
- "lp3d": [
-  "ec405e0a7a93e2e1ae04880e3d806547",
-  "lp3d/dist/lp3d.js",
-  "samples/lp3d.ff03737c.js",
-  "ff03737c37d988625303214f0f6fed51"
+ "head_po": [
+  "da1b949878eb15457e7701275a1ae019",
+  "samples/clinic/assets/head_po.webp",
+  "samples/clinic/head_po.da1b94.webp",
+  "da1b949878eb15457e7701275a1ae019"
  ],
- "h3d_poster": [
-  "2395296060238e44a51b57f43941d1ad",
-  "samples/clinic/assets/h3d_poster.webp",
-  "samples/clinic/h3d_poster.webp"
+ "skin_po": [
+  "0bcfd0f62728e2859bfa0d92324c33fd",
+  "samples/clinic/assets/skin_po.webp",
+  "samples/clinic/skin_po.0bcfd0.webp",
+  "0bcfd0f62728e2859bfa0d92324c33fd"
+ ],
+ "room": [
+  "ddcb904e8d1dbc4c12f151b3282e6128",
+  "samples/clinic/assets/room.webp",
+  "samples/clinic/room.ddcb90.webp",
+  "ddcb904e8d1dbc4c12f151b3282e6128"
+ ],
+ "talk": [
+  "062da42f82ee7119c2099259189db69a",
+  "samples/clinic/assets/talk.webp",
+  "samples/clinic/talk.062da4.webp",
+  "062da42f82ee7119c2099259189db69a"
+ ],
+ "doctor": [
+  "736d3bb1afbf8670191cc4597f21a3be",
+  "samples/clinic/assets/doctor.webp",
+  "samples/clinic/doctor.736d3b.webp",
+  "736d3bb1afbf8670191cc4597f21a3be"
+ ],
+ "online": [
+  "8648afa38ba748255f82d12dcb26e7d8",
+  "samples/clinic/assets/online.webp",
+  "samples/clinic/online.8648af.webp",
+  "8648afa38ba748255f82d12dcb26e7d8"
  ]
 }

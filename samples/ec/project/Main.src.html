@@ -13,474 +13,254 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;900&amp;family=Barlow+Condensed:wght@600;800&amp;display=swap" />
 <style>
-body{margin:0;background:#0d0f12}
-.ec *{box-sizing:border-box}
-.ec{--bk:#0d0f12;--bk2:#171a1f;--bk3:#22262d;--ink:#f3f5f7;--sub:#a3abb5;--lime:#c8ff3d;--lime-dk:#9bd400;--line:#2c3139;font-family:'Noto Sans JP',system-ui,sans-serif;font-weight:500;color:var(--ink);font-size:16px;line-height:1.8;letter-spacing:.03em;-webkit-text-size-adjust:100%;line-break:strict;background:var(--bk)}
-.ec h1,.ec h2,.ec h3{word-break:keep-all;overflow-wrap:anywhere}.ec p,.ec li,.ec dt,.ec dd,.ec td,.ec th,.ec button span{overflow-wrap:anywhere}@supports (word-break:auto-phrase){.ec p,.ec li,.ec dt,.ec dd,.ec td,.ec th,.ec button span{word-break:auto-phrase}}
-.bc{font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;letter-spacing:.02em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-@media (max-width:640px){br.pc{display:none}}
-@media (min-width:641px){br.sp{display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border:0;border-radius:6px;background:var(--lime);color:#0d0f12 !important;font:inherit;font-size:17px;font-weight:900;text-decoration:none;cursor:pointer;transition:transform .2s ease,background .2s}
-.btn:hover{transform:translateY(-2px);background:#d7ff6b}
-.btn.gh{background:transparent;color:var(--ink) !important;border:1.5px solid #4a515c}
-.btn:focus-visible,.hs:focus-visible,.sz:focus-visible,.col:focus-visible,.qb:focus-visible,.fq:focus-visible,.set:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.eb{margin:0;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;letter-spacing:.2em;color:var(--lime)}
-.h2{margin:8px 0 0;font-size:clamp(28px,4.6vw,50px);font-weight:900;line-height:1.3}
-.lead{margin:14px 0 0;color:var(--sub)}
-.sec{padding:clamp(64px,8vw,112px) 0}
-.note{margin:12px 0 0;font-size:12px;line-height:1.7;color:var(--sub)}
-.smp{display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--lime);color:#0d0f12;font-size:12px;font-weight:900}
-.smp a{color:#0d0f12;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+html{scroll-padding-top:64px}
+body{margin:0;background:#0f1215}
+.ab *{box-sizing:border-box}
+.ab{--k:#0f1215;--k2:#1a1e23;--w:#eef1ea;--g:#98a19c;--l:#b7f000;--ld:#4d6600;font-family:'Noto Sans JP',system-ui,-apple-system,'Hiragino Sans',sans-serif;font-weight:500;color:var(--w);font-size:16px;line-height:1.85;letter-spacing:.02em;-webkit-text-size-adjust:100%;line-break:strict;overflow-x:clip;background:var(--k)}
+.ab h1,.ab h2,.ab h3{margin:0;font-weight:900;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"palt"}
+.ab p{margin:0}
+@supports (word-break:auto-phrase){.ab p,.ab li,.ab dd,.ab td{word-break:auto-phrase}}
+.ab a{color:inherit}:where(.ab) button{font:inherit;color:inherit;cursor:pointer}
+.n{font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-weight:800;letter-spacing:-.01em}
+.ab :focus-visible{outline:3px solid #6fb4ff;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+@media (max-width:760px){.pc{display:none !important}}
+@media (min-width:761px){.sp{display:none !important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:62px;padding:0 34px;border:0;background:var(--l);color:var(--k) !important;font-weight:900;font-size:17px;text-decoration:none;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:background .2s}
+.btn:hover{background:#d2ff36}
+.cap{font-size:12px;line-height:1.75;color:var(--g)}
+.smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:#000;color:#c5cbc4;font-size:12px}
+.smp a{color:var(--l);text-underline-offset:3px;white-space:nowrap}
+.hd{position:sticky;top:0;z-index:50;height:0}
+.hdin{display:flex;align-items:center;gap:26px;height:62px;padding:0 clamp(16px,3vw,40px)}
+.hd.so .hdin{background:rgba(15,18,21,.94)}
+.lg{display:flex;align-items:center;gap:10px;font-size:25px;text-decoration:none;line-height:1}
+.hd nav{margin-left:auto;display:flex;gap:26px;font-size:14px}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--l)}
+.hd .btn{min-height:42px;padding:0 20px;font-size:14px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+@media (max-width:900px){.hd nav{display:none}.hd .btn{margin-left:auto}}
 
-.hd{position:sticky;top:0;z-index:40;background:rgba(13,15,18,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hdin{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:22px}
-.logo i{width:10px;height:22px;background:var(--lime);transform:skewX(-14deg)}
-.nav{display:flex;gap:24px;margin-left:auto;font-size:14px;font-weight:900}
-.nav a{text-decoration:none;color:var(--ink)}
-.hd .btn{min-height:42px;padding:0 16px;font-size:14px}
-@media (max-width:900px){.nav{display:none}.hd .btn{margin-left:auto}}
+/* ---- 3Dの物語 ---- */
+.story{position:relative;height:600vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(90% 70% at 68% 46%,#232a31 0,#14181c 48%,#0f1215 100%)}
+.pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}.pin .po img{width:100%;height:100%;object-fit:cover}.pin .po{transition:opacity .7s}.pin.on .po{opacity:0}
+.ov{position:absolute;z-index:3;left:clamp(18px,5.5vw,90px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .16s,visibility .16s,transform .16s}
+.ov.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .14s,visibility .1s .14s,transform .55s .14s cubic-bezier(.2,.8,.2,1)}
+.hero{bottom:clamp(40px,10vh,104px)}
+.hero h1{font-size:clamp(52px,8.6vw,136px);line-height:1.04;letter-spacing:-.055em}
+.hero h1 span{display:block;white-space:nowrap}
+.hero .nm{display:block;margin-bottom:18px;font-size:clamp(26px,2.6vw,40px);line-height:1;color:var(--l)}.hero .nm small{margin-left:12px;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--w)}
+.hero .r{display:flex;align-items:center;gap:26px;margin-top:30px;flex-wrap:wrap}.hero .r p{font-size:14px;line-height:1.6}.hero .r p b{font-size:30px;line-height:1}
+.sc{bottom:clamp(40px,10vh,104px);width:min(430px,42vw)}
+.sc .no{display:block;font-size:clamp(100px,13vw,200px);line-height:.78;color:transparent;-webkit-text-stroke:2px var(--l)}
+.sc h2{margin-top:26px;font-size:clamp(30px,3.4vw,52px);line-height:1.24}
+.sc p.t{margin-top:14px;font-size:15px;color:#c3cac6}
+.sc .fx{display:flex;gap:30px;margin-top:20px}.sc .fx div{font-size:12px;color:var(--g);line-height:1.5}.sc .fx b{display:block;font-size:44px;line-height:1;color:var(--w)}.sc .fx b small{font-size:18px;margin-left:3px}
+.lbs{position:absolute;inset:0;z-index:2;pointer-events:none}.lb{position:absolute;left:0;top:0;opacity:0;white-space:nowrap}
+.lb::before{content:"";position:absolute;right:100%;top:0;width:58px;height:2px;background:var(--l)}.lb{margin-left:-300px}.lb div{position:absolute;right:62px;top:-15px;text-align:right;line-height:1.35}.lb b{display:block;font-size:16px;font-weight:900}.lb small{font-size:12px;color:#c3cac6}
+.lb{margin-left:0}
+.gs{position:absolute;z-index:3;right:clamp(16px,2.4vw,36px);top:50%;transform:translateY(-50%);display:grid;gap:2px}.gs button{width:44px;height:44px;border:0;background:none;font-size:18px;color:#6d766f;transition:color .3s}.gs button[aria-current=true]{color:var(--l);font-size:30px}
+.gb{position:absolute;z-index:4;left:0;bottom:0;height:6px;width:100%;background:var(--l);transform:scaleX(var(--p,0));transform-origin:0 0}
+@media (max-width:760px){
+.story{height:540vh}.hero{left:18px;right:18px;bottom:54px}.hero h1{font-size:clamp(48px,15.6vw,68px)}.hero .nm{margin-bottom:10px}.hero .r{gap:12px;margin-top:18px}.hero .btn{width:100%}
+.sc{left:18px;right:18px;width:auto;bottom:24px}.sc .no{font-size:80px;-webkit-text-stroke-width:1.5px}.sc h2{margin-top:14px;font-size:30px}.sc p.t{margin-top:8px;font-size:14px;line-height:1.75}.sc .fx{margin-top:12px}.sc .fx b{font-size:36px}
+.gs{display:none}.lb b{font-size:13px}.lb small{display:none}.lb::before{width:20px}.lb div{right:25px;top:-9px}}
+.flat .story{height:auto}.flat .pin{position:relative;height:880px;min-height:0}.flat .hd{position:relative}
+@media (max-width:760px){.flat .pin{height:844px}}
 
-/* FV */
-.fv{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 70% 40%,#1e2a12 0%,#0d0f12 60%)}
-.fv::before{content:"FOOTFRAME";position:absolute;left:-2%;bottom:-4%;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(90px,19vw,260px);line-height:1;color:rgba(200,255,61,.05);letter-spacing:-.02em;white-space:nowrap;pointer-events:none}
-.fvg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(40px,6vw,88px)}
-@media (max-width:860px){.fvg{grid-template-columns:minmax(0,1fr)}.fvv{order:-1}}
-.kick{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:1px solid #3b4250;border-radius:4px;font-size:13px;font-weight:900;color:var(--sub)}
-.kick b{color:var(--lime)}
-.fvh{margin:14px 0 0;font-size:clamp(34px,4vw,52px);font-weight:900;line-height:1.18;letter-spacing:-.01em}
-.fvh .hl{background:linear-gradient(transparent 62%,rgba(200,255,61,.45) 62%)}
-.pname{margin:14px 0 0;font-size:clamp(24px,3vw,32px);color:var(--lime)}
-.pname small{margin-left:8px;font-family:'Noto Sans JP',sans-serif;font-size:14px;font-weight:900;color:var(--ink)}
-.fvp{margin:10px 0 0;color:var(--sub)}
-.price{margin:18px 0 0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.price .bc{font-size:46px;line-height:1}
-.price small{font-size:14px;font-weight:900}
-.price .tx{font-size:12px;color:var(--sub)}
-.perks{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.perks li{padding:5px 12px;border-radius:4px;background:var(--bk3);font-size:13px;font-weight:900}
-.fva{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+/* ---- 雨の朝 ---- */
+.ra{position:relative;height:min(100vh,900px);min-height:560px;overflow:hidden;background:#000}.flat .ra{height:820px}
+.ra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%}
+.ra div{position:absolute;right:clamp(18px,6vw,100px);top:50%;transform:translateY(-50%);width:min(520px,44vw)}
+.ra h2{font-size:clamp(36px,5vw,78px);line-height:1.2}.ra p{margin-top:18px;color:#c3cac6}
+@media (max-width:760px){.ra{height:760px}.ra img{height:74%;object-position:18% 50%}.ra div{left:18px;right:18px;width:auto;top:auto;bottom:34px;transform:none}}
 
-/* 分解図 */
-.fvv{position:relative}
-.pshot{position:relative;max-width:560px;margin:0 auto;aspect-ratio:1/1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(200,255,61,.25),0 60px 120px -40px rgba(155,212,0,.45);animation:pin 1.4s cubic-bezier(.2,.8,.2,1) both}
-.pshot img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);animation:pz 10s ease-out both}
-@keyframes pin{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
-@keyframes pz{to{transform:scale(1)}}
-.pshot .ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(200,255,61,.45);animation:spinr 40s linear infinite}
-@keyframes spinr{to{transform:rotate(360deg)}}
-.pcap{margin:10px 0 0;text-align:center;font-size:11px;color:var(--sub)}
-.lbl{position:absolute;right:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:var(--sub)}
-.lbl::before{content:"";width:34px;height:1px;background:#4a515c}
-.lbl b{color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-size:14px}
-.lbl.a{top:14%}.lbl.b{top:44%}.lbl.c{top:74%}
-.lbl{padding:6px 12px 6px 0;background:rgba(13,15,18,.7);border-radius:6px}
-@media (max-width:860px){.lbl{display:none}.xp{max-width:320px;margin:36px auto -110px}}
+/* ---- サイズ ---- */
+.sz{position:relative;background:var(--l);color:var(--k);padding:clamp(66px,9vw,130px) 0;overflow:hidden}
+.szg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,4vw,60px);align-items:center}
+.sz h2{font-size:clamp(36px,5vw,76px);line-height:1.18}
+.sz .q{margin-top:22px;font-weight:900;display:flex;align-items:baseline;gap:8px}.sz .q .n{font-size:clamp(76px,9vw,140px);line-height:.86}
+.rg{-webkit-appearance:none;appearance:none;display:block;width:100%;height:60px;margin:8px 0 0;background:none}
+.rg::-webkit-slider-runnable-track{height:10px;background:linear-gradient(90deg,var(--k) var(--v,50%),rgba(15,18,21,.24) var(--v,50%))}.rg::-moz-range-track{height:10px;background:rgba(15,18,21,.24)}.rg::-moz-range-progress{height:10px;background:var(--k)}
+.rg::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-18px;border:0;border-radius:50%;background:var(--k) radial-gradient(circle,#b7f000 0 8px,transparent 9px)}.rg::-moz-range-thumb{width:46px;height:46px;border:0;border-radius:50%;background:var(--k) radial-gradient(circle,#b7f000 0 8px,transparent 9px)}
+.an{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;align-items:center;margin-top:22px;padding:18px 22px;background:var(--k);color:var(--w)}.an .n{grid-row:span 2;font-size:88px;line-height:.86;color:var(--l)}.an b{font-weight:900;font-size:18px;line-height:1.5}.an small{font-size:13px;color:#c3cac6;line-height:1.6}
+.ftm svg{display:block;width:100%;height:auto;overflow:visible}
+.ftm path{transition:d .2s}
+@media (max-width:900px){.szg{grid-template-columns:minmax(0,1fr)}.ftm{margin:0 -14px 0 -8px}}
 
-/* 機能の図解 */
-.fn{background:var(--bk2)}
-.fng{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
-@media (max-width:860px){.fng{grid-template-columns:minmax(0,1fr)}}
-.ins3{position:relative;aspect-ratio:4/3;width:100%;border-radius:12px;background:radial-gradient(60% 60% at 50% 55%,rgba(200,255,61,.08),rgba(0,0,0,0) 70%)}
-.ins3 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;outline:none}
-.ins3 .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .6s}
-.ins3.on .pst{opacity:0}
-.drag4{position:absolute;left:12px;bottom:10px;margin:0;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.2em;color:#6d7682;pointer-events:none}
-.fbtn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
-.fbtn button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border-radius:6px;border:1.5px solid #3b4250;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-align:left;transition:all .2s}
-.fbtn button b{color:var(--lime);font-size:15px}
-.fbtn button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--bk)}
-.fbtn button[aria-pressed="true"] b{color:var(--bk)}
-.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:18px;border-radius:6px;border:1.5px solid var(--lime);background:transparent;color:var(--lime);font:inherit;font-weight:900;cursor:pointer;transition:all .2s}
-.gbtn .dt{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#9bd400,#ffd23f,#ff5a26)}
-.gbtn[aria-pressed="true"]{background:var(--lime);color:var(--bk)}
-.run{position:relative;min-height:clamp(340px,44vw,560px);display:flex;align-items:flex-end;overflow:hidden}
-.run img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-@supports (animation-timeline: view()){.run img{animation:runz linear both;animation-timeline:view()}}
-@keyframes runz{from{transform:scale(1.15) translateX(2%)}to{transform:scale(1) translateX(-1%)}}
-.run::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,15,18,.95) 0%,rgba(13,15,18,.35) 45%,rgba(13,15,18,.1) 100%)}
-.run .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(32px,5vw,64px)}
-.run h2{margin:10px 0 0;font-family:'Barlow Condensed','Noto Sans JP',sans-serif;font-size:clamp(30px,5vw,60px);line-height:1.2;font-weight:800}
-.run p.t{margin:10px 0 0;max-width:460px;color:#c9d1da}
-.run .cap{position:absolute;right:14px;top:12px;margin:0;font-size:10px;color:rgba(255,255,255,.7);z-index:1}
-.gaitw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px;align-items:stretch;margin-top:clamp(28px,4vw,44px)}
-@media (max-width:860px){.gaitw{grid-template-columns:minmax(0,1fr)}}
-.gaitw .rph{position:relative;border-radius:10px;overflow:hidden;min-height:300px}
-.gaitw .rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gaitw .rph p{position:absolute;left:10px;bottom:8px;margin:0;font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.gaitw .gait{margin-top:0}
-.sole{position:relative;max-width:300px;margin:0 auto;aspect-ratio:300/620}
-.sole svg{width:100%;height:100%;display:block}
-.hs{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
-.hs span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:32px;height:32px;margin:auto;border-radius:50%;background:var(--bk);border:2px solid var(--lime);color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:17px}
-.hs::before{content:"";position:absolute;inset:4px;border-radius:50%;background:rgba(200,255,61,.35);animation:ping 2s ease-out infinite}
-@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.6);opacity:0}}
-.hs[aria-pressed="true"] span{background:var(--lime);color:var(--bk)}
-.fpanel{padding:26px;border-radius:10px;background:var(--bk);border:1px solid var(--line)}
-.fpanel .no{margin:0;font-size:56px;line-height:1;color:var(--lime)}
-.fpanel h3{margin:8px 0 0;font-size:24px;font-weight:900;line-height:1.4}
-.fpanel p{margin:10px 0 0;color:var(--sub)}
-.fnav{margin-top:18px;display:flex;gap:8px}
-.fnav button{flex:1;min-height:46px;border-radius:6px;border:1.5px solid #3b4250;background:transparent;color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+/* ---- くらべる ---- */
+.cp{background:var(--w);color:var(--k);padding:clamp(66px,9vw,130px) 0}
+.cp h2{font-size:clamp(32px,4.4vw,66px);line-height:1.24}
+.cpg{margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;border-top:4px solid var(--k)}
+.cpg > div{padding:24px clamp(12px,3vw,40px) 0 0}.cpg > div + div{padding-left:clamp(12px,3vw,40px);border-left:1px solid #b9c0b4}
+.cpg h3{font-size:clamp(17px,1.9vw,26px);line-height:1.4}.cpg svg{display:block;width:100%;height:auto;margin:16px 0 8px}
+.cpg dl{margin:0}.cpg dl div{padding:12px 0;border-top:1px solid #b9c0b4}.cpg dt{font-size:12px;color:#5b6459}.cpg dd{margin:0;font-weight:900;font-size:clamp(14px,1.4vw,18px);line-height:1.6}
+.cp .cap{margin-top:18px;color:#5b6459}
 
-/* 体重の移り方 */
-.gait{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:760px){.gait{grid-template-columns:minmax(0,1fr)}}
-.gc{padding:18px;border-radius:10px;background:var(--bk2);border:1px solid var(--line)}
-.gc svg{display:block;width:100%;height:auto;max-width:140px;margin:0 auto}
-.gc h3{margin:10px 0 0;font-size:17px;font-weight:900}
-.gc p{margin:4px 0 0;font-size:14px;color:var(--sub)}
-.heat{animation:heat 2.4s ease-in-out infinite}
-.heat.h2{animation-delay:.8s}.heat.h3{animation-delay:1.6s}
-@keyframes heat{0%,100%{opacity:.15}30%{opacity:.95}}
+/* ---- 入れ方 ---- */
+.hw{position:relative;background:#0b0d0f}
+.hw img{display:block;width:100%;height:min(94vh,900px);object-fit:cover;object-position:60% 50%}.flat .hw img{height:820px}
+.hw .tx{position:absolute;left:0;right:0;bottom:0;padding:120px 0 clamp(26px,5vh,56px);background:linear-gradient(0deg,#0b0d0f 22%,rgba(11,13,15,0))}
+.hw h2{font-size:clamp(34px,4.6vw,70px);line-height:1.2}
+.hw ol{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(16px,3vw,44px)}.hw li{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:start;border-top:2px solid var(--w);padding-top:12px}.hw li .n{font-size:52px;line-height:.9;color:var(--l)}.hw li b{font-weight:900;display:block;line-height:1.6}.hw li small{font-size:13px;color:#c3cac6;line-height:1.7;display:block}
+@media (max-width:760px){.hw img{height:430px;object-position:66% 50%}.hw .tx{position:static;padding:0 0 60px;margin-top:-70px;position:relative}.hw ol{grid-template-columns:minmax(0,1fr);gap:16px}}
 
-/* 声・データの枠 */
-.slots{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media (max-width:860px){.slots{grid-template-columns:minmax(0,1fr)}}
-.slot{min-height:150px;padding:20px;border-radius:10px;border:1.5px dashed #3e4551;background:repeating-linear-gradient(135deg,#14171b 0 12px,#171a1f 12px 24px);color:var(--sub);font-size:14px}
-.slot b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+/* ---- 返品 ---- */
+.rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#39454f;color:#fff}
+.rt .im{position:relative;min-height:clamp(520px,90vh,900px)}.flat .rt .im{min-height:800px}.rt .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.rt .tx{align-self:center;padding:clamp(40px,6vw,96px)}.rt .d{display:flex;align-items:flex-end;gap:12px;font-weight:900;line-height:1}.rt .d .n{font-size:clamp(150px,23vw,360px);line-height:.74;color:var(--l)}.rt .d span:last-child{font-size:clamp(22px,2.6vw,40px)}
+.rt h2{margin-top:36px;font-size:clamp(27px,3.1vw,46px);line-height:1.36}.rt p{margin-top:14px;color:#dbe2e6;font-size:15px}
+@media (max-width:760px){.rt{grid-template-columns:minmax(0,1fr)}.rt .im{min-height:0;aspect-ratio:4/5}.rt .tx{padding:44px 18px 56px}}
 
-/* 比較 */
-.cmpw{margin-top:clamp(28px,4vw,44px);overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
-.cmp{width:100%;min-width:640px;border-collapse:collapse;font-size:15px}
-.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:center}
-.cmp thead th{background:var(--bk2);font-size:14px}
-.cmp tbody th{text-align:left;color:var(--sub);font-weight:900;width:9em}
-.cmp .pick{background:rgba(200,255,61,.08)}
-@media (max-width:640px){.cmp{min-width:0;font-size:13px;line-height:1.6}.cmp th,.cmp td{padding:10px 6px}.cmp tbody th{width:5.6em;padding-left:10px}.cmp thead th{font-size:12px}}
-.cmp thead .pick{color:var(--lime)}
-.dots{display:inline-flex;gap:3px}
-.dots i{width:10px;height:10px;border-radius:2px;background:#3b4250}
-.dots i.on{background:var(--lime)}
+/* ---- 買う ---- */
+.by{background:var(--w);color:var(--k);padding:clamp(56px,8vw,110px) 0}
+.byg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:start}
+.gal{position:sticky;top:84px}.flat .gal{position:relative;top:0}.gal .m{position:relative;aspect-ratio:1/.8;background:#dfe4da;overflow:hidden}.gal .m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.gal .m img.on{opacity:1}.gal .m img.ct{object-fit:contain;padding:4%}
+.gal .t{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.gal .t button{position:relative;aspect-ratio:1/.8;padding:0;border:0;background:#dfe4da;overflow:hidden}.gal .t img{width:100%;height:100%;object-fit:cover;display:block}.gal .t button[aria-pressed=true]{outline:4px solid var(--k);outline-offset:-4px}
+.by h2{font-size:clamp(46px,5.4vw,80px);line-height:.95}.by .sb{margin-top:8px;font-weight:900;font-size:17px;line-height:1.6}
+.by .pr{margin-top:16px;display:flex;align-items:baseline;gap:6px}.by .pr .n{font-size:64px;line-height:1}.by .pr small{font-size:13px}
+.f{margin-top:22px}.f > p{display:flex;justify-content:space-between;font-weight:900;font-size:14px}.f > p a{font-weight:500;font-size:13px}
+.szs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.sz1{min-height:70px;border:2px solid #b9c0b4;background:none;line-height:1.2}.sz1 b{display:block;font-size:28px}.sz1 small{font-size:11px;color:#5b6459}.sz1[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}.sz1[aria-pressed=true] small{color:#c3cac6}
+.sts{display:grid;gap:8px;margin-top:8px}.set{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:8px 16px;border:2px solid #b9c0b4;background:none;text-align:left}.set b{font-weight:900}.set small{display:block;font-size:12px;color:#5b6459}.set .n{font-size:26px}.set[aria-pressed=true]{border-color:var(--k);box-shadow:inset 8px 0 0 var(--k);padding-left:24px}
+.qt{display:flex;align-items:center;gap:0;margin-top:8px;border:2px solid var(--k);width:max-content}.qt button{width:56px;height:52px;border:0;background:none;font-size:24px;font-weight:900}.qt .n{min-width:54px;text-align:center;font-size:28px}
+.tt{margin-top:24px;padding-top:14px;border-top:4px solid var(--k)}.tt div{display:flex;justify-content:space-between;font-size:14px}.tt div:last-child{align-items:baseline;font-weight:900;font-size:16px}.tt div:last-child .n{font-size:46px;line-height:1.1}
+.by .btn{width:100%;margin-top:16px;min-height:72px;font-size:19px;background:var(--k);color:var(--l) !important}.by .btn:hover{background:#262c33}
+.by ul.nt{margin:16px 0 0;padding:0;list-style:none;font-size:13px}.by ul.nt li{padding:9px 0;border-top:1px solid #b9c0b4;display:flex;gap:14px}.by ul.nt b{flex:none;width:5em;font-weight:900}
+.done{margin-top:16px;padding:20px;background:var(--l);font-weight:900}.done p{font-weight:500;font-size:14px}
+@media (max-width:900px){.byg{grid-template-columns:minmax(0,1fr)}.gal{position:relative;top:0;margin:0 -18px}.gal .t{padding:0 8px}}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,9,.8);overflow:auto}
+.mbox{width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:#fff;color:var(--k);padding:26px clamp(18px,4vw,34px) 24px}.mbox h3{font-size:23px}.mbox dl{margin:14px 0 18px;display:grid;grid-template-columns:7em 1fr;font-size:14px;line-height:1.75}.mbox dt,.mbox dd{margin:0;padding:10px 0;border-top:1px solid #cdd3c8}.mbox dt{font-weight:900}.mbox dd b{font-size:21px}
+.mbox .btn{width:100%;background:var(--k);color:var(--l) !important}.mbox .back{display:block;width:100%;min-height:52px;margin-top:6px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){.mbox dl{grid-template-columns:5.6em 1fr;font-size:13px}}
 
-/* サイズ */
-.sz-g{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
-@media (max-width:860px){.sz-g{grid-template-columns:minmax(0,1fr)}}
-.szin{padding:24px;border-radius:10px;background:var(--bk2);border:1px solid var(--line)}
-.szin label{display:flex;justify-content:space-between;align-items:baseline;font-weight:900}
-.szin .v{font-size:36px;color:var(--lime);line-height:1}
-.rng{width:100%;margin:14px 0 4px;accent-color:#c8ff3d;height:32px}
-.szout{padding:24px;border-radius:10px;background:var(--lime);color:#0d0f12}
-.szout .k{margin:0;font-size:13px;font-weight:900}
-.szout .v{margin:4px 0 0;font-size:72px;line-height:1}
-.szout p{margin:6px 0 0;font-size:14px;font-weight:900}
-.foot{position:relative;height:110px;margin-top:10px}
-.foot svg{position:absolute;inset:0;width:100%;height:100%}
-
-/* 購入 */
-.buy{background:var(--bk2)}
-.byg{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-@media (max-width:860px){.byg{grid-template-columns:minmax(0,1fr)}}
-.pv{border-radius:10px;background:radial-gradient(circle at 50% 40%,#2a3420,#14171b);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:12%}
-.pv svg{width:100%;height:100%}
-.bf{display:grid;gap:18px}
-.bf .lb{margin:0 0 8px;font-size:14px;font-weight:900}
-.row{display:flex;flex-wrap:wrap;gap:8px}
-.sz,.col,.set{min-height:50px;padding:0 16px;border-radius:6px;border:1.5px solid #3b4250;background:var(--bk);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
-.sz[aria-pressed="true"],.col[aria-pressed="true"],.set[aria-pressed="true"]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
-.col{display:inline-flex;align-items:center;gap:8px}
-.col i{width:18px;height:18px;border-radius:50%;background:var(--c);border:1px solid #555}
-.set small{display:block;font-size:11px;color:var(--lime);line-height:1}
-.qty{display:inline-flex;align-items:center;border:1.5px solid #3b4250;border-radius:6px}
-.qb{width:50px;height:50px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer}
-.qty output{min-width:44px;text-align:center;font-size:20px}
-.sum{padding:18px;border-radius:10px;background:var(--bk);border:1px solid var(--line)}
-.sum p{margin:0;display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
-.sum .t{margin-top:8px;font-size:15px;color:var(--ink);font-weight:900;align-items:baseline}
-.sum .t .bc{font-size:34px;color:var(--lime)}
-
-/* 確認画面 */
-.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:0}
-@media (min-width:700px){.modal{align-items:center;padding:20px}}
-.mbox{width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:24px 20px 28px;border-radius:16px 16px 0 0;background:#fff;color:#14171b;animation:up .35s cubic-bezier(.2,.9,.2,1)}
-@media (min-width:700px){.mbox{border-radius:16px}}
-@keyframes up{from{transform:translateY(40px);opacity:0}}
-.mbox h3{margin:0;font-size:20px;font-weight:900}
-.mbox dl{margin:14px 0 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 12px;font-size:14px}
-.mbox dt{font-weight:900;color:#5a636e}
-.mbox dd{margin:0}
-.mbox .btn{width:100%;margin-top:18px;background:#0d0f12;color:#fff !important}
-.mbox .back{display:block;width:100%;margin-top:10px;min-height:48px;border:0;background:none;font:inherit;font-weight:900;color:#5a636e;cursor:pointer}
-.done{padding:16px;border-radius:10px;background:#e9f7d0;color:#14171b;font-weight:900}
-.done p{margin:6px 0 0;font-weight:500;font-size:14px}
-
-.fql{margin-top:clamp(24px,4vw,36px);border-top:1px solid var(--line)}
-.fqi{border-bottom:1px solid var(--line)}
-.fq{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:14px 4px;border:0;background:none;font:inherit;font-size:16px;font-weight:900;text-align:left;cursor:pointer;color:var(--ink)}
-.fq b{flex:none;color:var(--lime);font-family:'Barlow Condensed',sans-serif;font-size:20px}
-.fq i{margin-left:auto;font-style:normal;font-size:22px;color:var(--sub)}
-.fqa{margin:0;padding:0 4px 18px 30px;color:var(--sub);font-size:15px}
-.ft{padding:28px 20px 120px;border-top:1px solid var(--line);color:var(--sub);font-size:12px;line-height:1.8;text-align:center}
-.ft a{color:var(--ink)}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(13,15,18,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.bar p{margin:0;font-size:12px;font-weight:900;line-height:1.3;color:var(--sub)}
-.bar p b{display:block;font-size:18px;color:var(--ink);font-family:'Barlow Condensed',sans-serif}
-.bar .btn{margin-left:auto;min-height:50px;padding:0 20px;font-size:15px}
-@media (min-width:981px){.bar{left:auto;right:20px;bottom:20px;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 18px}}
-@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
-@keyframes rv{from{opacity:0;transform:translateY(28px)}}
-@media (prefers-reduced-motion:reduce){.ec *,.ec *::before,.ec *::after{animation:none !important;transition:none !important}}
-.ec .nw{white-space:nowrap}
-.ec footer a{white-space:nowrap}
+.fq{background:var(--w);color:var(--k);padding:0 0 clamp(60px,8vw,110px)}
+.fqg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(24px,5vw,72px)}
+.fq h2{font-size:clamp(24px,2.4vw,34px)}.fq ul{margin:16px 0 0;padding:0;list-style:none;border-top:4px solid var(--k)}.fq li{border-bottom:1px solid #b9c0b4}.fq li button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 0;border:0;background:none;text-align:left;font-weight:900;line-height:1.6}.fq li i{font-style:normal;font-size:24px}.fq li p{padding:0 30px 20px 0;font-size:15px;color:#3d453f}
+.tk{margin:16px 0 0;border-top:4px solid var(--k);font-size:13px;line-height:1.75}.tk div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #b9c0b4}.tk dt{font-weight:900}.tk dd{margin:0}
+@media (max-width:900px){.fqg{grid-template-columns:minmax(0,1fr)}}
+.ft{padding:36px 0 120px;background:#000;color:#8d968f;font-size:12px;line-height:1.9;text-align:center}.ft a{color:#dfe5dc}
+.fb{position:fixed;z-index:45;left:0;right:0;bottom:0;display:flex;align-items:center;gap:14px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,18,21,.96);transform:translateY(110%);transition:transform .35s}.fb.on{transform:none}.fb p{font-size:12px;line-height:1.3;color:#c3cac6}.fb p b{display:block;font-size:24px;color:#fff}.fb .btn{flex:1;min-height:54px;padding:0 10px}
+@media (min-width:761px){.fb{display:none}}
+@media (prefers-reduced-motion:reduce){.ab *,.ab *::before,.ab *::after{animation:none !important;transition:none !important}}
+.ab .btn{font-weight:900}
 </style>
 </helmet>
-<div class="ec">
-
-<p class="smp">制作サンプル（架空のブランド・架空の商品です）<a href="/samples/">サンプル一覧へ</a></p>
-
-<header class="hd">
-<div class="hdin">
-<a class="logo bc" href="#top"><i></i>AOBA RUN</a>
-<nav class="nav" aria-label="ページ内リンク"><a href="#func">機能</a><a href="#compare">モデル比較</a><a href="#size">サイズ</a><a href="#buy">購入</a></nav>
+<div class="ab {{flatCls}}">
+<p class="smp"><span>制作サンプル<span class="pc">（架空のブランド・架空の商品です）</span><span class="sp">（架空の商品です）</span></span><a href="/samples/">サンプル一覧へ</a></p>
+<header class="hd {{hdCls}}"><div class="hdin">
+<a class="lg n" href="#top" aria-label="AOBA RUN"><svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M0 22 12 0h8L8 22zM14 22 26 0h8L22 22z" fill="#b7f000"></path></svg>AOBA RUN</a>
+<nav aria-label="ページ内リンク"><a href="#size">サイズ</a><a href="#compare">くらべる</a><a href="#how">入れ方</a><a href="#faq">質問</a></nav>
 <a class="btn" href="#buy" data-track="cta_click" data-label="header">購入する</a>
-</div>
-</header>
+</div></header>
 
-<section id="top" class="fv">
-<div class="wrap fvg">
-<div>
-<p class="kick"><b>NEW</b>ランニング用インソール</p>
-<h1 class="fvh">着地のぐらつきを、<br /><span class="hl">足裏から</span>支える。</h1>
-<p class="pname bc">FOOTFRAME<small>フットフレーム</small></p>
-<p class="fvp">かかとを包むカップと、<wbr />土ふまずを支えるアーチで、<br class="pc" />いつものシューズに入れるだけ。</p>
-<p class="price"><span class="bc">4,980</span><small>円</small><span class="tx">（税込・送料別）</span></p>
-<ul class="perks"><li>30日間 返品OK</li><li>4サイズ・2色</li><li>はさみでカットして調整</li></ul>
-<div class="fva"><a class="btn" href="#buy" data-track="cta_click" data-label="fv">サイズを選んで購入する</a><a class="btn gh" href="#size">サイズを診断する</a></div>
-</div>
-<div class="fvv">
-<div class="pshot"><img src="__B_ec_insole__" alt="黒い生地にライムグリーンのパーツがついた、左右一対のインソール" width="726" height="726" fetchpriority="high" /><span class="ring" aria-hidden="true"></span></div>
-<p class="lbl a"><b>01</b>ヒールカップ</p><p class="lbl b"><b>02</b>アーチサポート</p><p class="lbl c"><b>03</b>ジェルのクッション</p>
-<p class="pcap">写真はAIで作成したイメージです</p>
-</div>
-</div>
-</section>
+<section id="top" class="story"><div class="{{pinCls}}">
+<div class="po"><picture><source media="(max-width: 760px)" srcset="__B_po_sp__" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
+<canvas role="img" aria-label="インソールの3D。4つの層への分解、裏側のフレーム、靴の中に入る様子、走るときの体重の移り方を順に見せます"></canvas>
+<div class="lbs" aria-hidden="true"><sc-for list="{{labels}}" as="l" hint-placeholder-count="4"><div class="lb"><div><b>{{l.t}}</b><small>{{l.s}}</small></div></div></sc-for></div>
+<div class="ov hero {{heroOn}}"><p class="nm n">FOOTFRAME<small>ランニング用インソール</small></p><h1><span>靴の中に、</span><span>骨組みを。</span></h1><div class="r"><a class="btn" href="#buy" data-track="cta_click" data-label="fv">サイズを選んで買う</a><p><b class="n">4,980</b>円（税込）<br />8,000円以上で送料無料</p></div></div>
+<sc-for list="{{chs}}" as="c" hint-placeholder-count="4"><article class="ov sc {{c.on}}"><span class="no n" aria-hidden="true">{{c.no}}</span><h2>{{c.h}}</h2><p class="t">{{c.t}}</p><div class="fx"><sc-for list="{{c.fx}}" as="x" hint-placeholder-count="2"><div><b class="n">{{x.v}}<small>{{x.u}}</small></b>{{x.k}}</div></sc-for></div><sc-if value="{{c.note}}"><p class="cap" style="margin-top: 10px">{{c.note}}</p></sc-if></article></sc-for>
+<div class="gs"><sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><button type="button" class="n" aria-current="{{d.on}}" aria-label="{{d.a}}へ" onClick="{{d.go}}">{{d.t}}</button></sc-for></div>
+<i class="gb"></i>
+</div></section>
 
-<section id="func" class="sec fn">
-<div class="wrap">
-<p class="eb rv">FUNCTION</p>
-<h2 class="h2 rv">4つの層で、<br class="sp" />足裏を整える。</h2>
-<p class="lead rv">押した場所の層が光ります。<wbr />ドラッグで、裏返して見ることもできます。</p>
-<div class="fng">
-<div class="{{insCls}}"><img class="pst" src="__B_ins_poster__" alt="" width="960" height="720" loading="lazy" decoding="async" /><canvas role="img" aria-label="インソールを4つの層に分けた3Dモデル"></canvas><p class="drag4">DRAG TO ROTATE</p></div>
-<div class="fpanel rv" aria-live="polite">
-<div class="fbtn" role="group" aria-label="見たい場所を選ぶ"><sc-for list="{{spots}}" as="p" hint-placeholder-count="4"><button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><b class="bc">0{{p.n}}</b>{{p.t}}</button></sc-for></div>
-<p class="no bc">{{fNo}}</p><h3>{{fTitle}}</h3><p>{{fText}}</p>
-<button class="gbtn" type="button" aria-pressed="{{gaitOn}}" onClick="{{toggleGait}}"><span class="dt"></span>{{gaitLabel}}</button>
-<p class="note">{{gaitNote}}</p>
-</div>
-</div>
-</div>
-</section>
+<section class="ra"><img src="__B_foot__" alt="雨の橋の上を走る足もと。水しぶきと、ライム色の靴紐" width="1536" height="1024" loading="lazy" decoding="async" /><div><h2>ぬれた朝も、<br />靴の中で<br />すべりにくい。</h2><p>足がふれる面は、細かい凹凸のある編み地。汗や雨でぬれても、足と靴の間でずれにくいようにしています。</p></div></section>
 
-<section class="run">
-<img src="__B_ec_run__" alt="夜明け前の街を走るランナーの足元" width="1345" height="896" loading="lazy" decoding="async" />
-<div class="wrap"><p class="eb">EVERY MORNING</p><h2>いつもの道を、<br />いつものシューズで。</h2><p class="t">今のシューズの中敷きと入れ替えるだけ。<wbr />買い替えなくても始められます。</p></div>
-<p class="cap">写真はAIで作成したイメージです</p>
-</section>
+<section id="size" class="sz"><div class="w szg">
+<div><h2>かかとから、<br />いちばん長い指まで。</h2><p class="q"><span class="n">{{lenS}}</span>cm</p><label class="cap" for="len" style="color: #2b3315">足の長さを動かしてください</label><input id="len" class="rg" type="range" min="220" max="295" step="5" value="{{len}}" style="--v: {{lenP}}" onInput="{{setLen}}" />
+<div class="an" aria-live="polite"><span class="n">{{szRec}}</span><b>{{szB}}</b><small>{{szS}}</small></div></div>
+<div class="ftm"><svg viewBox="14 66 866 396" role="img" aria-label="足の長さとインソールの大きさを重ねた図">
+<g stroke="#0f1215" stroke-width="2"><sc-for list="{{ticks}}" as="t" hint-placeholder-count="31"><path d="{{t.d}}"></path></sc-for></g>
+<path d="{{insD}}" fill="#0f1215"></path><path d="{{cutD}}" fill="none" stroke="#b7f000" stroke-width="3" stroke-dasharray="9 8"></path>
+<path d="{{footD}}" fill="#eef1ea" fill-opacity=".92"></path><sc-for list="{{toes}}" as="o" hint-placeholder-count="5"><ellipse cx="{{o.x}}" cy="{{o.y}}" rx="{{o.a}}" ry="{{o.b}}" fill="#eef1ea" fill-opacity=".92"></ellipse></sc-for>
+<g font-family="'Barlow Condensed',sans-serif" font-weight="800" font-size="30" fill="#0f1215"><text x="26" y="452">0</text><text x="{{tx20}}" y="452">20</text><text x="{{tx25}}" y="452">25</text><text x="{{tx30}}" y="452">30cm</text></g></svg></div>
+</div></section>
 
-<section class="sec">
-<div class="wrap">
-<p class="eb rv">HOW IT WORKS</p>
-<h2 class="h2 rv">走るとき、<wbr />体重はこう移る。</h2>
-<p class="lead rv">着地から蹴り出しまで、<wbr />足裏で体重が移っていく様子のイメージです。</p>
-<div class="gaitw"><div class="rph rv"><img src="__B_ec_runner__" alt="川沿いを走る女性ランナー" width="582" height="726" loading="lazy" decoding="async" /><p>写真はAIで作成したイメージです</p></div>
-<div class="gait">
-<div class="gc rv"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M70 6 C106 6 120 44 116 96 C112 140 106 160 108 206 C110 240 98 254 70 254 C42 254 30 240 32 206 C34 160 28 140 24 96 C20 44 34 6 70 6 Z" fill="#1f242b"></path><ellipse class="heat" cx="70" cy="214" rx="30" ry="30" fill="#c8ff3d"></ellipse></svg><h3>1　着地</h3><p>かかとから着地。<wbr />ヒールカップが、<wbr />かかとのぶれを受け止めます。</p></div>
-<div class="gc rv"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M70 6 C106 6 120 44 116 96 C112 140 106 160 108 206 C110 240 98 254 70 254 C42 254 30 240 32 206 C34 160 28 140 24 96 C20 44 34 6 70 6 Z" fill="#1f242b"></path><ellipse class="heat h2" cx="78" cy="140" rx="26" ry="44" fill="#c8ff3d"></ellipse></svg><h3>2　体重が乗る</h3><p>足の外側から中央へ。<wbr />アーチが土ふまずを支えます。</p></div>
-<div class="gc rv"><svg viewBox="0 0 140 260" aria-hidden="true"><path d="M70 6 C106 6 120 44 116 96 C112 140 106 160 108 206 C110 240 98 254 70 254 C42 254 30 240 32 206 C34 160 28 140 24 96 C20 44 34 6 70 6 Z" fill="#1f242b"></path><ellipse class="heat h3" cx="62" cy="54" rx="34" ry="28" fill="#c8ff3d"></ellipse></svg><h3>3　蹴り出し</h3><p>指の付け根で蹴り出し。<wbr />つま先側は薄く、<wbr />曲がりやすい作りです。</p></div>
-</div>
-</div>
-<p class="note">※図はイメージです。走り方や足の形によって異なります。</p>
-</div>
-</section>
+<section id="compare" class="cp"><div class="w"><h2>いまの中敷きと、<br class="sp" />どこがちがうか。</h2>
+<div class="cpg">
+<div><h3>靴についてくる中敷き</h3><svg viewBox="8 56 504 104" aria-hidden="true"><path d="M14 150h492" stroke="#b9c0b4" stroke-width="2"></path><path d="M30 146c-8-10-4-16 8-16h400c30 0 52 6 58 14 2 4-2 4-6 4H36z" fill="#8c958a"></path></svg><dl><div><dt>支える部分</dt><dd>やわらかいフォーム1枚</dd></div><div><dt>土ふまず</dt><dd>ほぼ平ら</dd></div><div><dt>かかと</dt><dd>浅いくぼみ</dd></div><div><dt>厚み</dt><dd>3〜5mm</dd></div></dl></div>
+<div><h3>FOOTFRAME</h3><svg viewBox="8 56 504 104" aria-hidden="true"><path d="M14 150h492" stroke="#b9c0b4" stroke-width="2"></path><path d="M22 74c-6 30 0 60 22 72h70c40-4 60-34 104-34 34 0 50 26 92 34h-40c-60 4-90 4-150 4H44C18 146 8 110 22 74z" fill="#b7f000" stroke="#0f1215" stroke-width="3" stroke-linejoin="round"></path><path d="M22 74c6 34 24 52 64 54 52 2 78-44 130-44 46 0 66 44 122 48 60 4 118-10 158-26 8 4 6 12-2 16-40 18-96 30-158 26-58-4-78-46-122-46-48 0-78 46-130 44-42-2-58-26-62-72z" fill="#0f1215"></path></svg><dl><div><dt>支える部分</dt><dd>硬いフレーム＋フォーム＋ジェル</dd></div><div><dt>土ふまず</dt><dd>高さ18mmのアーチ</dd></div><div><dt>かかと</dt><dd>深さ13mmのカップ</dd></div><div><dt>厚み</dt><dd>つま先 4mm ／ かかと 9mm</dd></div></dl></div>
+</div><p class="cap">左は、一般的なランニングシューズの付属品を想定した例です。右は架空の商品の数値です。</p></div></section>
 
-<section class="sec" style="padding-top: 0">
-<div class="wrap">
-<p class="eb rv">VOICE ・ DATA</p>
-<h2 class="h2 rv">お客様の声と、<wbr />試験データ</h2>
-<div class="slots">
-<div class="slot rv"><b>お客様の声（素材待ち）</b>実際にいただいたレビューを、掲載の許可をいただいたうえで載せる枠です。</div>
-<div class="slot rv"><b>評価の内訳（素材待ち）</b>ストアの平均評価と件数を、集計した日付と一緒に載せる枠です。</div>
-<div class="slot rv"><b>試験データ（素材待ち）</b>第三者機関などの試験結果を、試験の条件と一緒に載せる枠です。</div>
-</div>
-<p class="note">制作サンプルのため、声や数字は作らずに空けています。</p>
-</div>
-</section>
+<section id="how" class="hw"><img src="__B_hands__" alt="黒いランニングシューズに、ライム色のフレームのインソールを差し込む手" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><div class="w"><h2>いまの靴に、そのまま。</h2><ol><li><span class="n">1</span><div><b>もとの中敷きを抜く</b><small>はがれない靴には使えません。</small></div></li><li><span class="n">2</span><div><b>重ねて、長ければ切る</b><small>裏の線に沿って、つま先だけ。</small></div></li><li><span class="n">3</span><div><b>かかとから押し込む</b><small>奥まで入ったら、立って確かめます。</small></div></li></ol></div></div></section>
 
-<section id="compare" class="sec fn">
-<div class="wrap">
-<p class="eb rv">MODELS</p>
-<h2 class="h2 rv">3つのモデルから選べます</h2>
-<div class="cmpw rv">
-<table class="cmp">
-<thead><tr><th scope="col"></th><th scope="col">LIGHT</th><th scope="col" class="pick">FOOTFRAME</th><th scope="col">TRAIL</th></tr></thead>
-<tbody>
-<tr><th scope="row">用途</th><td>ジョギング・普段使い</td><td class="pick">週2〜3回のランニング</td><td>山道・長い距離</td></tr>
-<tr><th scope="row">アーチの高さ</th><td><span class="dots"><i class="on"></i><i></i><i></i></span></td><td class="pick"><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></td><td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></td></tr>
-<tr><th scope="row">厚み（かかと）</th><td>4mm</td><td class="pick">6mm</td><td>7mm</td></tr>
-<tr><th scope="row">重さ（Mサイズ・片足）</th><td>38g</td><td class="pick">52g</td><td>61g</td></tr>
-<tr><th scope="row">価格（税込）</th><td>3,480円</td><td class="pick">4,980円</td><td>5,980円</td></tr>
-</tbody>
-</table>
-</div>
-<p class="note">※架空の商品の仕様です。比べているのは、同じブランドの3モデルです。</p>
-</div>
-</section>
+<section class="rt"><div class="im"><img src="__B_runner__" alt="夜明けの川沿いを走る女性" width="1024" height="1536" loading="lazy" decoding="async" /></div><div class="tx"><p class="d"><span class="n">30</span><span>日間、<br />返品できます</span></p><h2>合わなければ、<br />切る前に返してください。</h2><p>到着から30日以内で、切っていないものが対象です。返送料はお客様のご負担です。まずは家の中で、いつもの靴に入れて立ってみてください。</p></div></section>
 
-<section id="size" class="sec">
-<div class="wrap">
-<p class="eb rv">SIZE</p>
-<h2 class="h2 rv">足の長さから、<br class="sp" />サイズを診断</h2>
-<p class="lead rv">かかとから一番長い指の先まで（足長）を測って、<wbr />動かしてみてください。</p>
-<div class="sz-g">
-<div class="szin rv">
-<label for="len">足長<span class="v bc">{{lenS}}<small style="font-size: 16px"> cm</small></span></label>
-<input id="len" class="rng" type="range" min="220" max="295" step="5" value="{{len}}" onInput="{{setLen}}" />
-<div class="foot" aria-hidden="true"><svg viewBox="0 0 400 110"><rect x="10" y="40" width="380" height="30" rx="15" fill="#22262d"></rect><rect x="10" y="40" width="{{barW}}" height="30" rx="15" fill="#c8ff3d"></rect><g fill="#a3abb5" font-size="12" font-family="Barlow Condensed, sans-serif"><text x="10" y="96">22cm</text><text x="190" y="96">25.5cm</text><text x="360" y="96">29.5cm</text></g></svg></div>
-</div>
-<div class="szout rv" aria-live="polite"><p class="k">おすすめのサイズ</p><p class="v bc">{{szRec}}</p><p>{{szRange}}</p><p style="font-weight: 500">境目のサイズなら、大きい方を選んで、つま先側をカットするのがおすすめです。</p></div>
-</div>
-</div>
-</section>
+<section id="buy" class="by"><div class="w byg">
+<div class="gal"><div class="m"><img class="ct {{g0}}" src="__B_g_top__" alt="FOOTFRAMEの表側" width="1200" height="960" loading="lazy" decoding="async" /><img class="ct {{g1}}" src="__B_g_back__" alt="FOOTFRAMEの裏側。ライム色のフレームと六角の穴" width="1200" height="960" loading="lazy" decoding="async" /><img class="ct {{g2}}" src="__B_g_ex__" alt="4つの層に分けたところ" width="1200" height="960" loading="lazy" decoding="async" /><img class="{{g3}}" src="__B_hands__" alt="靴に入れるところ" width="1536" height="1024" loading="lazy" decoding="async" /></div>
+<div class="t"><sc-for list="{{thumbs}}" as="t" hint-placeholder-count="4"><button type="button" aria-pressed="{{t.on}}" aria-label="{{t.a}}" onClick="{{t.pick}}"><img src="{{t.src}}" alt="" width="300" height="240" loading="lazy" decoding="async" /></button></sc-for></div></div>
+<div><h2 class="n">FOOTFRAME</h2><p class="sb">ランニング用インソール（左右1組）</p><p class="pr"><span class="n">4,980</span>円<small>（税込）</small></p>
+<div class="f"><p>サイズ<a href="#size">足の長さから選ぶ</a></p><div class="szs"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button type="button" class="sz1" aria-pressed="{{z.on}}" onClick="{{z.pick}}"><b class="n">{{z.t}}</b><small>{{z.s}}</small></button></sc-for></div></div>
+<div class="f"><p>セット</p><div class="sts"><sc-for list="{{sets}}" as="t" hint-placeholder-count="2"><button type="button" class="set" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><span><b>{{t.t}}</b><small>{{t.s}}</small></span><span class="n">{{t.p}}円</span></button></sc-for></div></div>
+<div class="f"><p>数量</p><div class="qt"><button type="button" aria-label="1つ減らす" onClick="{{qDown}}">−</button><span class="n" aria-live="polite">{{qty}}</span><button type="button" aria-label="1つ増やす" onClick="{{qUp}}">＋</button></div></div>
+<div class="tt"><div><span>小計</span><span>{{subtotal}}円</span></div><div><span>送料</span><span>{{ship}}</span></div><div><span>お支払い合計（税込）</span><span class="n">{{total}}円</span></div></div>
+<button class="btn" type="button" data-track="cta_click" data-label="buy" onClick="{{openConfirm}}">注文内容を確認する</button>
+<sc-if value="{{done}}"><div class="done" role="status">注文を受け付けました（サンプル表示）<p>このページはサンプルのため、実際の注文や支払いは行われません。</p></div></sc-if>
+<ul class="nt"><li><b>お届け</b><span>ご注文から3〜5日で発送します</span></li><li><b>お支払い</b><span>クレジットカード、コンビニ払い</span></li><li><b>返品</b><span>到着から30日以内、切っていないもの</span></li></ul></div>
+</div></section>
 
-<section id="buy" class="sec buy">
-<div class="wrap">
-<p class="eb rv">ORDER</p>
-<h2 class="h2 rv">サイズと色を選んで、<br class="sp" />購入する</h2>
-<div class="byg">
-<div class="pv rv" aria-hidden="true"><svg viewBox="0 0 200 400"><path d="M100 10 C150 10 170 60 165 130 C160 190 150 220 152 280 C154 340 140 390 100 390 C60 390 46 340 48 280 C50 220 40 190 35 130 C30 60 50 10 100 10 Z" fill="{{bodyFill}}" stroke="#c8ff3d" stroke-width="2"></path><path d="M100 236 C138 236 148 264 148 302 C148 350 134 382 100 382 C66 382 52 350 52 302 C52 264 62 236 100 236 Z" fill="none" stroke="#c8ff3d" stroke-width="3" opacity=".6"></path><text x="100" y="200" text-anchor="middle" fill="#c8ff3d" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="24" transform="rotate(-90 100 200)">FOOTFRAME</text></svg></div>
-<div class="bf rv">
-<div><p class="lb">サイズ</p><div class="row"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button class="sz" type="button" aria-pressed="{{z.on}}" onClick="{{z.pick}}">{{z.t}}</button></sc-for></div></div>
-<div><p class="lb">色</p><div class="row"><sc-for list="{{cols}}" as="c" hint-placeholder-count="2"><button class="col" type="button" style="--c: {{c.hex}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><i></i>{{c.t}}</button></sc-for></div></div>
-<div><p class="lb">セット</p><div class="row"><sc-for list="{{sets}}" as="t" hint-placeholder-count="2"><button class="set" type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}"><small>{{t.s}}</small>{{t.t}}</button></sc-for></div></div>
-<div><p class="lb">数量</p><div class="qty"><button class="qb" type="button" aria-label="数量を減らす" onClick="{{qDown}}">−</button><output>{{qty}}</output><button class="qb" type="button" aria-label="数量を増やす" onClick="{{qUp}}">＋</button></div></div>
-<div class="sum"><p><span>商品の合計</span><span>{{subtotal}}円</span></p><p><span>送料</span><span>{{ship}}</span></p><p class="t"><span>お支払い合計（税込）</span><span><span class="bc">{{total}}</span>円</span></p></div>
-<sc-if value="{{done}}" hint-placeholder-val="{{false}}"><div class="done" role="status">これは制作サンプルです。<p>注文は確定していません。本番では、ここから決済に進みます。</p></div></sc-if>
-<button class="btn" type="button" onClick="{{openConfirm}}" data-track="cta_click" data-label="buy">注文内容を確認する</button>
-<p class="note">次の画面で、注文内容・お支払い・お届け・返品の条件を確認してから確定します。</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="sec">
-<div class="wrap">
-<p class="eb rv">FAQ</p>
-<h2 class="h2 rv">よくある質問</h2>
-<div class="fql"><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><div class="fqi"><button class="fq" type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}"><b>Q</b><span>{{f.q}}</span><i aria-hidden="true">{{f.sign}}</i></button><sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p class="fqa">{{f.a}}</p></sc-if></div></sc-for></div>
-</div>
-</section>
-
-<footer class="ft"><p>AOBA RUN・FOOTFRAMEは架空のブランド・商品です。<br />特定商取引法に基づく表記／プライバシーポリシー（本番ではここにリンクが入ります）<br />このページは、LP制作の見本として <a href="/samples/">しんのWeb広告セカンドオピニオン</a> が作成しました。</p></footer>
-
-<sc-if value="{{confirm}}" hint-placeholder-val="{{false}}">
-<div class="modal" role="dialog" aria-modal="true" aria-label="注文内容の確認">
-<div class="mbox">
-<h3>ご注文内容の確認</h3>
-<dl>
-<dt>商品</dt><dd>FOOTFRAME（{{szT}}・{{colT}}）</dd>
-<dt>数量</dt><dd>{{setT}} × {{qty}}</dd>
-<dt>お支払い合計</dt><dd><b>{{total}}円</b>（税込・送料{{ship}}）</dd>
-<dt>お支払い</dt><dd>クレジットカード（注文の確定時）／コンビニ払い（注文から7日以内）</dd>
-<dt>お届け</dt><dd>ご注文から3〜5日で発送</dd>
-<dt>返品</dt><dd>商品到着から30日以内、未カットのものに限り返品できます（返送料はお客様負担）。カット後・使用後の返品はできません。</dd>
-<dt>定期購入</dt><dd>なし（1回きりのご購入です）</dd>
-</dl>
-<button class="btn" type="button" onClick="{{placeOrder}}">この内容で注文を確定する</button>
-<button class="back" type="button" onClick="{{closeConfirm}}">戻って内容を変える</button>
-</div>
-</div>
-</sc-if>
-
-<div class="bar"><p>FOOTFRAME<b>{{total}}円</b></p><a class="btn" href="#buy" data-track="cta_click" data-label="bar">購入へ進む</a></div>
-
+<section id="faq" class="fq"><div class="w fqg"><div><h2>買う前の、よくある質問</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><li><button type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div>
+<div><h2>特定商取引法に基づく表記</h2><dl class="tk"><div><dt>販売業者</dt><dd>AOBA RUN（架空のブランド）</dd></div><div><dt>販売価格</dt><dd>商品の欄に税込で表示</dd></div><div><dt>送料</dt><dd>550円。8,000円以上で無料</dd></div><div><dt>支払時期</dt><dd>クレジットカードは注文の確定時、コンビニ払いは注文から7日以内</dd></div><div><dt>引渡時期</dt><dd>ご注文から3〜5日で発送</dd></div><div><dt>返品</dt><dd>到着から30日以内、切っていないものに限ります。返送料はお客様負担</dd></div></dl></div></div></section>
+<footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。AOBA RUN・FOOTFRAME・価格・数値は、すべて架空のものです。人物と使用場面の写真はAIで作成したイメージです。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
+<div class="fb {{fbCls}}"><p><b class="n">4,980円</b>税込</p><a class="btn" href="#buy" data-track="cta_click" data-label="bar">サイズを選んで買う</a></div>
+<sc-if value="{{confirm}}"><div class="modal" role="dialog" aria-modal="true" aria-label="注文内容の確認"><div class="mbox"><h3>ご注文内容の確認</h3><dl><dt>商品</dt><dd>FOOTFRAME（{{szT}}サイズ）</dd><dt>数量</dt><dd>{{setT}} × {{qty}}</dd><dt>お支払い合計</dt><dd><b>{{total}}円</b>（税込・送料{{ship}}）</dd><dt>お支払い</dt><dd>クレジットカード（注文の確定時）／コンビニ払い（注文から7日以内）</dd><dt>お届け</dt><dd>ご注文から3〜5日で発送</dd><dt>返品</dt><dd>到着から30日以内、切っていないものに限り返品できます（返送料はお客様負担）。切ったあと・使ったあとの返品はできません。</dd><dt>定期購入</dt><dd>なし（1回きりのご購入です）</dd></dl><button class="btn" type="button" onClick="{{placeOrder}}">この内容で注文を確定する</button><button class="back" type="button" onClick="{{closeConfirm}}">戻って内容を変える</button></div></div></sc-if>
 </div>
 </x-dc>
-
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7300}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9200}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { spot: -1, gait: false, v3d: 'wait', len: 255, size: 1, col: 0, set: 0, qty: 1, confirm: false, done: false, faq: 0 };
+    this.state = { ch: 0, v3d: 'wait', flat: false, so: false, bar: false, len: 255, size: 1, set: 0, qty: 1, g: 0, confirm: false, done: false, faq: 0 };
   }
-
   componentDidMount() {
     if (window.__DC_SSR) return;
-    const box = document.querySelector('.ec .ins3');
-    if (!box) return;
-    const cv = box.querySelector('canvas');
-    const go = () => {
-      try {
-        if (!window.LP3D || !window.LP3D.ok()) throw new Error('no webgl');
-        this._v = window.LP3D.ec(cv);
-        if (this.state.spot >= 0) this._v.focus(this.state.spot);
-        this.setState({ v3d: 'on' });
-      } catch (e) { this.setState({ v3d: 'off' }); }
-    };
-    const load = () => {
-      if (window.LP3D) { go(); return; }
-      const sc = document.createElement('script');
-      sc.src = '__B_lp3d__';
-      sc.async = true;
-      sc.onload = go;
-      sc.onerror = () => this.setState({ v3d: 'off' });
-      document.head.appendChild(sc);
-    };
-    if ('IntersectionObserver' in window) {
-      this._io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this._io.disconnect(); load(); } }, { rootMargin: '700px' });
-      this._io.observe(box);
-    } else load();
+    const root = document.querySelector('.ab'), story = root.querySelector('.story'), pin = root.querySelector('.pin'), buy = root.querySelector('.by');
+    this._CH = [[0, 0.07], [0.19, 0.37], [0.46, 0.59], [0.68, 0.80], [0.89, 1.0]]; this._p = 0; this._el = story;
+    const flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
+    this._apply = (p) => { this._p = p; pin.style.setProperty('--p', p.toFixed(4)); if (this._v) this._v.setProgress(p); let c = 0; for (let i = 1; i < 5; i++) if (p > (this._CH[i - 1][1] + this._CH[i][0]) / 2) c = i; if (c !== this.state.ch) this.setState({ ch: c }); };
+    this._scroll = () => { this._t = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight; if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh)))); const so = r.bottom < 66, b = buy.getBoundingClientRect(), bar = r.bottom < vh * 0.4 && !(b.top < vh * 0.7 && b.bottom > vh * 0.3); if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
+    this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); };
+    window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
+    this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1500), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
+    if (flat) { let t = 0; const st = [0, 0.29, 0.53, 0.76, 0.97]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 4800); }
+    const go = async () => { try { if (!window.LP3D || !window.LP3D.ok()) throw 0; this._v = await window.LP3D.ecInsole(pin.querySelector('canvas'), { p: this._p }); this._v.bindLabels([...pin.querySelectorAll('.lb')]); this._v.jump(this._p); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } };
+    const boot = () => { const s = document.createElement('script'); s.src = '__B_js3d__'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off' }); document.head.appendChild(s); };
+    if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
   }
-
-  componentWillUnmount() {
-    if (this._io) this._io.disconnect();
-    if (this._v) this._v.dispose();
+  componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); if (this._v) this._v.dispose(); }
+  // 足の形の線（t: かかと0〜つま先1、左右の幅 mm）
+  shape(len, w, x0, y0, k, toe) {
+    const M = [0.0,3.2,6.4,9.7,13.0,16.1,18.9,21.4,23.7,25.7,27.5,28.9,29.7,30.0,30.1,30.2,30.1,29.6,28.9,28.2,27.9,27.6,27.6,27.9,28.8,30.2,32.1,34.5,37.3,39.9,42.2,43.7,44.5,45.0,45.2,44.7,43.5,41.9,39.9,37.5,34.9,32.0,28.9,25.7,22.3,18.8,15.2,11.5,7.8], L = [0.0,-3.2,-6.4,-9.7,-13.0,-16.1,-19.0,-21.7,-24.1,-26.2,-28.1,-29.6,-30.8,-31.6,-32.1,-32.6,-33.0,-33.5,-33.9,-34.4,-35.1,-36.0,-37.0,-38.2,-39.5,-40.8,-42.1,-43.3,-44.1,-44.4,-44.3,-43.8,-42.8,-41.1,-39.1,-36.8,-34.1,-31.3,-28.2,-24.9,-21.4,-17.9,-14.3,-10.6,-7.0,-3.3,0.4,4.1,7.8];
+    const at = (a, t) => { const u = Math.acos(1 - 2 * Math.min(1, t)) / Math.PI * 48, i = Math.min(47, Math.floor(u)); return a[i] + (a[i + 1] - a[i]) * (u - i); }, up = [], dn = [], end = toe || 1, s = len / 265 * w * k;
+    for (let i = 0; i <= 48; i++) { const t = (0.5 - 0.5 * Math.cos(Math.PI * i / 48)) * end, c = toe && t > end - .16 ? Math.sqrt(Math.max(0, 1 - Math.pow((t - end + .16) / .16, 2))) : 1, x = (x0 + t * len * k).toFixed(1), m = at(M, t), l = at(L, t), a = (m + l) / 2 * (toe ? c : 1); up.push(x + ' ' + (y0 - (a + (m - l) / 2 * c) * s).toFixed(1)); dn.unshift(x + ' ' + (y0 - (a - (m - l) / 2 * c) * s).toFixed(1)); }
+    return 'M' + up.concat(dn).join('L') + 'Z';
   }
-
   renderVals() {
-    const s = this.state;
-    const F = [
-      [50, 66, 'ヒールカップ', '深めのカップが、着地したときのかかとのぶれを受け止めます。'],
-      [50, 42, 'アーチサポート', '土ふまずの形に沿って、体重が内側へ流れすぎないように支えます。'],
-      [50, 18, '曲がりやすいつま先', 'つま先側は薄く、指の付け根でしなるので、蹴り出しをじゃましません。'],
-      [78, 30, 'カットライン', '裏のガイド線に合わせて、はさみでシューズの形に合わせられます。']
+    const s = this.state, b = (v) => (v ? 'true' : 'false'), fmt = (v) => v.toLocaleString('ja-JP'), cm = (v) => (v / 10).toFixed(1);
+    const CH = [
+      ['4', '4枚が、別々の仕事をする。', '布がすべりを抑え、フォームが受け止め、フレームが形を保つ。ジェルは、着地のところにだけ。', [['1.3', 'mm', '表の布'], ['82', 'g', '片足の重さ（26.5cm）']], ''],
+      ['16', '硬いのは、ここだけ。', 'かかとから土ふまずまでを、曲がりにくい殻で支えます。16個の六角の穴は、強さを残したまま軽くするため。', [['2.1', 'mm', 'フレームの厚み'], ['13', 'mm', 'かかとのカップの深さ']], ''],
+      ['1', '入れるのは、1枚だけ。', 'もとの中敷きを抜いて、入れ替えます。つま先は薄いので、いつもの靴のサイズのままで履けます。', [['4', 'mm', 'つま先の厚み'], ['9', 'mm', 'かかとの厚み']], ''],
+      ['0.2', 'その一瞬を、4枚で受ける。', 'かかと、足の外側、指の付け根、親指。体重は、短い時間で足の裏を移っていきます。', [['4', 'か所', '体重が乗るところ'], ['0.2', '秒', '足が地面についている時間の例']], '色は体重の乗り方のイメージです。走り方や足の形で変わります。']
     ];
-    const spots = F.map((f, i) => ({ n: i + 1, x: f[0], y: f[1], t: f[2], on: s.spot === i && !s.gait ? 'true' : 'false', pick: () => { const v = this.state.spot === i && !this.state.gait ? -1 : i; this.setState({ spot: v, gait: false }); if (this._v) this._v.focus(v); } }));
-    const fi = s.spot >= 0 ? F[s.spot] : null;
-    const SZ = [['S', 220, 240], ['M', 245, 260], ['L', 265, 280], ['XL', 285, 295]];
-    const rec = SZ.find((z) => s.len >= z[1] && s.len <= z[2]) || SZ[1];
-    const cm = (v) => (v / 10).toFixed(1).replace('.0', '');
-    const sizes = SZ.map((z, i) => ({ t: z[0] + '（' + cm(z[1]) + '〜' + cm(z[2]) + '）', on: s.size === i ? 'true' : 'false', pick: () => this.setState({ size: i }) }));
-    const COLS = [['ブラック', '#14171b'], ['ライム', '#9bd400']];
-    const cols = COLS.map((c, i) => ({ t: c[0], hex: c[1], on: s.col === i ? 'true' : 'false', pick: () => this.setState({ col: i }) }));
-    const SETS = [['1足', '', 4980, 1], ['2足セット', '1足あたり4,480円', 8960, 2]];
-    const sets = SETS.map((t, i) => ({ t: t[0], s: t[1], on: s.set === i ? 'true' : 'false', pick: () => this.setState({ set: i }) }));
-    const sub = SETS[s.set][2] * s.qty;
-    const shipFee = sub >= 8000 ? 0 : 550;
-    const fmt = (v) => v.toLocaleString('ja-JP');
-    const FQ = [
-      ['どのシューズにも入りますか？', 'もとの中敷きを外して入れ替えるタイプです。中敷きが外せないシューズには使えません。'],
-      ['サイズが合わなかったら？', '未カットであれば、到着から30日以内に返品できます（返送料はお客様負担）。'],
-      ['洗えますか？', '手洗いで、陰干ししてください。洗濯機・乾燥機は使えません。'],
-      ['どのくらいで交換するのがいいですか？', '走る距離によりますが、クッションのへたりを感じたら交換の目安です。']
-    ];
-    const faqs = FQ.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, exp: s.faq === i ? 'true' : 'false', sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) }));
+    const SZ = [['S', 220, 240, 250], ['M', 245, 260, 270], ['L', 265, 280, 290], ['XL', 285, 295, 305]], ri = Math.max(0, SZ.findIndex((z) => s.len >= z[1] && s.len <= z[2])), rec = SZ[ri], cut = rec[2] - s.len;
+    const SETS = [['1足', '左右1組', 4980], ['2足セット', '1足あたり4,480円', 8960]], sub = SETS[s.set][2] * s.qty, fee = sub >= 8000 ? 0 : 550;
+    const FQ = [['どの靴にも入りますか？', 'もとの中敷きを外して入れ替えるタイプです。中敷きが外せない靴、スパイクには使えません。'], ['サイズが合わなかったら？', '切っていなければ、到着から30日以内に返品できます（返送料はお客様負担）。'], ['洗えますか？', '手洗いで、陰干ししてください。洗濯機・乾燥機は使えません。'], ['どのくらいで交換しますか？', '走る距離によります。フォームがへこんだまま戻らなくなったら、交換の目安です。']];
+    const k = 2.62, x0 = 34, y0 = 214, PO = ['__B_po0__', '__B_po1__', '__B_po2__', '__B_po3__', '__B_po4__'], L = s.len, fx = x0 + 5 * k; const toe = (t, y, r) => ({ x: (fx + L * t * k).toFixed(1), y: (y0 + y * L / 265 * k).toFixed(1), a: (r * 1.18 * L / 265 * k).toFixed(1), b: (r * L / 265 * k).toFixed(1) });
+    const TH = ['__B_g_top__', '__B_g_back__', '__B_g_ex__', '__B_hands__'], TA = ['表側', '裏側', '分解したところ', '靴に入れるところ'];
+    const goCh = (i) => () => { const q = [0, 0.29, 0.53, 0.75, 0.96][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - window.innerHeight), behavior: 'smooth' }); };
     return {
-      spots: spots, fNo: s.gait ? 'GAIT' : (fi ? '0' + (s.spot + 1) : '3D'), fTitle: s.gait ? '着地の流れ' : (fi ? fi[2] : '4つの層を、分けて見る'), fText: s.gait ? 'かかとで着地して、足の外側から前へ、最後に親指の付け根で蹴り出す。走るときに足裏で体重が移っていく様子を、色の濃さで示しています。' : (fi ? fi[3] : 'ベース、ヒールカップとアーチ、ジェルのクッション、表面の生地。上の4つのボタンで、それぞれの場所を光らせて見られます。'),
-      insCls: 'ins3' + (s.v3d === 'on' ? ' on' : ''), gaitOn: s.gait ? 'true' : 'false', gaitLabel: s.gait ? '分解の表示に戻す' : '着地の流れを見る',
-      gaitNote: s.gait ? '一般的な着地の流れのイメージです。走り方や足の形によって変わります。' : '図はイメージです。',
-      toggleGait: () => { const g = !this.state.gait; this.setState({ gait: g, spot: -1 }); if (this._v) this._v.gait(g); },
-      len: s.len, lenS: cm(s.len), setLen: (e) => { const v = Number(e.target.value); const i = SZ.findIndex((z) => v >= z[1] && v <= z[2]); this.setState({ len: v, size: i < 0 ? this.state.size : i }); },
-      barW: 30 + Math.round(350 * (s.len - 220) / 75), szRec: rec[0], szRange: '足長 ' + cm(rec[1]) + '〜' + cm(rec[2]) + 'cm 向け',
-      sizes: sizes, cols: cols, sets: sets, qty: s.qty,
-      qDown: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }), qUp: () => this.setState({ qty: Math.min(5, this.state.qty + 1) }),
-      bodyFill: s.col === 0 ? '#14171b' : '#5d7d12',
-      subtotal: fmt(sub), ship: shipFee === 0 ? '無料' : fmt(shipFee) + '円', total: fmt(sub + shipFee),
-      szT: SZ[s.size][0] + 'サイズ', colT: COLS[s.col][0], setT: SETS[s.set][0],
-      confirm: s.confirm, done: s.done,
-      openConfirm: () => this.setState({ confirm: true, done: false }), closeConfirm: () => this.setState({ confirm: false }), placeOrder: () => this.setState({ confirm: false, done: true }),
-      faqs: faqs
+      flatCls: s.flat ? 'flat' : '', hdCls: s.so ? 'so' : '', fbCls: s.bar ? 'on' : '', pinCls: 'pin' + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0], heroOn: s.ch === 0 ? 'on' : '',
+      chs: CH.map((c, i) => ({ no: c[0], h: c[1], t: c[2], fx: c[3].map((x) => ({ v: x[0], u: x[1], k: x[2] })), note: c[4], on: s.ch === i + 1 ? 'on' : '' })),
+      labels: [['表の布', 'すべりにくい編み地'], ['フォーム', '全体のクッション'], ['フレーム', 'かかと〜土ふまず'], ['ジェル', '着地の2か所']].map((q) => ({ t: q[0], s: q[1] })),
+      dots: ['0', '1', '2', '3', '4'].map((t, i) => ({ t: t, a: ['はじめ', '4つの層', 'フレーム', '靴の中', '体重の移り方'][i], on: b(s.ch === i), go: goCh(i) })),
+      len: L, lenS: cm(L), lenP: ((L - 220) / 75 * 100).toFixed(1) + '%', setLen: (e) => { const v = Number(e.target.value), i = SZ.findIndex((z) => v >= z[1] && v <= z[2]); this.setState({ len: v, size: i < 0 ? this.state.size : i }); },
+      szRec: rec[0], szB: cut === 0 ? '切らずに、そのまま入ります' : 'つま先を、約' + cut + 'mm切ります', szS: rec[0] + 'サイズは、足の長さ ' + cm(rec[1]) + '〜' + cm(rec[2]) + 'cm 用です。靴の中の長さに合わせて調整してください。',
+      ticks: Array.from({ length: 31 }, (_, i) => { const x = (x0 + i * 10 * k).toFixed(1); return { d: 'M' + x + ' 420V' + (i % 5 ? 406 : 392) }; }), tx20: x0 + 200 * k - 14, tx25: x0 + 250 * k - 14, tx30: x0 + 300 * k - 14,
+      insD: this.shape(rec[3], 1.06, x0, y0, k), cutD: cut === 0 ? '' : this.shape(L + 10, 1.03, x0, y0, k), footD: this.shape(L, .94, fx, y0, k, .84), toes: [toe(.925, -24, 14.5), toe(.93, -2, 10), toe(.905, 13, 9), toe(.87, 25, 8.4), toe(.825, 34, 7.6)],
+      g0: s.g === 0 ? 'on' : '', g1: s.g === 1 ? 'on' : '', g2: s.g === 2 ? 'on' : '', g3: s.g === 3 ? 'on' : '', thumbs: TH.map((u, i) => ({ src: u, a: TA[i], on: b(s.g === i), pick: () => this.setState({ g: i }) })),
+      sizes: SZ.map((z, i) => ({ t: z[0], s: cm(z[1]) + '〜' + cm(z[2]), on: b(s.size === i), pick: () => this.setState({ size: i }) })), sets: SETS.map((t, i) => ({ t: t[0], s: t[1], p: fmt(t[2]), on: b(s.set === i), pick: () => this.setState({ set: i }) })),
+      qty: s.qty, qDown: () => this.setState({ qty: Math.max(1, this.state.qty - 1) }), qUp: () => this.setState({ qty: Math.min(5, this.state.qty + 1) }), subtotal: fmt(sub), ship: fee === 0 ? '無料' : fee + '円', total: fmt(sub + fee), szT: SZ[s.size][0], setT: SETS[s.set][0],
+      confirm: s.confirm, done: s.done, openConfirm: () => this.setState({ confirm: true, done: false }), closeConfirm: () => this.setState({ confirm: false }), placeOrder: () => this.setState({ confirm: false, done: true }),
+      faqs: FQ.map((f, i) => ({ q: f[0], a: f[1], open: s.faq === i, exp: b(s.faq === i), sign: s.faq === i ? '−' : '+', toggle: () => this.setState({ faq: this.state.faq === i ? -1 : i }) }))
     };
   }
 }

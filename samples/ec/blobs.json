@@ -1,28 +1,80 @@
 {
- "ec_insole": [
-  "a5f4b428df5661fa178c12d737ed862d",
-  "samples/ec/assets/ec_insole.webp",
-  "samples/ec/ec_insole.webp"
+ "po0": [
+  "8bce4aff12a134b767342edf5a350cc8",
+  "samples/ec/assets/po0.webp",
+  "samples/ec/po0.8bce4a.webp",
+  "8bce4aff12a134b767342edf5a350cc8"
  ],
- "ec_run": [
-  "1c2fa7b536a88c1207c7d4188261e775",
-  "samples/ec/assets/ec_run.webp",
-  "samples/ec/ec_run.webp"
+ "po1": [
+  "4a32d42940480c62fd1a05ad3a24108d",
+  "samples/ec/assets/po1.webp",
+  "samples/ec/po1.4a32d4.webp",
+  "4a32d42940480c62fd1a05ad3a24108d"
  ],
- "ec_runner": [
-  "741b382b8083900de6d287ca3053d008",
-  "samples/ec/assets/ec_runner.webp",
-  "samples/ec/ec_runner.webp"
+ "po2": [
+  "6d3d38be8086a1211c8dd71f361939a7",
+  "samples/ec/assets/po2.webp",
+  "samples/ec/po2.6d3d38.webp",
+  "6d3d38be8086a1211c8dd71f361939a7"
  ],
- "lp3d": [
-  "cc91472a659426dd06fd91bb56efc62e",
-  "lp3d/dist/lp3d.js",
-  "samples/lp3d.dbe429c1.js",
-  "dbe429c17c5ed2823a8056b0c26014a1"
+ "po3": [
+  "9a81485197bc2122258322aa05e2f8fa",
+  "samples/ec/assets/po3.webp",
+  "samples/ec/po3.9a8148.webp",
+  "9a81485197bc2122258322aa05e2f8fa"
  ],
- "ins_poster": [
-  "47f13ac1f2bb0594f48390bcaa01501b",
-  "samples/ec/assets/ins_poster.webp",
-  "samples/ec/ins_poster.webp"
+ "po4": [
+  "9e1c3b94ec79264e667a4cbc93919e85",
+  "samples/ec/assets/po4.webp",
+  "samples/ec/po4.9e1c3b.webp",
+  "9e1c3b94ec79264e667a4cbc93919e85"
+ ],
+ "po_sp": [
+  "552436c426cd3dae3681cbfe4c203260",
+  "samples/ec/assets/po_sp.webp",
+  "samples/ec/po_sp.552436.webp",
+  "552436c426cd3dae3681cbfe4c203260"
+ ],
+ "g_top": [
+  "120aaa495f24c55ca9d8b803f5b72d89",
+  "samples/ec/assets/g_top.webp",
+  "samples/ec/g_top.120aaa.webp",
+  "120aaa495f24c55ca9d8b803f5b72d89"
+ ],
+ "g_back": [
+  "c7e30ba4286ade2355137f1102cd53a7",
+  "samples/ec/assets/g_back.webp",
+  "samples/ec/g_back.c7e30b.webp",
+  "c7e30ba4286ade2355137f1102cd53a7"
+ ],
+ "g_ex": [
+  "06a4aa86d345103b4ec3a1d261879dfc",
+  "samples/ec/assets/g_ex.webp",
+  "samples/ec/g_ex.06a4aa.webp",
+  "06a4aa86d345103b4ec3a1d261879dfc"
+ ],
+ "foot": [
+  "bc6940fd2f7d2171d421aa250cc5b1eb",
+  "samples/ec/assets/foot.webp",
+  "samples/ec/foot.bc6940.webp",
+  "bc6940fd2f7d2171d421aa250cc5b1eb"
+ ],
+ "runner": [
+  "c27dd67688004a9c0bd5491d41e8522a",
+  "samples/ec/assets/runner.webp",
+  "samples/ec/runner.c27dd6.webp",
+  "c27dd67688004a9c0bd5491d41e8522a"
+ ],
+ "hands": [
+  "dc196cf1c2fc56ef561a169100666339",
+  "samples/ec/assets/hands.webp",
+  "samples/ec/hands.dc196c.webp",
+  "dc196cf1c2fc56ef561a169100666339"
+ ],
+ "js3d": [
+  "e53a3d1b7b64a53262a3ce5abb2680ba",
+  "lp3d/dist/ec3d.js",
+  "samples/ec3d.e53a3d1b.js",
+  "e53a3d1b7b64a53262a3ce5abb2680ba"
  ]
 }

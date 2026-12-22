@@ -1,23 +1,62 @@
 {
- "mv_staff": [
-  "96e73ec9d84a00799dcb29497e308110",
-  "samples/moving/assets/mv_staff.webp",
-  "samples/moving/mv_staff.webp"
+ "po": [
+  "712d7ac90cf4159fd9b36023b356836d",
+  "samples/moving/assets/po.webp",
+  "samples/moving/po.712d7a.webp",
+  "712d7ac90cf4159fd9b36023b356836d"
  ],
- "mv_family": [
-  "43f6c64180db79b5f83608f71edfd508",
-  "samples/moving/assets/mv_family.webp",
-  "samples/moving/mv_family.webp"
+ "po_sp": [
+  "e0a9fca12b18b11c980669fd5ca5cb09",
+  "samples/moving/assets/po_sp.webp",
+  "samples/moving/po_sp.e0a9fc.webp",
+  "e0a9fca12b18b11c980669fd5ca5cb09"
  ],
- "lp3d": [
-  "1e4aa7136d8c6c8c45c91f291f4f5d77",
-  "lp3d/dist/lp3d.js",
-  "samples/lp3d.7a64b996.js",
-  "7a64b996a76881c1210b91c1079a5570"
+ "top": [
+  "1974567058dcdca6f3f8733a0ab1838d",
+  "samples/moving/assets/top.webp",
+  "samples/moving/top.197456.webp",
+  "1974567058dcdca6f3f8733a0ab1838d"
  ],
- "truck_poster": [
-  "8b5973e0ce937cab255e711827c21ca4",
-  "samples/moving/assets/truck_poster.webp",
-  "samples/moving/truck_poster.webp"
+ "side": [
+  "e4aa9d2f231c6fa310af664a65f3ee85",
+  "samples/moving/assets/side.webp",
+  "samples/moving/side.e4aa9d.webp",
+  "e4aa9d2f231c6fa310af664a65f3ee85"
+ ],
+ "bird_a": [
+  "2ea34877433901f0d879646e2007cb1d",
+  "samples/moving/assets/bird_a.webp",
+  "samples/moving/bird_a.2ea348.webp",
+  "2ea34877433901f0d879646e2007cb1d"
+ ],
+ "bird_b": [
+  "ef1d381a6b4d0109b016eab63bcf536a",
+  "samples/moving/assets/bird_b.webp",
+  "samples/moving/bird_b.ef1d38.webp",
+  "ef1d381a6b4d0109b016eab63bcf536a"
+ ],
+ "bird_cap": [
+  "a3290a3d0a4e5cbec1eb5af37a67fb59",
+  "samples/moving/assets/bird_cap.webp",
+  "samples/moving/bird_cap.a3290a.webp",
+  "a3290a3d0a4e5cbec1eb5af37a67fb59"
+ ],
+ "wrap": [
+  "0bf7d838006252f3a259b5d6d4ed6c41",
+  "samples/moving/assets/wrap.webp",
+  "samples/moving/wrap.0bf7d8.webp",
+  "0bf7d838006252f3a259b5d6d4ed6c41"
+ ],
+ "family": [
+  "8866e509cc5318ac327923878d2f85cf",
+  "samples/moving/assets/family.webp",
+  "samples/moving/family.8866e5.webp",
+  "8866e509cc5318ac327923878d2f85cf"
+ ],
+ "js3d": [
+  "10acba50fd1f5fb3c47477fe13a94119",
+  "lp3d/dist/moving3d.js",
+  "samples/moving3d.10acba50.js",
+  "10acba50fd1f5fb3c47477fe13a94119"
  ]
 }

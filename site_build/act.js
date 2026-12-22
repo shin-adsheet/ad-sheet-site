@@ -1,0 +1,12 @@
+// ページを開いて、操作した後の画面を撮る:  node act.js <道> <幅x高さ> <倍率> <出力_%.png> "js@@秒" ...   （sim＝3Dを進める秒数）
+const fs = require('fs'), path = require('path'), http = require('http'); const { chromium } = require('playwright'); const { routeFonts } = require('./fonts_local.js'); const DIST = path.join(__dirname, 'dist');
+const [route, vp, k, out, ...steps] = process.argv.slice(2); const [W, H] = vp.split('x').map(Number); const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp4': 'video/mp4' };
+const srv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(DIST, p); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+srv.listen(0, '127.0.0.1', async () => {
+  const base = `http://127.0.0.1:${srv.address().port}`; const b = await chromium.launch({ args: process.env.NOGL ? ['--disable-gpu', '--disable-3d-apis'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: +k, hasTouch: W < 800, isMobile: W < 800, reducedMotion: process.env.RM ? 'reduce' : 'no-preference' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  if (!process.env.LIVE) await p.addInitScript(() => { window.__T = true; }); await p.route('**/*', (r) => (r.request().url().startsWith(base) ? r.continue() : r.abort())); await routeFonts(p); await p.goto(base + route, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1200);
+  const sim = (t) => p.evaluate((t) => { for (const s of (window.__lp3dStages || [])) { try { s.simulate(t); } catch (e) {} } }, t); let i = 0;
+  for (const s of steps) { const [js, t, wait] = s.split('@@'); if (js) { const r = await p.evaluate(js); if (r !== undefined) console.log(JSON.stringify(r)); } await p.waitForTimeout(+(wait || 350)); await sim(+(t || 0.05)); await p.waitForTimeout(80); await p.screenshot({ path: out.replace('%', i++) }); }
+  if (errs.length) console.log('errors', errs.slice(0, 6)); await b.close(); srv.close();
+});

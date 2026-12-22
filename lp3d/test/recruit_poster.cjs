@@ -1,0 +1,6 @@
+const { chromium } = require('playwright'); const fs = require('fs');
+(async () => { const [w, h, k, out, bg, ...steps] = process.argv.slice(2); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); const p = await b.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +k }); p.on('pageerror', (e) => console.log(String(e))); p.on('console', (m) => { if (m.type() === 'error') console.log(m.text()); });
+  await p.setContent(`<html><body style="margin:0;background:${bg}"><div style="width:100vw;height:100vh;position:relative"><canvas id="c" style="display:block"></canvas></div></body></html>`); await p.evaluate(() => { window.__T = true; }); await p.addScriptTag({ content: fs.readFileSync('/home/claude/src-wt/lp3d/dist/recruit3d.js', 'utf8') });
+  await p.evaluate(async () => { window.v = await LP3D.pickGame(document.getElementById('c'), {}); v.stage.simulate(.2); });
+  let i = 0; for (const s of steps) { const [js, sim] = s.split('@@'); if (js) await p.evaluate(js); await p.evaluate((t) => v.stage.simulate(t), +(sim || 1)); await p.screenshot({ path: out.replace('%', i++), omitBackground: bg === 'transparent' }); }
+  console.log(JSON.stringify(await p.evaluate(() => v.stage.renderer.info.render))); await b.close(); })();

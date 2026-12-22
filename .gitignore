@@ -1,4 +1,6 @@
-site_build/dist/
-site_build/qa/
-site_build/og/*.png
+lp3d/dist/
+lp3d/models/*_raw.glb
 node_modules/
+site_build/dist/
+site_build/og/*.png
+site_build/qa/

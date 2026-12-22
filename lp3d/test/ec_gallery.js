@@ -1,0 +1,4 @@
+window.G = (p, cam, tgt, pair, rot) => { v.jump(p); v.stage.simulate(1.2); v.wind.removeFromParent(); v.shadow.visible = false; const sc = v.stage.scene;
+  if (window.r2) sc.remove(window.r2); if (window.r3) sc.remove(window.r3); v.root.visible = !pair; v.stage._applyView = () => { const c = v.stage.camera; c.position.set(...cam); c.lookAt(...tgt); c.clearViewOffset(); c.updateProjectionMatrix(); };
+  if (pair) { v.root.visible = true; const a = v.root.clone(true), b = v.root.clone(true); v.root.visible = false; const w = (o, z, sz, rr) => { const g = new o.constructor(); o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); g.add(o); g.scale.z = sz; const h = new o.constructor(); h.add(g); h.position.set(rr[3] || 0, rr[4] || 0, z); h.rotation.set(rr[0], rr[1], rr[2]); sc.add(h); return h; }; window.r2 = w(a, pair[0], -1, rot[0]); window.r3 = w(b, pair[1], 1, rot[1]); } v.stage.simulate(.02); };
+1;
