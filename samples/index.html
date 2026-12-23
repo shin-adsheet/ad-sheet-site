@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true})</script>
 <title>LP制作サンプル（ジャンル別に5つ）｜しんのWeb広告セカンドオピニオン</title>
 <meta name="description" content="新車ディーラー・美容クリニック・EC・引っ越し・採用の5ジャンルで作った、LPの制作サンプルです。3Dやシミュレーター、予約フォームを実際に操作できます。">
 <link rel="canonical" href="https://www.ad-sheet.com/samples/">
@@ -30,11 +33,12 @@ body{margin:0;background:#fff;color:#0f1d1b;font-family:'Noto Sans JP',system-ui
 h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
 h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;font-weight:900;font-feature-settings:"palt"}
 @supports (word-break:auto-phrase){p,li,dd{word-break:auto-phrase}}
+.ad-phrase :is(p,li,dd,dt,a,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}p,li,dd{text-wrap-style:balance;text-wrap-style:pretty}h1,h2,h3{text-wrap-style:balance}
 a{color:inherit}
 .w{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dfe6e4}
 .hd .w{display:flex;align-items:center;gap:12px;min-height:62px;max-width:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3}
+.brand{display:flex;align-items:center;gap:10px;padding:5px 0;text-decoration:none;line-height:1.3}
 .brand img{width:34px;height:34px}.brand b{display:block;font-size:15px;font-weight:900}.brand small{display:block;font-size:11px;font-weight:700;color:#4b5b58}
 .hd .q{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0f1d1b;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
 @media (max-width:520px){.brand small{display:none}.brand b{font-size:13px}}
@@ -43,7 +47,7 @@ a{color:inherit}
 .hero h1{font-size:clamp(42px,8.2vw,124px);line-height:1.12;letter-spacing:-.045em}
 .hero .lead{max-width:36em;margin-top:20px;font-size:clamp(15px,1.3vw,18px)}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,24px);max-width:1160px;height:clamp(230px,27vw,400px);margin:clamp(30px,4vw,56px) auto 0;padding:0 clamp(18px,4vw,40px)}
-.row a{display:block;height:max-content;overflow:hidden;border-radius:clamp(12px,2vw,26px) clamp(12px,2vw,26px) 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.row a:nth-child(1),.row a:nth-child(5){margin-top:clamp(34px,5vw,72px)}.row a:nth-child(2),.row a:nth-child(4){margin-top:clamp(14px,2.2vw,32px)}.row a:hover{transform:translateY(-14px)}
+.row a{display:block;height:max-content;overflow:hidden;border-radius:clamp(12px,2vw,26px) clamp(12px,2vw,26px) 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.row a:nth-child(1),.row a:nth-child(5){margin-top:clamp(34px,5vw,72px)}.row a:nth-child(2),.row a:nth-child(4){margin-top:clamp(14px,2.2vw,32px)}@media (hover:hover){.row a:hover{transform:translateY(-14px)}}
 .row img{display:block;width:100%;height:auto}
 @media (max-width:620px){.row{grid-template-columns:repeat(5,38vw);gap:10px;height:290px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row a{margin-top:0 !important;border-radius:16px 16px 0 0}}
 .bd{--m:max(40px,calc((100vw - 1160px)/2));position:relative;display:grid;grid-template-columns:var(--m) minmax(0,320px) minmax(0,1fr);grid-template-rows:auto auto;gap:0 clamp(24px,4vw,60px);column-gap:0;align-items:center;padding:clamp(64px,8vw,120px) 0;background:var(--bg);color:var(--fg)}
@@ -58,17 +62,21 @@ a{color:inherit}
 .mo{grid-column:2;grid-row:2}
 .mo h3{font-size:16px}.mo li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 32%,transparent);font-weight:700;font-size:clamp(16px,1.35vw,19px);line-height:1.6}
 .ru{margin-top:18px;font-size:13px;line-height:1.8}.ru b{display:block;font-weight:900}
-.op{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:22px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:900;font-size:18px;transition:opacity .2s}.op:hover{opacity:.82}
-@media (max-width:900px){.bd,.bd.rv{display:block;padding:60px 18px 64px}.hdg{margin:0 0 24px}.bd .fm,.bd.rv .fm{margin:0 -18px 26px}.bd .fm video,.bd.rv .fm video{border-radius:0;outline-offset:-1px}.hdg h2{font-size:clamp(33px,9.4vw,52px)}}
+.op{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:22px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:900;font-size:18px;transition:opacity .2s}@media (hover:hover){.op:hover{opacity:.82}}
+@media (max-width:900px){.bd,.bd.rv{display:block;padding:60px 18px 64px}.hdg{margin:0 0 24px}.bd .fm,.bd.rv .fm{display:flex;justify-content:center;margin:0 0 30px}.bd .fm video,.bd.rv .fm video{width:min(66vw,290px);aspect-ratio:390/664;border:7px solid #0f1d1b;border-radius:28px;outline:0}.ps{right:0;bottom:6px}.hdg h2{font-size:clamp(33px,9.4vw,52px)}}
 .cm{padding:clamp(64px,8vw,120px) 0}
-.cm h2,.ct h2{font-size:clamp(28px,4vw,56px);line-height:1.32;letter-spacing:-.03em}
+.cm h2,.ct h2{font-size:clamp(25px,7.6vw,30px);line-height:1.32;letter-spacing:-.03em}
 .cm dl{margin-top:clamp(22px,3vw,40px);border-top:3px solid #0f1d1b}.cm dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid #c9d3d0}.cm dt{font-weight:900;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+@media (min-width:701px){.cm h2,.ct h2{font-size:clamp(28px,4vw,56px)}}
 @media (max-width:700px){.cm dl div{grid-template-columns:minmax(0,1fr)}}
 .ct{padding:clamp(56px,7vw,100px) 0;background:#0f1d1b;color:#fff}
 .ct p{margin-top:12px}.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.bt a{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:2px solid #fff;border-radius:10px;text-decoration:none;font-weight:900}.bt a.m{background:#fff;color:#0f1d1b}
-.ft{padding:26px 0 40px;font-size:12px;line-height:1.8;color:#4b5b58}.ft .lk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.ft .lk a{white-space:nowrap}
+.ft{padding:26px 0 40px;font-size:12px;line-height:1.8;color:#4b5b58}.ft .lk{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}.ft .lk a{padding:10px 0;white-space:nowrap}
+@media (max-width:620px){.bt{display:grid}.bt a{padding:0 12px;font-size:clamp(14px,4.1vw,16px);white-space:nowrap}}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media (hover:none){a:active,button:active{opacity:.7}}
 a:focus-visible,button:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}</style>
+<script>if(!(window.CSS&&CSS.supports('word-break','auto-phrase'))){var s=document.createElement('script');s.src='/assets/js/phrase.js?v=4bf7bf8f68';document.head.appendChild(s)}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"LP制作サンプル","url":"https://www.ad-sheet.com/samples/","isPartOf":{"@type":"WebSite","name":"しんのWeb広告セカンドオピニオン","url":"https://www.ad-sheet.com/"}}</script>
 </head>
 <body>
@@ -81,30 +89,30 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fd0;outline-offset:3p
 <nav class="row" aria-label="サンプルの一覧"><a href="#s-dealer" aria-label="新車ディーラー"><img src="/assets/img/samples/dealer_sp.webp" alt="" width="540" height="1169" decoding="async"></a><a href="#s-clinic" aria-label="美容クリニック・AGA"><img src="/assets/img/samples/clinic_sp.webp" alt="" width="540" height="1169" decoding="async"></a><a href="#s-ec" aria-label="EC・スポーツ用品"><img src="/assets/img/samples/ec_sp.webp" alt="" width="540" height="1169" decoding="async"></a><a href="#s-moving" aria-label="引っ越し"><img src="/assets/img/samples/moving_sp.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></a><a href="#s-recruit" aria-label="採用・人材派遣"><img src="/assets/img/samples/recruit_sp.webp" alt="" width="540" height="1169" loading="lazy" decoding="async"></a></nav></section>
 <section class="bd" id="s-dealer" style="--bg:#ffc93c;--fg:#14233a">
 <div class="hdg"><p class="kd">新車ディーラー</p><h2>1日を、車と走るLP</h2><p class="rd">スクロールすると、朝の送り迎えから夜の帰り道まで、車が3Dの街を走ります。スライドドア、荷室、小回りを、使う場面の中で見せる作りです。</p></div>
-<div class="fm"><a href="/samples/dealer/" data-track="sample_open" data-label="dealer_film" aria-label="新車ディーラーのサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/dealer_film.webp" data-src="/assets/media/samples/dealer.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="fm"><a href="/samples/dealer/" data-track="sample_open" data-label="dealer_film" aria-label="新車ディーラーのサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" data-po="/assets/img/samples/dealer_film.webp" data-src="/assets/media/samples/dealer.mp4" data-posp="/assets/img/samples/dealer_film_sp.webp" data-srcsp="/assets/media/samples/dealer_sp.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
 <div class="mo"><h3>触ってほしいところ</h3><ul><li>色を変えると、背景まで変わる</li><li>頭金と回数で、月々が変わる</li><li>試乗コースを、地図で選ぶ</li></ul><p class="ru"><b>表示の決めごと</b>月々の金額と同じ欄に、回数・頭金・割賦手数料（実質年率）・支払総額を表示</p><a class="op" href="/samples/dealer/" data-track="sample_open" data-label="dealer">このLPを開く</a></div>
 </section>
 <section class="bd rv" id="s-clinic" style="--bg:#1d3b30;--fg:#f6f1e6">
 <div class="hdg"><p class="kd">美容クリニック・AGA</p><h2>髪のことを、静かに話すLP</h2><p class="rd">髪を1本ずつ植えた頭の3Dで、気になる場所と様子を選べます。皮膚の断面では、毛が伸びて抜けて生え変わる流れを、時間を進めて見られます。</p></div>
-<div class="fm"><a href="/samples/clinic/" data-track="sample_open" data-label="clinic_film" aria-label="美容クリニック・AGAのサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/clinic_film.webp" data-src="/assets/media/samples/clinic.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="fm"><a href="/samples/clinic/" data-track="sample_open" data-label="clinic_film" aria-label="美容クリニック・AGAのサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" data-po="/assets/img/samples/clinic_film.webp" data-src="/assets/media/samples/clinic.mp4" data-posp="/assets/img/samples/clinic_film_sp.webp" data-srcsp="/assets/media/samples/clinic_sp.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
 <div class="mo"><h3>触ってほしいところ</h3><ul><li>つまみを動かすと、髪がうすくなっていく</li><li>毛の一生を、早送りで見る</li><li>薬と期間を選ぶと、総額が出る</li></ul><p class="ru"><b>表示の決めごと</b>体験談・ビフォーアフター・最上級の表現は使わず、治療ごとに期間・費用・主なリスクを並べて表示</p><a class="op" href="/samples/clinic/" data-track="sample_open" data-label="clinic">このLPを開く</a></div>
 </section>
 <section class="bd" id="s-ec" style="--bg:#b7f000;--fg:#0f1215">
 <div class="hdg"><p class="kd">EC・スポーツ用品</p><h2>中身を、分解して見せるLP</h2><p class="rd">インソールが4つの層に分かれ、裏返り、靴の中に入り、足の体重を受けるところまでを、1本の流れで見せます。</p></div>
-<div class="fm"><a href="/samples/ec/" data-track="sample_open" data-label="ec_film" aria-label="EC・スポーツ用品のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/ec_film.webp" data-src="/assets/media/samples/ec.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
-<div class="mo"><h3>触ってほしいところ</h3><ul><li>足の長さを動かすと、サイズと切る量が出る</li><li>表・裏・分解の写真を切り替える</li><li>注文の前に、最終確認の画面が出る</li></ul><p class="ru"><b>表示の決めごと</b>最終確認画面に、数量・合計・支払い・お届け・返品・定期購入の有無を一度に表示</p><a class="op" href="/samples/ec/" data-track="sample_open" data-label="ec">このLPを開く</a></div>
+<div class="fm"><a href="/samples/ec/" data-track="sample_open" data-label="ec_film" aria-label="EC・スポーツ用品のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" data-po="/assets/img/samples/ec_film.webp" data-src="/assets/media/samples/ec.mp4" data-posp="/assets/img/samples/ec_film_sp.webp" data-srcsp="/assets/media/samples/ec_sp.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="mo"><h3>触ってほしいところ</h3><ul><li>足の長さで、サイズと切る量が出る</li><li>表・裏・分解の写真を切り替える</li><li>注文の前に、最終確認の画面が出る</li></ul><p class="ru"><b>表示の決めごと</b>最終確認画面に、数量・合計・支払い・お届け・返品・定期購入の有無を一度に表示</p><a class="op" href="/samples/ec/" data-track="sample_open" data-label="ec">このLPを開く</a></div>
 </section>
 <section class="bd rv" id="s-moving" style="--bg:#a9def8;--fg:#12304a">
 <div class="hdg"><p class="kd">引っ越し</p><h2>部屋で遊ぶと、見積もりになるLP</h2><p class="rd">3Dの部屋で家具を押すと、ことりが荷台まで運びます。荷物の量でトラックが大きくなり、料金の目安も変わります。</p></div>
-<div class="fm"><a href="/samples/moving/" data-track="sample_open" data-label="moving_film" aria-label="引っ越しのサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/moving_film.webp" data-src="/assets/media/samples/moving.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="fm"><a href="/samples/moving/" data-track="sample_open" data-label="moving_film" aria-label="引っ越しのサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" data-po="/assets/img/samples/moving_film.webp" data-src="/assets/media/samples/moving.mp4" data-posp="/assets/img/samples/moving_film_sp.webp" data-srcsp="/assets/media/samples/moving_sp.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
 <div class="mo"><h3>触ってほしいところ</h3><ul><li>押した家具が、そのまま見積もりに入る</li><li>準備の道のりを、トラックが走る</li><li>月を選ぶと、混み具合と料金が変わる</li></ul><p class="ru"><b>表示の決めごと</b>料金は幅で表示し、時期・距離・階段作業など、金額が変わる条件を同じ場所に表示</p><a class="op" href="/samples/moving/" data-track="sample_open" data-label="moving">このLPを開く</a></div>
 </section>
 <section class="bd" id="s-recruit" style="--bg:#ffe014;--fg:#14161c">
 <div class="hdg"><p class="kd">採用・人材派遣</p><h2>応募の前に、働いてみるLP</h2><p class="rd">伝票の商品を棚から箱に入れる、30秒のピッキング体験から始まります。1日の流れは、写真のまんがで見せます。</p></div>
-<div class="fm"><a href="/samples/recruit/" data-track="sample_open" data-label="recruit_film" aria-label="採用・人材派遣のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/recruit_film.webp" data-src="/assets/media/samples/recruit.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="fm"><a href="/samples/recruit/" data-track="sample_open" data-label="recruit_film" aria-label="採用・人材派遣のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" data-po="/assets/img/samples/recruit_film.webp" data-src="/assets/media/samples/recruit.mp4" data-posp="/assets/img/samples/recruit_film_sp.webp" data-srcsp="/assets/media/samples/recruit_sp.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
 <div class="mo"><h3>触ってほしいところ</h3><ul><li>棚の商品を押すと、箱に飛んでいく</li><li>曜日と時間で、給与明細が変わる</li><li>聞きにくい質問に、会話で答える</li></ul><p class="ru"><b>表示の決めごと</b>支給額は「税金・社会保険料を引く前の目安」と書き、時給・時間・深夜の割増を明細で表示</p><a class="op" href="/samples/recruit/" data-track="sample_open" data-label="recruit">このLPを開く</a></div>
 </section>
-<section class="cm"><div class="w"><h2>5つとも、<br>同じ決めごとで作っています。</h2><dl><div><dt>スマホの画面から作る</dt><dd>幅390pxで組んでから、PCに広げています。押しやすい大きさと、文の切れ目まで見ています。</dd></div><div><dt>3Dが動かない端末でも使える</dt><dd>静止画に切り替わります。選ぶ、計算する、申し込むは、そのまま使えます。</dd></div><div><dt>動きを止められる</dt><dd>端末で「視差効果を減らす」を入れている人には、アニメーションを止めて見せます。</dd></div><div><dt>業種ごとの表示ルールを確認する</dt><dd>景品表示法、医療広告ガイドライン、特定商取引法などを確認しながら作っています。</dd></div><div><dt>数字と口コミは作らない</dt><dd>実績の数字やお客様の声は載せていません。人物や商品の写真は、AIで作成した架空のものです。</dd></div></dl></div></section>
+<section class="cm"><div class="w"><h2>5つとも、<br>同じ決めごとで<wbr>作っています。</h2><dl><div><dt>スマホの画面から作る</dt><dd>幅390pxで組んでから、PCに広げています。押しやすい大きさと、文の切れ目まで見ています。</dd></div><div><dt>3Dが動かない端末でも使える</dt><dd>静止画に切り替わります。選ぶ、計算する、申し込むは、そのまま使えます。</dd></div><div><dt>動きを止められる</dt><dd>端末で「視差効果を減らす」を入れている人には、アニメーションを止めて見せます。</dd></div><div><dt>業種ごとの表示ルールを確認する</dt><dd>景品表示法、医療広告ガイドライン、特定商取引法などを確認しながら作っています。</dd></div><div><dt>数字と口コミは作らない</dt><dd>実績の数字やお客様の声は載せていません。人物や商品の写真は、AIで作成した架空のものです。</dd></div></dl></div></section>
 <section class="ct"><div class="w"><h2>広告やLPのご相談は、こちらから</h2><p>お問い合わせフォームから受け付けています。</p><div class="bt"><a class="m" href="/inquiry/" data-track="cta_click" data-label="samples_last">お問い合わせ</a><a href="/">広告のセカンドオピニオンについて</a></div></div></section>
 </main>
 <footer class="ft"><div class="w">
@@ -112,7 +120,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fd0;outline-offset:3p
 <p class="lk"><a href="/">トップページ</a><a href="/tool/">アドシート</a><a href="/privacy/">プライバシーポリシー</a><a href="/inquiry/">お問い合わせ</a></p>
 </div></footer>
 <script>(function(){document.addEventListener('click',function(e){var el=e.target.closest('[data-track]');if(!el)return;(window.dataLayer=window.dataLayer||[]).push({event:el.dataset.track,label:el.dataset.label||''});});
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[].slice.call(document.querySelectorAll('video[data-src]'));function set(v,on){v._want=on;var b=v.closest('.fm').querySelector('.ps');if(on){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){b.classList.add('off')});}else v.pause();b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'動画を止める':'動画を再生する');}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[].slice.call(document.querySelectorAll('video[data-src]')),sp=window.matchMedia&&matchMedia('(max-width: 900px)').matches;vs.forEach(function(v){v.poster=sp?v.dataset.posp:v.dataset.po;});function set(v,on){v._want=on;var b=v.closest('.fm').querySelector('.ps');if(on){if(!v.src)v.src=sp?v.dataset.srcsp:v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){b.classList.add('off')});}else v.pause();b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'動画を止める':'動画を再生する');}
 vs.forEach(function(v){v._stop=rm;var b=v.closest('.fm').querySelector('.ps');if(rm)b.classList.add('off');b.addEventListener('click',function(){v._stop=!v.paused;set(v,v.paused);});});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!v._stop)set(v,true);else if(!e.isIntersecting&&!v.paused)v.pause();});},{threshold:.35});vs.forEach(function(v){io.observe(v);});}})();</script>
 </body>

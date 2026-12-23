@@ -43,13 +43,21 @@
     else out.push(s);
   }
 
+  // Safari は、keep-all の中で「、」「。」のうしろでも折り返してくれない。見えない切れ目を足して、Chrome と同じ所で折り返せるようにする
+  var NOPHRASE = !(window.CSS && CSS.supports && CSS.supports('word-break', 'auto-phrase'));
+  // phrase.js を読み込んだページでは、文節ごとに切れ目を入れる（<html class="ad-phrase"> のとき、CSS は keep-all にする）
+  var phrase = null;
+  function soft(s) {
+    return phrase ? phrase(s) : NOPHRASE ? s.replace(/([、。！？])(?![\s\u200b」』）)。、！？]|$)/g, '$1\u200b').replace(/、$/, '、\u200b') : s;
+  }
+
   function renderKids(nodes, scope, out) {
     for (var i = 0; i < nodes.length; i++) renderNode(nodes[i], scope, out);
     return out;
   }
 
   function renderNode(n, scope, out) {
-    if (n.nodeType === 3) { pushText(out, interp(n.nodeValue, scope)); return; }
+    if (n.nodeType === 3) { var tx = interp(n.nodeValue, scope); pushText(out, n.parentNode && n.parentNode.localName === 'option' ? tx : soft(tx)); return; }
     if (n.nodeType !== 1) return;
     var tag = n.localName;
 
@@ -258,6 +266,9 @@
       }
     };
 
+    function usePhrase() { phrase = window.adPhrase; document.documentElement.classList.add('ad-phrase'); }
+    if (window.adPhrase) usePhrase();
+    else window.__phraseReady = function () { usePhrase(); comp.__dc.schedule(); };
     morphKids(root, vnodes());
     root.setAttribute('data-dc', window.__DC_SSR ? 'ssr' : 'live');
     if (!window.__DC_SSR) {

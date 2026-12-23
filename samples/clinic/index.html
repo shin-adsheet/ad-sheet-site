@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true})</script>
 <title>AGA・薄毛の無料カウンセリング｜ルミエ ヘアクリニック（制作サンプル）</title>
 <meta name="description" content="クリニックのカウンセリング予約LPの制作サンプルです。架空のクリニックで、医療広告ガイドラインに沿って作っています。">
 <meta name="robots" content="noindex">
@@ -21,7 +24,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#12291f">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -33,24 +36,27 @@ body{margin:0;background:#e9e0cf}
 .lm{--g:#1b3a30;--g2:#12291f;--ink:#22302a;--sub:#5b675f;--br:#a67832;--br2:#d3a45c;--wall:#e9e0cf;--pap:#fbf8f1;--ln:#cfc4ae;font-family:'IBM Plex Sans JP',system-ui,-apple-system,'Hiragino Sans',sans-serif;font-weight:400;color:var(--ink);font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-text-size-adjust:100%;line-break:strict;overflow-x:clip}
 .lm h1,.lm h2,.lm h3,.mi{margin:0;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-weight:500;letter-spacing:.06em;word-break:keep-all;overflow-wrap:anywhere}
 .lm p{margin:0}
-@supports (word-break:auto-phrase){.lm p,.lm li,.lm dd,.lm td{word-break:auto-phrase}}
+@supports (word-break:auto-phrase){.lm p,.lm li,.lm dd,.lm td,.lm small{word-break:auto-phrase}}
+/* 最後の行に1〜2文字だけ残さない（文節で改行できないSafariでも、きれいに折り返す） */
+.lm :is(p,li,dd,small,button,label,span){text-wrap-style:balance;text-wrap-style:pretty}.lm :is(h1,h2,h3){text-wrap-style:balance}
+.ad-phrase .lm :is(p,li,dd,dt,small,button,label,span,b,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .lm a{color:inherit}:where(.lm) button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
 .lm :focus-visible{outline:2px solid var(--br2);outline-offset:4px}
 .w{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4.5vw,48px)}
-.tate{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap}
+.tate{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap}
 @media (max-width:760px){.pc{display:none !important}}
 @media (min-width:761px){.sp{display:none !important}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:62px;padding:0 34px;border:0;background:var(--g);color:#fff !important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:17px;letter-spacing:.1em;text-decoration:none;transition:background .3s}
-.btn:hover{background:#275243}.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(6px)}
-.btn.b2{background:var(--br2);color:var(--g2) !important}.btn.b2:hover{background:#e3bb7c}
+@media (hover:hover){.btn:hover{background:#275243}}.btn svg{transition:transform .3s}@media (hover:hover){.btn:hover svg{transform:translateX(6px)}}
+.btn.b2{background:var(--br2);color:var(--g2) !important}@media (hover:hover){.btn.b2:hover{background:#e3bb7c}}
 .cap{font-size:12px;line-height:1.8;color:var(--sub)}
 .smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--g2);color:#dbe5df;font-size:12px}
 .smp a{color:var(--br2);text-underline-offset:3px;white-space:nowrap}
 .hd{position:sticky;top:0;z-index:50;height:0}
 .hdin{display:flex;align-items:center;gap:26px;height:70px;padding:0 clamp(18px,3.5vw,46px);transition:background .4s}
 .hd.so .hdin{background:rgba(233,224,207,.95);box-shadow:0 1px 0 var(--ln)}
-.lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.12em}.lg small{display:block;font-family:'IBM Plex Sans JP',sans-serif;font-weight:400;font-size:10px;letter-spacing:.12em}
-.hd nav{margin-left:auto;display:flex;gap:28px;font-size:14px}.hd nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.hd nav a:hover{border-color:currentColor}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.12em}.lg small{display:block;font-family:'IBM Plex Sans JP',sans-serif;font-weight:400;font-size:11px;letter-spacing:.06em}
+.hd nav{margin-left:auto;display:flex;gap:28px;font-size:14px}.hd nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}@media (hover:hover){.hd nav a:hover{border-color:currentColor}}
 .hd .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media (max-width:900px){.hd nav{display:none}.hd .btn{margin-left:auto;padding:0 16px;letter-spacing:.04em}}
 
@@ -71,11 +77,11 @@ body{margin:0;background:#e9e0cf}
 .fvb{position:absolute;z-index:3;left:clamp(22px,8vw,140px);bottom:clamp(28px,6vh,60px);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .fvb p{font-size:12px;line-height:1.8;color:#46534a}
 @media (max-width:760px){
-.fv{height:clamp(600px,calc(100svh - 34px),820px)}
+.fv{height:clamp(500px,calc(100svh - 36px),820px)}
 .fv .ph{width:100%;object-position:77% 100%;-webkit-mask-image:none;mask-image:none}
 .lf.a{width:190%;top:-6%;left:-30%}.lf.b{width:230%}
-.fvt{left:auto;right:26px;top:84px;gap:16px}.fvt h1{font-size:clamp(28px,8.2vw,36px);line-height:1.75}.fvt.v2{left:22px;right:auto}
-.fvb{left:18px;right:18px;bottom:18px;gap:8px}.fvb .btn{width:100%}.fvb p{width:100%;padding:4px 10px;background:rgba(251,248,241,.9);text-align:center;font-size:11px}}
+.fvt{left:auto;right:26px;top:84px;gap:16px}.fvt h1{font-size:clamp(28px,8.2vw,36px);line-height:1.75}.fvt.v2{left:clamp(14px,calc((100svh - 480px)*.15),22px);right:auto;gap:clamp(6px,calc((100svh - 500px)*.1),16px)}.h1s{font-size:clamp(22px,8vw,35px);font-size:clamp(22px,min(8vw,4.7svh),35px);line-height:1.75;letter-spacing:.13em;color:#12291f}
+.fvb{left:18px;right:18px;bottom:18px;gap:8px}.fvb .btn{width:100%;padding:0 12px;font-size:clamp(14.5px,4.3vw,17px);gap:clamp(8px,3vw,16px);white-space:nowrap}.fvb .btn svg{flex:none}.fvb p{width:100%;padding:4px 10px;background:rgba(251,248,241,.9);text-align:center;font-size:11px}}
 
 /* ---- 頭の模型 ---- */
 .ar{position:relative;background:var(--g);color:#eef3ee;overflow:hidden}
@@ -87,20 +93,22 @@ body{margin:0;background:#e9e0cf}
 .zs{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid #4a7061}
 .zs button{display:flex;align-items:baseline;gap:18px;width:100%;padding:18px 4px;border:0;border-bottom:1px solid #4a7061;background:none;text-align:left;font-family:'Shippori Mincho',serif;font-size:clamp(21px,1.9vw,27px);letter-spacing:.14em;transition:padding .35s,color .3s}
 .zs button::before{content:"";flex:none;width:10px;height:10px;border:1px solid var(--br2);border-radius:50%;transition:background .3s}.zs button[aria-pressed=true]::before{background:var(--br2);box-shadow:0 0 0 5px rgba(211,164,92,.22)}
-.zs button:hover,.zs button[aria-pressed=true]{padding-left:14px;color:#ffe3b6}
+.zs button[aria-pressed=true]{padding-left:14px;color:#ffe3b6}@media (hover:hover){.zs button:hover{padding-left:14px;color:#ffe3b6}}
 .zt{min-height:7.6em;margin-top:22px}.zt b{display:block;font-family:'Shippori Mincho',serif;font-weight:500;font-size:20px;line-height:1.7}.zt p{margin-top:8px;font-size:14px;color:#c0d0c6}
-.am{position:absolute;z-index:3;right:clamp(20px,5vw,80px);bottom:clamp(30px,7vh,70px);width:min(420px,40vw);opacity:.25;pointer-events:none;transition:opacity .4s}.am.on{opacity:1;pointer-events:auto}
+.am{position:absolute;z-index:3;right:clamp(20px,5vw,80px);bottom:clamp(30px,7vh,70px);width:min(420px,40vw);pointer-events:none}.am.on{pointer-events:auto}.am .rg,.am div{transition:opacity .4s}.am:not(.on) .rg,.am:not(.on) div{opacity:.3}
 .am label{display:block;font-family:'Shippori Mincho',serif;font-size:17px;letter-spacing:.1em}.am div{display:flex;justify-content:space-between;font-size:12px;color:#c0d0c6}
 .rg{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;margin:0;background:none}
 .rg::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--br2) var(--v,0%),#6a8c7e var(--v,0%))}.rg::-moz-range-track{height:2px;background:#6a8c7e}.rg::-moz-range-progress{height:2px;background:var(--br2)}
 .rg::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border:0;border-radius:50%;background:var(--br2)}.rg::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--br2)}
 .arn{margin-top:14px;font-size:12px;color:#a9bfb3}
 @media (max-width:760px){
-.ar::before{width:92vw;height:min(56svh,480px);left:4vw;top:150px;transform:none}
-.arv{height:auto;display:flex;flex-direction:column;padding-bottom:44px}.art{position:static;width:auto;padding:58px 20px 0;display:contents}
-.art h2{order:1;padding:58px 20px 0;font-size:34px}.arv .cv{order:2;position:relative;left:0;height:min(56svh,470px);margin-top:14px}.am{order:3;position:static;width:auto;margin:6px 20px 0}
-.zs{order:4;margin:18px 20px 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #4a7061}.zs li + li{border-left:1px solid #4a7061}.zs button{flex-direction:column;align-items:center;gap:10px;padding:16px 4px;border:0;font-size:18px;letter-spacing:.06em}.zs button:hover,.zs button[aria-pressed=true]{padding-left:4px;background:#234a3d}
-.zt{order:5;margin:20px 20px 0;min-height:10.4em}.arn{order:6;margin:0;padding:8px 20px 0}}
+.ar::before{display:none}
+.arv{height:auto;display:flex;flex-direction:column;padding-bottom:44px}.art{display:contents}
+.art h2{order:1;padding:50px 20px 0;font-size:clamp(29px,8.4vw,34px);line-height:1.45}
+.arv .cv{order:2;position:relative;left:0;height:min(47svh,390px);min-height:240px;margin-top:10px}.arv .cv::before{content:"";position:absolute;inset:0 4vw;border-radius:999px 999px 0 0;background:#234a3d}
+.zs{order:3;position:relative;z-index:2;margin:0 20px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #4a7061;background:var(--g)}.zs li + li{border-left:1px solid #4a7061}.zs button{justify-content:center;align-items:center;gap:8px;min-height:58px;padding:0 4px;border:0;font-size:17px;letter-spacing:.04em}.zs button[aria-pressed=true]{padding-left:4px;background:var(--br2);color:var(--g2)}.zs button[aria-pressed=true]::before{border-color:var(--g2);background:var(--g2);box-shadow:none}@media (hover:hover){.zs button:hover{padding-left:4px}}
+.am{order:4;position:static;width:auto;margin:16px 20px 0}
+.zt{order:5;margin:16px 20px 0;min-height:9.4em}.zt b{font-size:clamp(16px,4.9vw,20px)}.arn{order:6;margin:0;padding:8px 20px 0}}
 
 /* ---- 毛の断面 ---- */
 .sk{padding:clamp(76px,11vw,150px) 0 clamp(60px,8vw,110px);background:var(--pap);position:relative}
@@ -113,7 +121,7 @@ body{margin:0;background:#e9e0cf}
 .tg{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:38px}
 .tg button{min-height:54px;padding:0 26px;border:1px solid var(--g);background:none;font-family:'Shippori Mincho',serif;font-size:16px;letter-spacing:.08em;transition:all .25s}.tg button[aria-pressed=true]{background:var(--g);color:#fff}
 .sk .cap{margin-top:22px;text-align:center}
-@media (max-width:760px){.skh{grid-template-columns:minmax(0,1fr)}.skv{height:330px;margin:6px -20px 0}.phs small{font-size:12px}.tg button{flex:1;padding:0 8px;font-size:15px;white-space:nowrap}.tg button.wide{flex-basis:100%}}
+@media (max-width:760px){.sk .w{display:flex;flex-direction:column}.skh{order:1;grid-template-columns:minmax(0,1fr)}.skh h2{font-size:clamp(29px,8.4vw,34px)}.skv{order:2;height:min(44svh,310px);min-height:220px;margin:0 -20px}.tg{order:3;gap:8px;margin-top:10px}.phs{order:4;margin-top:22px}.sk .cap{order:5}.phs div{padding:14px 6px 0 8px}.phs small{font-size:12px;letter-spacing:0;line-height:1.7}.tg button{flex:1;min-height:50px;padding:0 8px;font-size:15px;white-space:nowrap}.tg button.wide{flex-basis:100%}}
 
 /* ---- 治療と費用 ---- */
 .tr{position:relative;padding:clamp(76px,10vw,140px) 0;background:var(--wall);overflow:hidden}
@@ -132,13 +140,14 @@ body{margin:0;background:#e9e0cf}
 .mon{display:flex;margin-top:16px;border:1px solid var(--g)}.mon button{flex:1;min-height:56px;border:0;background:none;font-family:'Shippori Mincho',serif;font-size:17px}.mon button + button{border-left:1px solid var(--g)}.mon button[aria-pressed=true]{background:var(--g);color:#fff}
 .sum .t1{font-family:'Shippori Mincho',serif;font-size:16px}.sum .tt{margin-top:4px;font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(50px,6.4vw,92px);line-height:1.15;letter-spacing:-.01em;color:var(--g)}.sum .tt small{font-size:20px;margin-left:6px}
 .sum dl{margin:14px 0 0;border-top:1px solid var(--ln)}.sum dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}.sum dt,.sum dd{margin:0}.sum .cap{margin-top:14px}
+@media (max-width:480px){.opts button b{font-size:clamp(14.5px,4.5vw,18px);white-space:nowrap}.opts button{gap:8px}}
 @media (max-width:980px){.men{grid-template-columns:minmax(0,1fr)}.men article{border-left:0;border-top:1px solid var(--g);padding:28px 20px 24px}.men article:first-child{border-top:0}.cal{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- 個室 ---- */
 .rm{position:relative;height:clamp(560px,96svh,940px);overflow:hidden}.rm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
 .rm h2{position:absolute;z-index:2;right:clamp(24px,7vw,120px);top:clamp(40px,6vh,60px);font-size:clamp(28px,min(3.2vw,4.5vh),46px);line-height:1.75;letter-spacing:.1em;color:var(--g2)}
 .rm p{position:absolute;z-index:2;left:clamp(20px,6vw,100px);bottom:clamp(24px,6vh,56px);max-width:24em;padding:18px 22px;background:rgba(251,248,241,.94);font-size:14px}
-@media (max-width:760px){.rm img{object-position:34% 60%}.rm h2{right:24px;top:46px}.rm p{left:18px;right:18px;bottom:18px;max-width:none}}
+@media (max-width:760px){.rm img{object-position:22% 60%}.rm h2{right:24px;top:46px}.rm p{left:18px;right:18px;bottom:18px;max-width:none}}
 
 /* ---- はじめての日 ---- */
 .dy1{padding:clamp(76px,10vw,140px) 0;background:var(--pap)}
@@ -148,7 +157,7 @@ body{margin:0;background:#e9e0cf}
 .dyg .im{position:relative;aspect-ratio:3/2;overflow:hidden;margin-left:calc(50% - 50vw + 0px)}.dyg .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.dyg .im img.on{opacity:1}
 .tl{margin:0;padding:0;list-style:none}.tl li{display:grid;grid-template-columns:72px 1fr;gap:0 18px;padding-bottom:22px;position:relative}.tl li::before{content:"";position:absolute;left:78px;top:14px;bottom:-14px;width:1px;background:var(--br2)}.tl li:last-child{padding-bottom:0}.tl li:last-child::before{display:none}.tl li::after{content:"";position:absolute;left:74px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--br)}
 .tl .m{font-family:'Shippori Mincho',serif;font-weight:700;font-size:24px;line-height:1.4;text-align:right}.tl .m small{font-size:12px;font-weight:500}.tl div{padding-left:14px}.tl b{display:block;font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;line-height:1.7}.tl p{font-size:14px;color:var(--sub);line-height:1.8}
-@media (max-width:900px){.dyg{grid-template-columns:minmax(0,1fr)}.dyg .im{margin:0 -20px}.sw{width:100%}.sw button{flex:1;padding:0}.tl li{grid-template-columns:58px 1fr}.tl li::before{left:64px}.tl li::after{left:60px}}
+@media (max-width:900px){.dyg{grid-template-columns:minmax(0,1fr)}.dyg .im{margin:0 -20px}.sw{width:100%}.sw button{flex:1;padding:0}.tl b{font-size:clamp(16px,4.6vw,19px);letter-spacing:.02em}.tl li{grid-template-columns:58px 1fr}.tl li::before{left:64px}.tl li::after{left:60px}}
 
 /* ---- 医師 ---- */
 .dr{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#d9cbb3;overflow:hidden}
@@ -168,7 +177,7 @@ body{margin:0;background:#e9e0cf}
 .md{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1px solid var(--g)}.md button{min-height:60px;border:0;background:none;font-family:'Shippori Mincho',serif;font-size:17px}.md button[aria-pressed=true]{background:var(--g);color:#fff}
 .days{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;border-top:1px solid var(--ln);border-left:1px solid var(--ln)}.day{min-height:74px;padding:6px 0;border:0;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:none;line-height:1.35}.day small{display:block;font-size:12px;color:var(--sub)}.day b{font-family:'Shippori Mincho',serif;font-weight:700;font-size:25px}.day[aria-pressed=true]{background:var(--g);color:#fff}.day[aria-pressed=true] small{color:#dfe9e2}.day:disabled{background:#efe8d9;color:#a69d8a;cursor:not-allowed}.day:disabled small{color:#a69d8a}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.times button{min-height:54px;border:1px solid var(--ln);background:#fff;font-family:'Shippori Mincho',serif;font-weight:700;font-size:18px}.times button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.times button:disabled{background:#efe8d9;border-color:#efe8d9;color:#b3aa96;text-decoration:line-through;cursor:not-allowed}
-.tgn{margin-top:12px;padding:16px;background:#f1e9d9;font-size:14px;text-align:center;color:var(--sub)}
+.tgn{margin-top:12px;padding:16px 10px;background:#f1e9d9;font-size:14px;text-align:center;color:var(--sub)}
 .fmb label.l{display:block;margin-top:18px;font-size:14px;font-weight:600}.fmb label.l small{margin-left:8px;padding:1px 8px;background:var(--br);color:#fff;font-size:11px;font-weight:400}.fmb label.l small.o{background:#ddd3bf;color:var(--ink)}
 .fmb input[type=text],.fmb input[type=tel],.fmb select{display:block;width:100%;min-height:56px;margin-top:6px;padding:0 14px;border:1px solid #9c917b;border-radius:0;background:#fff;font:inherit;font-weight:400;font-size:16px;color:var(--ink)}
 .agr{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;line-height:1.8}.agr input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--g)}
@@ -187,10 +196,19 @@ body{margin:0;background:#e9e0cf}
 .fb{position:fixed;z-index:45;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,241,.96);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .35s}.fb.on{transform:none}.fb .btn{width:100%;min-height:56px;font-size:16px}
 @media (min-width:761px){.fb{display:none}}
 @media (prefers-reduced-motion:reduce){.lm *,.lm *::before,.lm *::after{animation:none !important;transition:none !important}.fvt h1 span{clip-path:none}}
+/* ---- 指で操作するとき ---- */
+.lm button,.lm a,.lm label,.lm select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lm input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.lm button,.lm canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.lm button:active:not(:disabled),.lm a:active{opacity:.7}}
+.smp a{padding:9px 6px;margin:-9px -6px}.ft a,.co p a{display:inline-block;padding:10px 0}.lg{padding:6px 0;white-space:nowrap}.hd .btn{white-space:nowrap}
+@media (max-width:350px){.hdin{gap:10px;padding:0 12px}.hd .btn{padding:0 11px;font-size:13px;letter-spacing:0}.lg{font-size:14.5px;gap:7px}}
+@media (max-width:900px){.hdin{transition:transform .3s,background .3s}.hd.up:not(:has(:focus-visible)) .hdin{transform:translateY(-102%)}}
 </style>
+<script>if(!(window.CSS&&CSS.supports('word-break','auto-phrase'))){var s=document.createElement('script');s.src='/assets/js/phrase.js?v=4bf7bf8f68';document.head.appendChild(s)}</script>
 </head>
 <body>
-<div id="dc-root"><div class="lm">
+<div id="dc-root" data-k="sample-clinic"><div class="lm">
 <p class="smp">制作サンプル（架空のクリニックです）<a href="/samples/">サンプル一覧へ</a></p>
 <header class="hd "><div class="hdin">
 <a class="lg" href="#top" aria-label="ルミエ ヘアクリニック"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><path d="M2 35V15a13 13 0 0 1 26 0v20z" fill="none" stroke="currentColor" stroke-width="1.6"></path><path d="M15 35c0-9-4-12-4-18s4-9 4-9 4 3 4 9-4 9-4 18z" fill="#a67832"></path></svg><span>ルミエ<small>ヘアクリニック</small></span></a>
@@ -202,7 +220,7 @@ body{margin:0;background:#e9e0cf}
 <img class="ph" src="/assets/img/samples/clinic/hero.d706b2.webp" alt="" width="1024" height="1536" fetchpriority="high">
 <img class="lf b" src="/assets/img/samples/clinic/leaf2.1f1cf9.webp" alt="" width="1000" height="679"><img class="lf a" src="/assets/img/samples/clinic/leaf1.3a0896.webp" alt="" width="1000" height="679">
 <div class="fvt pc"><h1 class="tate"><span>鏡を見て、</span><span>ひとりで悩むのは、</span><span>ここまで。</span></h1><p class="k tate mi">ＡＧＡ・薄毛の外来</p></div>
-<div class="fvt v2 sp"><p class="h1s tate mi" style="font-size: clamp(27px,8vw,35px); line-height: 1.75; letter-spacing: .13em; color: #12291f">鏡を見て、<br>ひとりで悩むのは、<br>ここまで。</p><p class="k tate mi">ＡＧＡ・薄毛の外来</p></div>
+<div class="fvt v2 sp"><p class="h1s tate mi">鏡を見て、<br>ひとりで悩むのは、<br>ここまで。</p><p class="k tate mi">ＡＧＡ・薄毛の外来</p></div>
 <div class="fvb"><a class="btn" href="#book" data-track="cta_click" data-label="fv">無料カウンセリングを予約<svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><p>カウンセリングは無料です。<br class="pc">診察・検査・お薬は自由診療で、費用がかかります。</p></div>
 </section>
 
@@ -211,13 +229,13 @@ body{margin:0;background:#e9e0cf}
 <div class="art"><h2>どこが、<br>気になりますか。</h2>
 <ul class="zs"><li><button type="button" class="zn" aria-pressed="false">生え際</button></li><li><button type="button" class="zn" aria-pressed="false">頭頂部</button></li><li><button type="button" class="zn" aria-pressed="false">全体</button></li></ul>
 <div class="zt" aria-live="polite"><b>髪を1本ずつ描いた、頭の模型です。</b><p>場所を選ぶと、そこへ寄って、髪がうすくなっていく様子を見せます。なぞると回せます。</p></div><p class="arn">説明用の模型です。実際の状態や原因は、医師が診察して確認します。</p></div>
-<div class="am "><label for="amt">いまの様子に、近いところまで</label><input id="amt" class="rg" type="range" min="0" max="100" value="55" style="--v: 55%" disabled=""><div><span>まだ分からない</span><span>はっきり気になる</span></div></div>
+<div class="am "><label for="amt">先に、気になる場所を選んでください</label><input id="amt" class="rg" type="range" min="0" max="100" value="55" style="--v: 55%" disabled=""><div><span>まだ分からない</span><span>はっきり気になる</span></div></div>
 </div></section>
 
 <section class="sk"><div class="w">
 <div class="skh"><h2>髪は、抜けて、<br>また生える。</h2><p>1本の髪には寿命があります。伸びて、止まって、抜けて、同じ場所からまた生える。AGAでは、この「伸びる期間」が短くなるため、太く長くなる前に抜けてしまいます。</p></div>
 <div class="skv"><img class="po" src="/assets/img/samples/clinic/skin_po.0bcfd0.webp" alt="" width="1200" height="640" loading="lazy" decoding="async"><canvas role="img" aria-label="毛の根元の断面。左から、伸びている毛、伸びるのが止まった毛、抜けるのを待つ毛"></canvas></div>
-<div class="phs"><div><b>成長期</b><span>2〜6年</span><small>根元に栄養が届き、毛が伸び続けます。</small></div><div><b>退行期</b><span>2〜3週間</span><small>毛の根元が、浅いところへ上がります。</small></div><div><b>休止期</b><span>2〜3か月</span><small>抜けるのを待ちながら、次の毛を準備します。</small></div></div>
+<div class="phs"><div><b>成長期</b><span>2〜6年</span><small>根元に​栄養が届き、​伸び続けます。</small></div><div><b>退行期</b><span>2〜3週間</span><small>毛の根元が、​浅いところへ​上がります。</small></div><div><b>休止期</b><span>2〜3か月</span><small>抜けるのを​待ちながら、​次の毛を​準備します。</small></div></div>
 <div class="tg"><button type="button" class="thin" aria-pressed="true">ふだんの髪</button><button type="button" class="thin" aria-pressed="false">AGAのとき</button><button type="button" class="wide" aria-pressed="false">時間を進めて見る</button></div>
 <p class="cap">期間は一般的な目安です。参考：日本皮膚科学会「男性型および女性型脱毛症診療ガイドライン 2017年版」</p>
 </div></section>
@@ -225,8 +243,8 @@ body{margin:0;background:#e9e0cf}
 <section id="cost" class="tr"><div class="w">
 <h2>治療と、費用と、<br>リスクを、同じ紙に。</h2>
 <p class="ld">すべて自由診療（保険はききません）です。費用は税込、お薬は1か月分の金額です。</p>
-<div class="men"><article><h3 class="tate"><small>飲み薬</small><br>フィナステリド</h3><dl><dt>どんな薬か</dt><dd>抜け毛の進行をおさえる目的で処方する、男性向けの飲み薬です。</dd><dt>期間・通院の目安</dt><dd>効果の判定に6か月ほど。月1回の再診</dd><dt>費用（1か月・税込）</dt><dd class="pr">4,400〜6,600円</dd><dt>主なリスク・副作用</dt><dd class="ri">性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。</dd></dl></article><article><h3 class="tate"><small>飲み薬</small><br>デュタステリド</h3><dl><dt>どんな薬か</dt><dd>フィナステリドと同じ目的の飲み薬で、はたらく場所が一部ちがいます。</dd><dt>期間・通院の目安</dt><dd>効果の判定に6か月ほど。月1回の再診</dd><dt>費用（1か月・税込）</dt><dd class="pr">7,700〜9,900円</dd><dt>主なリスク・副作用</dt><dd class="ri">性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。</dd></dl></article><article><h3 class="tate"><small>塗り薬</small><br>ミノキシジル外用</h3><dl><dt>どんな薬か</dt><dd>頭皮に直接つけます。飲み薬と組み合わせることがあります。</dd><dt>期間・通院の目安</dt><dd>1日2回。効果の判定に4〜6か月ほど</dd><dt>費用（1か月・税込）</dt><dd class="pr">5,500〜7,700円</dd><dt>主なリスク・副作用</dt><dd class="ri">かゆみ、かぶれ、頭皮の赤み。使い始めに、一時的に抜け毛が増えることがあります。</dd></dl></article></div>
-<p class="oth">お薬代のほかに　初診料 3,300円／再診料 1,100円／血液検査 5,500円（必要な場合）／オンライン診療の配送料 550円</p>
+<div class="men"><article><h3 class="tate"><small>飲み薬</small><br>フィナステリド</h3><dl><dt>どんな薬か</dt><dd>抜け毛の進行をおさえる目的で処方する、男性向けの飲み薬です。</dd><dt>期間・通院の目安</dt><dd>効果の判定に6か月ほど。月⁠1回の再診</dd><dt>費用（1か月・税込）</dt><dd class="pr">4,400〜6,600円</dd><dt>主なリスク・副作用</dt><dd class="ri">性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。</dd></dl></article><article><h3 class="tate"><small>飲み薬</small><br>デュタステリド</h3><dl><dt>どんな薬か</dt><dd>フィナステリドと同じ目的の飲み薬で、はたらく場所が一部ちがいます。</dd><dt>期間・通院の目安</dt><dd>効果の判定に6か月ほど。月⁠1回の再診</dd><dt>費用（1か月・税込）</dt><dd class="pr">7,700〜9,900円</dd><dt>主なリスク・副作用</dt><dd class="ri">性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。</dd></dl></article><article><h3 class="tate"><small>塗り薬</small><br>ミノキシジル外用</h3><dl><dt>どんな薬か</dt><dd>頭皮に直接つけます。飲み薬と組み合わせることがあります。</dd><dt>期間・通院の目安</dt><dd>1日2回。効果の判定に4〜6か⁠月ほど</dd><dt>費用（1か月・税込）</dt><dd class="pr">5,500〜7,700円</dd><dt>主なリスク・副作用</dt><dd class="ri">かゆみ、かぶれ、頭皮の赤み。使い始めに、一時的に抜け毛が増えることがあります。</dd></dl></article></div>
+<p class="oth">お薬代のほかに　初診料&nbsp;3,300円／​再診料&nbsp;1,100円／​血液検査&nbsp;5,500円（必要な場合）／​オンライン診療の​配送料&nbsp;550円</p>
 <div class="cal">
 <div><h3>続けると、いくらになるか。</h3><div class="opts" role="group" aria-label="お薬"><button type="button" class="opt" aria-pressed="true"><b>フィナステリド</b><small>月 6,600円まで</small></button><button type="button" class="opt" aria-pressed="false"><b>デュタステリド</b><small>月 9,900円まで</small></button><button type="button" class="opt" aria-pressed="false"><b>フィナステリド ＋ 外用</b><small>月 14,300円まで</small></button></div><div class="mon" role="group" aria-label="続ける期間"><button type="button" aria-pressed="false">3か月</button><button type="button" aria-pressed="true">6か月</button><button type="button" aria-pressed="false">12か月</button></div></div>
 <div class="sum" aria-live="polite"><p class="t1">フィナステリドを、6か月</p><p class="tt">53,900<small>円まで</small></p><dl><div><dt>お薬代</dt><dd>39,600円</dd></div><div><dt>初診料と、毎月の再診料</dt><dd>8,800円</dd></div><div><dt>血液検査（1回）</dt><dd>5,500円</dd></div></dl><p class="cap">いちばん高い場合の金額です。効果の出方には個人差があり、効果を保証するものではありません。治療をやめると、もとの状態に戻っていくことがあります。</p></div>
@@ -249,7 +267,7 @@ body{margin:0;background:#e9e0cf}
 <div class="fmb">
 <div class="q"><h3>受け方</h3><div class="md"><button type="button" aria-pressed="true">来院する</button><button type="button" aria-pressed="false">オンライン</button></div><p class="cap" style="margin-top: 8px">院内の個室で、カメラで頭皮を一緒に確認します。</p></div>
 <div class="q"><h3>日にち</h3><div class="days"><button type="button" class="day" disabled="" aria-pressed="false"><small>木</small><b>24</b></button><button type="button" class="day" aria-pressed="false"><small>金</small><b>25</b></button><button type="button" class="day" aria-pressed="false"><small>土</small><b>26</b></button><button type="button" class="day" aria-pressed="false"><small>日</small><b>27</b></button><button type="button" class="day" aria-pressed="false"><small>月</small><b>28</b></button><button type="button" class="day" aria-pressed="false"><small>火</small><b>29</b></button><button type="button" class="day" aria-pressed="false"><small>水</small><b>30</b></button><button type="button" class="day" disabled="" aria-pressed="false"><small>木</small><b>31</b></button><button type="button" class="day" aria-pressed="false"><small>金</small><b>1</b></button><button type="button" class="day" aria-pressed="false"><small>土</small><b>2</b></button></div></div>
-<div class="q"><h3>時間</h3><p class="tgn pick">日にちを選ぶと、空いている時間が出ます</p></div>
+<div class="q"><h3>時間</h3><p class="tgn pick">日にちを選ぶと、空き時間が出ます</p></div>
 
 
 </div>
@@ -257,12 +275,12 @@ body{margin:0;background:#e9e0cf}
 
 <section id="clinic" class="fq"><div class="w fqg">
 <div><h2>よく聞かれること</h2><ul><li><button type="button" aria-expanded="true">カウンセリングだけでも大丈夫ですか？<i>−</i></button><p>はい。話を聞いたうえで、治療を始めない選択もできます。その場で契約を急がせることはありません。</p></li><li><button type="button" aria-expanded="false">副作用が心配です。<i>+</i></button></li><li><button type="button" aria-expanded="false">いつまで続けるのですか？<i>+</i></button></li><li><button type="button" aria-expanded="false">女性も相談できますか？<i>+</i></button></li><li><button type="button" aria-expanded="false">支払い方法は？<i>+</i></button></li></ul></div>
-<div><h2>医院案内</h2><dl class="cl"><div><dt>医療機関名</dt><dd>ルミエ ヘアクリニック（架空）</dd></div><div><dt>診療科目</dt><dd>皮膚科（自由診療）</dd></div><div><dt>管理者</dt><dd>相原 透（架空）</dd></div><div><dt>所在地</dt><dd>みなと市中央1-2-3 5階（架空の住所）</dd></div><div><dt>診療時間</dt><dd>11:00〜20:00　木曜休診</dd></div><div><dt>電話</dt><dd>実際の公開時に、電話番号が入ります</dd></div></dl></div>
+<div><h2>医院案内</h2><dl class="cl"><div><dt>医療機関名</dt><dd>ルミエ ヘアクリニック（架空）</dd></div><div><dt>診療科目</dt><dd>皮膚科（自由診療）</dd></div><div><dt>管理者</dt><dd>相原 透（架空）</dd></div><div><dt>所在地</dt><dd>みなと市中央1-2-3 5階<span style="white-space: nowrap">（架空の住所）</span></dd></div><div><dt>診療時間</dt><dd>11:00〜20:00　木曜休診</dd></div><div><dt>電話</dt><dd>実際の公開時に、電話番号が入ります</dd></div></dl></div>
 </div></section>
 <footer class="ft"><div class="w"><p>ルミエ ヘアクリニックは架空の医療機関です。費用・内容・人物は制作サンプル用の例で、写真はAIで作成したイメージです。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb "><a class="btn" href="#book" data-track="cta_click" data-label="bar">無料カウンセリングを予約</a></div>
 </div></div>
-<script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/sample-clinic.js?v=75622a176a" defer></script>
+<script src="/assets/js/dc-lite.js?v=1f3726c646" defer></script>
+<script src="/assets/js/sample-clinic.js?v=54f72960fc" defer></script>
 </body>
 </html>

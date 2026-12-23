@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true})</script>
 <title>新型HINATA 試乗のご予約｜ひなたモータース みなと店（制作サンプル）</title>
 <meta name="description" content="新車ディーラーの試乗予約LPの制作サンプルです。架空の販売店・架空の車で作っています。">
 <meta name="robots" content="noindex">
@@ -21,7 +24,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0d1a2b">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -34,6 +37,9 @@ body{margin:0;background:#fffaf1}
 .hn h1,.hn h2,.hn h3{margin:0;font-weight:900;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"palt"}
 .hn p{margin:0}
 @supports (word-break:auto-phrase){.hn p,.hn li,.hn dd,.hn td,.hn button span{word-break:auto-phrase}}
+/* 最後の行に1〜2文字だけ残さない（文節で改行できないSafariでも、きれいに折り返す） */
+.hn :is(p,li,dd,small,button,label,span){text-wrap-style:balance;text-wrap-style:pretty}.hn :is(h1,h2,h3){text-wrap-style:balance}
+.ad-phrase .hn :is(p,li,dd,dt,small,button,label,span,b,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .hn a{color:inherit}:where(.hn) button{font:inherit;color:inherit;cursor:pointer}
 .hn .n{font-family:'Outfit','Zen Kaku Gothic New',sans-serif;font-weight:800;letter-spacing:-.01em}
 .hn .nw{white-space:nowrap}
@@ -42,7 +48,7 @@ body{margin:0;background:#fffaf1}
 @media (min-width:721px){.sp{display:none !important}}
 .hn :focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border:0;border-radius:18px;background:var(--sun);color:#fff !important;font-size:17px;font-weight:900;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
-.btn:hover{background:#ea5716;transform:translateY(-2px)}.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(5px)}
+@media (hover:hover){.btn:hover{background:#ea5716;transform:translateY(-2px)}}.btn svg{transition:transform .25s}@media (hover:hover){.btn:hover svg{transform:translateX(5px)}}
 .cap{font-size:12px;line-height:1.7;color:var(--sub)}
 
 .smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:#0d1a2b;color:#dfe7f1;font-size:12px;font-weight:700}
@@ -59,9 +65,10 @@ body{margin:0;background:#fffaf1}
 
 /* ---- 1日の物語（スクロールで進む3D） ---- */
 .story{position:relative;height:640vh;background:#f2b58c}
-.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--ink)}
+.pin{--lb:0px;position:sticky;top:0;height:100vh;height:100lvh;min-height:540px;overflow:hidden;color:var(--ink)}
+@supports (height:100svh){.pin{--lb:calc(100lvh - 100svh)}}
 .pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pin .po img{width:100%;height:100%;object-fit:cover;display:block}
+.pin .po img{width:100%;height:100%;object-fit:cover;display:block}@media (max-width:720px){.pin .po img{object-position:50% 0}}
 .pin .po{transition:opacity .2s}.pin.on .po{opacity:0;pointer-events:none}
 .pin canvas{opacity:0}.pin.on canvas{opacity:1}
 .ov{position:absolute;z-index:3;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s,transform .16s;transform:translateY(26px)}
@@ -89,15 +96,17 @@ body{margin:0;background:#fffaf1}
 .dots{position:absolute;z-index:4;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);display:grid;gap:4px;color:var(--ink)}
 .dots button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:40px;padding:0;border:0;background:none;font-size:12px;font-weight:900}
 .dots i{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35;transition:all .3s}.dots span{opacity:0;transition:opacity .3s}
-.dots button[aria-current=true] i{opacity:1;transform:scale(1.5)}.dots button[aria-current=true] span,.dots button:hover span{opacity:1}
+.dots button[aria-current=true] i{opacity:1;transform:scale(1.5)}.dots button[aria-current=true] span{opacity:1}@media (hover:hover){.dots button:hover span{opacity:1}}
 .bar1{position:absolute;z-index:4;left:0;bottom:0;height:5px;width:100%;transform-origin:0 0;transform:scaleX(var(--p,0));background:var(--sun)}
 @media (max-width:720px){
 .story{height:560vh}
 .hero{top:78px;margin-top:0}.hero h1{font-size:clamp(40px,12.6vw,60px)}.hero .nm{margin-bottom:12px;font-size:12px}.hero .ld{display:none}.hero .btn{position:fixed;left:18px;right:18px;bottom:86px;margin:0}
-.ov.hero .btn{position:absolute;left:0;right:0;top:calc(100svh - 250px);bottom:auto}
-.clk{top:74px}.clk b{font-size:86px}.clk span{margin-top:10px}.pin.lt:not(.dk) .clk{color:var(--ink)}
-.card{left:12px;right:12px;width:auto;bottom:18px;padding:22px 20px 18px;border-radius:24px}.card h2{font-size:26px}.card .sp1 .n{font-size:40px}
-.dots{right:10px;top:auto;bottom:calc(50% + 10px);transform:none;display:none}}
+.ov.hero .btn{position:absolute;left:0;right:0;top:calc(100vh - 250px);top:calc(100svh - 250px);bottom:auto}
+.clk{left:16px;right:12px;top:72px;display:flex;align-items:flex-end;gap:12px;line-height:.8}.clk b{font-size:clamp(50px,16.4vw,66px)}.clk span{margin:0 0 1px;padding:3px 11px;border-radius:9px;font-size:13px;white-space:nowrap}.pin.lt:not(.dk) .clk{color:var(--ink)}
+.card{left:12px;right:12px;width:auto;bottom:calc(var(--lb) + 14px);padding:15px 18px 13px;border-radius:22px}.card h2{font-size:clamp(20px,5.7vw,23px);line-height:1.3;white-space:nowrap}.card p.t{margin-top:4px;font-size:13.5px;line-height:1.65}
+.card .sp1{margin-top:9px;padding-top:9px;gap:6px;border-top-width:1px}.card .sp1 .n{font-size:31px}.card .sp1 small{font-size:13px}.card .sp1 em{font-size:12.5px}.card .cap{margin-top:6px;font-size:11.5px;line-height:1.55}
+.go{bottom:calc(var(--lb) + 42px);gap:6px}.go i{height:26px}
+.dots{display:none}.bar1{top:0;bottom:auto;height:4px;z-index:51}}
 /* 高さがとても大きい画面（一覧で見せるとき）は、固定せずに自動で進める */
 .flat .story{height:auto}.flat .pin{position:relative;height:880px;min-height:0}.flat .hd{position:relative;z-index:5}.flat .hero .btn{top:auto}
 @media (max-width:720px){.flat .pin{height:844px}.flat .ov.hero .btn{top:594px}}
@@ -109,7 +118,7 @@ body{margin:0;background:#fffaf1}
 .nt .tx{position:relative;width:100%;padding:0 clamp(18px,6vw,96px) clamp(44px,9vh,96px);text-align:right;background:linear-gradient(0deg,rgba(7,13,28,.72),rgba(7,13,28,0))}
 .nt h2{font-size:clamp(64px,13vw,200px);line-height:1;letter-spacing:-.05em}
 .nt p{margin-top:16px;font-size:clamp(16px,1.6vw,21px);font-weight:700;color:#ffe2b8}
-@media (max-width:720px){.nt img{object-position:34% 50%}.nt .tx{text-align:left;padding-top:120px}}
+@media (max-width:720px){.nt h2{font-size:clamp(50px,17vw,72px);white-space:nowrap}.nt img{object-position:34% 50%}.nt .tx{text-align:left;padding-top:120px}}
 
 /* ---- 色のスタジオ ---- */
 .st{position:relative;background:var(--bg,#f6bf4e);transition:background .7s;overflow:hidden}
@@ -125,8 +134,8 @@ body{margin:0;background:#fffaf1}
 .cl button[aria-pressed=true]{transform:translateY(-12px) scale(1.08)}
 .cl button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-20px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
 .cn{min-width:12em}.cn b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:900;line-height:1.25}.cn small{font-size:13px;font-weight:700;opacity:.8}
-.vb{display:flex;gap:8px}.vb button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:rgba(255,255,255,.78);font-size:14px;font-weight:900;transition:background .2s}.vb button:hover{background:#fff}.vb button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media (max-width:720px){.stv{height:calc(100svh - 40px);min-height:620px;max-height:760px}.stc .w{gap:14px}.cn{order:-1;width:100%}.cl button{width:58px;height:58px}.vb{width:100%;gap:6px}.vb button{flex:1 1 auto;padding:0 8px;font-size:13px;letter-spacing:0;white-space:nowrap}}
+.vb{display:flex;gap:8px}.vb button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:rgba(255,255,255,.78);font-size:14px;font-weight:900;transition:background .2s}@media (hover:hover){.vb button:hover{background:#fff}}.vb button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media (max-width:720px){.stv{height:calc(100vh - 78px);height:calc(100svh - 78px);min-height:470px;max-height:660px}.sth{top:26px}.sth h2{font-size:32px}.sth p{margin-top:0;font-size:14px}.stc{bottom:18px}.stc .w{gap:16px}.cn{order:-1;width:100%;display:flex;align-items:baseline;gap:10px}.cn b{font-size:clamp(17px,5.3vw,21px);white-space:nowrap}.cn small{font-size:12px;white-space:nowrap}.cl{width:100%;gap:12px}.cl button{width:54px;height:54px;border-radius:17px}.cl button[aria-pressed=true]{transform:translateY(-4px) scale(1.06)}.cl button[aria-pressed=true]::after{bottom:-15px}.vb{width:100%;gap:6px}.vb button{flex:1 1 auto;padding:0 8px;font-size:13px;letter-spacing:0;white-space:nowrap}}
 
 /* ---- 親子の写真と、大きさ ---- */
 .sz{padding:clamp(70px,11vw,150px) 0 clamp(60px,8vw,110px)}
@@ -158,11 +167,12 @@ body{margin:0;background:#fffaf1}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.sg button{min-height:54px;border-radius:14px;border:2px solid #38506f;background:none;color:#fff;font-weight:900}.sg button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
 .es{position:relative;background:#fffdf7;color:var(--ink);padding:34px clamp(20px,3vw,34px) 30px;transform:rotate(1.2deg);box-shadow:0 40px 70px -40px #000}
 .es::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 9px 0,#fffdf7 8px,transparent 8.5px) 0 0/18px 12px repeat-x}
-.es .hd2{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;border-bottom:3px double var(--ink);padding-bottom:12px}.es .hd2 span{font-size:12px;color:var(--sub);font-weight:700}
+.es .hd2{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;align-items:baseline;white-space:nowrap;font-weight:900;border-bottom:3px double var(--ink);padding-bottom:12px}.es .hd2 span{font-size:12px;color:var(--sub);font-weight:700}
 .es .mm{margin-top:18px;display:flex;align-items:baseline;gap:8px;font-weight:900}.es .mm .n{font-size:clamp(56px,6.6vw,88px);line-height:1}
 .es dl{margin:16px 0 0;font-size:14px}.es dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #cfc6b2}.es dt{color:var(--sub);font-weight:700}.es dd{margin:0;font-weight:900}
 .es .cap{margin-top:12px}
 @media (max-width:900px){.pyg{grid-template-columns:minmax(0,1fr)}.es{transform:none}}
+@media (max-width:480px){.gr{gap:8px}.gr button{padding:16px 13px 14px}.gr button .d{font-size:12.5px;overflow-wrap:anywhere}.gr button .p{font-size:17px}}
 
 /* ---- 試乗コース ---- */
 .cs{padding:clamp(70px,10vw,140px) 0;background:#dff0d8;overflow:hidden}
@@ -206,17 +216,19 @@ body{margin:0;background:#fffaf1}
 .tm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tm button{min-height:54px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:18px;line-height:1.1}.tm button small{display:block;font-size:10px;font-weight:700}
 .ph2{padding:18px;border-radius:14px;background:#f7f1e3;font-size:14px;font-weight:700;color:var(--sub);text-align:center}
 .fm label{display:block;font-size:14px;font-weight:900}.fm label + label{margin-top:16px}.fm label small{margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--sun);color:#fff;font-size:11px}.fm label small.o{background:#e8e1d2;color:var(--sub)}
-.fm input[type=text],.fm input[type=tel],.fm select{display:block;width:100%;min-height:56px;margin-top:6px;padding:0 16px;border:2px solid #cfc6b2;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}.fm input:focus,.fm select:focus{border-color:var(--ink);outline:0}
+.fm input[type=text],.fm input[type=tel],.fm select{display:block;width:100%;min-height:56px;margin-top:6px;padding:0 16px;border:2px solid #cfc6b2;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}.fm select{-webkit-appearance:none;appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2313233b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}.fm input:focus,.fm select:focus{border-color:var(--ink);outline:0}
 .err{margin-top:6px;font-size:13px;font-weight:700;color:#c02c1c}
 .fm .btn{width:100%;margin-top:20px;min-height:66px;font-size:18px}
-.tk{position:sticky;top:90px;background:var(--ink);color:#fff;border-radius:30px;overflow:hidden}.flat .tk{position:relative;top:0}
+.tk{position:sticky;top:90px;color:#fff;border-radius:30px;overflow:hidden}.flat .tk{position:relative;top:0}
 .tk .im{position:relative;aspect-ratio:1100/520;background:var(--bg);transition:background .5s}.tk .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tk .bd{padding:22px 26px 26px;position:relative;border-top:3px dashed rgba(255,255,255,.35)}
+.tk .bd{padding:22px 26px 26px;position:relative;background:var(--ink);border-top:3px dashed rgba(255,255,255,.35)}
 .tk .bd::before,.tk .bd::after{content:"";position:absolute;top:-16px;width:30px;height:30px;border-radius:50%;background:var(--sun2)}.tk .bd::before{left:-15px}.tk .bd::after{right:-15px}
 .tk .dt{display:flex;align-items:baseline;gap:10px;font-weight:900}.tk .dt .n{font-size:50px;line-height:1}
 .tk dl{margin:16px 0 0;font-size:14px}.tk dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #34496a}.tk dt{color:#a9b9d0;font-weight:700}.tk dd{margin:0;font-weight:900;text-align:right}
 .ok{padding:28px;border-radius:22px;background:#e4f5e9;font-weight:700}.ok b{display:block;font-size:22px;font-weight:900}
 @media (max-width:900px){.bkg{grid-template-columns:minmax(0,1fr)}.tk{position:relative;top:0}.tk .im{aspect-ratio:1100/400}.day button{min-height:66px}.tm{grid-template-columns:repeat(4,1fr)}.tm button{font-size:16px}}
+
+@media (max-width:720px){.inf{padding:22px 20px}.inf h2{font-size:clamp(20px,6.6vw,27px);white-space:nowrap}.inf dl{grid-template-columns:5em 1fr}}
 
 /* ---- 質問・最後 ---- */
 .fq{padding:clamp(60px,8vw,110px) 0}
@@ -236,11 +248,28 @@ body{margin:0;background:#fffaf1}
 @media (min-width:721px){.fb{display:none}}
 .flat .fb{display:none}
 @media (prefers-reduced-motion:reduce){.hn *,.hn *::before,.hn *::after{animation:none !important;transition:none !important}}
+/* ---- 指で操作するとき ---- */
+.hn button,.hn a,.hn label,.hn select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hn input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.hn button,.hn canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.hn button:active:not(:disabled),.hn a:active{opacity:.7}}
+.smp a{padding:9px 6px;margin:-9px -6px}.ft a,.co p a{display:inline-block;padding:10px 0}.lg{padding:6px 0;white-space:nowrap}.hd .btn{white-space:nowrap}
+@media (max-width:350px){.hdin{gap:10px;padding:0 12px}.hd .btn{padding:0 11px;font-size:13px;letter-spacing:0}.lg{font-size:14.5px;gap:7px}}
+@media (max-width:900px){.hdin{transition:transform .3s,background .3s}.hd.up:not(:has(:focus-visible)) .hdin{transform:translateY(-102%)}}
+/* ---- 横向きのスマホ ---- */
+@media (max-height:480px) and (orientation:landscape) and (max-width:960px){
+.pin{min-height:0}.go,.dots{display:none}
+.hero{top:60px;margin-top:0;width:50vw}.hero .nm,.hero .ld{display:none}.hero h1{font-size:clamp(28px,12.5vh,48px)}.ov.hero .btn{position:static;margin-top:14px;min-height:46px;padding:0 20px;font-size:15px}
+.clk{left:clamp(18px,6vw,60px);right:auto;top:58px;display:flex;align-items:flex-end;gap:10px;line-height:.8}.clk b{font-size:40px}.clk span{margin:0;padding:2px 10px;font-size:12.5px}
+.card{left:clamp(12px,5vw,54px);right:auto;width:46vw;bottom:calc(var(--lb) + 10px);padding:11px 15px 10px;border-radius:18px}.card h2{font-size:clamp(15px,2.35vw,19px);white-space:nowrap}.card p.t{margin-top:2px;font-size:12px;line-height:1.55}.card .sp1{margin-top:6px;padding-top:6px;border-top-width:1px}.card .sp1 .n{font-size:22px}.card .sp1 em{font-size:12px}.card .cap{margin-top:3px;font-size:11px;line-height:1.45}
+.stv{height:calc(100svh + 90px);min-height:420px}
+}
 </style>
+<script>if(!(window.CSS&&CSS.supports('word-break','auto-phrase'))){var s=document.createElement('script');s.src='/assets/js/phrase.js?v=4bf7bf8f68';document.head.appendChild(s)}</script>
 </head>
 <body>
-<div id="dc-root"><div class="hn ">
-<p class="smp">制作サンプル（架空の販売店・架空の車です）<a href="/samples/">サンプル一覧へ</a></p>
+<div id="dc-root" data-k="sample-dealer"><div class="hn ">
+<p class="smp"><span>制作サンプル<span class="pc">（架空の販売店・架空の車です）</span><span class="sp">（架空の車です）</span></span><a href="/samples/">サンプル一覧へ</a></p>
 <header class="hd "><div class="hdin">
 <a class="lg" href="#top" aria-label="ひなたモータース みなと店"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M5 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path><path d="M3 27h32" stroke="#ff6b2c" stroke-width="5" stroke-linecap="round"></path></svg><span>ひなたモータース<small>みなと店</small></span></a>
 <nav aria-label="ページ内リンク"><a href="#color">色をえらぶ</a><a href="#pay">月々</a><a href="#course">試乗コース</a><a href="#shop">お店</a></nav>
@@ -249,7 +278,7 @@ body{margin:0;background:#fffaf1}
 
 <section id="top" class="story">
 <div class="pin c0">
-<div class="po"><picture><source media="(max-width: 720px)" srcset="/assets/img/samples/dealer/po_sp.ef3810.webp"><img src="/assets/img/samples/dealer/po0.f4c443.webp" alt="" width="1440" height="810" fetchpriority="high"></picture></div>
+<div class="po"><picture><source media="(max-width: 720px)" srcset="/assets/img/samples/dealer/po_sp.8b1ba5.webp"><img src="/assets/img/samples/dealer/po0.f4c443.webp" alt="" width="1440" height="810" fetchpriority="high"></picture></div>
 <canvas role="img" aria-label="架空の車HINATAと過ごす1日の3D。朝の海沿い、保育園の送り、買い物、せまい道、夜の帰り道へと進みます"></canvas>
 <div class="ov hero on">
 <p class="nm"><b class="n">HINATA</b>新型の試乗車、あります</p>
@@ -259,7 +288,7 @@ body{margin:0;background:#fffaf1}
 </div>
 <p class="go" style="opacity: 1">スクロールで発車<i></i></p>
 <p class="clk" aria-hidden="true"><b class="n">6:30</b><span>海沿いの道</span></p>
-<article class="ov card "><h2>ドアは、横に開く。</h2><p class="t">両側がスライドドア。となりの車との間がせまい駐車場でも、子どもが自分で乗り降りできます。</p><div class="sp1"><span class="n">80</span><small>cm</small><em>ドアが開く長さ</em></div></article><article class="ov card "><h2>席をたたまなくても、この広さ。</h2><p class="t">ベビーカーを立てたまま、まとめ買いの荷物まで。床が低いので、重い物も持ち上げずに載せられます。</p><div class="sp1"><span class="n">55</span><small>cm</small><em>荷室の床の高さ</em></div></article><article class="ov card "><h2>行き止まりでも、あわてない。</h2><p class="t">白い点線は、ハンドルをいっぱいに切って回れる大きさ。切り返しなしで、くるっとUターン。</p><div class="sp1"><span class="n">4.9</span><small>m</small><em>最小回転半径</em></div></article><article class="ov card "><h2>暗いところは、車も見ている。</h2><p class="t">前の歩行者に近づきすぎると、音と表示で知らせます。</p><div class="sp1"><span class="n">2</span><small>つ</small><em>カメラとレーダー</em></div><p class="cap">図はイメージです。作動には条件があります。過信せず、安全運転を。</p></article>
+<article class="ov card "><h2>ドアは、横に開く。</h2><p class="t">両側がス⁠ラ⁠イ⁠ド⁠ド⁠ア。となりの車との間がせまい駐車場でも、子どもが自分で乗り降りできます。</p><div class="sp1"><span class="n">80</span><small>cm</small><em>ドアが開く長さ</em></div></article><article class="ov card "><h2>席をたたまなくても、この広さ。</h2><p class="t">ベ⁠ビ⁠ー⁠カ⁠ーを立てたまま、まとめ買いの荷物まで。床が低いので、重い⁠物も持ち上げずに載せられます。</p><div class="sp1"><span class="n">55</span><small>cm</small><em>荷室の床の高さ</em></div></article><article class="ov card "><h2>行き止まりでも、あわてない。</h2><p class="t">白い点線は、ハ⁠ン⁠ド⁠ルをいっぱいに切って回れる大きさ。切り返しなしで、くるっとUタ⁠ー⁠ン。</p><div class="sp1"><span class="n">4.9</span><small>m</small><em>最小回転半径</em></div></article><article class="ov card "><h2>暗いところは、車も見ている。</h2><p class="t">前の歩行者に近づきすぎると、音と表示で知らせます。</p><div class="sp1"><span class="n">2</span><small>つ</small><em>カメラとレーダー</em></div><p class="cap">図はイメージです。作動には条件があります。過信せず、安全運転を。</p></article>
 <div class="dots"><button type="button" aria-current="true" aria-label="出発へ"><span>出発</span><i></i></button><button type="button" aria-current="false" aria-label="保育園へ"><span>保育園</span><i></i></button><button type="button" aria-current="false" aria-label="買い物へ"><span>買い物</span><i></i></button><button type="button" aria-current="false" aria-label="せまい道へ"><span>せまい道</span><i></i></button><button type="button" aria-current="false" aria-label="夜道へ"><span>夜道</span><i></i></button></div>
 <i class="bar1"></i>
 </div>
@@ -269,7 +298,7 @@ body{margin:0;background:#fffaf1}
 
 <section id="color" class="st" style="--bg: #f6bf4e">
 <div class="stv">
-<img class="po" src="/assets/img/samples/dealer/st_po.2570f5.webp" alt="" width="1440" height="810" loading="lazy" decoding="async">
+<picture><source media="(max-width: 720px)" srcset="/assets/img/samples/dealer/st_po_sp.83f50f.webp"><img class="po" src="/assets/img/samples/dealer/st_po.2570f5.webp" alt="" width="1440" height="810" loading="lazy" decoding="async"></picture>
 <canvas role="img" aria-label="架空の車HINATAを、色を変えながら回して見られる3D"></canvas>
 <div class="sth"><div class="w"><h2>どの色で、帰る？</h2><p>指でなぞると、ぐるっと回せます。</p></div></div>
 <div class="stc"><div class="w">
@@ -296,7 +325,7 @@ body{margin:0;background:#fffaf1}
 <h2>月々を、<br class="sp">自分で決める。</h2>
 <div class="pyg">
 <div>
-<div class="gr" role="group" aria-label="グレード"><button type="button" class="gd" aria-pressed="true"><b class="n">X</b><span class="d">必要なものを、ひととおり。片側の電動スライドドアつき。</span><span class="p">2,480,000円</span></button><button type="button" class="gd" aria-pressed="false"><b class="n">G</b><span class="d">両側が電動スライドドア。シートヒーターと、大きい画面。</span><span class="p">2,780,000円</span></button></div>
+<div class="gr" role="group" aria-label="グレード"><button type="button" class="gd" aria-pressed="true"><b class="n">X</b><span class="d">必要なものを、ひととおり。片側の電動ス⁠ラ⁠イ⁠ド⁠ド⁠ア​つき。</span><span class="p">2,480,000円</span></button><button type="button" class="gd" aria-pressed="false"><b class="n">G</b><span class="d">両側が電動ス⁠ラ⁠イ⁠ド⁠ド⁠ア。シ⁠ー⁠ト⁠ヒ⁠ー⁠タ⁠ーと、大きい画面。</span><span class="p">2,780,000円</span></button></div>
 <div class="ctl"><label class="lb" for="down"><span>頭金</span><span class="n">40万円</span></label><input id="down" class="rg" type="range" min="0" max="120" step="10" value="40" style="--v: 33.333333333333336%"></div>
 <div class="ctl"><p class="lb"><span>お支払い回数</span></p><div class="sg"><button type="button" aria-pressed="false">36回</button><button type="button" aria-pressed="false">48回</button><button type="button" aria-pressed="true">60回</button><button type="button" aria-pressed="false">72回</button></div></div>
 </div>
@@ -332,8 +361,8 @@ body{margin:0;background:#fffaf1}
 
 <section id="shop" class="sh"><img class="bg" src="/assets/img/samples/dealer/showroom.04447d.webp" alt="ミント色のHINATAが置かれた、明るいガラス張りの店内" width="1536" height="1024" loading="lazy" decoding="async">
 <div class="w shp"><div class="shc">
-<div class="inf"><h2>キッズスペースの横で、<br class="pc">ゆっくり話せます。</h2>
-<dl><dt>場所</dt><dd>みなと市中央3-1-1（架空の住所）<br>駐車場8台、うち試乗用2台</dd><dt>営業時間</dt><dd>10:00〜18:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>設備</dt><dd>キッズスペース、おむつ交換台、授乳室、チャイルドシートの貸し出し</dd></dl></div>
+<div class="inf"><h2>キッズスペースの横で、<br>ゆっくり話せます。</h2>
+<dl><dt>場所</dt><dd>みなと市中央3-1-1<span class="nw">（架空の住所）</span><br>駐車場8台、うち試乗用2台</dd><dt>営業時間</dt><dd>10:00〜18:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>設備</dt><dd>キッズスペース、<span class="nw">おむつ交換台</span>、授乳室、<span class="nw">チャイルドシートの貸し出し</span></dd></dl></div>
 <div class="ps"><p class="bb">試乗のあとに、その場で契約をお願いすることはありません。乗った感じを、まず持ち帰ってください。</p><img src="/assets/img/samples/dealer/staff.8821f3.webp" alt="車のキーを持って案内する販売スタッフ" width="800" height="1200" loading="lazy" decoding="async"><p class="who">森 健太<small>試乗の担当（架空の人物・AI画像）</small></p></div>
 </div></div></section>
 
@@ -342,7 +371,7 @@ body{margin:0;background:#fffaf1}
 <div class="bkg">
 <div class="sl">
 <div class="q"><h3>日にち</h3><div class="day"><button type="button" class="dy " aria-pressed="false"><small>木</small><span class="n">24</span></button><button type="button" class="dy " aria-pressed="false"><small>金</small><span class="n">25</span></button><button type="button" class="dy sat" aria-pressed="false"><small>土</small><span class="n">26</span></button><button type="button" class="dy sun" aria-pressed="false"><small>日</small><span class="n">27</span></button><button type="button" class="dy " aria-pressed="false"><small>月</small><span class="n">28</span></button><button type="button" class="dy " aria-pressed="false"><small>火</small><span class="n">29</span></button><button type="button" class="dy " disabled="" aria-pressed="false"><small>水</small><span class="n">30</span></button><button type="button" class="dy " aria-pressed="false"><small>木</small><span class="n">31</span></button><button type="button" class="dy " aria-pressed="false"><small>金</small><span class="n">1</span></button><button type="button" class="dy sat" aria-pressed="false"><small>土</small><span class="n">2</span></button></div></div>
-<div class="q"><h3>時間</h3><p class="ph2 pickhint">日にちを選ぶと、空いている時間が出ます</p></div>
+<div class="q"><h3>時間</h3><p class="ph2 pickhint">日にちを選ぶと、空き時間が出ます</p></div>
 
 
 </div>
@@ -350,13 +379,13 @@ body{margin:0;background:#fffaf1}
 </div>
 </div></section>
 
-<section class="fq"><div class="w fqg"><h2>来る前に、<br class="pc">よく聞かれること</h2><ul><li><button type="button" class="fqb" aria-expanded="true">試乗だけでも大丈夫ですか？<i>−</i></button><p>はい。試乗だけでもお気軽にどうぞ。その場でのご契約をお願いすることはありません。</p></li><li><button type="button" class="fqb" aria-expanded="false">運転免許証は必要ですか？<i>+</i></button></li><li><button type="button" class="fqb" aria-expanded="false">子どもを連れて行けますか？<i>+</i></button></li><li><button type="button" class="fqb" aria-expanded="false">予約の変更はできますか？<i>+</i></button></li></ul></div></section>
+<section class="fq"><div class="w fqg"><h2>来る前に、<br>よく聞かれること</h2><ul><li><button type="button" class="fqb" aria-expanded="true">試乗だけでも大丈夫ですか？<i>−</i></button><p>はい。試乗だけでもお気軽にどうぞ。その場でのご契約をお願いすることはありません。</p></li><li><button type="button" class="fqb" aria-expanded="false">運転免許証は必要ですか？<i>+</i></button></li><li><button type="button" class="fqb" aria-expanded="false">子どもを連れて行けますか？<i>+</i></button></li><li><button type="button" class="fqb" aria-expanded="false">予約の変更はできますか？<i>+</i></button></li></ul></div></section>
 
 <section class="ls"><img src="/assets/img/samples/dealer/family.fbad1d.webp" alt="朝の海辺で、HINATAの横に立つ5人の家族" width="1536" height="1024" loading="lazy" decoding="async"><div class="w"><h2>次の週末、<br class="sp">乗りに来ませんか。</h2><a class="btn" href="#book" data-track="cta_click" data-label="last">試乗の日時を選ぶ</a></div></section>
 <footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。ひなたモータース・HINATA・スタッフ・住所・金額・仕様は、すべて架空のものです。</p><p>人物・店内・車の写真はAIで作成したイメージです。運転支援の図はイメージで、作動には条件があります。過信せず、安全運転をお願いします。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb "><a class="btn" href="#book" data-track="cta_click" data-label="bar">試乗の日時を選ぶ</a></div>
 </div></div>
-<script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/sample-dealer.js?v=be93a5db58" defer></script>
+<script src="/assets/js/dc-lite.js?v=1f3726c646" defer></script>
+<script src="/assets/js/sample-dealer.js?v=c38a34607c" defer></script>
 </body>
 </html>

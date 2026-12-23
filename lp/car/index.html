@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true})</script>
 <title>新車ディーラーのWeb広告セカンドオピニオン｜代理店の広告を、来店につながる数字で無料点検</title>
 <meta name="description" content="新車ディーラーの広告を5年以上運用している担当者が、代理店のレポートと広告アカウントを点検します。配信面・計測・自動の設定など8か所をチェック。代理店はそのままで、まずは無料点検から。">
 <link rel="canonical" href="https://www.ad-sheet.com/lp/car/">
@@ -175,7 +178,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 .gnum .num{font-size:clamp(34px,4.6vw,46px);color:#ffffff}
 .gnum small{font-size:14px;font-weight:900;color:#9fb4ad;margin-left:4px}
 .dmsg{margin:0;font-size:clamp(15px,1.7vw,18px);font-weight:900;line-height:1.6;color:#ffffff}
-.dmsg small{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#a8bab4;line-height:1.6;word-break:normal}
+.dmsg small{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#a8bab4;line-height:1.6;word-break:keep-all}
 .lamps{margin-top:20px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-top:18px;border-top:1px solid #2a3a35}
 .lamp{display:flex;flex-direction:column;align-items:center;gap:6px;color:#52645e;transition:color .3s ease}
 .lamp svg{width:100%;max-width:34px;height:auto;filter:none;transition:filter .3s ease}
@@ -429,9 +432,27 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 .spin.c-sun{background-image:url(/assets/img/lp-car/spin_sun.webp)}
 .spin.c-sky{background-image:url(/assets/img/lp-car/spin_sky.webp)}
 </style>
+<style>
+/* スマホ共通（トップ・ディーラー向け・アドシート・使い方など） */
+@media (max-width:860px){
+/* アドシートのページと使い方など：文節で折り返す。最後の行に1〜2文字だけ残さない。表は <wbr> で決めた切れ目で */
+[data-k=tool] :is(p,li,dd,dt,small,span,a,button,label,b,summary):not(.tb *,.pp *,#steps .ka),.doc p,.doc li,.doc td{word-break:normal !important;word-break:auto-phrase !important;line-break:strict;text-wrap-style:balance;text-wrap-style:pretty}
+[data-k=tool] .tb :is(span,small){word-break:keep-all}
+.ad-phrase [data-k=tool] :is(p,li,dd,dt,small,span,a,button,label,b,summary):not(.tb *,.pp *,#steps .ka),.ad-phrase .doc :is(p,li,td,h2,h3,h4),.ad-phrase .ttl h1{word-break:keep-all !important;overflow-wrap:anywhere}
+.doc h2,.doc h3,.doc h4,.ttl h1{word-break:normal !important;word-break:auto-phrase !important;line-break:strict}
+/* トップとディーラー向け：切れ目は「、」と <wbr> で決めてある。Safariでは、短い行が残らないようにならす */
+@supports not (word-break:auto-phrase){#dc-root :is(p,li,dd,dt,small,span,b){text-wrap-style:balance;text-wrap-style:pretty}}
+#dc-root :is(h1,h2,h3),.doc h2,.doc h3,.doc h4,.ttl h1{text-wrap-style:balance}
+#dc-root .bar > span:first-child{white-space:nowrap;letter-spacing:-.03em}
+#dc-root footer a,.ft .lk a{padding-top:10px !important;padding-bottom:10px !important}
+}
+/* 指で押すところ：二度押しの拡大を止め、押した手ごたえを出す */
+a,button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:none){a:active,button:active:not(:disabled){opacity:.7}}
+</style>
 </head>
 <body>
-<div id="dc-root"><div class="cp" style="--ac: #138275">
+<div id="dc-root" data-k="car"><div class="cp" style="--ac: #138275">
 
 <header class="hd">
 <div class="hdin">
@@ -459,7 +480,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <ul class="trust">
 <li><span class="v num">2<small>倍以上</small></span><span class="k">広告からの<br>成果の数（CV）</span></li>
 <li><span class="v num">3<small>割以上 改善</small></span><span class="k">成果1件<br>あたりの費用</span></li>
-<li><span class="v num">約2<small>倍</small></span><span class="k">中古車の成約<br>（チラシだけの時と比べて）</span></li>
+<li><span class="v num">約2<small>倍</small></span><span class="k">中古車の成約<br><span style="white-space: nowrap">（チラシだけの時と比べて）</span></span></li>
 </ul>
 <p class="fvnote">※担当している新車ディーラーでの実績です。数字はおおよその値で、期間や条件は案件ごとに異なります。</p>
 </div>
@@ -512,7 +533,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 104a80 80 0 0 1 160 0" fill="none" stroke="#24342f" stroke-width="16" stroke-linecap="round"></path><path d="M20 104a80 80 0 0 1 160 0" fill="none" stroke="#ffc53d" stroke-width="16" stroke-linecap="round" pathLength="100" style="stroke-dasharray: 0 100; transition: stroke-dasharray .6s cubic-bezier(.3,1.3,.4,1)"></path><g style="transform: rotate(-90deg); transform-origin: 100px 104px; transition: transform .7s cubic-bezier(.3,1.5,.4,1)"><path d="M100 104L100 40" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path></g><circle cx="100" cy="104" r="9" fill="#ffffff"></circle></svg>
 <p class="gnum"><span class="num">0</span><small>/ 7</small></p>
 </div>
-<p class="dmsg" aria-live="polite">点検ランプは、ついていません。<small>当てはまる項目を、タップしてみてください。</small></p>
+<p class="dmsg" aria-live="polite">点検ランプは、ついていません。<small>当てはまる項目を、​タップして​みてください。</small></p>
 </div>
 <div class="lamps" aria-hidden="true">
 <span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M9 15.5a3 3 0 1 0 1-2.3M9 12.5v1.8h1.8"></path></svg><small>フェア</small></span>
@@ -535,7 +556,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <h2 class="h2 rv">ディーラーの広告で、<br>実際に起きていること。</h2>
 <p class="sub rv">管理画面を見られないと、どれも気づけません。</p>
 <div class="isG">
-<article class="isc pop"><div class="ish"><span class="no mono">01</span><h3>配信面</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>縦型の動画が、横長の枠にも出ていた。</dd><dt>直し方</dt><dd class="fix">動画の形ごとに、出す面を分ける。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">02</span><h3>自動の設定</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>勝手にオンになる設定で、出したくない面にも出ていた。</dd><dt>直し方</dt><dd class="fix">アカウント単位で外して、出したい面だけに出す。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">03</span><h3>届け先</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>インスタで反応していたのは、社内の人が多かった。</dd><dt>直し方</dt><dd class="fix">反応を集めるだけの配信を止めて、お客さまに寄せる。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">04</span><h3>計測</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>来店予約・電話・LINE・見積もりの数え方が、媒体ごとにバラバラ。</dd><dt>直し方</dt><dd class="fix">数え方をそろえて、店舗の数字と照らし合わせる。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">05</span><h3>体制</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>検索とSNSで代理店が違い、全体の予算を誰も見ていない。</dd><dt>直し方</dt><dd class="fix">媒体をまたいだ数字を、1枚のシートで見る。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">06</span><h3>制作</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>車の写真の扱いのルールと、媒体ごとのサイズが合っていない。</dd><dt>直し方</dt><dd class="fix">白抜きの車両画像の使い方と、縦横の作り分けをそろえる。</dd></dl></article>
+<article class="isc pop"><div class="ish"><span class="no mono">01</span><h3>配信面</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>縦型の動画が、横長の枠にも出ていた。</dd><dt>直し方</dt><dd class="fix">動画の形ごとに、出す面を分ける。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">02</span><h3>自動の設定</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>勝手にオンになる設定で、出したくない面にも出ていた。</dd><dt>直し方</dt><dd class="fix">アカウント単位で外して、出したい面だけに出す。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">03</span><h3>届け先</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>インスタで反応していたのは、社内の人が多かった。</dd><dt>直し方</dt><dd class="fix">反応を集めるだけの​配信を止めて、お客さまに寄せる。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">04</span><h3>計測</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>来店予約・電話・LINE・見積もりの数え方が、媒体ごとにバラバラ。</dd><dt>直し方</dt><dd class="fix">数え方をそろえて、店舗の数字と照らし合わせる。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">05</span><h3>体制</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>検索とSNSで代理店が違い、全体の予算を誰も見ていない。</dd><dt>直し方</dt><dd class="fix">媒体をまたいだ数字を、1枚のシートで見る。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">06</span><h3>制作</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>車の写真の扱いのルールと、媒体ごとのサイズが​合っていない。</dd><dt>直し方</dt><dd class="fix">白抜きの車両画像の使い方と、縦横の作り分けをそろえる。</dd></dl></article>
 </div>
 <p class="swh" aria-hidden="true"><span>横にスワイプして、6つの事例を見る</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></p>
 <p class="note">※実際の運用で見かけた事例をもとに、内容を一般化しています。</p>
@@ -561,7 +582,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <p class="pn mono">POINT 1 / 8</p>
 <h3>配信面</h3>
 <p class="part"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7A2 2 0 0 0 6.6 11.8L5 17z"></path><circle cx="8" cy="17.5" r="1.8"></circle><circle cx="16" cy="17.5" r="1.8"></circle></svg>クルマで言うと：ヘッドライト</p>
-<ul><li>どのサイト・アプリ・面に出ているか</li><li>配信する地域と時間帯</li><li>縦型と横型の動画の出し分け</li></ul>
+<ul><li>どのサイト・アプリ・​面に出ているか</li><li>配信する地域と時間帯</li><li>縦型と横型の動画の出し分け</li></ul>
 <p class="fd">よくある所見（例）：縦型の動画が、横長の枠にも出ていた。</p>
 <div class="ckNav"><button type="button">前へ</button><button type="button">次へ</button></div>
 </div>
@@ -575,7 +596,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <h2 class="h2 rv">5年以上、<br class="sp">新車ディーラーの<br>広告を任されています。</h2>
 <div class="res">
 <div class="resh"><span class="tag">新車ディーラー</span><span>運用5年以上・検索からSNS・動画まで</span></div>
-<p class="rh3">任されている年間の広告費が、<br class="sp">少しずつ増えてきました。</p>
+<p class="rh3">任されている​年間の​広告費が、<br class="sp">少しずつ増えてきました。</p>
 <div class="rroad">
 <div class="ry"><div class="bar b1"></div><span class="yv num">1<small>倍</small></span><span class="yk">2020年</span></div>
 <div class="rtrack"><span class="rarrow">5年で 約1.5倍</span><div class="rcar"><img loading="lazy" decoding="async" src="/assets/img/lp-car/side_full_sun.webp" alt=""></div></div>
@@ -589,7 +610,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 </div>
 <h3 class="doh rv">現場で、大事にしていること</h3>
 <ul class="doG">
-<li class="pop"><span class="n num">01</span><span>新車フェアや週末のイベントに合わせて、縦型の動画（9:16・4:5）を用意する</span></li><li class="pop"><span class="n num">02</span><span>車種ごと（ミニバン・SUV・コンパクトなど）に、訴求と配信を分ける</span></li><li class="pop"><span class="n num">03</span><span>家族向けに、キッズコーナーや授乳室など、お店の強みを伝える</span></li><li class="pop"><span class="n num">04</span><span>自動の設定は外して、出したい面にだけ出す</span></li><li class="pop"><span class="n num">05</span><span>Threadsのような新しい面は、別のセットに分けて試す</span></li><li class="pop"><span class="n num">06</span><span>社内の人の反応が多い届け先は、止める</span></li><li class="pop"><span class="n num">07</span><span>中古車は、在庫と連動したページで見せる</span></li><li class="pop"><span class="n num">08</span><span>毎朝の数字は、スプレッドシートで確認する</span></li>
+<li class="pop"><span class="n num">01</span><span>新車フェアや週末の​イベントに合わせて、縦型の動画（9:16・4:5）を用意する</span></li><li class="pop"><span class="n num">02</span><span>車種ごと​（ミニバン・SUV・​コンパクトなど）に、​訴求と配信を分ける</span></li><li class="pop"><span class="n num">03</span><span>家族向けに、キッズコーナーや授乳室など、お店の強みを伝える</span></li><li class="pop"><span class="n num">04</span><span>自動の設定は外して、出したい面にだけ出す</span></li><li class="pop"><span class="n num">05</span><span>Threadsのような新しい面は、別のセットに分けて試す</span></li><li class="pop"><span class="n num">06</span><span>社内の人の反応が多い​届け先は、止める</span></li><li class="pop"><span class="n num">07</span><span>中古車は、在庫と連動したページで見せる</span></li><li class="pop"><span class="n num">08</span><span>毎朝の数字は、スプレッドシートで確認する</span></li>
 </ul>
 <p class="note">※担当した案件での実績です。数値は広告の管理画面と集計シートの値です。企業名は伏せています。期間や条件は案件ごとに異なります。</p>
 </div>
@@ -598,7 +619,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <section id="c-video" class="sec vd">
 <div class="wrap">
 <p class="eb mono rv">VIDEO / 縦型動画</p>
-<h2 class="h2 rv">縦型の動画も、<br>ディーラーの現場向けに。</h2>
+<h2 class="h2 rv">縦型の動画も、<br>ディーラーの​現場向けに。</h2>
 <p class="sub rv">新型の登場、機能、月々のお支払い、週末のフェア。<br class="pc">ディーラーでよく使う形を、目的ごとに作り分けます。</p>
 <div class="vG">
 <div>
@@ -624,14 +645,14 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <h3>作るときに、守っていること</h3>
 <ul>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>車の写真の上に、文字を重ねない</span></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>車の写真は作り替えない（切り抜き・拡大・移動だけ）</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>車の写真は作り替えない​（切り抜き・拡大・移動だけ）</span></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>月々の金額は、支払いの条件と一緒に出す</span></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>運転支援は「図はイメージ」「作動には条件があります」を添える</span></li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>お店の設備は、店舗ページの書き方どおりに</span></li>
 </ul>
 </div>
 </div>
-<p class="note" style="text-align: center">※動画と360度ビューは、架空の車「HINATA」と架空の販売店で作ったサンプルです。</p>
+<p class="note" style="text-align: center">※動画と360度ビューは、架空の車「HINATA」と​架空の販売店で作った​サンプルです。</p>
 </div>
 </section>
 
@@ -657,8 +678,8 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <p class="pr"><span class="num">10</span><small>万円（税別）</small></p>
 <p class="tm">1回のみ・約2週間</p>
 <ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>広告・計測・LP・体制の4つをまとめて点検</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>来店予約・電話・LINEの数え方まで確認</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>広告・計測・LP・体制の<wbr>4つをまとめて点検</span></li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>来店予約・電話・LINEの​数え方まで確認</li>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>優先度つきの改善案と、代理店と共有できる資料</li>
 </ul>
 </div>
@@ -667,10 +688,10 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <p class="stp mono">STEP 03</p>
 <h3>Web広告アドバイザー</h3>
 <p class="pr"><span class="pre">月額</span><span class="num">40</span><small>万円（税別）</small></p>
-<p class="tm">顧問契約・6か月から／広告費の額に関係なく定額</p>
+<p class="tm">顧問契約・6か月から／広告費の額に<wbr>関係なく定額</p>
 <ul>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>代理店との定例に同席</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>月ごとの予算配分を判断（車種・フェアごとの配分も）</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>月ごとの予算配分を判断​（車種・フェアごとの配分も）</li>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>LP・バナー・縦型動画の改善案</li>
 <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>毎朝、数字がスプレッドシートに届く</li>
 </ul>
@@ -689,13 +710,13 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <div>
 <h3>松崎 慎<small>（しん）</small></h3>
 <p class="ro">Web広告アドバイザー／アドシート制作者</p>
-<p class="tx">広告運用は7年以上。<wbr>そのうち新車ディーラーの広告を、<wbr>5年以上担当しています。<br class="pc">新車のフェア、車種ごとの訴求、中古車まで。レポートを自動で作るツール「アドシート」も自分で作りました。</p>
+<p class="tx">広告運用は7年以上。<wbr>そのうち新車ディーラーの広告を、<wbr>5年以上担当しています。<br class="pc">新車のフェア、​車種ごとの​訴求、​中古車まで。レポートを自動で作る​ツール​「アドシート」⁠も​自分で作りました。</p>
 <ul class="meS">
 <li><span class="k">最大月間運用額</span><span class="v num">2,000<small>万円</small></span></li>
 <li><span class="k">広告運用歴</span><span class="v num">7<small>年以上</small></span></li>
 <li><span class="k">新車ディーラーの担当</span><span class="v num">5<small>年以上</small></span></li>
 </ul>
-<div class="meAd"><p class="k">対応できる広告</p><ul><li>Google広告</li><li>Yahoo!広告</li><li>Meta広告（Instagram・Facebook）</li><li>Microsoft広告</li><li>TikTok広告</li><li>LINE広告</li></ul><p class="sm">検索・ディスプレイ・SNS・動画まで、一通り運用できます。</p></div>
+<div class="meAd"><p class="k">対応できる広告</p><ul><li>Google広告</li><li>Yahoo!広告</li><li>Meta広告​（Instagram・Facebook）</li><li>Microsoft広告</li><li>TikTok広告</li><li>LINE広告</li></ul><p class="sm">検索・ディスプレイ・SNS・動画まで、一通り運用できます。</p></div>
 <div class="snsb">
 <a class="sns x" href="https://x.com/Shin_Adg" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xで広告の話を発信中</span></a>
 <a class="sns li" href="https://www.linkedin.com/in/%E6%85%8E-%E6%9D%BE%E5%B4%8E-8b23803ba/" target="_blank" rel="noopener"><span class="lig" aria-hidden="true">in</span><span>詳しい経歴はLinkedIn</span></a>
@@ -720,7 +741,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 <div class="wrap">
 <div class="pit pop" aria-hidden="true"><div class="gar"><div class="door"></div></div><div class="grd"></div><div class="pcar"><img loading="lazy" decoding="async" src="/assets/img/lp-car/side_full_mint.webp" alt=""></div></div>
 <div class="bkC">
-<h2>まずは、<br class="sp"><em>広告の無料点検</em>から。</h2>
+<h2>まずは、<br class="sp"><em>広告の​無料点検</em>から。</h2>
 <p class="bl">広告アカウントの閲覧権限だけで、<br class="sp">すぐに点検できます。<br>無理な営業はしません。</p>
 <div class="bk3">
 <div><span class="num">3</span><span class="u">つ</span><p>見直す点を<br>3つに絞る</p></div>
@@ -736,9 +757,9 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 
 <footer class="ft">
 <div class="ftin">
-<p style="font-weight: 900">しんのWeb広告セカンドオピニオン（新車ディーラー版）</p>
+<p style="font-weight: 900">しんのWeb広告セカンドオピニオン<wbr><span style="white-space: nowrap">（新車ディーラー版）</span></p>
 <p class="fl"><a href="/">サービス全体</a><a href="/tool/">アドシート</a><a href="/tokusho/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/inquiry/?type=shindan&amp;from=car">お問い合わせ</a></p>
-<p class="fo">運営：アドシート（松崎 慎）　※ページ内の車「HINATA」と販売店は、説明のための架空のものです。</p>
+<p class="fo">運営：アドシート（松崎 慎）　※ページ内の車「HINATA」⁠と​販売店は、説明のための架空のものです。</p>
 </div>
 </footer>
 
@@ -748,7 +769,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 </div>
 
 </div></div>
-<script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/car.js?v=82d439b866" defer></script>
+<script src="/assets/js/dc-lite.js?v=1f3726c646" defer></script>
+<script src="/assets/js/car.js?v=da4d9ac864" defer></script>
 </body>
 </html>

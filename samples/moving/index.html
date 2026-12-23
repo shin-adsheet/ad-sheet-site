@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+<script>document.addEventListener('touchstart',function(){},{passive:true})</script>
 <title>部屋の家具を押すと、引っ越し料金の目安がわかる｜ことり引越センター（制作サンプル）</title>
 <meta name="description" content="引っ越しの見積もり依頼LPの制作サンプルです。架空の引越会社で作っています。">
 <meta name="robots" content="noindex">
@@ -21,7 +24,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#12304a">
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -34,6 +37,9 @@ body{margin:0;background:#a9def8}
 .mv h1,.mv h2,.mv h3{margin:0;font-weight:900;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"palt"}
 .mv p,.mv ul,.mv ol,.mv dl,.mv dd{margin:0}.mv ul,.mv ol{padding:0;list-style:none}
 @supports (word-break:auto-phrase){.mv p,.mv li,.mv dd{word-break:auto-phrase}}
+/* 最後の行に1〜2文字だけ残さない（文節で改行できないSafariでも、きれいに折り返す） */
+.mv :is(p,li,dd,small,button,label,span){text-wrap-style:balance;text-wrap-style:pretty}.mv :is(h1,h2,h3){text-wrap-style:balance}
+.ad-phrase .mv :is(p,li,dd,dt,small,button,label,span,b,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .mv a{color:inherit}:where(.mv) button{font:inherit;color:inherit;cursor:pointer}
 .mv b{font-weight:800}.mv img{height:auto}
 .mv :focus-visible{outline:4px solid #ff5a3c;outline-offset:3px}
@@ -41,7 +47,7 @@ body{margin:0;background:#a9def8}
 @media (max-width:860px){.pc{display:none !important}}
 @media (min-width:861px){.sp{display:none !important}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border:0;border-radius:18px;background:var(--y);color:var(--k) !important;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 5px 0 #d99c00;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #d99c00}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #d99c00}
+@media (hover:hover){.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #d99c00}}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #d99c00}
 .cap{font-size:12px;line-height:1.75}
 .smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--k);color:#d9e8f3;font-size:12px}
 .smp a{color:var(--y);text-underline-offset:3px;white-space:nowrap}
@@ -49,8 +55,8 @@ body{margin:0;background:#a9def8}
 .hdin{display:flex;align-items:center;gap:18px;height:72px;padding:0 clamp(14px,2.6vw,38px)}
 .hd.so .hdin{background:rgba(255,255,255,.95)}
 .lg{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:21px;line-height:1.1}.lg img{width:50px;height:50px;margin:-6px 0}
-.hd nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-weight:800;font-size:14px}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--bd)}.hd .tel{line-height:1.2;font-size:11px;text-align:right}.hd .tel b{display:block;font-size:20px;font-weight:900;letter-spacing:0}
-@media (max-width:860px){.hdin{height:58px}.lg{font-size:17px}.lg img{width:42px;height:42px}.hd nav{display:none}.hd .tel{margin-left:auto}.hd .tel b{font-size:16px}}
+.hd nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-weight:800;font-size:14px}.hd nav a{text-decoration:none}@media (hover:hover){.hd nav a:hover{color:var(--bd)}}.hd .tel{line-height:1.2;font-size:11px;text-align:right}.hd .tel b{display:block;font-size:20px;font-weight:900;letter-spacing:0;white-space:nowrap}
+@media (max-width:860px){.hdin{height:58px}.lg{font-size:17px}.lg img{width:42px;height:42px}.hd nav{display:none}.hd .tel{margin-left:auto}.hd .tel b{font-size:clamp(14px,4.1vw,16px)}}
 
 /* ---- 部屋 ---- */
 .tp{position:relative}
@@ -84,13 +90,13 @@ body{margin:0;background:#a9def8}
 @media (min-width:861px) and (max-height:800px){.est{padding:14px 20px 20px;bottom:18px}.est .pr{font-size:32px}.est .btn{min-height:50px;margin-top:10px}.rw{margin-top:3px}.ttl p{display:none}.est .cap{display:none}}
 .flat .fv{height:880px}.flat .hd{position:relative}
 @media (max-width:860px){
-.fv{height:calc(100svh - 34px);min-height:600px}.flat .fv{height:810px}
-.ttl{top:66px;left:18px;right:18px}.ttl h1{font-size:clamp(34px,10.6vw,46px);line-height:1.18}.ttl p{margin-top:6px;font-size:13px;line-height:1.65}
+.fv .po img{object-position:50% 0}.fv{height:calc(100vh - 36px);height:calc(100svh - 36px);min-height:470px}.flat .fv{height:810px}
+.ttl{top:62px;left:18px;right:18px}.ttl h1{font-size:clamp(32px,10.4vw,46px);font-size:clamp(32px,min(10.4vw,6.4svh),46px);line-height:1.18}.ttl p{display:none}
 .lst{left:0;right:0;bottom:92px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 14px;scrollbar-width:none}.lst::-webkit-scrollbar{display:none}.lst .op{display:none}
-.bub p{font-size:13px;padding:6px 12px}
+.bub p{font-size:13px;padding:6px 12px;white-space:nowrap}
 .est{position:relative;left:0;bottom:0;width:auto;margin:0;border-radius:0;padding:34px 18px 40px}.est .pr{font-size:38px}.sg button{min-height:46px}}
 .fb{position:fixed;z-index:45;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;transition:transform .3s}.fb.off{transform:translateY(120%)}
-.fb p{flex:none;font-size:11px;line-height:1.35}.fb p b{display:block;font-weight:900;font-size:19px;letter-spacing:-.02em;white-space:nowrap}.fb .btn{flex:1;min-height:54px;padding:0 8px;font-size:15px;box-shadow:0 4px 0 #d99c00}
+.fb p{flex:none;font-size:11px;line-height:1.35}.fb p b{display:block;font-weight:900;font-size:clamp(15px,4.85vw,19px);letter-spacing:-.02em;white-space:nowrap}.fb .btn{flex:1;min-height:54px;padding:0 8px;font-size:15px;box-shadow:0 4px 0 #d99c00}
 @media (min-width:861px){.fb{display:none}}
 
 /* ---- 道 ---- */
@@ -107,12 +113,12 @@ body{margin:0;background:#a9def8}
 /* ---- 時期 ---- */
 .se{background:var(--c);padding:clamp(64px,8vw,120px) 0 0}
 .seh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,5vw,70px);align-items:end}
-.se h2{font-size:clamp(30px,3.4vw,50px);line-height:1.34}.sei{min-height:118px}.sei b{display:block;font-weight:900;font-size:clamp(20px,2vw,28px);line-height:1.5}.sei p{font-size:15px}
+.se h2{font-size:clamp(25px,8vw,31px);line-height:1.34;white-space:nowrap}@media (min-width:861px){.se h2{font-size:clamp(30px,3.4vw,50px)}}.sei{min-height:118px}.sei b{display:block;font-weight:900;font-size:clamp(20px,2vw,28px);line-height:1.5}.sei p{font-size:15px}
 .stk{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2px,.7vw,10px);align-items:end;margin-top:20px;border-bottom:10px solid #b98a52}
 .stk button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:clamp(300px,42vw,560px);padding:0;border:0;background:none}
 .stk i{display:block;width:100%;aspect-ratio:1.62;border-radius:3px;background:linear-gradient(90deg,transparent 41%,#f0dcb0 41% 57%,transparent 57%),linear-gradient(180deg,#e4b378 0 16%,#d39b59 16%);border-bottom:2px solid #b5803f;transition:transform .3s}
 .stk i:nth-of-type(2n){transform:translateX(4%)}.stk i:nth-of-type(3n){transform:translateX(-5%)}
-.stk button:hover i{transform:none}
+@media (hover:hover){.stk button:hover i{transform:none}}
 .stk span{position:absolute;left:0;right:0;bottom:-46px;font-weight:900;font-size:clamp(12px,1.4vw,18px);text-align:center;line-height:1.4}.stk button[aria-pressed=true] span{background:var(--k);color:#fff;border-radius:9px}
 .stk img{align-self:center;width:128%;max-width:110px;margin:0 -14% -9%}
 .sef{background:#b98a52;padding:58px 0 22px;color:#2a1a06;font-size:12px}
@@ -132,7 +138,7 @@ body{margin:0;background:#a9def8}
 .ph{position:relative;background:#dfeef8}.ph img{display:block;width:100%;height:min(100vh,900px);object-fit:cover;object-position:50% 42%}.flat .ph img{height:840px}
 .ph .nt{position:absolute;padding:14px 20px;border-radius:20px;background:#fff;font-weight:800;font-size:15px;line-height:1.6;width:max-content;max-width:250px}.ph .nt b{display:block;font-weight:900;font-size:20px}
 .ph h2{position:absolute;left:0;right:0;bottom:0;padding:26px clamp(18px,4vw,60px);background:var(--b);color:#fff;font-size:clamp(30px,4.6vw,68px);line-height:1.3}
-@media (max-width:860px){.ph img{height:420px;object-position:30% 40%}.ph .nts{display:grid;gap:8px;padding:16px 18px 36px;background:var(--b)}.ph .nt{position:static !important;width:auto;max-width:none;padding:12px 18px}.ph h2{position:static;padding:26px 18px 6px}}
+@media (max-width:860px){.ph h2{margin-bottom:-1px}.ph img{height:420px;object-position:30% 40%}.ph .nts{display:grid;gap:8px;padding:16px 18px 36px;background:var(--b)}.ph .nt{position:static !important;width:auto;max-width:none;padding:12px 18px}.ph h2{position:static;padding:26px 18px 6px}}
 .nk{position:relative;background:#eccdb2;overflow:hidden}.nk img{display:block;width:100%;height:min(100vh,900px);object-fit:cover;object-position:50% 40%}.flat .nk img{height:840px}
 .nk .tx{position:absolute;left:clamp(18px,5vw,80px);top:50%;transform:translateY(-54%);width:min(470px,36vw)}.nk h2{font-size:clamp(30px,3.9vw,58px);line-height:1.34}.nk ul{margin-top:20px;font-weight:800;line-height:1.7}.nk li{display:flex;gap:12px;padding:7px 0}.nk li::before{content:"";flex:none;width:26px;height:20px;margin-top:4px;border-radius:4px;background:linear-gradient(90deg,transparent 10px,#ffcf1f 10px 16px,transparent 16px),var(--k)}
 @media (max-width:860px){.nk img{height:400px;object-position:82% 60%}.nk .tx{position:static;transform:none;width:auto;padding:36px 18px 26px}}
@@ -146,8 +152,8 @@ body{margin:0;background:#a9def8}
 .sl::before{content:"";position:absolute;left:0;right:0;top:-9px;height:18px;background:radial-gradient(circle at 11px 0,transparent 0 6px,#fff 6.5px) 0 0/22px 18px}
 .sl .no{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900;font-size:14px;padding-bottom:12px;border-bottom:3px dashed #c9d8e2}.sl .no span:last-child{font-size:22px}
 .sm{padding:12px 0;border-bottom:3px dashed #c9d8e2;font-size:14px;line-height:1.75}.sm div{display:grid;grid-template-columns:5.4em 1fr;gap:8px}.sm dt{font-weight:900}
-.st h3{margin:18px 0 10px;font-size:20px}.tw2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fld{margin-bottom:12px}.fld label{display:block;font-weight:800;font-size:14px}.fld label small{margin-left:8px;color:#b3260c;font-weight:900}
-.fld select,.fld input{width:100%;height:54px;margin-top:4px;padding:0 14px;border:3px solid #c9d8e2;border-radius:14px;background:#fff;color:var(--k);font:inherit;font-weight:800;font-size:16px}.fld select:focus,.fld input:focus{border-color:var(--b);outline:0}
+.st h3{margin:18px 0 10px;font-size:20px}.tw2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fld{margin-bottom:12px}.fld label{display:block;font-weight:800;font-size:clamp(12px,3.6vw,14px);white-space:nowrap}.fld label small{margin-left:clamp(3px,1.6vw,8px);color:#b3260c;font-weight:900}
+.fld select,.fld input{width:100%;height:54px;margin-top:4px;padding:0 14px;border:3px solid #c9d8e2;border-radius:14px;background:#fff;color:var(--k);font:inherit;font-weight:800;font-size:16px}.fld select{-webkit-appearance:none;appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2314304a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}.fld select:focus,.fld input:focus{border-color:var(--b);outline:0}
 .err{margin:4px 0 8px !important;font-weight:900;color:#b3260c;font-size:14px}
 .nv{display:flex;gap:10px;margin-top:8px}.nv .btn{flex:1}.nv .bk{min-height:60px;padding:0 20px;border:0;border-radius:18px;background:#e4eef4;font-weight:800}
 .done{padding:22px 0 4px;font-weight:900;font-size:21px;line-height:1.6}.done p{margin-top:6px;font-weight:500;font-size:15px}
@@ -160,12 +166,25 @@ body{margin:0;background:#a9def8}
 @media (max-width:860px){.fqg{grid-template-columns:minmax(0,1fr)}}
 .ft{padding:30px 0 120px;background:var(--k);color:#c6d8e5;font-size:12px;line-height:1.9;text-align:center}.ft a{color:#fff}
 @media (prefers-reduced-motion:reduce){.mv *,.mv *::before,.mv *::after{animation:none !important;transition:none !important}}
-@media (max-width:860px){.stk span{font-size:11.5px;letter-spacing:-.05em;white-space:nowrap}.seh{grid-template-columns:minmax(0,1fr)}.sei{min-height:104px}.stk{margin-top:6px}.stk button{height:226px}}
-.mv .btn{font-weight:900;font-size:18px}.mv .est .btn{font-size:17px}.mv .fb .btn{font-size:15px}
+@media (max-width:860px){.stk{touch-action:pan-y}.stk span{left:-3px;right:-3px;font-size:11.5px;letter-spacing:-.05em;white-space:nowrap}.tb{gap:5px}.tb button{padding:12px 0 10px}.tb small{font-size:clamp(10.5px,3vw,12px)}.seh{grid-template-columns:minmax(0,1fr)}.sei{min-height:104px}.stk{margin-top:6px}.stk button{height:226px}}
+.mv .btn{font-weight:900;font-size:18px}.mv .est .btn{font-size:17px}.mv .fb .btn{font-size:clamp(13px,3.85vw,15px);white-space:nowrap}
+/* ---- 指で操作するとき ---- */
+.mv button,.mv a,.mv label,.mv select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mv input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.mv button,.mv canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.mv button:active:not(:disabled),.mv a:active{opacity:.7}}
+.smp a{padding:9px 6px;margin:-9px -6px}.ft a,.co p a{display:inline-block;padding:10px 0}.lg{padding:6px 0;white-space:nowrap}.hd .btn{white-space:nowrap}
+@media (max-width:350px){.hdin{gap:10px;padding:0 12px}.hd .btn{padding:0 11px;font-size:13px;letter-spacing:0}.lg{font-size:14.5px;gap:7px}}
+@media (max-width:860px){.hdin{transition:transform .3s,background .3s}.hd.up:not(:has(:focus-visible)) .hdin{transform:translateY(-102%)}}
+/* ---- 横向きのスマホ ---- */
+@media (max-height:480px) and (orientation:landscape) and (max-width:960px){
+.fv{min-height:300px}.ttl{top:56px}.ttl h1{font-size:clamp(20px,3.6vw,28px)}.lst{bottom:78px}
+}
 </style>
+<script>if(!(window.CSS&&CSS.supports('word-break','auto-phrase'))){var s=document.createElement('script');s.src='/assets/js/phrase.js?v=4bf7bf8f68';document.head.appendChild(s)}</script>
 </head>
 <body>
-<div id="dc-root"><div class="mv ">
+<div id="dc-root" data-k="sample-moving"><div class="mv ">
 <p class="smp"><span>制作サンプル<span class="pc">（架空の引越会社です）</span></span><a href="/samples/">サンプル一覧へ</a></p>
 <header class="hd "><div class="hdin">
 <a class="lg" href="#top"><img src="/assets/img/samples/moving/bird_cap.bb7f27.webp" alt="" width="200" height="200">ことり引越センター</a>
@@ -175,7 +194,7 @@ body{margin:0;background:#a9def8}
 
 <div class="tp"><section id="top"><div class="fv">
 <svg class="cl" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl b" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl c" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg>
-<div class="po"><picture><source media="(max-width: 860px)" srcset="/assets/img/samples/moving/po_sp.2a7773.webp"><img src="/assets/img/samples/moving/po.8d7c18.webp" alt="" width="1440" height="826" fetchpriority="high"></picture></div>
+<div class="po"><picture><source media="(max-width: 860px)" srcset="/assets/img/samples/moving/po_sp.800fb9.webp"><img src="/assets/img/samples/moving/po.8d7c18.webp" alt="" width="1440" height="826" fetchpriority="high"></picture></div>
 <canvas role="img" aria-label="家具の置かれた部屋と、道に停まった引っ越しトラックの3D。家具を押すと、ことりが荷台まで運びます"></canvas>
 <div class="ttl"><h1><span>家具を押すと、</span><span>料金がわかる。</span></h1><p>ことりが荷台に積んで、<br>トラックの大きさと料金の目安を出します。</p></div>
 <div class="bub b0" aria-hidden="true"><p>押した家具を、運びます</p></div>
@@ -188,7 +207,7 @@ body{margin:0;background:#a9def8}
 <div class="tk" aria-hidden="true"><i class="on" style="flex: 1.95"></i><i class="" style="flex: 3.1"></i><i class="" style="flex: 4.3"></i><i class="" style="flex: 4.8"></i><i class="" style="flex: 6.2"></i></div><p>軽トラック<small>スタッフ1〜2名</small></p>
 <div class="fl"><i style="width: 23%"></i><span>荷台の23％を使用</span></div>
 <div class="rw"><label for="bx">段ボール<br>10箱</label><input id="bx" type="range" min="0" max="60" step="5" value="10" style="--v: 17%"></div>
-<div class="rw"><span>運ぶ先</span><div class="sg"><button type="button" aria-pressed="true">同じ市内</button><button type="button" aria-pressed="false">県内</button><button type="button" aria-pressed="false">県外</button></div></div>
+<div class="rw"><span>運ぶ先</span><div class="sg"><button type="button" aria-pressed="true">同じ⁠市内</button><button type="button" aria-pressed="false">県内</button><button type="button" aria-pressed="false">県外</button></div></div>
 <a class="btn" href="#estimate" data-track="cta_click" data-label="fv">この荷物で見積もりを頼む</a>
 <p class="cap">6月・平日の午前・スタンダードプランの目安です。階段での作業や、エアコンの取り外しなどで変わります。正式な金額は、見積もりのときにお伝えします。</p>
 </section></div>
@@ -197,7 +216,7 @@ body{margin:0;background:#a9def8}
 <div class="map">
 <svg class="pc" viewBox="0 0 1160 1600" aria-hidden="true"><path d="M1230 140H2700M-90 1420H-1500" fill="none" stroke="#5c7084" stroke-width="104"></path><path d="M1256 140H2700M-116 1420H-1500" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="30 26"></path><path d="M1240 140H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H-100" fill="none" stroke="#5c7084" stroke-width="104"></path><path class="ln" d="M1240 140H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H310a160 160 0 0 0 0 320H850a160 160 0 0 1 0 320H-100" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="30 26"></path></svg>
 <svg class="sp" viewBox="0 0 92 1400" preserveAspectRatio="none" aria-hidden="true"><path d="M46-20C46 60 34 90 34 160S60 300 60 380 32 520 32 600 60 740 60 820 34 960 34 1040 58 1180 58 1260 46 1360 46 1440" fill="none" stroke="#5c7084" stroke-width="54" vector-effect="non-scaling-stroke"></path><path class="ln" d="M46-20C46 60 34 90 34 160S60 300 60 380 32 520 32 600 60 740 60 820 34 960 34 1040 58 1180 58 1260 46 1360 46 1440" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="16 14" vector-effect="non-scaling-stroke"></path></svg>
-<div class="sn " style="left: 65%; top: 13%"><span class="d">30日前</span><h3>いまの家の解約を伝える</h3><p>賃貸は「1か月前までに連絡」の契約が多いので、まず契約書を見ます。</p></div><div class="sn " style="left: 31%; top: 13%"><span class="d">14日前から</span><h3>役所に転出届、電気・ガス・水道</h3><p>ガスを使いはじめる日は、立ち会いが要ります。先に予約を。</p></div><div class="sn " style="left: 2%; top: 33%"><span class="d">10日前</span><h3>郵便局に転居届</h3><p>登録まで3〜7営業日。届け出た日から1年間、無料で転送されます。</p></div><div class="sn " style="left: 36%; top: 33%"><span class="d">7日前</span><h3>使わないものから、箱に</h3><p>箱の横に、置く部屋の名前を書いておくと、当日が早く終わります。</p></div><div class="sn " style="left: 65%; top: 53%"><span class="d">前の日</span><h3>冷蔵庫の電源を抜く</h3><p>霜を取って、水も抜きます。洗濯機の水抜きも、いっしょに。</p></div><div class="sn " style="left: 31%; top: 53%"><span class="d">当日</span><h3>ことりの出番です</h3><p>通り道を保護して、積んで、運んで、家具を置くところまで。</p></div><div class="sn " style="left: 2%; top: 73%"><span class="d">14日以内に</span><h3>新しい役所に転入届</h3><p>免許証、銀行、カードの住所も、このタイミングで変えておきます。</p></div>
+<div class="sn " style="left: 65%; top: 13%"><span class="d">30日前</span><h3>いまの家の解約を伝える</h3><p>賃貸は「1か月前までに連絡」の契約が多いので、まず契約書を見ます。</p></div><div class="sn " style="left: 31%; top: 13%"><span class="d">14日前から</span><h3>転出届と、電気・ガス・水道</h3><p>ガスを使いはじめる日は、立ち会いが要ります。先に予約を。</p></div><div class="sn " style="left: 2%; top: 33%"><span class="d">10日前</span><h3>郵便局に転居届</h3><p>登録まで3〜7営業日。届け出た日から1年間、無料で転送されます。</p></div><div class="sn " style="left: 36%; top: 33%"><span class="d">7日前</span><h3>使わないものから、箱に</h3><p>箱の横に、置く部屋の名前を書いておくと、当日が早く終わります。</p></div><div class="sn " style="left: 65%; top: 53%"><span class="d">前の日</span><h3>冷蔵庫の電源を抜く</h3><p>霜を取って、水も抜きます。洗濯機の水抜きも、いっしょに。</p></div><div class="sn " style="left: 31%; top: 53%"><span class="d">当日</span><h3>ことりの出番です</h3><p>通り道を保護して、積んで、運んで、家具を置くところまで。</p></div><div class="sn " style="left: 2%; top: 73%"><span class="d">14日以内に</span><h3>新しい役所に転入届</h3><p>免許証、銀行、カードの住所も、このタイミングで変えておきます。</p></div>
 <img class="car" src="/assets/img/samples/moving/top.288ed7.webp" alt="" width="700" height="286" loading="lazy" decoding="async">
 </div></div></section>
 
@@ -207,17 +226,17 @@ body{margin:0;background:#a9def8}
 
 <section id="plan" class="pl"><div class="w"><h2>どこまで、<br class="sp">ことりに頼む？</h2>
 <div class="tb"><button type="button" aria-pressed="false">節約<small>19,000〜27,000円</small></button><button type="button" aria-pressed="true">スタンダード<small>22,000〜32,000円</small></button><button type="button" aria-pressed="false">おまかせ<small>34,000〜49,000円</small></button></div>
-<div class="wh"><p class="hf me">あなた <b>3</b></p><p class="hf bi">ことり <b>3</b><img src="/assets/img/samples/moving/bird_b.ef1d38.webp" alt="" width="240" height="200" loading="lazy" decoding="async"></p><ul class="tw" style="--m: 3"><li style="--x: 108.7%; --n: 0">食器・割れ物を箱につめる</li><li style="--x: 0%; --n: 0">そのほかを箱につめる</li><li style="--x: 108.7%; --n: 1">運び出して、トラックへ</li><li style="--x: 108.7%; --n: 2">新居で家具を置く</li><li style="--x: 0%; --n: 1">箱から出す</li><li style="--x: 0%; --n: 2">空き箱を片づける</li></ul></div>
+<div class="wh"><p class="hf me">あなた <b>3</b></p><p class="hf bi">ことり <b>3</b><img src="/assets/img/samples/moving/bird_b.ef1d38.webp" alt="" width="240" height="200" loading="lazy" decoding="async"></p><ul class="tw" style="--m: 3"><li style="--x: 108.7%; --n: 0">食器・割れ物の箱づめ</li><li style="--x: 0%; --n: 0">そのほかの箱づめ</li><li style="--x: 108.7%; --n: 1">運び出して、積みこむ</li><li style="--x: 108.7%; --n: 2">新居で家具を置く</li><li style="--x: 0%; --n: 1">箱から出す</li><li style="--x: 0%; --n: 2">空き箱を片づける</li></ul></div>
 <p class="cap">金額は、いま選んでいる荷物での目安です。プランは見積もりのあとでも変えられます。</p></div></section>
 
-<section class="ph"><img src="/assets/img/samples/moving/wrap.0bf7d8.webp" alt="水色のポロシャツのスタッフ2人が、ソファを紺色の厚い毛布で包んでいる。壁と床には水色の保護材" width="1536" height="1024" loading="lazy" decoding="async"><h2>運ぶ前に、まず包みます。</h2><div class="nts"><p class="nt" style="left: 47%; top: 12%"><b>壁・床・エレベーター</b>通り道は、先に保護材でおおいます</p><p class="nt" style="left: 60%; top: 52%"><b>家具は毛布で</b>角までくるんでから持ち上げます</p></div></section>
+<section class="ph"><img src="/assets/img/samples/moving/wrap.0bf7d8.webp" alt="水色のポロシャツのスタッフ2人が、ソファを紺色の厚い毛布で包んでいる。壁と床には水色の保護材" width="1536" height="1024" loading="lazy" decoding="async"><h2>運ぶ前に、<wbr>まず⁠包みます。</h2><div class="nts"><p class="nt" style="left: 47%; top: 12%"><b>壁・床・エレベーター</b>通り道は、先に保護材でおおいます</p><p class="nt" style="left: 60%; top: 52%"><b>家具は毛布で</b>角までくるんでから持ち上げます</p></div></section>
 
 <section class="nk"><img src="/assets/img/samples/moving/family.8866e5.webp" alt="夕日の入る新しい部屋で、段ボールをテーブルにして中華そばを食べる3人家族" width="1536" height="1024" loading="lazy" decoding="async"><div class="tx"><h2>最初の夜に<br>要るものは、<br>最後に積む。</h2><ul><li>カーテンと、布団</li><li>トイレットペーパー、タオル</li><li>充電器と、常備薬</li><li>やかんと、箸と、いつものラーメン</li></ul></div></section>
 
 <section id="estimate" class="fm"><div class="w fmg">
 <div><h2>この荷物で、<br>見積もる。</h2><p class="ld">入力は1分ほど。見積もりのあとに断っても、費用はかかりません。</p><div class="cr "><img src="/assets/img/samples/moving/side.2c78c4.webp" alt="" width="640" height="320" loading="lazy" decoding="async"></div></div>
 <div class="sl"><p class="no"><span>無料見積もりの依頼</span><span>1 / 3</span></p>
-<dl class="sm"><div><dt>荷物</dt><dd>段ボール10箱</dd></div><div><dt>トラック</dt><dd>軽トラック（スタッフ1〜2名）</dd></div><div><dt>目安</dt><dd><b>22,000〜32,000円</b>　同じ市内・6月・スタンダード</dd></div></dl>
+<dl class="sm"><div><dt>荷物</dt><dd>段ボール10箱</dd></div><div><dt>トラック</dt><dd>軽トラック（スタッフ1〜2名）</dd></div><div><dt>目安</dt><dd><b>22,000〜32,000円</b>　同じ⁠市内・6月・スタンダード</dd></div></dl>
 <div class="st">
 <h3>いつ、何人で</h3><div class="tw2"><div class="fld"><label for="mo">引っ越しの予定<small>必須</small></label><select id="mo"><option value="">選択</option><option value="2026-12">2026年12月</option><option value="2027-1">2027年1月</option><option value="2027-2">2027年2月</option><option value="2027-3">2027年3月</option><option value="2027-4">2027年4月</option><option value="2027-5">2027年5月</option></select></div><div class="fld"><label for="pp">人数<small>必須</small></label><select id="pp"><option value="">選択</option><option value="単身">単身</option><option value="2人">2人</option><option value="3〜4人">3〜4人</option><option value="5人以上">5人以上</option></select></div></div>
 
@@ -227,11 +246,11 @@ body{margin:0;background:#a9def8}
 </div></div>
 </div></section>
 
-<section id="faq" class="fq"><div class="w fqg"><div><h2>よくある質問</h2><ul><li><button type="button" aria-expanded="true">見積もりのあとに、断っても大丈夫ですか？<i>−</i></button><p>はい。見積もりは無料で、契約しなくても費用はかかりません。</p></li><li><button type="button" aria-expanded="false">追加料金がかかるのは、どんなときですか？<i>+</i></button></li><li><button type="button" aria-expanded="false">キャンセル料はかかりますか？<i>+</i></button></li><li><button type="button" aria-expanded="false">エアコンの取り外しもできますか？<i>+</i></button></li></ul></div><div><h2>会社の情報</h2><dl class="co"><div><dt>会社名</dt><dd>ことり引越センター株式会社（架空）</dd></div><div><dt>許可</dt><dd>一般貨物自動車運送事業（本番では許可番号を載せます）</dd></div><div><dt>約款</dt><dd>標準引越運送約款に基づいてお引き受けします</dd></div></dl></div></div></section>
+<section id="faq" class="fq"><div class="w fqg"><div><h2>よくある質問</h2><ul><li><button type="button" aria-expanded="true">見積もりのあとに、断っても大丈夫ですか？<i>−</i></button><p>はい。見積もりは無料で、契約しなくても費用はかかりません。</p></li><li><button type="button" aria-expanded="false">追加料金がかかるのは、どんな⁠とき⁠ですか？<i>+</i></button></li><li><button type="button" aria-expanded="false">キャンセル料はかかりますか？<i>+</i></button></li><li><button type="button" aria-expanded="false">エアコンの取り外しもできますか？<i>+</i></button></li></ul></div><div><h2>会社の情報</h2><dl class="co"><div><dt>会社名</dt><dd>ことり引越センター株式会社（架空）</dd></div><div><dt>許可</dt><dd>一般貨物自動車運送事業（本番では⁠許可番号を⁠載せます）</dd></div><div><dt>約款</dt><dd>標準引越運送約款に基づいてお引き受けします</dd></div></dl></div></div></section>
 <footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。会社・料金・電話番号は、すべて架空のものです。写真はAIで作成したイメージです。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb "><p>軽トラック<b>22,000〜32,000円</b></p><a class="btn" href="#estimate" data-track="cta_click" data-label="bar">見積もりを頼む</a></div>
 </div></div>
-<script src="/assets/js/dc-lite.js?v=83865a1caa" defer></script>
-<script src="/assets/js/sample-moving.js?v=556eec2fa5" defer></script>
+<script src="/assets/js/dc-lite.js?v=1f3726c646" defer></script>
+<script src="/assets/js/sample-moving.js?v=db9d59acb9" defer></script>
 </body>
 </html>
