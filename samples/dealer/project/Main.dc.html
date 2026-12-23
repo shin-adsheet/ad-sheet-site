@@ -279,7 +279,7 @@ body{margin:0;background:#fffaf1}
 
 <section id="color" class="st" style="--bg: {{stBg}}">
 <div class="{{stCls}}">
-<picture><source media="(max-width: 720px)" srcset="/_blob/83f50f7ea5c9d133bb0fc2efda557601" /><img class="po" src="/_blob/888ff1a44a556877eb7cff41900e9411" alt="" width="1440" height="810" loading="lazy" decoding="async" /></picture>
+<picture><source media="(max-width: 720px)" srcset="/_blob/fa672388b8cea2b11147b59fb293c953" /><img class="po" src="/_blob/888ff1a44a556877eb7cff41900e9411" alt="" width="1440" height="810" loading="lazy" decoding="async" /></picture>
 <canvas role="img" aria-label="架空の車HINATAを、色を変えながら回して見られる3D"></canvas>
 <div class="sth"><div class="w"><h2>どの色で、帰る？</h2><p>指でなぞると、ぐるっと回せます。</p></div></div>
 <div class="stc"><div class="w">
@@ -413,7 +413,7 @@ class Component extends DCLogic {
     this._scroll();
     if (flat) { let t = 0; const st = [0.03, 0.30, 0.55, 0.78, 0.96]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 5200); }
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
-    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/1726e177e606b7177d4c766ddca9e36f'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
+    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/dfe13cb2d6639b3c8a75cc8a3e5fc805'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
     const keep = (cv, key, again) => { cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.setState({ [key]: 'off' }); }); cv.addEventListener('webglcontextrestored', () => { if (this[again.k]) { this[again.k].dispose(); this[again.k] = null; } again.f(); }); };
     const boot = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; this._v = await window.LP3D.dealerDrive(pin.querySelector('canvas'), { color: this.state.color, p: this._p }); this._v.jump(this._p); this._free(); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } }, () => this.setState({ v3d: 'off' }));
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
@@ -447,7 +447,7 @@ class Component extends DCLogic {
     const slots = TM.map((t, ti) => { const off = !sel || ((s.day * 7 + ti * 3 + (sel.d.getDay() === 6 ? 2 : 0)) % 5) === 0; return { t: t, s: off ? '満席' : '空き', off: off, on: b(s.slot === ti), pick: () => this.setState({ slot: ti, sent: false }) }; });
     const telOk = /^0\d{9,10}$/.test(s.tel.replace(/[‐－ー\-\s]/g, '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248))), nmOk = s.nm.trim().length > 0;
     const FQ = [['試乗だけでも大丈夫ですか？', 'はい。試乗だけでもお気軽にどうぞ。その場でのご契約をお願いすることはありません。'], ['運転免許証は必要ですか？', '必要です。試乗の前に確認させていただきます。'], ['子どもを連れて行けますか？', '一緒に乗れます。チャイルドシートの貸し出しもありますので、予約のときにお知らせください。'], ['予約の変更はできますか？', 'お電話か、予約完了のメールに書かれた連絡先から変更できます。']];
-    const PO = ['/_blob/53c82907ad6be658fea416c69fd33e95', '/_blob/972fed40feffe7becab8ad786e604061', '/_blob/e178a4f84109a362430d0dc471adccec', '/_blob/d432a0aa2bd594ee7c9f16d7f3bf35c1', '/_blob/8bcaea484ac34f7bb6b9bf61d8a0b3bb'], PS = ['/_blob/8b1ba598d44b2baa514747d22015b80d', '/_blob/72fc38e2f73fe418e43078e968dfafde', '/_blob/8b9b1669b28875527b24ae06266724ba', '/_blob/5cc96ad728a93224c99476983c6f1718', '/_blob/bbd3e762e221a7c7120270d8718aae9c'], TK = { sun: '/_blob/cf5e7b1aaca5926f52aa83837b60c152', mint: '/_blob/e093cc698555ef0cfabbe95c16c38774', pearl: '/_blob/2e373de2a0e6d056af3ec0e5b406739c', sky: '/_blob/90bfe5fc2943caba6253873b6e98664a' };
+    const PO = ['/_blob/53c82907ad6be658fea416c69fd33e95', '/_blob/972fed40feffe7becab8ad786e604061', '/_blob/e178a4f84109a362430d0dc471adccec', '/_blob/d432a0aa2bd594ee7c9f16d7f3bf35c1', '/_blob/8bcaea484ac34f7bb6b9bf61d8a0b3bb'], PS = ['/_blob/53a1cb82a5fe44c38260b4e23706d975', '/_blob/ca473efcf7ef2ddd504d092fdea410cd', '/_blob/744c37799bf8f2b12ff122b8c0cd722a', '/_blob/b502d7277a64f9660a0a1e0d36897180', '/_blob/73a0e466466696070c5950e337e26afc'], TK = { sun: '/_blob/cf5e7b1aaca5926f52aa83837b60c152', mint: '/_blob/e093cc698555ef0cfabbe95c16c38774', pearl: '/_blob/2e373de2a0e6d056af3ec0e5b406739c', sky: '/_blob/90bfe5fc2943caba6253873b6e98664a' };
     const dl = sel ? (sel.d.getMonth() + 1) + '月' + sel.n + '日（' + sel.w + '）' : '日にち未定';
     const go = (i) => () => { const q = [0, 0.30, 0.55, 0.78, 0.97][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el.story, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - this._el.pin.offsetHeight), behavior: 'smooth' }); };
     return {
