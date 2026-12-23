@@ -23,7 +23,10 @@ export async function dealerStudio(canvas, opts = {}) {
     open(on) { const s = car.state; st.tw.to(s, 'sR', on ? 1 : 0, 1.1); st.start(); }, dispose() { st.dispose(); }
   };
   car.state.sR = 0; st.updaters.push(() => { car.slide('R', car.state.sR); });
-  st.onResize = (w, h) => { const asp = w / h; api.d = asp > 1.5 ? 9.4 : asp > 1.1 ? 11.5 : asp > .8 ? 15.5 : 18.5; st.view.dist = api.d; };
+  let free = null; const base0 = st._applyView.bind(st);
+  st._applyView = () => { base0(); if (free) st.camera.setViewOffset(st.w, st.h, 0, st.h / 2 - (free[0] + free[1]) / 2, st.w, st.h); else st.camera.clearViewOffset(); };
+  api.setFree = (f) => { free = f; st.onResize(st.w, st.h); st.start(); };
+  st.onResize = (w, h) => { const asp = w / h; api.d = free ? h / (2 * Math.tan(12 * Math.PI / 180) * Math.min(w / 4.62, (free[1] - free[0]) / 2.25)) : asp > 1.5 ? 9.4 : asp > 1.1 ? 11.5 : asp > .8 ? 15.5 : 18.5; st.view.dist = api.d; };
   st.onResize(st.w, st.h); if (opts.color) { U.a.value.set(BACK[opts.color][0]); U.b.value.set(BACK[opts.color][1]); from.a.copy(U.a.value); to.a.copy(U.a.value); from.b.copy(U.b.value); to.b.copy(U.b.value); }
   return api;
 }

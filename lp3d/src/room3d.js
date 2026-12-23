@@ -119,7 +119,7 @@ export async function movingRoom(canvas, opts = {}) {
   });
   // ---- 画面に合わせる ----
   const base0 = st._applyView.bind(st), tn = Math.tan(10 * Math.PI / 180);
-  const conf = () => { const w = st.w, h = st.h, port = w / h < 0.95; return port ? { az: 0.50, el: 0.63, ox: 0.0, oy: opts.portY ?? -0.035, tx: 0.55, ty: 0.35, tz: 1.75, ppm: w / (tD.L > 5.5 ? 10.5 : tD.L > 4 ? 9.6 : 8.9) } : { az: 0.60, el: 0.56, ox: opts.landX ?? 0.175, oy: opts.landY ?? -0.035, tx: 0.7, ty: 0.35, tz: 1.75, ppm: Math.min(w * 0.0585, h * 0.099) * (tD.L > 5.5 ? 0.93 : 1) }; };
+  const conf = () => { const w = st.w, h = st.h, port = w / h < 0.95; const f = S.free, pm = w / (tD.L > 5.5 ? 10.5 : tD.L > 4 ? 9.6 : 8.9); const k = f ? Math.min(pm, (f[1] - f[0]) / (tD.L > 5.5 ? 9.2 : tD.L > 4 ? 8.4 : 7.9)) : pm; return port ? { az: 0.50, el: 0.63, ox: 0.0, oy: f ? 0.5 - ((f[0] + f[1]) / 2 + 0.55 * k) / h : opts.portY ?? -0.035, tx: 0.55, ty: 0.35, tz: 1.75, ppm: f ? k : pm } : { az: 0.60, el: 0.56, ox: opts.landX ?? 0.175, oy: opts.landY ?? -0.035, tx: 0.7, ty: 0.35, tz: 1.75, ppm: Math.min(w * 0.0585, h * 0.099) * (tD.L > 5.5 ? 0.93 : 1) }; };
   S.rearTo = () => (st.w / st.h < 0.95 ? (tD.L < 2.5 ? -0.35 : tD.L < 4 ? -1.15 : tD.L < 5.5 ? -2.0 : -2.35) : (tD.L < 2.5 ? -1.6 : -2.35));
   S.fit = () => { const c = S.base; return st.h / (2 * (conf().ppm) * tn) * (c ? 1 : 1); };
   st.onResize = () => { const c = conf(); S.base = c; Object.assign(st.view, { az: c.az, el: c.el, tx: c.tx, ty: c.ty, tz: c.tz, fov: 20 }); st.view.dist = S.fit(); };
@@ -141,6 +141,7 @@ export async function movingRoom(canvas, opts = {}) {
     },
     tip() { const q = lead.g.position; v.set(q.x, q.y + 0.42, q.z); return st.project(v); },
     at(k) { const it = items[k]; v.copy(it.g.position); v.y += it.sz[1] + 0.1; return st.project(v); },
+    setFree(f) { S.free = f; st.onResize(); st.start(); },
     cheer() { lead.hop = 1; crew.forEach((c, i) => { c.jump = 1 + i * 0.12; }); },
     dispose() { st.dispose(); }
   };

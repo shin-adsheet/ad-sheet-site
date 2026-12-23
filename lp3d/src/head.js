@@ -18,7 +18,7 @@ export async function clinicHead(canvas, opts = {}) {
   const small = Math.min(window.innerWidth, 9999) < 700; const hair = makeHair(P.head, U, { count: opts.count || (small ? 11500 : 16000), width: small ? 0.00048 : 0.00042 }); st.scene.add(hair);
   const sh = softShadow(0.42, 0.42, 0.55, '4,18,12'); sh.position.y = -0.3775; st.scene.add(sh);
   const s = { zone: -1, amt: 0, a: 0, b: 0, c: 0, glow: 0 };
-  const VIEW = () => { const p = st.w / st.h < 1.05 ? 1.22 : 1; return { '-1': { az: 0.55, el: 0.08, dist: 1.18 * p, ty: -0.095, tx: 0, tz: 0 }, 0: { az: 0.42, el: 0.26, dist: 0.66 * p, ty: 0.022, tx: 0, tz: 0.01 }, 1: { az: 3.32, el: 0.80, dist: 0.64 * p, ty: 0.045, tx: 0, tz: -0.01 }, 2: { az: 0.75, el: 0.66, dist: 0.70 * p, ty: 0.035, tx: 0, tz: 0 } }; };
+  const VIEW = () => { const q = st.w / st.h, p = q < 1.05 ? 1.22 : st.w < 700 ? 1.10 : 1; return { '-1': { az: 0.55, el: 0.08, dist: 1.18 * p, ty: -0.095, tx: 0, tz: 0 }, 0: { az: 0.42, el: 0.26, dist: 0.66 * p, ty: 0.022, tx: 0, tz: 0.01 }, 1: { az: 3.32, el: 0.80, dist: 0.64 * p, ty: 0.045, tx: 0, tz: -0.01 }, 2: { az: 0.75, el: 0.66, dist: 0.70 * p, ty: 0.035, tx: 0, tz: 0 } }; };
   st.updaters.push((dt, t) => { U.uS.value.set(s.a, s.b, s.c); U.uGlow.value = s.glow; U.uTime.value = t; });
   const apply = (dur = 1.0) => { const v = s.amt; st.tw.to(s, 'a', s.zone === 0 ? v : 0, dur); st.tw.to(s, 'b', s.zone === 1 ? v : 0, dur); st.tw.to(s, 'c', s.zone === 2 ? v : 0, dur); st.tw.to(s, 'glow', s.zone >= 0 ? 1 : 0, dur); st.start(); };
   const api = {

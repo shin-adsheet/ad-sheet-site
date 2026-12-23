@@ -1,0 +1,16 @@
+/* スマホ共通（トップ・ディーラー向け・アドシート・使い方など） */
+@media (max-width:860px){
+/* アドシートのページと使い方など：文節で折り返す。最後の行に1〜2文字だけ残さない。表は <wbr> で決めた切れ目で */
+[data-k=tool] :is(p,li,dd,dt,small,span,a,button,label,b,summary):not(.tb *,.pp *,#steps .ka),.doc p,.doc li,.doc td{word-break:normal !important;word-break:auto-phrase !important;line-break:strict;text-wrap-style:balance;text-wrap-style:pretty}
+[data-k=tool] .tb :is(span,small){word-break:keep-all}
+.ad-phrase [data-k=tool] :is(p,li,dd,dt,small,span,a,button,label,b,summary):not(.tb *,.pp *,#steps .ka),.ad-phrase .doc :is(p,li,td,h2,h3,h4),.ad-phrase .ttl h1{word-break:keep-all !important;overflow-wrap:anywhere}
+.doc h2,.doc h3,.doc h4,.ttl h1{word-break:normal !important;word-break:auto-phrase !important;line-break:strict}
+/* トップとディーラー向け：切れ目は「、」と <wbr> で決めてある。Safariでは、短い行が残らないようにならす */
+@supports not (word-break:auto-phrase){#dc-root :is(p,li,dd,dt,small,span,b){text-wrap-style:balance;text-wrap-style:pretty}}
+#dc-root :is(h1,h2,h3),.doc h2,.doc h3,.doc h4,.ttl h1{text-wrap-style:balance}
+#dc-root .bar > span:first-child{white-space:nowrap;letter-spacing:-.03em}
+#dc-root footer a,.ft .lk a{padding-top:10px !important;padding-bottom:10px !important}
+}
+/* 指で押すところ：二度押しの拡大を止め、押した手ごたえを出す */
+a,button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:none){a:active,button:active:not(:disabled){opacity:.7}}

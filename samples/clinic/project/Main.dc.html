@@ -19,24 +19,27 @@ body{margin:0;background:#e9e0cf}
 .lm{--g:#1b3a30;--g2:#12291f;--ink:#22302a;--sub:#5b675f;--br:#a67832;--br2:#d3a45c;--wall:#e9e0cf;--pap:#fbf8f1;--ln:#cfc4ae;font-family:'IBM Plex Sans JP',system-ui,-apple-system,'Hiragino Sans',sans-serif;font-weight:400;color:var(--ink);font-size:16px;line-height:1.95;letter-spacing:.03em;-webkit-text-size-adjust:100%;line-break:strict;overflow-x:clip}
 .lm h1,.lm h2,.lm h3,.mi{margin:0;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif;font-weight:500;letter-spacing:.06em;word-break:keep-all;overflow-wrap:anywhere}
 .lm p{margin:0}
-@supports (word-break:auto-phrase){.lm p,.lm li,.lm dd,.lm td{word-break:auto-phrase}}
+@supports (word-break:auto-phrase){.lm p,.lm li,.lm dd,.lm td,.lm small{word-break:auto-phrase}}
+/* 最後の行に1〜2文字だけ残さない（文節で改行できないSafariでも、きれいに折り返す） */
+.lm :is(p,li,dd,small,button,label,span){text-wrap-style:balance;text-wrap-style:pretty}.lm :is(h1,h2,h3){text-wrap-style:balance}
+.ad-phrase .lm :is(p,li,dd,dt,small,button,label,span,b,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .lm a{color:inherit}:where(.lm) button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
 .lm :focus-visible{outline:2px solid var(--br2);outline-offset:4px}
 .w{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4.5vw,48px)}
-.tate{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap}
+.tate{writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap}
 @media (max-width:760px){.pc{display:none !important}}
 @media (min-width:761px){.sp{display:none !important}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:62px;padding:0 34px;border:0;background:var(--g);color:#fff !important;font-family:'Shippori Mincho',serif;font-weight:700;font-size:17px;letter-spacing:.1em;text-decoration:none;transition:background .3s}
-.btn:hover{background:#275243}.btn svg{transition:transform .3s}.btn:hover svg{transform:translateX(6px)}
-.btn.b2{background:var(--br2);color:var(--g2) !important}.btn.b2:hover{background:#e3bb7c}
+@media (hover:hover){.btn:hover{background:#275243}}.btn svg{transition:transform .3s}@media (hover:hover){.btn:hover svg{transform:translateX(6px)}}
+.btn.b2{background:var(--br2);color:var(--g2) !important}@media (hover:hover){.btn.b2:hover{background:#e3bb7c}}
 .cap{font-size:12px;line-height:1.8;color:var(--sub)}
 .smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--g2);color:#dbe5df;font-size:12px}
 .smp a{color:var(--br2);text-underline-offset:3px;white-space:nowrap}
 .hd{position:sticky;top:0;z-index:50;height:0}
 .hdin{display:flex;align-items:center;gap:26px;height:70px;padding:0 clamp(18px,3.5vw,46px);transition:background .4s}
 .hd.so .hdin{background:rgba(233,224,207,.95);box-shadow:0 1px 0 var(--ln)}
-.lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.12em}.lg small{display:block;font-family:'IBM Plex Sans JP',sans-serif;font-weight:400;font-size:10px;letter-spacing:.12em}
-.hd nav{margin-left:auto;display:flex;gap:28px;font-size:14px}.hd nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.hd nav a:hover{border-color:currentColor}
+.lg{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.12em}.lg small{display:block;font-family:'IBM Plex Sans JP',sans-serif;font-weight:400;font-size:11px;letter-spacing:.06em}
+.hd nav{margin-left:auto;display:flex;gap:28px;font-size:14px}.hd nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}@media (hover:hover){.hd nav a:hover{border-color:currentColor}}
 .hd .btn{min-height:44px;padding:0 20px;font-size:14px}
 @media (max-width:900px){.hd nav{display:none}.hd .btn{margin-left:auto;padding:0 16px;letter-spacing:.04em}}
 
@@ -57,11 +60,11 @@ body{margin:0;background:#e9e0cf}
 .fvb{position:absolute;z-index:3;left:clamp(22px,8vw,140px);bottom:clamp(28px,6vh,60px);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .fvb p{font-size:12px;line-height:1.8;color:#46534a}
 @media (max-width:760px){
-.fv{height:clamp(600px,calc(100svh - 34px),820px)}
+.fv{height:clamp(500px,calc(100svh - 36px),820px)}
 .fv .ph{width:100%;object-position:77% 100%;-webkit-mask-image:none;mask-image:none}
 .lf.a{width:190%;top:-6%;left:-30%}.lf.b{width:230%}
-.fvt{left:auto;right:26px;top:84px;gap:16px}.fvt h1{font-size:clamp(28px,8.2vw,36px);line-height:1.75}.fvt.v2{left:22px;right:auto}
-.fvb{left:18px;right:18px;bottom:18px;gap:8px}.fvb .btn{width:100%}.fvb p{width:100%;padding:4px 10px;background:rgba(251,248,241,.9);text-align:center;font-size:11px}}
+.fvt{left:auto;right:26px;top:84px;gap:16px}.fvt h1{font-size:clamp(28px,8.2vw,36px);line-height:1.75}.fvt.v2{left:clamp(14px,calc((100svh - 480px)*.15),22px);right:auto;gap:clamp(6px,calc((100svh - 500px)*.1),16px)}.h1s{font-size:clamp(22px,8vw,35px);font-size:clamp(22px,min(8vw,4.7svh),35px);line-height:1.75;letter-spacing:.13em;color:#12291f}
+.fvb{left:18px;right:18px;bottom:18px;gap:8px}.fvb .btn{width:100%;padding:0 12px;font-size:clamp(14.5px,4.3vw,17px);gap:clamp(8px,3vw,16px);white-space:nowrap}.fvb .btn svg{flex:none}.fvb p{width:100%;padding:4px 10px;background:rgba(251,248,241,.9);text-align:center;font-size:11px}}
 
 /* ---- 頭の模型 ---- */
 .ar{position:relative;background:var(--g);color:#eef3ee;overflow:hidden}
@@ -73,20 +76,22 @@ body{margin:0;background:#e9e0cf}
 .zs{margin:30px 0 0;padding:0;list-style:none;border-top:1px solid #4a7061}
 .zs button{display:flex;align-items:baseline;gap:18px;width:100%;padding:18px 4px;border:0;border-bottom:1px solid #4a7061;background:none;text-align:left;font-family:'Shippori Mincho',serif;font-size:clamp(21px,1.9vw,27px);letter-spacing:.14em;transition:padding .35s,color .3s}
 .zs button::before{content:"";flex:none;width:10px;height:10px;border:1px solid var(--br2);border-radius:50%;transition:background .3s}.zs button[aria-pressed=true]::before{background:var(--br2);box-shadow:0 0 0 5px rgba(211,164,92,.22)}
-.zs button:hover,.zs button[aria-pressed=true]{padding-left:14px;color:#ffe3b6}
+.zs button[aria-pressed=true]{padding-left:14px;color:#ffe3b6}@media (hover:hover){.zs button:hover{padding-left:14px;color:#ffe3b6}}
 .zt{min-height:7.6em;margin-top:22px}.zt b{display:block;font-family:'Shippori Mincho',serif;font-weight:500;font-size:20px;line-height:1.7}.zt p{margin-top:8px;font-size:14px;color:#c0d0c6}
-.am{position:absolute;z-index:3;right:clamp(20px,5vw,80px);bottom:clamp(30px,7vh,70px);width:min(420px,40vw);opacity:.25;pointer-events:none;transition:opacity .4s}.am.on{opacity:1;pointer-events:auto}
+.am{position:absolute;z-index:3;right:clamp(20px,5vw,80px);bottom:clamp(30px,7vh,70px);width:min(420px,40vw);pointer-events:none}.am.on{pointer-events:auto}.am .rg,.am div{transition:opacity .4s}.am:not(.on) .rg,.am:not(.on) div{opacity:.3}
 .am label{display:block;font-family:'Shippori Mincho',serif;font-size:17px;letter-spacing:.1em}.am div{display:flex;justify-content:space-between;font-size:12px;color:#c0d0c6}
 .rg{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;margin:0;background:none}
 .rg::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--br2) var(--v,0%),#6a8c7e var(--v,0%))}.rg::-moz-range-track{height:2px;background:#6a8c7e}.rg::-moz-range-progress{height:2px;background:var(--br2)}
 .rg::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-14px;border:0;border-radius:50%;background:var(--br2)}.rg::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--br2)}
 .arn{margin-top:14px;font-size:12px;color:#a9bfb3}
 @media (max-width:760px){
-.ar::before{width:92vw;height:min(56svh,480px);left:4vw;top:150px;transform:none}
-.arv{height:auto;display:flex;flex-direction:column;padding-bottom:44px}.art{position:static;width:auto;padding:58px 20px 0;display:contents}
-.art h2{order:1;padding:58px 20px 0;font-size:34px}.arv .cv{order:2;position:relative;left:0;height:min(56svh,470px);margin-top:14px}.am{order:3;position:static;width:auto;margin:6px 20px 0}
-.zs{order:4;margin:18px 20px 0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #4a7061}.zs li + li{border-left:1px solid #4a7061}.zs button{flex-direction:column;align-items:center;gap:10px;padding:16px 4px;border:0;font-size:18px;letter-spacing:.06em}.zs button:hover,.zs button[aria-pressed=true]{padding-left:4px;background:#234a3d}
-.zt{order:5;margin:20px 20px 0;min-height:10.4em}.arn{order:6;margin:0;padding:8px 20px 0}}
+.ar::before{display:none}
+.arv{height:auto;display:flex;flex-direction:column;padding-bottom:44px}.art{display:contents}
+.art h2{order:1;padding:50px 20px 0;font-size:clamp(29px,8.4vw,34px);line-height:1.45}
+.arv .cv{order:2;position:relative;left:0;height:min(47svh,390px);min-height:240px;margin-top:10px}.arv .cv::before{content:"";position:absolute;inset:0 4vw;border-radius:999px 999px 0 0;background:#234a3d}
+.zs{order:3;position:relative;z-index:2;margin:0 20px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #4a7061;background:var(--g)}.zs li + li{border-left:1px solid #4a7061}.zs button{justify-content:center;align-items:center;gap:8px;min-height:58px;padding:0 4px;border:0;font-size:17px;letter-spacing:.04em}.zs button[aria-pressed=true]{padding-left:4px;background:var(--br2);color:var(--g2)}.zs button[aria-pressed=true]::before{border-color:var(--g2);background:var(--g2);box-shadow:none}@media (hover:hover){.zs button:hover{padding-left:4px}}
+.am{order:4;position:static;width:auto;margin:16px 20px 0}
+.zt{order:5;margin:16px 20px 0;min-height:9.4em}.zt b{font-size:clamp(16px,4.9vw,20px)}.arn{order:6;margin:0;padding:8px 20px 0}}
 
 /* ---- 毛の断面 ---- */
 .sk{padding:clamp(76px,11vw,150px) 0 clamp(60px,8vw,110px);background:var(--pap);position:relative}
@@ -99,7 +104,7 @@ body{margin:0;background:#e9e0cf}
 .tg{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:38px}
 .tg button{min-height:54px;padding:0 26px;border:1px solid var(--g);background:none;font-family:'Shippori Mincho',serif;font-size:16px;letter-spacing:.08em;transition:all .25s}.tg button[aria-pressed=true]{background:var(--g);color:#fff}
 .sk .cap{margin-top:22px;text-align:center}
-@media (max-width:760px){.skh{grid-template-columns:minmax(0,1fr)}.skv{height:330px;margin:6px -20px 0}.phs small{font-size:12px}.tg button{flex:1;padding:0 8px;font-size:15px;white-space:nowrap}.tg button.wide{flex-basis:100%}}
+@media (max-width:760px){.sk .w{display:flex;flex-direction:column}.skh{order:1;grid-template-columns:minmax(0,1fr)}.skh h2{font-size:clamp(29px,8.4vw,34px)}.skv{order:2;height:min(44svh,310px);min-height:220px;margin:0 -20px}.tg{order:3;gap:8px;margin-top:10px}.phs{order:4;margin-top:22px}.sk .cap{order:5}.phs div{padding:14px 6px 0 8px}.phs small{font-size:12px;letter-spacing:0;line-height:1.7}.tg button{flex:1;min-height:50px;padding:0 8px;font-size:15px;white-space:nowrap}.tg button.wide{flex-basis:100%}}
 
 /* ---- 治療と費用 ---- */
 .tr{position:relative;padding:clamp(76px,10vw,140px) 0;background:var(--wall);overflow:hidden}
@@ -118,13 +123,14 @@ body{margin:0;background:#e9e0cf}
 .mon{display:flex;margin-top:16px;border:1px solid var(--g)}.mon button{flex:1;min-height:56px;border:0;background:none;font-family:'Shippori Mincho',serif;font-size:17px}.mon button + button{border-left:1px solid var(--g)}.mon button[aria-pressed=true]{background:var(--g);color:#fff}
 .sum .t1{font-family:'Shippori Mincho',serif;font-size:16px}.sum .tt{margin-top:4px;font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(50px,6.4vw,92px);line-height:1.15;letter-spacing:-.01em;color:var(--g)}.sum .tt small{font-size:20px;margin-left:6px}
 .sum dl{margin:14px 0 0;border-top:1px solid var(--ln)}.sum dl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--ln);font-size:14px}.sum dt,.sum dd{margin:0}.sum .cap{margin-top:14px}
+@media (max-width:480px){.opts button b{font-size:clamp(14.5px,4.5vw,18px);white-space:nowrap}.opts button{gap:8px}}
 @media (max-width:980px){.men{grid-template-columns:minmax(0,1fr)}.men article{border-left:0;border-top:1px solid var(--g);padding:28px 20px 24px}.men article:first-child{border-top:0}.cal{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- 個室 ---- */
 .rm{position:relative;height:clamp(560px,96svh,940px);overflow:hidden}.rm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
 .rm h2{position:absolute;z-index:2;right:clamp(24px,7vw,120px);top:clamp(40px,6vh,60px);font-size:clamp(28px,min(3.2vw,4.5vh),46px);line-height:1.75;letter-spacing:.1em;color:var(--g2)}
 .rm p{position:absolute;z-index:2;left:clamp(20px,6vw,100px);bottom:clamp(24px,6vh,56px);max-width:24em;padding:18px 22px;background:rgba(251,248,241,.94);font-size:14px}
-@media (max-width:760px){.rm img{object-position:34% 60%}.rm h2{right:24px;top:46px}.rm p{left:18px;right:18px;bottom:18px;max-width:none}}
+@media (max-width:760px){.rm img{object-position:22% 60%}.rm h2{right:24px;top:46px}.rm p{left:18px;right:18px;bottom:18px;max-width:none}}
 
 /* ---- はじめての日 ---- */
 .dy1{padding:clamp(76px,10vw,140px) 0;background:var(--pap)}
@@ -134,7 +140,7 @@ body{margin:0;background:#e9e0cf}
 .dyg .im{position:relative;aspect-ratio:3/2;overflow:hidden;margin-left:calc(50% - 50vw + 0px)}.dyg .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.dyg .im img.on{opacity:1}
 .tl{margin:0;padding:0;list-style:none}.tl li{display:grid;grid-template-columns:72px 1fr;gap:0 18px;padding-bottom:22px;position:relative}.tl li::before{content:"";position:absolute;left:78px;top:14px;bottom:-14px;width:1px;background:var(--br2)}.tl li:last-child{padding-bottom:0}.tl li:last-child::before{display:none}.tl li::after{content:"";position:absolute;left:74px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--br)}
 .tl .m{font-family:'Shippori Mincho',serif;font-weight:700;font-size:24px;line-height:1.4;text-align:right}.tl .m small{font-size:12px;font-weight:500}.tl div{padding-left:14px}.tl b{display:block;font-family:'Shippori Mincho',serif;font-weight:700;font-size:19px;line-height:1.7}.tl p{font-size:14px;color:var(--sub);line-height:1.8}
-@media (max-width:900px){.dyg{grid-template-columns:minmax(0,1fr)}.dyg .im{margin:0 -20px}.sw{width:100%}.sw button{flex:1;padding:0}.tl li{grid-template-columns:58px 1fr}.tl li::before{left:64px}.tl li::after{left:60px}}
+@media (max-width:900px){.dyg{grid-template-columns:minmax(0,1fr)}.dyg .im{margin:0 -20px}.sw{width:100%}.sw button{flex:1;padding:0}.tl b{font-size:clamp(16px,4.6vw,19px);letter-spacing:.02em}.tl li{grid-template-columns:58px 1fr}.tl li::before{left:64px}.tl li::after{left:60px}}
 
 /* ---- 医師 ---- */
 .dr{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#d9cbb3;overflow:hidden}
@@ -154,7 +160,7 @@ body{margin:0;background:#e9e0cf}
 .md{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1px solid var(--g)}.md button{min-height:60px;border:0;background:none;font-family:'Shippori Mincho',serif;font-size:17px}.md button[aria-pressed=true]{background:var(--g);color:#fff}
 .days{display:grid;grid-template-columns:repeat(5,1fr);margin-top:12px;border-top:1px solid var(--ln);border-left:1px solid var(--ln)}.day{min-height:74px;padding:6px 0;border:0;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:none;line-height:1.35}.day small{display:block;font-size:12px;color:var(--sub)}.day b{font-family:'Shippori Mincho',serif;font-weight:700;font-size:25px}.day[aria-pressed=true]{background:var(--g);color:#fff}.day[aria-pressed=true] small{color:#dfe9e2}.day:disabled{background:#efe8d9;color:#a69d8a;cursor:not-allowed}.day:disabled small{color:#a69d8a}
 .times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.times button{min-height:54px;border:1px solid var(--ln);background:#fff;font-family:'Shippori Mincho',serif;font-weight:700;font-size:18px}.times button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.times button:disabled{background:#efe8d9;border-color:#efe8d9;color:#b3aa96;text-decoration:line-through;cursor:not-allowed}
-.tgn{margin-top:12px;padding:16px;background:#f1e9d9;font-size:14px;text-align:center;color:var(--sub)}
+.tgn{margin-top:12px;padding:16px 10px;background:#f1e9d9;font-size:14px;text-align:center;color:var(--sub)}
 .fmb label.l{display:block;margin-top:18px;font-size:14px;font-weight:600}.fmb label.l small{margin-left:8px;padding:1px 8px;background:var(--br);color:#fff;font-size:11px;font-weight:400}.fmb label.l small.o{background:#ddd3bf;color:var(--ink)}
 .fmb input[type=text],.fmb input[type=tel],.fmb select{display:block;width:100%;min-height:56px;margin-top:6px;padding:0 14px;border:1px solid #9c917b;border-radius:0;background:#fff;font:inherit;font-weight:400;font-size:16px;color:var(--ink)}
 .agr{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;line-height:1.8}.agr input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--g)}
@@ -173,6 +179,14 @@ body{margin:0;background:#e9e0cf}
 .fb{position:fixed;z-index:45;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,241,.96);border-top:1px solid var(--ln);transform:translateY(110%);transition:transform .35s}.fb.on{transform:none}.fb .btn{width:100%;min-height:56px;font-size:16px}
 @media (min-width:761px){.fb{display:none}}
 @media (prefers-reduced-motion:reduce){.lm *,.lm *::before,.lm *::after{animation:none !important;transition:none !important}.fvt h1 span{clip-path:none}}
+/* ---- 指で操作するとき ---- */
+.lm button,.lm a,.lm label,.lm select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lm input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.lm button,.lm canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.lm button:active:not(:disabled),.lm a:active{opacity:.7}}
+.smp a{padding:9px 6px;margin:-9px -6px}.ft a,.co p a{display:inline-block;padding:10px 0}.lg{padding:6px 0;white-space:nowrap}.hd .btn{white-space:nowrap}
+@media (max-width:350px){.hdin{gap:10px;padding:0 12px}.hd .btn{padding:0 11px;font-size:13px;letter-spacing:0}.lg{font-size:14.5px;gap:7px}}
+@media (max-width:900px){.hdin{transition:transform .3s,background .3s}.hd.up:not(:has(:focus-visible)) .hdin{transform:translateY(-102%)}}
 </style>
 </helmet>
 <div class="lm">
@@ -187,7 +201,7 @@ body{margin:0;background:#e9e0cf}
 <img class="ph" src="/_blob/41a6789db8aa3d351392e29c80d60ea9" alt="" width="1024" height="1536" fetchpriority="high" />
 <img class="lf b" src="/_blob/427b241f4c9f2e6bbafeb59512a17771" alt="" width="1000" height="679" /><img class="lf a" src="/_blob/a10556e17bd800c7b9ffef6d6c9627aa" alt="" width="1000" height="679" />
 <div class="fvt pc"><h1 class="tate"><span>鏡を見て、</span><span>ひとりで悩むのは、</span><span>ここまで。</span></h1><p class="k tate mi">ＡＧＡ・薄毛の外来</p></div>
-<div class="fvt v2 sp"><p class="h1s tate mi" style="font-size: clamp(27px,8vw,35px); line-height: 1.75; letter-spacing: .13em; color: #12291f">鏡を見て、<br />ひとりで悩むのは、<br />ここまで。</p><p class="k tate mi">ＡＧＡ・薄毛の外来</p></div>
+<div class="fvt v2 sp"><p class="h1s tate mi">鏡を見て、<br />ひとりで悩むのは、<br />ここまで。</p><p class="k tate mi">ＡＧＡ・薄毛の外来</p></div>
 <div class="fvb"><a class="btn" href="#book" data-track="cta_click" data-label="fv">無料カウンセリングを予約<svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><path d="M0 5h24M20 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></a><p>カウンセリングは無料です。<br class="pc" />診察・検査・お薬は自由診療で、費用がかかります。</p></div>
 </section>
 
@@ -196,7 +210,7 @@ body{margin:0;background:#e9e0cf}
 <div class="art"><h2>どこが、<br />気になりますか。</h2>
 <ul class="zs"><sc-for list="{{zones}}" as="z" hint-placeholder-count="3"><li><button type="button" class="zn" aria-pressed="{{z.on}}" onClick="{{z.pick}}">{{z.t}}</button></li></sc-for></ul>
 <div class="zt" aria-live="polite"><b>{{zTitle}}</b><p>{{zText}}</p></div><p class="arn">説明用の模型です。実際の状態や原因は、医師が診察して確認します。</p></div>
-<div class="am {{amCls}}"><label for="amt">いまの様子に、近いところまで</label><input id="amt" class="rg" type="range" min="0" max="100" value="{{amt}}" style="--v: {{amtP}}" disabled="{{amOff}}" onInput="{{setAmt}}" /><div><span>まだ分からない</span><span>はっきり気になる</span></div></div>
+<div class="am {{amCls}}"><label for="amt">{{amLabel}}</label><input id="amt" class="rg" type="range" min="0" max="100" value="{{amt}}" style="--v: {{amtP}}" disabled="{{amOff}}" onInput="{{setAmt}}" /><div><span>まだ分からない</span><span>はっきり気になる</span></div></div>
 </div></section>
 
 <section class="sk"><div class="w">
@@ -211,7 +225,7 @@ body{margin:0;background:#e9e0cf}
 <h2>治療と、費用と、<br />リスクを、同じ紙に。</h2>
 <p class="ld">すべて自由診療（保険はききません）です。費用は税込、お薬は1か月分の金額です。</p>
 <div class="men"><sc-for list="{{treats}}" as="t" hint-placeholder-count="3"><article><h3 class="tate"><small>{{t.kind}}</small><br />{{t.name}}</h3><dl><dt>どんな薬か</dt><dd>{{t.what}}</dd><dt>期間・通院の目安</dt><dd>{{t.term}}</dd><dt>費用（1か月・税込）</dt><dd class="pr">{{t.price}}</dd><dt>主なリスク・副作用</dt><dd class="ri">{{t.risk}}</dd></dl></article></sc-for></div>
-<p class="oth">お薬代のほかに　初診料 3,300円／再診料 1,100円／血液検査 5,500円（必要な場合）／オンライン診療の配送料 550円</p>
+<p class="oth">お薬代のほかに　初診料&nbsp;3,300円／​再診料&nbsp;1,100円／​血液検査&nbsp;5,500円（必要な場合）／​オンライン診療の​配送料&nbsp;550円</p>
 <div class="cal">
 <div><h3>続けると、いくらになるか。</h3><div class="opts" role="group" aria-label="お薬"><sc-for list="{{plans}}" as="p" hint-placeholder-count="3"><button type="button" class="opt" aria-pressed="{{p.on}}" onClick="{{p.pick}}"><b>{{p.t}}</b><small>{{p.p}}</small></button></sc-for></div><div class="mon" role="group" aria-label="続ける期間"><sc-for list="{{mons}}" as="m" hint-placeholder-count="3"><button type="button" aria-pressed="{{m.on}}" onClick="{{m.pick}}">{{m.t}}</button></sc-for></div></div>
 <div class="sum" aria-live="polite"><p class="t1">{{simLabel}}</p><p class="tt">{{simTotal}}<small>円まで</small></p><dl><div><dt>お薬代</dt><dd>{{simDrug}}円</dd></div><div><dt>初診料と、毎月の再診料</dt><dd>{{simVisit}}円</dd></div><div><dt>血液検査（1回）</dt><dd>5,500円</dd></div></dl><p class="cap">いちばん高い場合の金額です。効果の出方には個人差があり、効果を保証するものではありません。治療をやめると、もとの状態に戻っていくことがあります。</p></div>
@@ -234,7 +248,7 @@ body{margin:0;background:#e9e0cf}
 <div class="fmb">
 <div class="q"><h3>受け方</h3><div class="md"><button type="button" aria-pressed="{{visitOn}}" onClick="{{setVisit}}">来院する</button><button type="button" aria-pressed="{{onlineOn}}" onClick="{{setOnline}}">オンライン</button></div><p class="cap" style="margin-top: 8px">{{modeNote}}</p></div>
 <div class="q"><h3>日にち</h3><div class="days"><sc-for list="{{days}}" as="d" hint-placeholder-count="10"><button type="button" class="day" disabled="{{d.off}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}"><small>{{d.w}}</small><b>{{d.n}}</b></button></sc-for></div></div>
-<div class="q"><h3>時間</h3><sc-if value="{{noDay}}"><p class="tgn pick">日にちを選ぶと、空いている時間が出ます</p></sc-if><sc-if value="{{hasDay}}"><div class="times"><sc-for list="{{times}}" as="t" hint-placeholder-count="8"><button type="button" disabled="{{t.off}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}</button></sc-for></div></sc-if></div>
+<div class="q"><h3>時間</h3><sc-if value="{{noDay}}"><p class="tgn pick">日にちを選ぶと、空き時間が出ます</p></sc-if><sc-if value="{{hasDay}}"><div class="times"><sc-for list="{{times}}" as="t" hint-placeholder-count="8"><button type="button" disabled="{{t.off}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}</button></sc-for></div></sc-if></div>
 <sc-if value="{{showForm}}"><form class="q" onSubmit="{{submit}}" novalidate="">
 <label class="l">お名前<small>必須</small><input id="cnm" type="text" autocomplete="name" value="{{nm}}" onInput="{{setNm}}" /></label><sc-if value="{{errNm}}"><p class="err">お名前を入力してください</p></sc-if>
 <label class="l">電話番号<small>必須</small><input id="ctel" type="tel" autocomplete="tel" inputmode="tel" value="{{tel}}" onInput="{{setTel}}" /></label><sc-if value="{{errTel}}"><p class="err">0から始まる10〜11けたの番号を入力してください</p></sc-if>
@@ -247,39 +261,45 @@ body{margin:0;background:#e9e0cf}
 
 <section id="clinic" class="fq"><div class="w fqg">
 <div><h2>よく聞かれること</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="5"><li><button type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div>
-<div><h2>医院案内</h2><dl class="cl"><div><dt>医療機関名</dt><dd>ルミエ ヘアクリニック（架空）</dd></div><div><dt>診療科目</dt><dd>皮膚科（自由診療）</dd></div><div><dt>管理者</dt><dd>相原 透（架空）</dd></div><div><dt>所在地</dt><dd>みなと市中央1-2-3 5階（架空の住所）</dd></div><div><dt>診療時間</dt><dd>11:00〜20:00　木曜休診</dd></div><div><dt>電話</dt><dd>実際の公開時に、電話番号が入ります</dd></div></dl></div>
+<div><h2>医院案内</h2><dl class="cl"><div><dt>医療機関名</dt><dd>ルミエ ヘアクリニック（架空）</dd></div><div><dt>診療科目</dt><dd>皮膚科（自由診療）</dd></div><div><dt>管理者</dt><dd>相原 透（架空）</dd></div><div><dt>所在地</dt><dd>みなと市中央1-2-3 5階<span style="white-space: nowrap">（架空の住所）</span></dd></div><div><dt>診療時間</dt><dd>11:00〜20:00　木曜休診</dd></div><div><dt>電話</dt><dd>実際の公開時に、電話番号が入ります</dd></div></dl></div>
 </div></section>
 <footer class="ft"><div class="w"><p>ルミエ ヘアクリニックは架空の医療機関です。費用・内容・人物は制作サンプル用の例で、写真はAIで作成したイメージです。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb {{fbCls}}"><a class="btn" href="#book" data-track="cta_click" data-label="bar">無料カウンセリングを予約</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9764}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9784}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { zone: -1, amt: 55, v3d: 'wait', k3d: 'wait', ag: false, play: false, plan: 0, mon: 6, mode: 'visit', day: -1, time: -1, nm: '', tel: '', agree: false, tried: false, sent: false, faq: 0, so: false, bar: false };
+    this.state = { zone: -1, amt: 55, v3d: 'wait', k3d: 'wait', ag: false, play: false, plan: 0, mon: 6, mode: 'visit', day: -1, time: -1, nm: '', tel: '', agree: false, tried: false, sent: false, faq: 0, so: false, bar: false, up: false };
   }
   componentDidMount() {
     if (window.__DC_SSR) return;
     const root = document.querySelector('.lm'), fv = root.querySelector('.fv'), hv = root.querySelector('.arv'), sv = root.querySelector('.skv');
-    this._scroll = () => { this._tick = 0; const q = fv.getBoundingClientRect(), so = q.top < -36, bar = q.bottom < 0; if (so !== this.state.so || bar !== this.state.bar) this.setState({ so: so, bar: bar }); };
+    // 下へ読み進めている間は、上の帯をしまう（スマホだけ。少し戻すと出てくる）
+    this._scroll = () => { this._tick = 0; const q = fv.getBoundingClientRect(), y = window.scrollY, d = y - (this._y || 0); if (Math.abs(d) > 8) { this._y = y; if (y + window.innerHeight < document.documentElement.scrollHeight - 60) this._up = d > 0; } const so = q.top < -36, bar = q.bottom < 0, up = !!(this._up && q.bottom < 80); if (so !== this.state.so || bar !== this.state.bar || up !== this.state.up) this.setState({ so: so, bar: bar, up: up }); };
     this._on = () => { if (!this._tick) this._tick = requestAnimationFrame(this._scroll); };
     window.addEventListener('scroll', this._on, { passive: true }); this._scroll();
-    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/e0a83da0e37b68df16fada2806787879'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
-    const near = (el, fn, key) => { const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); load(async () => { try { if (!window.LP3D.ok()) throw 0; await fn(); this.setState({ [key]: 'on' }); } catch (e) { this.setState({ [key]: 'off' }); } }, () => this.setState({ [key]: 'off' })); }, { rootMargin: '800px' }); io.observe(el); };
-    near(hv, async () => { this._v = await window.LP3D.clinicHead(hv.querySelector('canvas')); if (this.state.zone >= 0) this._v.zone(this.state.zone, this.state.amt / 100); }, 'v3d');
-    near(sv, async () => { this._k = await window.LP3D.clinicSkin(sv.querySelector('canvas')); if (this.state.ag) this._k.thin(true); if (this.state.play) this._k.play(true); }, 'k3d');
+    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/75498b9cc86e500468e2dfd7c14a8210'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
+    const near = (el, fn, key, k) => {
+      const go = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; await fn(); this.setState({ [key]: 'on' }); } catch (e) { this.setState({ [key]: 'off' }); } }, () => this.setState({ [key]: 'off' })), cv = el.querySelector('canvas');
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '800px' }); io.observe(el);
+      // 3Dが止まったとき（アプリを切り替えて戻ったときなど）は静止画にして、戻ったら作り直す
+      cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.setState({ [key]: 'off' }); }); cv.addEventListener('webglcontextrestored', () => { if (this[k]) { this[k].dispose(); this[k] = null; } go(); });
+    };
+    near(hv, async () => { this._v = await window.LP3D.clinicHead(hv.querySelector('canvas')); if (this.state.zone >= 0) this._v.zone(this.state.zone, this.state.amt / 100); }, 'v3d', '_v');
+    near(sv, async () => { this._k = await window.LP3D.clinicSkin(sv.querySelector('canvas')); if (this.state.ag) this._k.thin(true); if (this.state.play) this._k.play(true); }, 'k3d', '_k');
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._on); clearInterval(this._pt); if (this._v) this._v.dispose(); if (this._k) this._k.dispose(); }
   renderVals() {
     const s = this.state, b = (v) => (v ? 'true' : 'false'), yen = (v) => v.toLocaleString('ja-JP');
     const ZN = [['生え際', 'おでこの両端から、うしろへ。', '点線が、もとの生え際です。両端から下がっていく形（M字）や、真ん中から下がる形があります。'], ['頭頂部', 'つむじを中心に、まるく広がる。', '自分では気づきにくい場所です。合わせ鏡や、スマホで上から撮ると確かめられます。'], ['全体', '1本ずつが、細くなる。', '抜けた本数より先に、髪の細さが変わることがあります。分け目や、ぬれたときの見え方で気づく方が多い場所です。']];
     const z = ZN[s.zone];
-    const PH = s.ag ? [['成長期', '短くなる', '太く長くなる前に、伸びるのが止まります。'], ['退行期', '2〜3週間', '毛の根元が、浅いところへ上がります。'], ['休止期', '2〜3か月', 'この時期の毛の割合が増えます。']] : [['成長期', '2〜6年', '根元に栄養が届き、毛が伸び続けます。'], ['退行期', '2〜3週間', '毛の根元が、浅いところへ上がります。'], ['休止期', '2〜3か月', '抜けるのを待ちながら、次の毛を準備します。']];
+    const PH = s.ag ? [['成長期', '短くなる', '太く長くなる前に、伸びるのが止まります。'], ['退行期', '2〜3週間', '毛の根元が、​浅いところへ​上がります。'], ['休止期', '2〜3か月', 'この時期の毛の割合が増えます。']] : [['成長期', '2〜6年', '根元に​栄養が届き、​伸び続けます。'], ['退行期', '2〜3週間', '毛の根元が、​浅いところへ​上がります。'], ['休止期', '2〜3か月', '抜けるのを​待ちながら、​次の毛を​準備します。']];
     const treats = [
-      { kind: '飲み薬', name: 'フィナステリド', what: '抜け毛の進行をおさえる目的で処方する、男性向けの飲み薬です。', term: '効果の判定に6か月ほど。月1回の再診', price: '4,400〜6,600円', risk: '性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。' },
-      { kind: '飲み薬', name: 'デュタステリド', what: 'フィナステリドと同じ目的の飲み薬で、はたらく場所が一部ちがいます。', term: '効果の判定に6か月ほど。月1回の再診', price: '7,700〜9,900円', risk: '性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。' },
-      { kind: '塗り薬', name: 'ミノキシジル外用', what: '頭皮に直接つけます。飲み薬と組み合わせることがあります。', term: '1日2回。効果の判定に4〜6か月ほど', price: '5,500〜7,700円', risk: 'かゆみ、かぶれ、頭皮の赤み。使い始めに、一時的に抜け毛が増えることがあります。' }
+      { kind: '飲み薬', name: 'フィナステリド', what: '抜け毛の進行をおさえる目的で処方する、男性向けの飲み薬です。', term: '効果の判定に6か月ほど。月⁠1回の再診', price: '4,400〜6,600円', risk: '性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。' },
+      { kind: '飲み薬', name: 'デュタステリド', what: 'フィナステリドと同じ目的の飲み薬で、はたらく場所が一部ちがいます。', term: '効果の判定に6か月ほど。月⁠1回の再診', price: '7,700〜9,900円', risk: '性欲の低下、勃起機能の低下、肝機能の数値の変化など。女性・未成年は服用できません。' },
+      { kind: '塗り薬', name: 'ミノキシジル外用', what: '頭皮に直接つけます。飲み薬と組み合わせることがあります。', term: '1日2回。効果の判定に4〜6か⁠月ほど', price: '5,500〜7,700円', risk: 'かゆみ、かぶれ、頭皮の赤み。使い始めに、一時的に抜け毛が増えることがあります。' }
     ];
     const PL = [['フィナステリド', 6600], ['デュタステリド', 9900], ['フィナステリド ＋ 外用', 6600 + 7700]];
     const drug = PL[s.plan][1] * s.mon, visit = 3300 + 1100 * (s.mon - 1), total = drug + visit + 5500;
@@ -293,10 +313,10 @@ class Component extends DCLogic {
     const when = sel ? (sel.d.getMonth() + 1) + '月' + sel.n + '日（' + sel.w + '）' + (s.time >= 0 ? TT[s.time] : '') : '';
     const setMode = (m) => () => this.setState({ mode: m, time: -1, sent: false });
     return {
-      hdCls: s.so ? 'so' : '', fbCls: s.bar ? 'on' : '', arCls: 'arv' + (s.v3d === 'on' ? ' on' : ''), skCls: 'skv' + (s.k3d === 'on' ? ' on' : ''),
+      hdCls: (s.so ? 'so' : '') + (s.up ? ' up' : ''), fbCls: s.bar ? 'on' : '', arCls: 'arv' + (s.v3d === 'on' ? ' on' : ''), skCls: 'skv' + (s.k3d === 'on' ? ' on' : ''),
       zones: ZN.map((q, i) => ({ t: q[0], on: b(s.zone === i), pick: () => { const n = this.state.zone === i ? -1 : i; this.setState({ zone: n }); if (this._v) this._v.zone(n, this.state.amt / 100); } })),
       zTitle: z ? z[1] : '髪を1本ずつ描いた、頭の模型です。', zText: z ? z[2] : '場所を選ぶと、そこへ寄って、髪がうすくなっていく様子を見せます。なぞると回せます。',
-      amCls: z ? 'on' : '', amOff: !z, amt: s.amt, amtP: s.amt + '%', setAmt: (e) => { const v = Number(e.target.value); this.setState({ amt: v }); if (this._v) this._v.amount(v / 100); },
+      amCls: z ? 'on' : '', amLabel: z ? 'いまの様子に、近いところまで' : '先に、気になる場所を選んでください', amOff: !z, amt: s.amt, amtP: s.amt + '%', setAmt: (e) => { const v = Number(e.target.value); this.setState({ amt: v }); if (this._v) this._v.amount(v / 100); },
       phases: PH.map((q) => ({ t: q[0], d: q[1], s: q[2] })), nmOn: b(!s.ag), agOn: b(s.ag), plOn: b(s.play), plT: s.play ? '時間を止める' : '時間を進めて見る',
       setNm0: () => { this.setState({ ag: false }); if (this._k) this._k.thin(false); }, setAg: () => { this.setState({ ag: true }); if (this._k) this._k.thin(true); }, togPl: () => { const p = !this.state.play; this.setState({ play: p }); if (this._k) this._k.play(p); },
       treats: treats, plans: PL.map((p, i) => ({ t: p[0], p: '月 ' + yen(p[1]) + '円まで', on: b(s.plan === i), pick: () => this.setState({ plan: i }) })), mons: [3, 6, 12].map((m) => ({ t: m + 'か月', on: b(s.mon === m), pick: () => this.setState({ mon: m }) })),

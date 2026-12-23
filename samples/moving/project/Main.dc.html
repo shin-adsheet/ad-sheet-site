@@ -20,6 +20,9 @@ body{margin:0;background:#a9def8}
 .mv h1,.mv h2,.mv h3{margin:0;font-weight:900;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"palt"}
 .mv p,.mv ul,.mv ol,.mv dl,.mv dd{margin:0}.mv ul,.mv ol{padding:0;list-style:none}
 @supports (word-break:auto-phrase){.mv p,.mv li,.mv dd{word-break:auto-phrase}}
+/* 最後の行に1〜2文字だけ残さない（文節で改行できないSafariでも、きれいに折り返す） */
+.mv :is(p,li,dd,small,button,label,span){text-wrap-style:balance;text-wrap-style:pretty}.mv :is(h1,h2,h3){text-wrap-style:balance}
+.ad-phrase .mv :is(p,li,dd,dt,small,button,label,span,b,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .mv a{color:inherit}:where(.mv) button{font:inherit;color:inherit;cursor:pointer}
 .mv b{font-weight:800}.mv img{height:auto}
 .mv :focus-visible{outline:4px solid #ff5a3c;outline-offset:3px}
@@ -27,7 +30,7 @@ body{margin:0;background:#a9def8}
 @media (max-width:860px){.pc{display:none !important}}
 @media (min-width:861px){.sp{display:none !important}}
 .btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 28px;border:0;border-radius:18px;background:var(--y);color:var(--k) !important;font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 5px 0 #d99c00;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #d99c00}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #d99c00}
+@media (hover:hover){.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #d99c00}}.btn:active{transform:translateY(5px);box-shadow:0 0 0 #d99c00}
 .cap{font-size:12px;line-height:1.75}
 .smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:var(--k);color:#d9e8f3;font-size:12px}
 .smp a{color:var(--y);text-underline-offset:3px;white-space:nowrap}
@@ -35,8 +38,8 @@ body{margin:0;background:#a9def8}
 .hdin{display:flex;align-items:center;gap:18px;height:72px;padding:0 clamp(14px,2.6vw,38px)}
 .hd.so .hdin{background:rgba(255,255,255,.95)}
 .lg{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:21px;line-height:1.1}.lg img{width:50px;height:50px;margin:-6px 0}
-.hd nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-weight:800;font-size:14px}.hd nav a{text-decoration:none}.hd nav a:hover{color:var(--bd)}.hd .tel{line-height:1.2;font-size:11px;text-align:right}.hd .tel b{display:block;font-size:20px;font-weight:900;letter-spacing:0}
-@media (max-width:860px){.hdin{height:58px}.lg{font-size:17px}.lg img{width:42px;height:42px}.hd nav{display:none}.hd .tel{margin-left:auto}.hd .tel b{font-size:16px}}
+.hd nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-weight:800;font-size:14px}.hd nav a{text-decoration:none}@media (hover:hover){.hd nav a:hover{color:var(--bd)}}.hd .tel{line-height:1.2;font-size:11px;text-align:right}.hd .tel b{display:block;font-size:20px;font-weight:900;letter-spacing:0;white-space:nowrap}
+@media (max-width:860px){.hdin{height:58px}.lg{font-size:17px}.lg img{width:42px;height:42px}.hd nav{display:none}.hd .tel{margin-left:auto}.hd .tel b{font-size:clamp(14px,4.1vw,16px)}}
 
 /* ---- 部屋 ---- */
 .tp{position:relative}
@@ -70,13 +73,13 @@ body{margin:0;background:#a9def8}
 @media (min-width:861px) and (max-height:800px){.est{padding:14px 20px 20px;bottom:18px}.est .pr{font-size:32px}.est .btn{min-height:50px;margin-top:10px}.rw{margin-top:3px}.ttl p{display:none}.est .cap{display:none}}
 .flat .fv{height:880px}.flat .hd{position:relative}
 @media (max-width:860px){
-.fv{height:calc(100svh - 34px);min-height:600px}.flat .fv{height:810px}
-.ttl{top:66px;left:18px;right:18px}.ttl h1{font-size:clamp(34px,10.6vw,46px);line-height:1.18}.ttl p{margin-top:6px;font-size:13px;line-height:1.65}
+.fv .po img{object-position:50% 0}.fv{height:calc(100vh - 36px);height:calc(100svh - 36px);min-height:470px}.flat .fv{height:810px}
+.ttl{top:62px;left:18px;right:18px}.ttl h1{font-size:clamp(32px,10.4vw,46px);font-size:clamp(32px,min(10.4vw,6.4svh),46px);line-height:1.18}.ttl p{display:none}
 .lst{left:0;right:0;bottom:92px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 14px;scrollbar-width:none}.lst::-webkit-scrollbar{display:none}.lst .op{display:none}
-.bub p{font-size:13px;padding:6px 12px}
+.bub p{font-size:13px;padding:6px 12px;white-space:nowrap}
 .est{position:relative;left:0;bottom:0;width:auto;margin:0;border-radius:0;padding:34px 18px 40px}.est .pr{font-size:38px}.sg button{min-height:46px}}
 .fb{position:fixed;z-index:45;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#fff;transition:transform .3s}.fb.off{transform:translateY(120%)}
-.fb p{flex:none;font-size:11px;line-height:1.35}.fb p b{display:block;font-weight:900;font-size:19px;letter-spacing:-.02em;white-space:nowrap}.fb .btn{flex:1;min-height:54px;padding:0 8px;font-size:15px;box-shadow:0 4px 0 #d99c00}
+.fb p{flex:none;font-size:11px;line-height:1.35}.fb p b{display:block;font-weight:900;font-size:clamp(15px,4.85vw,19px);letter-spacing:-.02em;white-space:nowrap}.fb .btn{flex:1;min-height:54px;padding:0 8px;font-size:15px;box-shadow:0 4px 0 #d99c00}
 @media (min-width:861px){.fb{display:none}}
 
 /* ---- 道 ---- */
@@ -93,12 +96,12 @@ body{margin:0;background:#a9def8}
 /* ---- 時期 ---- */
 .se{background:var(--c);padding:clamp(64px,8vw,120px) 0 0}
 .seh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,5vw,70px);align-items:end}
-.se h2{font-size:clamp(30px,3.4vw,50px);line-height:1.34}.sei{min-height:118px}.sei b{display:block;font-weight:900;font-size:clamp(20px,2vw,28px);line-height:1.5}.sei p{font-size:15px}
+.se h2{font-size:clamp(25px,8vw,31px);line-height:1.34;white-space:nowrap}@media (min-width:861px){.se h2{font-size:clamp(30px,3.4vw,50px)}}.sei{min-height:118px}.sei b{display:block;font-weight:900;font-size:clamp(20px,2vw,28px);line-height:1.5}.sei p{font-size:15px}
 .stk{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(2px,.7vw,10px);align-items:end;margin-top:20px;border-bottom:10px solid #b98a52}
 .stk button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;height:clamp(300px,42vw,560px);padding:0;border:0;background:none}
 .stk i{display:block;width:100%;aspect-ratio:1.62;border-radius:3px;background:linear-gradient(90deg,transparent 41%,#f0dcb0 41% 57%,transparent 57%),linear-gradient(180deg,#e4b378 0 16%,#d39b59 16%);border-bottom:2px solid #b5803f;transition:transform .3s}
 .stk i:nth-of-type(2n){transform:translateX(4%)}.stk i:nth-of-type(3n){transform:translateX(-5%)}
-.stk button:hover i{transform:none}
+@media (hover:hover){.stk button:hover i{transform:none}}
 .stk span{position:absolute;left:0;right:0;bottom:-46px;font-weight:900;font-size:clamp(12px,1.4vw,18px);text-align:center;line-height:1.4}.stk button[aria-pressed=true] span{background:var(--k);color:#fff;border-radius:9px}
 .stk img{align-self:center;width:128%;max-width:110px;margin:0 -14% -9%}
 .sef{background:#b98a52;padding:58px 0 22px;color:#2a1a06;font-size:12px}
@@ -118,7 +121,7 @@ body{margin:0;background:#a9def8}
 .ph{position:relative;background:#dfeef8}.ph img{display:block;width:100%;height:min(100vh,900px);object-fit:cover;object-position:50% 42%}.flat .ph img{height:840px}
 .ph .nt{position:absolute;padding:14px 20px;border-radius:20px;background:#fff;font-weight:800;font-size:15px;line-height:1.6;width:max-content;max-width:250px}.ph .nt b{display:block;font-weight:900;font-size:20px}
 .ph h2{position:absolute;left:0;right:0;bottom:0;padding:26px clamp(18px,4vw,60px);background:var(--b);color:#fff;font-size:clamp(30px,4.6vw,68px);line-height:1.3}
-@media (max-width:860px){.ph img{height:420px;object-position:30% 40%}.ph .nts{display:grid;gap:8px;padding:16px 18px 36px;background:var(--b)}.ph .nt{position:static !important;width:auto;max-width:none;padding:12px 18px}.ph h2{position:static;padding:26px 18px 6px}}
+@media (max-width:860px){.ph h2{margin-bottom:-1px}.ph img{height:420px;object-position:30% 40%}.ph .nts{display:grid;gap:8px;padding:16px 18px 36px;background:var(--b)}.ph .nt{position:static !important;width:auto;max-width:none;padding:12px 18px}.ph h2{position:static;padding:26px 18px 6px}}
 .nk{position:relative;background:#eccdb2;overflow:hidden}.nk img{display:block;width:100%;height:min(100vh,900px);object-fit:cover;object-position:50% 40%}.flat .nk img{height:840px}
 .nk .tx{position:absolute;left:clamp(18px,5vw,80px);top:50%;transform:translateY(-54%);width:min(470px,36vw)}.nk h2{font-size:clamp(30px,3.9vw,58px);line-height:1.34}.nk ul{margin-top:20px;font-weight:800;line-height:1.7}.nk li{display:flex;gap:12px;padding:7px 0}.nk li::before{content:"";flex:none;width:26px;height:20px;margin-top:4px;border-radius:4px;background:linear-gradient(90deg,transparent 10px,#ffcf1f 10px 16px,transparent 16px),var(--k)}
 @media (max-width:860px){.nk img{height:400px;object-position:82% 60%}.nk .tx{position:static;transform:none;width:auto;padding:36px 18px 26px}}
@@ -132,8 +135,8 @@ body{margin:0;background:#a9def8}
 .sl::before{content:"";position:absolute;left:0;right:0;top:-9px;height:18px;background:radial-gradient(circle at 11px 0,transparent 0 6px,#fff 6.5px) 0 0/22px 18px}
 .sl .no{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:900;font-size:14px;padding-bottom:12px;border-bottom:3px dashed #c9d8e2}.sl .no span:last-child{font-size:22px}
 .sm{padding:12px 0;border-bottom:3px dashed #c9d8e2;font-size:14px;line-height:1.75}.sm div{display:grid;grid-template-columns:5.4em 1fr;gap:8px}.sm dt{font-weight:900}
-.st h3{margin:18px 0 10px;font-size:20px}.tw2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fld{margin-bottom:12px}.fld label{display:block;font-weight:800;font-size:14px}.fld label small{margin-left:8px;color:#b3260c;font-weight:900}
-.fld select,.fld input{width:100%;height:54px;margin-top:4px;padding:0 14px;border:3px solid #c9d8e2;border-radius:14px;background:#fff;color:var(--k);font:inherit;font-weight:800;font-size:16px}.fld select:focus,.fld input:focus{border-color:var(--b);outline:0}
+.st h3{margin:18px 0 10px;font-size:20px}.tw2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fld{margin-bottom:12px}.fld label{display:block;font-weight:800;font-size:clamp(12px,3.6vw,14px);white-space:nowrap}.fld label small{margin-left:clamp(3px,1.6vw,8px);color:#b3260c;font-weight:900}
+.fld select,.fld input{width:100%;height:54px;margin-top:4px;padding:0 14px;border:3px solid #c9d8e2;border-radius:14px;background:#fff;color:var(--k);font:inherit;font-weight:800;font-size:16px}.fld select{-webkit-appearance:none;appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2314304a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}.fld select:focus,.fld input:focus{border-color:var(--b);outline:0}
 .err{margin:4px 0 8px !important;font-weight:900;color:#b3260c;font-size:14px}
 .nv{display:flex;gap:10px;margin-top:8px}.nv .btn{flex:1}.nv .bk{min-height:60px;padding:0 20px;border:0;border-radius:18px;background:#e4eef4;font-weight:800}
 .done{padding:22px 0 4px;font-weight:900;font-size:21px;line-height:1.6}.done p{margin-top:6px;font-weight:500;font-size:15px}
@@ -146,8 +149,20 @@ body{margin:0;background:#a9def8}
 @media (max-width:860px){.fqg{grid-template-columns:minmax(0,1fr)}}
 .ft{padding:30px 0 120px;background:var(--k);color:#c6d8e5;font-size:12px;line-height:1.9;text-align:center}.ft a{color:#fff}
 @media (prefers-reduced-motion:reduce){.mv *,.mv *::before,.mv *::after{animation:none !important;transition:none !important}}
-@media (max-width:860px){.stk span{font-size:11.5px;letter-spacing:-.05em;white-space:nowrap}.seh{grid-template-columns:minmax(0,1fr)}.sei{min-height:104px}.stk{margin-top:6px}.stk button{height:226px}}
-.mv .btn{font-weight:900;font-size:18px}.mv .est .btn{font-size:17px}.mv .fb .btn{font-size:15px}
+@media (max-width:860px){.stk{touch-action:pan-y}.stk span{left:-3px;right:-3px;font-size:11.5px;letter-spacing:-.05em;white-space:nowrap}.tb{gap:5px}.tb button{padding:12px 0 10px}.tb small{font-size:clamp(10.5px,3vw,12px)}.seh{grid-template-columns:minmax(0,1fr)}.sei{min-height:104px}.stk{margin-top:6px}.stk button{height:226px}}
+.mv .btn{font-weight:900;font-size:18px}.mv .est .btn{font-size:17px}.mv .fb .btn{font-size:clamp(13px,3.85vw,15px);white-space:nowrap}
+/* ---- 指で操作するとき ---- */
+.mv button,.mv a,.mv label,.mv select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mv input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.mv button,.mv canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.mv button:active:not(:disabled),.mv a:active{opacity:.7}}
+.smp a{padding:9px 6px;margin:-9px -6px}.ft a,.co p a{display:inline-block;padding:10px 0}.lg{padding:6px 0;white-space:nowrap}.hd .btn{white-space:nowrap}
+@media (max-width:350px){.hdin{gap:10px;padding:0 12px}.hd .btn{padding:0 11px;font-size:13px;letter-spacing:0}.lg{font-size:14.5px;gap:7px}}
+@media (max-width:860px){.hdin{transition:transform .3s,background .3s}.hd.up:not(:has(:focus-visible)) .hdin{transform:translateY(-102%)}}
+/* ---- 横向きのスマホ ---- */
+@media (max-height:480px) and (orientation:landscape) and (max-width:960px){
+.fv{min-height:300px}.ttl{top:56px}.ttl h1{font-size:clamp(20px,3.6vw,28px)}.lst{bottom:78px}
+}
 </style>
 </helmet>
 <div class="mv {{flatCls}}">
@@ -160,7 +175,7 @@ body{margin:0;background:#a9def8}
 
 <div class="tp"><section id="top"><div class="{{fvCls}}">
 <svg class="cl" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl b" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl c" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg>
-<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/6352fa5c489cf7000730daa322c4d410" /><img src="/_blob/f6935929b5df66fb3a28c791d63d24f1" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/800fb92d5bfd24b3931a4f00e8291479" /><img src="/_blob/f6935929b5df66fb3a28c791d63d24f1" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="家具の置かれた部屋と、道に停まった引っ越しトラックの3D。家具を押すと、ことりが荷台まで運びます"></canvas>
 <div class="ttl"><h1><span>家具を押すと、</span><span>料金がわかる。</span></h1><p>ことりが荷台に積んで、<br />トラックの大きさと料金の目安を出します。</p></div>
 <div class="bub {{bump}}" aria-hidden="true"><p>{{say}}</p></div>
@@ -195,7 +210,7 @@ body{margin:0;background:#a9def8}
 <div class="wh"><p class="hf me">あなた <b>{{cntMe}}</b></p><p class="hf bi">ことり <b>{{cntBi}}</b><img src="/_blob/2719b8c23253ab9508367065a3d7674d" alt="" width="240" height="200" loading="lazy" decoding="async" /></p><ul class="tw" style="--m: {{twM}}"><sc-for list="{{tasks}}" as="t" hint-placeholder-count="6"><li style="--x: {{t.x}}; --n: {{t.n}}">{{t.t}}</li></sc-for></ul></div>
 <p class="cap">金額は、いま選んでいる荷物での目安です。プランは見積もりのあとでも変えられます。</p></div></section>
 
-<section class="ph"><img src="/_blob/600ac8e7db6c492d607a374ea27587fb" alt="水色のポロシャツのスタッフ2人が、ソファを紺色の厚い毛布で包んでいる。壁と床には水色の保護材" width="1536" height="1024" loading="lazy" decoding="async" /><h2>運ぶ前に、まず包みます。</h2><div class="nts"><p class="nt" style="left: 47%; top: 12%"><b>壁・床・エレベーター</b>通り道は、先に保護材でおおいます</p><p class="nt" style="left: 60%; top: 52%"><b>家具は毛布で</b>角までくるんでから持ち上げます</p></div></section>
+<section class="ph"><img src="/_blob/600ac8e7db6c492d607a374ea27587fb" alt="水色のポロシャツのスタッフ2人が、ソファを紺色の厚い毛布で包んでいる。壁と床には水色の保護材" width="1536" height="1024" loading="lazy" decoding="async" /><h2>運ぶ前に、<wbr />まず⁠包みます。</h2><div class="nts"><p class="nt" style="left: 47%; top: 12%"><b>壁・床・エレベーター</b>通り道は、先に保護材でおおいます</p><p class="nt" style="left: 60%; top: 52%"><b>家具は毛布で</b>角までくるんでから持ち上げます</p></div></section>
 
 <section class="nk"><img src="/_blob/e9b487a72f1a88143ac88fdeec4eedd3" alt="夕日の入る新しい部屋で、段ボールをテーブルにして中華そばを食べる3人家族" width="1536" height="1024" loading="lazy" decoding="async" /><div class="tx"><h2>最初の夜に<br />要るものは、<br />最後に積む。</h2><ul><li>カーテンと、布団</li><li>トイレットペーパー、タオル</li><li>充電器と、常備薬</li><li>やかんと、箸と、いつものラーメン</li></ul></div></section>
 
@@ -212,16 +227,16 @@ body{margin:0;background:#a9def8}
 </div></div>
 </div></section>
 
-<section id="faq" class="fq"><div class="w fqg"><div><h2>よくある質問</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><li><button type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div><div><h2>会社の情報</h2><dl class="co"><div><dt>会社名</dt><dd>ことり引越センター株式会社（架空）</dd></div><div><dt>許可</dt><dd>一般貨物自動車運送事業（本番では許可番号を載せます）</dd></div><div><dt>約款</dt><dd>標準引越運送約款に基づいてお引き受けします</dd></div></dl></div></div></section>
+<section id="faq" class="fq"><div class="w fqg"><div><h2>よくある質問</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><li><button type="button" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div><div><h2>会社の情報</h2><dl class="co"><div><dt>会社名</dt><dd>ことり引越センター株式会社（架空）</dd></div><div><dt>許可</dt><dd>一般貨物自動車運送事業（本番では⁠許可番号を⁠載せます）</dd></div><div><dt>約款</dt><dd>標準引越運送約款に基づいてお引き受けします</dd></div></dl></div></div></section>
 <footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。会社・料金・電話番号は、すべて架空のものです。写真はAIで作成したイメージです。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb {{fbCls}}"><p>{{truck}}<b>{{price}}円</b></p><a class="btn" href="#estimate" data-track="cta_click" data-label="bar">見積もりを頼む</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7590}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7610}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { on: {}, box: 10, dist: 0, mon: 6, plan: 1, say: '押した家具を、運びます', bump: 0, list: false, tip: null, v3d: 'wait', flat: false, so: false, fb: true, pass: 0, step: 1, mo: '', pp: '', fr: '', to: '', nm: '', tel: '', err: false, sent: false, faq: 0 };
+    this.state = { on: {}, box: 10, dist: 0, mon: 6, plan: 1, say: '押した家具を、運びます', bump: 0, list: false, tip: null, v3d: 'wait', flat: false, so: false, up: false, fb: true, pass: 0, step: 1, mo: '', pp: '', fr: '', to: '', nm: '', tel: '', err: false, sent: false, faq: 0 };
     // 名前、大きさ（幅・高さ・奥行き、m）。大きいものから先に積む
     this.IT = [['fridge', '冷蔵庫', 0.66, 1.75, 0.67], ['cupboard', '食器棚', 0.92, 1.79, 0.48], ['shelf', '本棚', 0.81, 1.78, 0.3], ['lamp', '照明', 0.38, 1.53, 0.38], ['washer', '洗濯機', 0.62, 0.9, 0.63], ['bed', 'ベッド', 1.04, 0.87, 2.04], ['sofa', 'ソファ', 1.82, 0.85, 0.85], ['table', 'ダイニングセット', 1.6, 0.96, 1.49], ['tv', 'テレビと台', 1.36, 1.16, 0.41], ['desk', '机', 1.2, 0.99, 0.6], ['bike', '自転車', 1.67, 1.01, 0.6], ['microwave', '電子レンジと棚', 0.52, 1.04, 0.41], ['cases', '衣装ケース', 0.44, 0.74, 0.44], ['plant', '観葉植物', 0.51, 1.08, 0.48], ['aircon', 'エアコン', 0.82, 0.28, 0.24]];
     this.BED = [[1.95, 1.4, 1.25], [3.1, 1.6, 1.85], [4.3, 1.75, 2.0], [4.8, 2.0, 2.15], [6.2, 2.1, 2.3]];
@@ -256,35 +271,45 @@ class Component extends DCLogic {
     const root = document.querySelector('.mv'), fv = root.querySelector('.fv'), cv = fv.querySelector('canvas'), bub = root.querySelector('.bub'), map = root.querySelector('.map'), car = map.querySelector('.car'), form = root.querySelector('.fm'), flat = window.innerHeight > 2200; if (flat) this.setState({ flat: true });
     // 道とトラック
     const road = (p) => { const svg = [...map.querySelectorAll('svg')].find((e) => getComputedStyle(e).display !== 'none'); if (!svg) return; const ln = svg.querySelector('.ln'), L = ln.getTotalLength(), vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect(), kx = r.width / vb.width, ky = r.height / vb.height, d = 0.04 + p * 0.92, a = ln.getPointAtLength(L * d), b = ln.getPointAtLength(L * d + 6), w = car.offsetWidth, h = car.offsetHeight, an = Math.atan2((b.y - a.y) * ky, (b.x - a.x) * kx) * 180 / Math.PI; car.style.transform = 'translate(' + (a.x * kx - w / 2).toFixed(1) + 'px,' + (a.y * ky - h / 2).toFixed(1) + 'px) rotate(' + an.toFixed(1) + 'deg)'; const wide = vb.width > 500, ps = (wide ? [.10, .20, .315, .42, .56, .66, .765] : [.06, .20, .34, .48, .63, .77, .90]).filter((q) => d > q).length; if (ps !== this.state.pass) this.setState({ pass: ps }); };
-    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = map.getBoundingClientRect(); if (!flat && r.top < vh && r.bottom > 0) road(Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height))); const so = root.querySelector('#top').getBoundingClientRect().top < -36, f = form.getBoundingClientRect(), fb = !(f.top < vh * 0.75 && f.bottom > vh * 0.2); if (so !== this.state.so || fb !== this.state.fb) this.setState({ so: so, fb: fb }); };
-    this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); }; window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); car.addEventListener('load', this._on); this._scroll(); road(0); if (flat) { let q = 0; this._auto = setInterval(() => { q = (q + 0.0016) % 1; road(q); }, 33); }
+    this._scroll = () => { this._t = 0; const vh = window.innerHeight, r = map.getBoundingClientRect(); if (!flat && r.top < vh && r.bottom > 0) road(Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height))); const tp = root.querySelector('#top').getBoundingClientRect(), so = tp.top < -36, f = form.getBoundingClientRect(), fb = !(f.top < vh * 0.75 && f.bottom > vh * 0.2), y = window.scrollY, d = y - (this._y || 0);
+      // 下へ読み進めている間は、上の帯をしまう（スマホだけ。少し戻すと出てくる）
+      if (Math.abs(d) > 8) { this._y = y; if (y + vh < document.documentElement.scrollHeight - 60) this._up = d > 0; } const up = !!(this._up && tp.bottom < 80);
+      if (so !== this.state.so || fb !== this.state.fb || up !== this.state.up) this.setState({ so: so, fb: fb, up: up }); };
+    this._on = () => { if (!this._t) this._t = requestAnimationFrame(this._scroll); }; window.addEventListener('scroll', this._on, { passive: true }); this._size = () => { this._on(); this._free(); }; window.addEventListener('resize', this._size);
+    // スマホ：見出しの下から一覧ボタンの上までに、部屋とトラックを収める
+    this._free = () => { const t = root.querySelector('.ttl'), l = root.querySelector('.lst'); if (this._v) this._v.setFree(window.innerWidth <= 860 && !flat ? [t.offsetTop + t.offsetHeight + 4, l.offsetTop - 2] : null); };
+    // 月のグラフは、横になぞっても選べる
+    const stk = root.querySelector('.stk'); let dr = null; stk.addEventListener('pointerdown', (e) => { dr = e.clientX; }); this._dr = () => { dr = null; }; window.addEventListener('pointerup', this._dr); window.addEventListener('pointercancel', this._dr);
+    stk.addEventListener('pointermove', (e) => { if (dr === null || Math.abs(e.clientX - dr) < 8) return; const q = stk.getBoundingClientRect(), m = Math.max(1, Math.min(12, Math.floor((e.clientX - q.left) / q.width * 12) + 1)); if (m !== this.state.mon) this.setState({ mon: m }); }); car.addEventListener('load', this._on); this._scroll(); road(0); if (flat) { let q = 0; this._auto = setInterval(() => { q = (q + 0.0016) % 1; road(q); }, 33); }
     // 部屋の3D
     const go = async () => {
       try {
         if (!window.LP3D || !window.LP3D.ok()) throw 0;
-        const v = await window.LP3D.movingRoom(cv, { onPick: (k) => this.toggle(k), onHover: (k, x, y) => this.setState({ tip: k ? [k, x, y] : null }) }); this._v = v; this._vk = ''; this.sync(true);
+        const v = await window.LP3D.movingRoom(cv, { onPick: (k) => this.toggle(k), onHover: (k, x, y) => this.setState({ tip: k ? [k, x, y] : null }) }); this._v = v; this._vk = ''; this._free(); this.sync(true);
         v.stage.updaters.push(() => { const q = v.tip(), w = v.stage.w, bw = bub.firstChild.offsetWidth || 160; bub.style.transform = 'translate(' + Math.max(bw * 0.26 + 8, Math.min(w - bw * 0.74 - 8, q.x)).toFixed(1) + 'px,' + q.y.toFixed(1) + 'px)'; }); v.stage.start(); this.setState({ v3d: 'on' });
         if (this._demo !== false && !Object.values(this.state.on).some(Boolean)) { this._demo = true; ['fridge', 'washer', 'bed'].forEach((k, i) => { this._dm = this._dm || []; this._dm.push(setTimeout(() => { if (this._demo && !this.state.on[k]) this.toggle(k, true); }, 1300 + i * 1900)); }); }
       } catch (e) { this.setState({ v3d: 'off', list: true }); }
     };
-    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/dd5ce019737d378a688c1a1b8d763182'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
+    // 3Dが止まったとき（アプリを切り替えて戻ったときなど）は静止画にして、戻ったら作り直す
+    cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.setState({ v3d: 'off' }); }); cv.addEventListener('webglcontextrestored', () => { if (this._v) { this._v.dispose(); this._v = null; } this._demo = false; go(); });
+    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/6ab2c1eac94f205f044f38f22be39e79'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 800 }); else setTimeout(boot, 250);
   }
-  componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); (this._dm || []).forEach(clearTimeout); if (this._v) this._v.dispose(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._size); window.removeEventListener('pointerup', this._dr); window.removeEventListener('pointercancel', this._dr); clearInterval(this._auto); (this._dm || []).forEach(clearTimeout); if (this._v) this._v.dispose(); }
   renderVals() {
     const s = this.state, b = (v) => (v ? 'true' : 'false'), r = this.load(s.on, s.box), T = this.TRUCK(), t = T[r.truck];
-    const D = [['同じ市内', 1], ['県内', 1.35], ['県外', 2.2]], PL = [['節約', .85, [0, 0, 1, 1, 0, 0]], ['スタンダード', 1, [1, 0, 1, 1, 0, 0]], ['おまかせ', 1.55, [1, 1, 1, 1, 1, 1]]];
+    const D = [['同じ⁠市内', 1], ['県内', 1.35], ['県外', 2.2]], PL = [['節約', .85, [0, 0, 1, 1, 0, 0]], ['スタンダード', 1, [1, 0, 1, 1, 0, 0]], ['おまかせ', 1.55, [1, 1, 1, 1, 1, 1]]];
     // 月ごとの混み具合（箱の数）と、料金の目安の倍率
     const M = [[5, 1, '比較的取りやすい', '年明けは落ち着いています。'], [6, 1.15, '後半から混みはじめる', '月末は3月の予約とぶつかります。早めの相談がおすすめです。'], [10, 1.5, 'とても混み合う', '新生活の引っ越しが集中します。希望日が決まったら、すぐに相談してください。'], [9, 1.5, 'とても混み合う', '上旬まで混雑が続きます。中旬以降は少し落ち着きます。'], [5, 1.15, 'やや混み合う', '連休の前後に予約が集まります。'], [3, 1, '取りやすい', '梅雨の時期は予約が少なめ。日にちを選びやすい月です。'], [4, 1, '取りやすい', '平日は特に選びやすい時期です。'], [4, 1, '取りやすい', 'お盆の前後だけ、少し混みます。'], [5, 1, '月末だけ混む', '転勤の引っ越しが、月末に集まります。'], [4, 1, '取りやすい', '気候もよく、日にちを選びやすい月です。'], [3, 1, 'いちばん取りやすい', '1年の中で、予約が少ない時期です。'], [5, 1.1, '年末に混む', '下旬は、年内に済ませたい方の予約が増えます。']];
     const m = M[s.mon - 1], base = 22000 * t[2] * D[s.dist][1] * m[1], rk = (v) => Math.round(v / 1000) * 1000, rg = (q) => rk(base * q).toLocaleString('ja-JP') + '〜' + rk(base * q * 1.45).toLocaleString('ja-JP'), chosen = this.IT.filter((i) => s.on[i[0]]).map((i) => i[1]);
-    const ST = [['30日前', 'いまの家の解約を伝える', '賃貸は「1か月前までに連絡」の契約が多いので、まず契約書を見ます。', 65, 13.0], ['14日前から', '役所に転出届、電気・ガス・水道', 'ガスを使いはじめる日は、立ち会いが要ります。先に予約を。', 31, 13.0], ['10日前', '郵便局に転居届', '登録まで3〜7営業日。届け出た日から1年間、無料で転送されます。', 2, 33.0], ['7日前', '使わないものから、箱に', '箱の横に、置く部屋の名前を書いておくと、当日が早く終わります。', 36, 33.0], ['前の日', '冷蔵庫の電源を抜く', '霜を取って、水も抜きます。洗濯機の水抜きも、いっしょに。', 65, 53.0], ['当日', 'ことりの出番です', '通り道を保護して、積んで、運んで、家具を置くところまで。', 31, 53.0], ['14日以内に', '新しい役所に転入届', '免許証、銀行、カードの住所も、このタイミングで変えておきます。', 2, 73.0]];
+    const ST = [['30日前', 'いまの家の解約を伝える', '賃貸は「1か月前までに連絡」の契約が多いので、まず契約書を見ます。', 65, 13.0], ['14日前から', '転出届と、電気・ガス・水道', 'ガスを使いはじめる日は、立ち会いが要ります。先に予約を。', 31, 13.0], ['10日前', '郵便局に転居届', '登録まで3〜7営業日。届け出た日から1年間、無料で転送されます。', 2, 33.0], ['7日前', '使わないものから、箱に', '箱の横に、置く部屋の名前を書いておくと、当日が早く終わります。', 36, 33.0], ['前の日', '冷蔵庫の電源を抜く', '霜を取って、水も抜きます。洗濯機の水抜きも、いっしょに。', 65, 53.0], ['当日', 'ことりの出番です', '通り道を保護して、積んで、運んで、家具を置くところまで。', 31, 53.0], ['14日以内に', '新しい役所に転入届', '免許証、銀行、カードの住所も、このタイミングで変えておきます。', 2, 73.0]];
     const now = new Date(), moOpts = []; for (let i = 0; i < 6; i++) { const d = new Date(now.getFullYear(), now.getMonth() + i, 1), v = d.getFullYear() + '-' + (d.getMonth() + 1); moOpts.push({ v: v, t: d.getFullYear() + '年' + (d.getMonth() + 1) + '月', sel: s.mo === v }); }
     const opt = (L, c) => L.map((q) => ({ v: q, t: q, sel: c === q })), PF = ['北海道', '宮城県', '東京都', '神奈川県', '愛知県', '大阪府', '広島県', '福岡県', 'そのほか'];
     const telOk = /^0\d{9,10}$/.test(s.tel.replace(/[‐－ー\-\s]/g, '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248))), ok = [s.mo && s.pp, s.fr && s.to, s.nm.trim() && telOk], step = s.step;
-    const FQ = [['見積もりのあとに、断っても大丈夫ですか？', 'はい。見積もりは無料で、契約しなくても費用はかかりません。'], ['追加料金がかかるのは、どんなときですか？', '見積もりのときになかった荷物が増えた場合や、階段での作業が必要な場合などです。条件は、見積もりのときに書面でお伝えします。'], ['キャンセル料はかかりますか？', '前々日・前日・当日のキャンセルには、標準引越運送約款に基づくキャンセル料がかかります。'], ['エアコンの取り外しもできますか？', 'オプションで承ります（別料金）。見積もりのときにお知らせください。']];
+    const FQ = [['見積もりのあとに、断っても大丈夫ですか？', 'はい。見積もりは無料で、契約しなくても費用はかかりません。'], ['追加料金がかかるのは、どんな⁠とき⁠ですか？', '見積もりのときになかった荷物が増えた場合や、階段での作業が必要な場合などです。条件は、見積もりのときに書面でお伝えします。'], ['キャンセル料はかかりますか？', '前々日・前日・当日のキャンセルには、標準引越運送約款に基づくキャンセル料がかかります。'], ['エアコンの取り外しもできますか？', 'オプションで承ります（別料金）。見積もりのときにお知らせください。']];
     const tp = s.tip ? this.IT.find((i) => i[0] === s.tip[0]) : null, P = PL[s.plan];
     return {
-      flatCls: s.flat ? 'flat' : '', hdCls: s.so ? 'so' : '', fvCls: 'fv' + (s.v3d === 'on' ? ' on' : ''), fbCls: s.fb ? '' : 'off', bump: 'b' + (s.bump % 2), say: s.say,
+      flatCls: s.flat ? 'flat' : '', hdCls: (s.so ? 'so' : '') + (s.up ? ' up' : ''), fvCls: 'fv' + (s.v3d === 'on' ? ' on' : ''), fbCls: s.fb ? '' : 'off', bump: 'b' + (s.bump % 2), say: s.say,
       tipOn: !!tp, tipT: tp ? tp[1] + (s.on[tp[0]] ? 'を、部屋に戻す' : 'を、運ぶ') : '', tipAt: s.tip ? 'translate(' + s.tip[1].toFixed(0) + 'px,' + s.tip[2].toFixed(0) + 'px)' : 'none',
       lstCls: s.list ? '' : 'cz', lstExp: b(s.list), lstT: s.list ? '一覧を閉じる' : '一覧から選ぶ', tgList: () => this.setState({ list: !this.state.list }), items: ['fridge', 'washer', 'bed', 'tv', 'sofa', 'table', 'desk', 'shelf', 'cupboard', 'microwave', 'cases', 'aircon', 'bike', 'lamp', 'plant'].map((k) => this.IT.find((i) => i[0] === k)).map((i) => ({ t: i[1], on: b(s.on[i[0]]), tg: () => this.toggle(i[0]) })),
       price: rg(P[1]), trucks: T.map((q, i) => ({ on: i <= r.truck ? 'on' : '', w: this.BED[i][0] })), truck: t[0], crew: t[1], pct: r.pct, box: s.box, boxP: (s.box / 60 * 100).toFixed(0) + '%',
@@ -293,7 +318,7 @@ class Component extends DCLogic {
       cond: s.mon + '月・平日の午前・' + P[0] + 'プランの目安です。階段での作業や、エアコンの取り外しなどで変わります。正式な金額は、見積もりのときにお伝えします。',
       stops: ST.map((q, i) => ({ d: q[0], h: q[1], t: q[2], x: q[3] + '%', y: q[4] + '%', ps: i < s.pass ? 'ps' : '' })),
       monT: s.mon + '月：' + m[2], monS: m[3] + (m[1] > 1 ? ' 料金の目安は、通常の約' + m[1] + '倍です。' : ''), months: M.map((q, i) => ({ t: (i + 1) + '月', a: (i + 1) + '月：' + q[2], on: b(s.mon === i + 1), sel: s.mon === i + 1, bx: Array.from({ length: q[0] }, (_, j) => j), pick: () => this.setState({ mon: i + 1 }) })),
-      plans: PL.map((q, i) => ({ t: q[0], p: rg(q[1]) + '円', on: b(s.plan === i), pick: () => this.setState({ plan: i }) })), tasks: ['食器・割れ物を箱につめる', 'そのほかを箱につめる', '運び出して、トラックへ', '新居で家具を置く', '箱から出す', '空き箱を片づける'].map((q, i) => ({ t: q, x: P[2][i] ? '108.7%' : '0%', n: P[2].slice(0, i).filter((z) => z === P[2][i]).length })), twM: Math.max(P[2].filter((z) => z).length, P[2].filter((z) => !z).length), cntMe: 6 - P[2].reduce((x, y) => x + y, 0), cntBi: P[2].reduce((x, y) => x + y, 0),
+      plans: PL.map((q, i) => ({ t: q[0], p: rg(q[1]) + '円', on: b(s.plan === i), pick: () => this.setState({ plan: i }) })), tasks: ['食器・割れ物の箱づめ', 'そのほかの箱づめ', '運び出して、積みこむ', '新居で家具を置く', '箱から出す', '空き箱を片づける'].map((q, i) => ({ t: q, x: P[2][i] ? '108.7%' : '0%', n: P[2].slice(0, i).filter((z) => z === P[2][i]).length })), twM: Math.max(P[2].filter((z) => z).length, P[2].filter((z) => !z).length), cntMe: 6 - P[2].reduce((x, y) => x + y, 0), cntBi: P[2].reduce((x, y) => x + y, 0),
       sumItems: (chosen.length ? chosen.join('、') + '、' : '') + '段ボール' + s.box + '箱', sumCond: D[s.dist][0] + '・' + s.mon + '月・' + P[0], carCls: s.sent ? 'go' : '', stepT: s.sent ? '完了' : step + ' / 3', s1: !s.sent && step === 1, s2: !s.sent && step === 2, s3: !s.sent && step === 3,
       moOpts: moOpts, ppOpts: opt(['単身', '2人', '3〜4人', '5人以上'], s.pp), frOpts: opt(PF, s.fr), toOpts: opt(PF, s.to), setMo: (e) => this.setState({ mo: e.target.value }), setPp: (e) => this.setState({ pp: e.target.value }), setFr: (e) => this.setState({ fr: e.target.value }), setTo: (e) => this.setState({ to: e.target.value }), nm: s.nm, tel: s.tel, setNm: (e) => this.setState({ nm: e.target.value }), setTel: (e) => this.setState({ tel: e.target.value }),
       err1: s.err && step === 1, err2: s.err && step === 2, err3: s.err && step === 3, sent: s.sent, showNav: !s.sent, canBack: step > 1, back: () => this.setState({ step: Math.max(1, this.state.step - 1), err: false }), nextLabel: step < 3 ? '次へ' : '無料で見積もりを頼む', nextTrack: step < 3 ? 'form_next' : 'cta_click',

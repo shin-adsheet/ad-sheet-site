@@ -6,10 +6,10 @@
   "8d7c18543b0f6a3fe665556508e6b5fd"
  ],
  "po_sp": [
-  "6352fa5c489cf7000730daa322c4d410",
+  "800fb92d5bfd24b3931a4f00e8291479",
   "samples/moving/assets/po_sp.webp",
-  "samples/moving/po_sp.2a7773.webp",
-  "2a77732d99febfb9f614b0dbe5cfff97"
+  "samples/moving/po_sp.800fb9.webp",
+  "800fb92d5bfd24b3931a4f00e8291479"
  ],
  "top": [
   "3afbc2a4562a06c0d44c832bb49b21ee",
@@ -54,9 +54,9 @@
   "8866e509cc5318ac327923878d2f85cf"
  ],
  "js3d": [
-  "dd5ce019737d378a688c1a1b8d763182",
+  "6ab2c1eac94f205f044f38f22be39e79",
   "lp3d/dist/moving3d.js",
-  "samples/moving3d.a93f1275.js",
-  "a93f12752f14ff0a295e40c3eacdd35b"
+  "samples/moving3d.6ab2c1ea.js",
+  "6ab2c1eac94f205f044f38f22be39e79"
  ]
 }

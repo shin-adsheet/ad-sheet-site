@@ -47,11 +47,16 @@ node qa.js      # 動作チェック
 | `samples/tools/put.py` ・ `samples/gen.py` | 画像・3Dの登録と、`Main.dc.html` の書き出し |
 | `lp3d/blender/` | 3Dモデルの元（Python版Blenderで作る。`models/*_raw.glb` を書き出す） |
 | `lp3d/glb.mjs` | モデルを軽くして `models/*.glb` にする（街・引っ越し・倉庫は `NW=0.2 node glb.mjs models/street_raw.glb models/street.glb 0.0015` の設定） |
-| `lp3d/test/` | 3Dの場面を撮る道具。`recruit_jobs.cjs`＝求人の絵、`recruit_poster.cjs`・`moving_sprites.cjs`・`ec_gallery.cjs`＝静止画、`shot.cjs`＝1場面だけの確認 |
+| `lp3d/test/` | 3Dの場面を撮る道具。`recruit_jobs.cjs`＝求人の絵、`recruit_poster.cjs`・`moving_sprites.cjs`・`ec_gallery.cjs`＝静止画、`shot.cjs`＝1場面だけの確認、`poster_sp.cjs`＝スマホの静止画 |
 | `lp3d/src/` | ページごとの3D（`drive`・`studio`＝車、`head`・`skin`＝クリニック、`insole3d`＝EC、`room3d`＝引っ越し、`pick3d`＝採用） |
 | `lp3d/build.mjs` | `dist/<名前>3d.js` にまとめる |
 | `site_build/smp_test.js` | 5ページの操作テスト（3Dあり・なし、スマホ・PC） |
-| `site_build/film.js` ・ `smp_thumbs.js` | 一覧に載せる動画とサムネイルの撮影 |
+| `site_build/film.js` ・ `smp_thumbs.js` | 一覧に載せる動画（PC用と、`node film.js <名前> sp` のスマホ用）とサムネイルの撮影 |
+| `site_build/phone.js` | スマホの見え方の点検（下の「スマホの確認」） |
+| `site_build/touch.js` | 指の操作のテスト（3Dの上からの縦スクロール、つまみ、横になぞる、3Dが止まったとき） |
+| `site_build/webkit/check.py` | Safari と同じ系統のエンジンでの見え方と改行の点検 |
+| `site_build/phrase/` | Safari・Firefox 用の、文節で折り返す部品の元（`node build.mjs` で `src/phrase.js` を作る） |
+| `site_build/src/phone.css` | トップ・ディーラー向け・アドシート・使い方などの、スマホ共通の改行と押しやすさ |
 | `site_build/flat.js` | Claude Design のキャンバスでの見え方と高さの確認 |
 
 直すときの順番：`Main.src.html` を編集 → `python3 samples/gen.py <名前>` → `cd site_build && node build.js && node smp_test.js <名前>`。
@@ -59,3 +64,22 @@ node qa.js      # 動作チェック
 人形・家具・街の部品を直したときは、その前に `python3 lp3d/blender/toykit.py export`（引っ越し・倉庫）と `python3 lp3d/blender/streetkit.py export`（街）→ `glb.mjs`。
 見た目が変わったら、静止画（po など）と一覧の動画（`node film.js <名前>`）・サムネイル（`node smp_thumbs.js`）・OGP（`node og/render_samples.js`）も撮り直す。
 iPhone の Safari は canvas の `filter`（ぼかし）に対応していないので、3Dのテクスチャを作るときに使わない。
+
+### スマホの確認
+
+スマホのブラウザは、上下のバーの分だけ画面が低くなります（iPhone 12〜16 の Safari で、バーが出ているとき 390×664、引っ込むと 390×745）。画面いっぱいの 390×844 だけで見ると、文字と3Dの重なりや、下のボタンに隠れる所を見落とします。
+
+```sh
+cd site_build
+node phone.js all ip,ip+,se,an shots   # 見える高さで上から下まで点検（+ はバーが引っ込んだとき）→ qa/phone/
+node touch.js                          # 指の操作
+python3 webkit/check.py shots dealer   # Safari系エンジンで撮る → qa/webkit/
+python3 webkit/check.py lines all…     # 改行（行の頭の「。」や、1〜2文字だけの行）
+```
+
+- 画面に固定する3Dは `height:100lvh`、文字は `100svh` の中に置く（`--lb` が下のバーの高さ）。バーが引っ込んだときに、下に帯が出ない。
+- スマホの3Dは、ページから `setFree([上, 下])` で「文字のない所」を受け取り、その真ん中に置く。文字の量や位置を変えたら、カメラは自動で合う。静止画だけ `lp3d/test/poster_sp.cjs` で撮り直す。
+- Safari と Firefox は文節での改行（`word-break:auto-phrase`）がない。サンプル・アドシート・使い方などのページでは、`site_build/src/phrase.js`（文節に切る部品。モデルは BudouX、Apache License 2.0）が、見えない切れ目（U+200B）を入れる。Chrome では読み込まない。効いているあいだは `<html class="ad-phrase">` になる。作り直すときは `cd site_build/phrase && node build.mjs`。
+- トップとディーラー向けは、切れ目を `<wbr>` か U+200B で手で決めている。Safari では「、」「。」のうしろにも `dc-lite.js` が切れ目を足す。つなげたい所（「HINATA」と、重い物も など）には U+2060 を入れる。
+- 改行をならす指定は `text-wrap-style:balance / pretty` で書く。`text-wrap:…` と書くと `white-space:nowrap` まで上書きされて、1行のはずの文字が折れる。
+- `:hover` は `@media (hover:hover)` の中に書く（スマホで押したあとに色が残るため）。

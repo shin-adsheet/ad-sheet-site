@@ -1,0 +1,4 @@
+budoux-ja.js は BudouX 0.11.0 の日本語モデル（module/data/models/ja.js）です。変更はしていません。
+Copyright 2021 Google LLC
+Licensed under the Apache License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0
+https://github.com/google/budoux

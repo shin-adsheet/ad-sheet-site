@@ -64,7 +64,7 @@ const SAMPLES = [
     read: '髪を1本ずつ植えた頭の3Dで、気になる場所と様子を選べます。皮膚の断面では、毛が伸びて抜けて生え変わる流れを、時間を進めて見られます。', play: ['つまみを動かすと、髪がうすくなっていく', '毛の一生を、早送りで見る', '薬と期間を選ぶと、総額が出る'],
     rule: '体験談・ビフォーアフター・最上級の表現は使わず、治療ごとに期間・費用・主なリスクを並べて表示' },
   { slug: 'ec', title: 'ランニング用インソール FOOTFRAME｜AOBA RUN 公式（制作サンプル）', desc: 'EC・スポーツ用品の通販LPの制作サンプルです。架空のブランド・架空の商品で作っています。', label: 'EC・スポーツ用品', cv: '購入', name: '中身を、分解して見せるLP', c: '#7fa800', fg: '#0f1215', bg: '#b7f000',
-    read: 'インソールが4つの層に分かれ、裏返り、靴の中に入り、足の体重を受けるところまでを、1本の流れで見せます。', play: ['足の長さを動かすと、サイズと切る量が出る', '表・裏・分解の写真を切り替える', '注文の前に、最終確認の画面が出る'],
+    read: 'インソールが4つの層に分かれ、裏返り、靴の中に入り、足の体重を受けるところまでを、1本の流れで見せます。', play: ['足の長さで、サイズと切る量が出る', '表・裏・分解の写真を切り替える', '注文の前に、最終確認の画面が出る'],
     rule: '最終確認画面に、数量・合計・支払い・お届け・返品・定期購入の有無を一度に表示' },
   { slug: 'moving', title: '部屋の家具を押すと、引っ越し料金の目安がわかる｜ことり引越センター（制作サンプル）', desc: '引っ越しの見積もり依頼LPの制作サンプルです。架空の引越会社で作っています。', label: '引っ越し', cv: '見積もりの依頼', name: '部屋で遊ぶと、見積もりになるLP', c: '#1c86c9', fg: '#12304a', bg: '#a9def8',
     read: '3Dの部屋で家具を押すと、ことりが荷台まで運びます。荷物の量でトラックが大きくなり、料金の目安も変わります。', play: ['押した家具が、そのまま見積もりに入る', '準備の道のりを、トラックが走る', '月を選ぶと、混み具合と料金が変わる'],
@@ -73,7 +73,7 @@ const SAMPLES = [
     read: '伝票の商品を棚から箱に入れる、30秒のピッキング体験から始まります。1日の流れは、写真のまんがで見せます。', play: ['棚の商品を押すと、箱に飛んでいく', '曜日と時間で、給与明細が変わる', '聞きにくい質問に、会話で答える'],
     rule: '支給額は「税金・社会保険料を引く前の目安」と書き、時給・時間・深夜の割増を明細で表示' }
 ];
-for (const sm of SAMPLES) { for (const k of ['sp', 'pc']) IMG_FILES[`samples/${sm.slug}_${k}.webp`] = path.join(B, 'samples_thumbs', `${sm.slug}_${k}.webp`); IMG_FILES[`samples/${sm.slug}.mp4`] = path.join(B, 'samples_film', `${sm.slug}.mp4`); IMG_FILES[`samples/${sm.slug}_film.webp`] = path.join(B, 'samples_film', `${sm.slug}.webp`); }
+for (const sm of SAMPLES) { for (const k of ['sp', 'pc']) IMG_FILES[`samples/${sm.slug}_${k}.webp`] = path.join(B, 'samples_thumbs', `${sm.slug}_${k}.webp`); for (const k of ['', '_sp']) { IMG_FILES[`samples/${sm.slug}${k}.mp4`] = path.join(B, 'samples_film', `${sm.slug}${k}.mp4`); IMG_FILES[`samples/${sm.slug}_film${k}.webp`] = path.join(B, 'samples_film', `${sm.slug}${k}.webp`); } }
 for (const sm of SAMPLES) {
   const f = path.join(W, 'samples', sm.slug, 'blobs.json');
   if (!fs.existsSync(f)) continue;
@@ -141,10 +141,14 @@ function parseDC(src) {
 
 const FONT_DOC = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">';
 
-function headCommon({ title, desc, url, og, site, robots }) {
+function headCommon({ title, desc, url, og, site, robots, theme }) {
   return [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    // iPhone：数字を電話番号のリンクに変えない／横向きで文字を勝手に大きくしない／押したときの見た目（:active）を効かせる
+    '<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">',
+    '<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>',
+    "<script>document.addEventListener('touchstart',function(){},{passive:true})</script>",
     `<title>${esc(title)}</title>`,
     desc ? `<meta name="description" content="${esc(desc)}">` : '',
     robots ? `<meta name="robots" content="${robots}">` : '',
@@ -163,7 +167,7 @@ function headCommon({ title, desc, url, og, site, robots }) {
     '<link rel="icon" href="/favicon.ico" sizes="any">',
     '<link rel="icon" href="/assets/img/favicon.png" type="image/png">',
     '<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">',
-    '<meta name="theme-color" content="#ffffff">'
+    `<meta name="theme-color" content="${theme || '#ffffff'}">`
   ].filter(Boolean).join('\n');
 }
 
@@ -260,8 +264,12 @@ const LD = {
 const ldTag = (o) => o ? `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>` : '';
 
 for (const sm of SAMPLES) {
-  MAIN.push({ key: 'sample-' + sm.slug, out: 'samples/' + sm.slug + '/index.html', src: W + '/samples/' + sm.slug + '/project/Main.dc.html', url: ORIGIN + '/samples/' + sm.slug + '/', site: 'しんのWeb広告セカンドオピニオン（制作サンプル）', title: sm.title, desc: sm.desc, og: 'og-samples.png', robots: 'noindex', fix(s) { return s; } });
+  MAIN.push({ key: 'sample-' + sm.slug, out: 'samples/' + sm.slug + '/index.html', src: W + '/samples/' + sm.slug + '/project/Main.dc.html', url: ORIGIN + '/samples/' + sm.slug + '/', site: 'しんのWeb広告セカンドオピニオン（制作サンプル）', theme: { dealer: '#0d1a2b', clinic: '#12291f', ec: '#000000', moving: '#12304a', recruit: '#14161c' }[sm.slug], title: sm.title, desc: sm.desc, og: 'og-samples.png', robots: 'noindex', fix(s) { return s; } });
 }
+
+// 文節での改行（auto-phrase）に対応していない Safari・Firefox だけ、文節に切る部品を読み込む
+let PHRASE_V = '';
+const phraseTag = () => `<script>if(!(window.CSS&&CSS.supports('word-break','auto-phrase'))){var s=document.createElement('script');s.src='/assets/js/phrase.js?v=${PHRASE_V}';document.head.appendChild(s)}</script>`;
 
 function mainShell(p, helmet, ssr, v) {
   return `<!doctype html>
@@ -269,10 +277,10 @@ function mainShell(p, helmet, ssr, v) {
 <head>
 ${headCommon(p)}
 ${ldTag(LD[p.key])}
-${helmet}
+${helmet}${/^sample-/.test(p.key) ? '' : '\n<style>\n' + PHONE_CSS + '</style>'}${/^(sample-|tool)/.test(p.key) ? '\n' + phraseTag() : ''}
 </head>
 <body>
-<div id="dc-root">${ssr}</div>
+<div id="dc-root" data-k="${p.key}">${ssr}</div>
 <script src="/assets/js/dc-lite.js?v=${v.rt}" defer></script>
 <script src="/assets/js/${p.key}.js?v=${v.page}" defer></script>
 </body>
@@ -294,6 +302,7 @@ function docShell({ path: p, title, desc, h1, body, robots, extra }) {
 ${headCommon({ title, desc, url: p ? ORIGIN + p : '', og: 'og-tool.png', site: 'アドシート', robots })}
 ${FONT_DOC}
 <link rel="stylesheet" href="/assets/css/doc.css?v=${DOC_CSS_V}">
+${phraseTag()}
 ${h1 && p ? ldTag({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'アドシート', item: ORIGIN + '/tool/' }, { '@type': 'ListItem', position: 2, name: h1, item: ORIGIN + p }] }) : ''}
 </head>
 <body>
@@ -410,7 +419,7 @@ function addToc(html) {
 function samplesIndex() {
   const bands = SAMPLES.map((sm, i) => `<section class="bd${i % 2 ? ' rv' : ''}" id="s-${sm.slug}" style="--bg:${sm.bg};--fg:${sm.fg}">
 <div class="hdg"><p class="kd">${esc(sm.label)}</p><h2>${esc(sm.name)}</h2><p class="rd">${esc(sm.read)}</p></div>
-<div class="fm"><a href="/samples/${sm.slug}/" data-track="sample_open" data-label="${sm.slug}_film" aria-label="${esc(sm.label)}のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" poster="/assets/img/samples/${sm.slug}_film.webp" data-src="/assets/media/samples/${sm.slug}.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
+<div class="fm"><a href="/samples/${sm.slug}/" data-track="sample_open" data-label="${sm.slug}_film" aria-label="${esc(sm.label)}のサンプルを開く"><video muted loop playsinline preload="none" width="1040" height="650" data-po="/assets/img/samples/${sm.slug}_film.webp" data-src="/assets/media/samples/${sm.slug}.mp4" data-posp="/assets/img/samples/${sm.slug}_film_sp.webp" data-srcsp="/assets/media/samples/${sm.slug}_sp.mp4"></video></a><button type="button" class="ps" aria-label="動画を止める"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path class="a" d="M5 3h4v14H5zM11 3h4v14h-4z"/><path class="b" d="M5 3l12 7-12 7z"/></svg></button></div>
 <div class="mo"><h3>触ってほしいところ</h3><ul>${sm.play.map((t) => `<li>${esc(t)}</li>`).join('')}</ul><p class="ru"><b>表示の決めごと</b>${esc(sm.rule)}</p><a class="op" href="/samples/${sm.slug}/" data-track="sample_open" data-label="${sm.slug}">このLPを開く</a></div>
 </section>`).join('\n');
   const RULES = [
@@ -426,11 +435,12 @@ body{margin:0;background:#fff;color:#0f1d1b;font-family:'Noto Sans JP',system-ui
 h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
 h1,h2,h3{word-break:keep-all;overflow-wrap:anywhere;font-weight:900;font-feature-settings:"palt"}
 @supports (word-break:auto-phrase){p,li,dd{word-break:auto-phrase}}
+.ad-phrase :is(p,li,dd,dt,a,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}p,li,dd{text-wrap-style:balance;text-wrap-style:pretty}h1,h2,h3{text-wrap-style:balance}
 a{color:inherit}
 .w{max-width:1160px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .hd{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #dfe6e4}
 .hd .w{display:flex;align-items:center;gap:12px;min-height:62px;max-width:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3}
+.brand{display:flex;align-items:center;gap:10px;padding:5px 0;text-decoration:none;line-height:1.3}
 .brand img{width:34px;height:34px}.brand b{display:block;font-size:15px;font-weight:900}.brand small{display:block;font-size:11px;font-weight:700;color:#4b5b58}
 .hd .q{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#0f1d1b;color:#fff;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
 @media (max-width:520px){.brand small{display:none}.brand b{font-size:13px}}
@@ -439,7 +449,7 @@ a{color:inherit}
 .hero h1{font-size:clamp(42px,8.2vw,124px);line-height:1.12;letter-spacing:-.045em}
 .hero .lead{max-width:36em;margin-top:20px;font-size:clamp(15px,1.3vw,18px)}
 .row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.6vw,24px);max-width:1160px;height:clamp(230px,27vw,400px);margin:clamp(30px,4vw,56px) auto 0;padding:0 clamp(18px,4vw,40px)}
-.row a{display:block;height:max-content;overflow:hidden;border-radius:clamp(12px,2vw,26px) clamp(12px,2vw,26px) 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.row a:nth-child(1),.row a:nth-child(5){margin-top:clamp(34px,5vw,72px)}.row a:nth-child(2),.row a:nth-child(4){margin-top:clamp(14px,2.2vw,32px)}.row a:hover{transform:translateY(-14px)}
+.row a{display:block;height:max-content;overflow:hidden;border-radius:clamp(12px,2vw,26px) clamp(12px,2vw,26px) 0 0;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.row a:nth-child(1),.row a:nth-child(5){margin-top:clamp(34px,5vw,72px)}.row a:nth-child(2),.row a:nth-child(4){margin-top:clamp(14px,2.2vw,32px)}@media (hover:hover){.row a:hover{transform:translateY(-14px)}}
 .row img{display:block;width:100%;height:auto}
 @media (max-width:620px){.row{grid-template-columns:repeat(5,38vw);gap:10px;height:290px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.row::-webkit-scrollbar{display:none}.row a{margin-top:0 !important;border-radius:16px 16px 0 0}}
 .bd{--m:max(40px,calc((100vw - 1160px)/2));position:relative;display:grid;grid-template-columns:var(--m) minmax(0,320px) minmax(0,1fr);grid-template-rows:auto auto;gap:0 clamp(24px,4vw,60px);column-gap:0;align-items:center;padding:clamp(64px,8vw,120px) 0;background:var(--bg);color:var(--fg)}
@@ -454,15 +464,18 @@ a{color:inherit}
 .mo{grid-column:2;grid-row:2}
 .mo h3{font-size:16px}.mo li{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--fg) 32%,transparent);font-weight:700;font-size:clamp(16px,1.35vw,19px);line-height:1.6}
 .ru{margin-top:18px;font-size:13px;line-height:1.8}.ru b{display:block;font-weight:900}
-.op{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:22px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:900;font-size:18px;transition:opacity .2s}.op:hover{opacity:.82}
-@media (max-width:900px){.bd,.bd.rv{display:block;padding:60px 18px 64px}.hdg{margin:0 0 24px}.bd .fm,.bd.rv .fm{margin:0 -18px 26px}.bd .fm video,.bd.rv .fm video{border-radius:0;outline-offset:-1px}.hdg h2{font-size:clamp(33px,9.4vw,52px)}}
+.op{display:flex;align-items:center;justify-content:center;min-height:62px;margin-top:22px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:900;font-size:18px;transition:opacity .2s}@media (hover:hover){.op:hover{opacity:.82}}
+@media (max-width:900px){.bd,.bd.rv{display:block;padding:60px 18px 64px}.hdg{margin:0 0 24px}.bd .fm,.bd.rv .fm{display:flex;justify-content:center;margin:0 0 30px}.bd .fm video,.bd.rv .fm video{width:min(66vw,290px);aspect-ratio:390/664;border:7px solid #0f1d1b;border-radius:28px;outline:0}.ps{right:0;bottom:6px}.hdg h2{font-size:clamp(33px,9.4vw,52px)}}
 .cm{padding:clamp(64px,8vw,120px) 0}
-.cm h2,.ct h2{font-size:clamp(28px,4vw,56px);line-height:1.32;letter-spacing:-.03em}
+.cm h2,.ct h2{font-size:clamp(25px,7.6vw,30px);line-height:1.32;letter-spacing:-.03em}
 .cm dl{margin-top:clamp(22px,3vw,40px);border-top:3px solid #0f1d1b}.cm dl div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:4px 32px;padding:18px 0;border-bottom:1px solid #c9d3d0}.cm dt{font-weight:900;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
+@media (min-width:701px){.cm h2,.ct h2{font-size:clamp(28px,4vw,56px)}}
 @media (max-width:700px){.cm dl div{grid-template-columns:minmax(0,1fr)}}
 .ct{padding:clamp(56px,7vw,100px) 0;background:#0f1d1b;color:#fff}
 .ct p{margin-top:12px}.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.bt a{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:2px solid #fff;border-radius:10px;text-decoration:none;font-weight:900}.bt a.m{background:#fff;color:#0f1d1b}
-.ft{padding:26px 0 40px;font-size:12px;line-height:1.8;color:#4b5b58}.ft .lk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}.ft .lk a{white-space:nowrap}
+.ft{padding:26px 0 40px;font-size:12px;line-height:1.8;color:#4b5b58}.ft .lk{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}.ft .lk a{padding:10px 0;white-space:nowrap}
+@media (max-width:620px){.bt{display:grid}.bt a{padding:0 12px;font-size:clamp(14px,4.1vw,16px);white-space:nowrap}}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}@media (hover:none){a:active,button:active{opacity:.7}}
 a:focus-visible,button:focus-visible{outline:3px solid #2f6fd0;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}`;
   const LD = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'LP制作サンプル', url: ORIGIN + '/samples/', isPartOf: { '@type': 'WebSite', name: 'しんのWeb広告セカンドオピニオン', url: ORIGIN + '/' } };
@@ -474,6 +487,7 @@ ${headCommon({ title: 'LP制作サンプル（ジャンル別に5つ）｜しん
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap">
 <style>${css}</style>
+${phraseTag()}
 ${ldTag(LD)}
 </head>
 <body>
@@ -485,7 +499,7 @@ ${ldTag(LD)}
 <section class="hero"><div class="w"><h1>触れるLPを、<br>5つ作りました。</h1><p class="lead">架空の会社と商品で作った、制作サンプルです。3Dも、シミュレーターも、フォームも、そのまま触れます。入力した内容は、どこにも送信されません。</p></div>
 <nav class="row" aria-label="サンプルの一覧">${SAMPLES.map((sm, i) => `<a href="#s-${sm.slug}" aria-label="${esc(sm.label)}"><img src="/assets/img/samples/${sm.slug}_sp.webp" alt="" width="540" height="1169"${i < 3 ? '' : ' loading="lazy"'} decoding="async"></a>`).join('')}</nav></section>
 ${bands}
-<section class="cm"><div class="w"><h2>5つとも、<br>同じ決めごとで作っています。</h2><dl>${RULES}</dl></div></section>
+<section class="cm"><div class="w"><h2>5つとも、<br>同じ決めごとで<wbr>作っています。</h2><dl>${RULES}</dl></div></section>
 <section class="ct"><div class="w"><h2>広告やLPのご相談は、こちらから</h2><p>お問い合わせフォームから受け付けています。</p><div class="bt"><a class="m" href="/inquiry/" data-track="cta_click" data-label="samples_last">お問い合わせ</a><a href="/">広告のセカンドオピニオンについて</a></div></div></section>
 </main>
 <footer class="ft"><div class="w">
@@ -493,7 +507,7 @@ ${bands}
 <p class="lk"><a href="/">トップページ</a><a href="/tool/">アドシート</a><a href="/privacy/">プライバシーポリシー</a><a href="/inquiry/">お問い合わせ</a></p>
 </div></footer>
 <script>(function(){document.addEventListener('click',function(e){var el=e.target.closest('[data-track]');if(!el)return;(window.dataLayer=window.dataLayer||[]).push({event:el.dataset.track,label:el.dataset.label||''});});
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[].slice.call(document.querySelectorAll('video[data-src]'));function set(v,on){v._want=on;var b=v.closest('.fm').querySelector('.ps');if(on){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){b.classList.add('off')});}else v.pause();b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'動画を止める':'動画を再生する');}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vs=[].slice.call(document.querySelectorAll('video[data-src]')),sp=window.matchMedia&&matchMedia('(max-width: 900px)').matches;vs.forEach(function(v){v.poster=sp?v.dataset.posp:v.dataset.po;});function set(v,on){v._want=on;var b=v.closest('.fm').querySelector('.ps');if(on){if(!v.src)v.src=sp?v.dataset.srcsp:v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){b.classList.add('off')});}else v.pause();b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'動画を止める':'動画を再生する');}
 vs.forEach(function(v){v._stop=rm;var b=v.closest('.fm').querySelector('.ps');if(rm)b.classList.add('off');b.addEventListener('click',function(){v._stop=!v.paused;set(v,v.paused);});});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&!v._stop)set(v,true);else if(!e.isIntersecting&&!v.paused)v.pause();});},{threshold:.35});vs.forEach(function(v){io.observe(v);});}})();</script>
 </body>
@@ -589,6 +603,7 @@ async function newPage(browser, base, opts) {
 
 // ---- 本体 -------------------------------------------------------------------
 let DOC_CSS_V = '';
+const PHONE_CSS = fs.readFileSync(path.join(__dirname, 'src', 'phone.css'), 'utf8');
 (async () => {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
@@ -614,7 +629,8 @@ m.save(d + '/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
   // 実行環境とCSS
   const rt = fs.readFileSync(path.join(SRC, 'dc-lite.js'), 'utf8');
   write('assets/js/dc-lite.js', rt);
-  const docCss = fs.readFileSync(path.join(SRC, 'doc.css'), 'utf8');
+  const ph = fs.readFileSync(path.join(SRC, 'phrase.js'), 'utf8'); PHRASE_V = hash(ph); write('assets/js/phrase.js', ph);
+  const docCss = fs.readFileSync(path.join(SRC, 'doc.css'), 'utf8') + '\n' + PHONE_CSS;
   DOC_CSS_V = hash(docCss);
   write('assets/css/doc.css', docCss);
 

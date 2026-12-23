@@ -6,10 +6,10 @@
   "8241d0181e775c6d1d550c4cfde5250a"
  ],
  "po_sp": [
-  "fa7f128acbbc29bab9705d7cb9c91add",
+  "f525361d6ddea3740e1c9731889d5e5b",
   "samples/recruit/assets/po_sp.webp",
-  "samples/recruit/po_sp.068204.webp",
-  "0682041b925a97d3498981ea3bef688d"
+  "samples/recruit/po_sp.f52536.webp",
+  "f525361d6ddea3740e1c9731889d5e5b"
  ],
  "goods": [
   "cb8d219ba19e275fdc53c7f3dc5593c5",
@@ -90,9 +90,9 @@
   "3356750e8343c408d2c82d911d43ade7"
  ],
  "js3d": [
-  "1536b4dcd85048aab0b54a5eead956ab",
+  "29679dd37eb831cf6c00a9a5a723873b",
   "lp3d/dist/recruit3d.js",
-  "samples/recruit3d.b7c86fbc.js",
-  "b7c86fbc31741899ff81c119bd81d182"
+  "samples/recruit3d.29679dd3.js",
+  "29679dd37eb831cf6c00a9a5a723873b"
  ]
 }

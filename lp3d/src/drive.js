@@ -172,25 +172,32 @@ export async function dealerDrive(canvas, opts = {}) {
   }
   function hour(p) { const k = [[0, TIME[0]], [CH[0][1], 6.6], [CH[1][0], TIME[1]], [CH[1][1], 8.0], [CH[2][0], TIME[2]], [CH[2][1], 11.9], [CH[3][0], TIME[3]], [CH[3][1], 16.7], [CH[4][0], 18.75], [1, 18.95]]; for (let i = 1; i < k.length; i++) if (p <= k[i][0]) return lerp(k[i - 1][1], k[i][1], (p - k[i - 1][0]) / (k[i][0] - k[i - 1][0])); return 18.95; }
   // カメラ：[az, el, 距離, tx, ty, tz, 画角]（車から見た位置）
-  const CAMS = { land: [[1.04, 0.085, 8.3, 0.1, 0.92, 0], [0.40, 0.14, 9.0, 0.0, 1.0, 0], [-0.80, 0.22, 9.4, -0.9, 1.02, 0], [0.02, 1.08, 25.0, 0, 0, 0], [-1.24, 0.13, 13.4, -3.4, 0.92, 0]], port: [[0.98, 0.13, 13.4, 0.1, 0.80, 0], [0.38, 0.17, 16.0, 0.35, 0.86, 0], [-0.80, 0.27, 16.4, -1.0, 0.95, 0], [0.02, 1.10, 36.5, 0, 0, -2.3], [-1.40, 0.17, 18.5, -3.2, 0.5, 0.3]] };
+  const CAMS = { land: [[1.04, 0.085, 8.3, 0.1, 0.92, 0], [0.40, 0.14, 9.0, 0.0, 1.0, 0], [-0.80, 0.22, 9.4, -0.9, 1.02, 0], [0.02, 1.08, 25.0, 0, 0, 0], [-1.24, 0.13, 13.4, -3.4, 0.92, 0]], port: [[0.98, 0.13, 13.4, 0.1, 0.80, 0], [0.38, 0.17, 17.7, 0.28, 0.86, 0], [-0.80, 0.27, 17.0, -1.0, 0.95, 0], [0.02, 1.10, 36.5, 0, 0, 0], [-1.40, 0.17, 18.5, -3.2, 0.5, 0.3]] };
   const cv = { az: 1, el: .1, d: 9, x: 0, y: 1, z: 0 };
   // 歩行者が止まる位置。横幅がせまい横長の画面では、左の説明カードに隠れないよう右へ寄せる
   const pedZ = () => { const a = st.w / st.h; return a < 0.95 ? 1.4 : lerp(3.0, 1.2, clamp((a - 1.3) / 0.35, 0, 1)); };
   function camAt(p) {
-    const port = st.w / st.h < 0.95, L = port ? CAMS.port : CAMS.land; if (port) CAMS.port[3][5] = lerp(-2.3, -0.9, clamp((780 - st.h) / 110, 0, 1)); const k = [[0, 0], [CH[0][1], 0], [CH[1][0] + 0.01, 1], [CH[1][1], 1], [CH[2][0] + 0.01, 2], [CH[2][1], 2], [CH[3][0] + 0.005, 3], [CH[3][1] - 0.01, 3], [CH[4][0] + 0.01, 4], [1, 4]];
+    const port = st.w / st.h < 0.95, L = port ? CAMS.port : CAMS.land; const k = [[0, 0], [CH[0][1], 0], [CH[1][0] + 0.01, 1], [CH[1][1], 1], [CH[2][0] + 0.01, 2], [CH[2][1], 2], [CH[3][0] + 0.005, 3], [CH[3][1] - 0.01, 3], [CH[4][0] + 0.01, 4], [1, 4]];
     let a = L[4], b = L[4], t = 0; for (let i = 1; i < k.length; i++) if (p <= k[i][0]) { a = L[k[i - 1][1]]; b = L[k[i][1]]; t = ease((p - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0])); break; }
+    cv.i = L.indexOf(a); cv.j = L.indexOf(b); cv.t = t;
     cv.az = lerp(a[0], b[0], t); cv.el = lerp(a[1], b[1], t); cv.d = lerp(a[2], b[2], t); cv.x = lerp(a[3], b[3], t); cv.y = lerp(a[4], b[4], t); cv.z = lerp(a[5], b[5], t);
     // 章の間は、少し引いて走りを見せる
     for (const [i, j] of [[0, 1], [1, 2]]) { const q = seg(p, CH[i][1], CH[j][0]); cv.d += Math.sin(q * Math.PI) * 3.2; cv.el += Math.sin(q * Math.PI) * 0.05; }
+    // 画面の縦横比が変わっても、車の大きさ（横幅に対する割合）は同じにする
+    if (port) cv.d = lerp(a[2] * fitK(cv.i), b[2] * fitK(cv.j), t) * clamp(st.h / st.w / 2.164, 0.62, 1.12);
     return port;
   }
+  // 章ごとの、文字のない所の真ん中（画面の上からの割合）。ページから setFree で受け取る
+  // 空いている所の高さが足りない画面（小さいスマホ）では、その分だけ引いて写す。NEED は幅390の画面で要る高さ
+  const NEED = [212, 236, 240, 352, 290], fitK = (i) => { const f = s.free && s.free[i]; return f ? Math.max(1, NEED[i] * st.w / 390 / Math.max(60, f[1] - f[0])) : 1; };
+  const mid = (i) => { const f = s.free && s.free[i]; return f ? (f[0] + f[1]) / 2 / st.h : i ? 0.345 : 0.56; };
   const v0 = new THREE.Vector3(), tmp = {};
   st._applyView = () => {
     const c = camera; const ce = Math.cos(cv.el), sway = st.reduced ? 0 : 1; const az = cv.az + Math.sin(st.time * 0.25) * 0.018 * sway + (s.mx || 0) * 0.10, el = Math.max(0.03, cv.el + (s.my || 0) * 0.03);
     c.position.set(cv.x + s.cx + Math.sin(az) * Math.cos(el) * cv.d, cv.y + Math.sin(el) * cv.d, cv.z + s.cz + Math.cos(az) * ce * cv.d); c.lookAt(cv.x + s.cx, cv.y, cv.z + s.cz);
     const f = st.w / st.h < 0.95 ? 34 : 30; if (c.fov !== f) { c.fov = f; }
     // 文字を置く場所をあけるため、絵を上（スマホ）か右（PC）へずらす
-    const port = st.w / st.h < 0.95, hero = 1 - seg(s.pp, CH[0][1], CH[1][0]); const ox = port ? 0 : lerp(-0.17, -0.19, hero) * st.w, oy = port ? lerp(0.155, -0.06, hero) * st.h : lerp(0.0, 0.02, hero) * st.h; c.setViewOffset(st.w, st.h, ox, oy, st.w, st.h); c.updateProjectionMatrix();
+    const port = st.w / st.h < 0.95, hero = 1 - seg(s.pp, CH[0][1], CH[1][0]); const ox = port ? 0 : lerp(-0.17, -0.19, hero) * st.w, oy = port ? (0.5 - lerp(mid(cv.i || 0), mid(cv.j || 0), cv.t || 0)) * st.h : lerp(0.0, 0.02, hero) * st.h; c.setViewOffset(st.w, st.h, ox, oy, st.w, st.h); c.updateProjectionMatrix();
     dome.position.copy(c.position);
   };
   s.cx = 0; s.cz = 0;
@@ -233,5 +240,5 @@ export async function dealerDrive(canvas, opts = {}) {
   }
   st.updaters.push(update); update(0.001, 0); st.resize();
   if (matchMedia('(pointer:fine)').matches) canvas.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); s.mx = ((e.clientX - r.left) / r.width - 0.5) * -1; s.my = (e.clientY - r.top) / r.height - 0.5; });
-  return { stage: st, car, CAMS, setProgress(p) { s.p = clamp(p, 0, 1); st.start(); }, jump(p) { s.p = s.pp = clamp(p, 0, 1); }, setColor(k) { car.M.paint.color.set(CAR_COLORS[k] || k); st.start(); }, chapterAt(p) { let c = 0; for (let i = 1; i < CH.length; i++) if (p > (CH[i - 1][1] + CH[i][0]) / 2) c = i; return c; }, hourAt: hour, dispose() { st.dispose(); } };
+  return { stage: st, car, CAMS, setProgress(p) { s.p = clamp(p, 0, 1); st.start(); }, setFree(f) { s.free = f; st.start(); }, jump(p) { s.p = s.pp = clamp(p, 0, 1); }, setColor(k) { car.M.paint.color.set(CAR_COLORS[k] || k); st.start(); }, chapterAt(p) { let c = 0; for (let i = 1; i < CH.length; i++) if (p > (CH[i - 1][1] + CH[i][0]) / 2) c = i; return c; }, hourAt: hour, dispose() { st.dispose(); } };
 }

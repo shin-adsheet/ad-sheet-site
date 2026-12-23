@@ -78,6 +78,8 @@ export async function ecInsole(canvas, opts = {}) {
     s.pp += (s.p - s.pp) * Math.min(1, dt * (st.reduced ? 60 : 7)); if (Math.abs(s.p - s.pp) < 1e-5) s.pp = s.p; const p = s.pp; const port = st.w / st.h < 0.95, C = port ? CAM.port : CAM.land;
     const k = [[0, 0], [CHE[0][1], 0], [CHE[1][0], 1], [CHE[1][1], 1], [CHE[2][0], 2], [CHE[2][1], 2], [CHE[3][0], 3], [CHE[3][1], 3], [CHE[4][0], 4], [1, 4]]; let a = C[4], b = C[4], t = 0; for (let i = 1; i < k.length; i++) if (p <= k[i][0]) { a = C[k[i - 1][1]]; b = C[k[i][1]]; t = ease((p - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0])); break; }
     cv.az = lerp(a[0], b[0], t); cv.el = lerp(a[1], b[1], t); cv.d = lerp(a[2], b[2], t); cv.y = lerp(a[3], b[3], t); cv.ox = lerp(a[4], b[4], t); cv.oy = lerp(a[5], b[5], t);
+    // スマホ：文字のない所の真ん中に商品を置く。縦横比が変わっても、大きさ（横幅に対する割合）は同じ
+    if (port) { const fk = (q) => { const i = C.indexOf(q), f = s.free && s.free[i]; return f ? Math.max(1, [180, 290, 200, 200, 330][i] * st.w / 390 / Math.max(60, f[1] - f[0])) : 1; }; cv.d = lerp(a[2] * fk(a), b[2] * fk(b), t) * clamp(st.h / st.w / 1.94, 0.7, 1.25); if (s.free) { const m = (q) => { const f = s.free[C.indexOf(q)]; return 0.5 - (f[0] + f[1]) / 2 / st.h; }; cv.oy = lerp(m(a), m(b), t); } }
     const hero = 1 - seg(p, CHE[0][1], CHE[1][0]), ex = smooth(CHE[0][1] + 0.02, CHE[1][0] + 0.03, p) * (1 - smooth(CHE[1][1] - 0.01, CHE[2][0] - 0.02, p)); const E = { cover: 0.95, foam: 0.50, shell: -0.02, gelH: -0.50, gelF: -0.50 };
     const inS = smooth(CHE[2][1] + 0.01, CHE[3][0] - 0.01, p), gl = smooth(CHE[2][1] + 0.05, CHE[3][0] + 0.02, p), ins = smooth(CHE[3][0] - 0.03, CHE[3][0] + 0.05, p), ga = smooth(CHE[3][1], CHE[4][0], p);
     const lift = inS * (1 - ins) * 1.25; for (const n of Object.keys(E)) { L[n].position.y = E[n] * ex + lift + 0.09 * gl; L[n].position.x = -0.1325 * S - lift * 0.25; L[n].rotation.z = lift * 0.16; }
@@ -88,5 +90,5 @@ export async function ecInsole(canvas, opts = {}) {
     if (s.labels) { st._applyView(); camera.updateMatrixWorld(); s.labels.forEach((el, i) => { const q = AN[i], G = L[q[0]]; v.set(q[1], q[2], -q[3]); G.updateWorldMatrix(true, false); G.localToWorld(v); const u = st.project(v); el.style.transform = `translate(${u.x.toFixed(1)}px,${u.y.toFixed(1)}px)`; el.style.opacity = smooth(0.75, 1, ex); }); }
   });
   if (matchMedia('(pointer:fine)').matches) canvas.addEventListener('pointermove', (e) => { const q = canvas.getBoundingClientRect(); s.mx = ((e.clientX - q.left) / q.width - 0.5) * -1; s.my = (e.clientY - q.top) / q.height - 0.5; });
-  return { stage: st, root, L, shadow, wind, cv, s, setProgress(p) { s.p = clamp(p, 0, 1); st.start(); }, jump(p) { s.p = s.pp = clamp(p, 0, 1); }, bindLabels(els) { s.labels = els; }, dispose() { st.dispose(); } };
+  return { stage: st, root, L, shadow, wind, cv, s, setProgress(p) { s.p = clamp(p, 0, 1); st.start(); }, setFree(f) { s.free = f; st.start(); }, jump(p) { s.p = s.pp = clamp(p, 0, 1); }, bindLabels(els) { s.labels = els; }, dispose() { st.dispose(); } };
 }

@@ -20,6 +20,9 @@ body{margin:0;background:#fffaf1}
 .hn h1,.hn h2,.hn h3{margin:0;font-weight:900;word-break:keep-all;overflow-wrap:anywhere;font-feature-settings:"palt"}
 .hn p{margin:0}
 @supports (word-break:auto-phrase){.hn p,.hn li,.hn dd,.hn td,.hn button span{word-break:auto-phrase}}
+/* 最後の行に1〜2文字だけ残さない（文節で改行できないSafariでも、きれいに折り返す） */
+.hn :is(p,li,dd,small,button,label,span){text-wrap-style:balance;text-wrap-style:pretty}.hn :is(h1,h2,h3){text-wrap-style:balance}
+.ad-phrase .hn :is(p,li,dd,dt,small,button,label,span,b,h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere}
 .hn a{color:inherit}:where(.hn) button{font:inherit;color:inherit;cursor:pointer}
 .hn .n{font-family:'Outfit','Zen Kaku Gothic New',sans-serif;font-weight:800;letter-spacing:-.01em}
 .hn .nw{white-space:nowrap}
@@ -28,7 +31,7 @@ body{margin:0;background:#fffaf1}
 @media (min-width:721px){.sp{display:none !important}}
 .hn :focus-visible{outline:3px solid #2f7de1;outline-offset:3px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 30px;border:0;border-radius:18px;background:var(--sun);color:#fff !important;font-size:17px;font-weight:900;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
-.btn:hover{background:#ea5716;transform:translateY(-2px)}.btn svg{transition:transform .25s}.btn:hover svg{transform:translateX(5px)}
+@media (hover:hover){.btn:hover{background:#ea5716;transform:translateY(-2px)}}.btn svg{transition:transform .25s}@media (hover:hover){.btn:hover svg{transform:translateX(5px)}}
 .cap{font-size:12px;line-height:1.7;color:var(--sub)}
 
 .smp{position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;background:#0d1a2b;color:#dfe7f1;font-size:12px;font-weight:700}
@@ -45,9 +48,10 @@ body{margin:0;background:#fffaf1}
 
 /* ---- 1日の物語（スクロールで進む3D） ---- */
 .story{position:relative;height:640vh;background:#f2b58c}
-.pin{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;color:var(--ink)}
+.pin{--lb:0px;position:sticky;top:0;height:100vh;height:100lvh;min-height:540px;overflow:hidden;color:var(--ink)}
+@supports (height:100svh){.pin{--lb:calc(100lvh - 100svh)}}
 .pin canvas,.pin .po{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pin .po img{width:100%;height:100%;object-fit:cover;display:block}
+.pin .po img{width:100%;height:100%;object-fit:cover;display:block}@media (max-width:720px){.pin .po img{object-position:50% 0}}
 .pin .po{transition:opacity .2s}.pin.on .po{opacity:0;pointer-events:none}
 .pin canvas{opacity:0}.pin.on canvas{opacity:1}
 .ov{position:absolute;z-index:3;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s,transform .16s;transform:translateY(26px)}
@@ -75,15 +79,17 @@ body{margin:0;background:#fffaf1}
 .dots{position:absolute;z-index:4;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);display:grid;gap:4px;color:var(--ink)}
 .dots button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:40px;padding:0;border:0;background:none;font-size:12px;font-weight:900}
 .dots i{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.35;transition:all .3s}.dots span{opacity:0;transition:opacity .3s}
-.dots button[aria-current=true] i{opacity:1;transform:scale(1.5)}.dots button[aria-current=true] span,.dots button:hover span{opacity:1}
+.dots button[aria-current=true] i{opacity:1;transform:scale(1.5)}.dots button[aria-current=true] span{opacity:1}@media (hover:hover){.dots button:hover span{opacity:1}}
 .bar1{position:absolute;z-index:4;left:0;bottom:0;height:5px;width:100%;transform-origin:0 0;transform:scaleX(var(--p,0));background:var(--sun)}
 @media (max-width:720px){
 .story{height:560vh}
 .hero{top:78px;margin-top:0}.hero h1{font-size:clamp(40px,12.6vw,60px)}.hero .nm{margin-bottom:12px;font-size:12px}.hero .ld{display:none}.hero .btn{position:fixed;left:18px;right:18px;bottom:86px;margin:0}
-.ov.hero .btn{position:absolute;left:0;right:0;top:calc(100svh - 250px);bottom:auto}
-.clk{top:74px}.clk b{font-size:86px}.clk span{margin-top:10px}.pin.lt:not(.dk) .clk{color:var(--ink)}
-.card{left:12px;right:12px;width:auto;bottom:18px;padding:22px 20px 18px;border-radius:24px}.card h2{font-size:26px}.card .sp1 .n{font-size:40px}
-.dots{right:10px;top:auto;bottom:calc(50% + 10px);transform:none;display:none}}
+.ov.hero .btn{position:absolute;left:0;right:0;top:calc(100vh - 250px);top:calc(100svh - 250px);bottom:auto}
+.clk{left:16px;right:12px;top:72px;display:flex;align-items:flex-end;gap:12px;line-height:.8}.clk b{font-size:clamp(50px,16.4vw,66px)}.clk span{margin:0 0 1px;padding:3px 11px;border-radius:9px;font-size:13px;white-space:nowrap}.pin.lt:not(.dk) .clk{color:var(--ink)}
+.card{left:12px;right:12px;width:auto;bottom:calc(var(--lb) + 14px);padding:15px 18px 13px;border-radius:22px}.card h2{font-size:clamp(20px,5.7vw,23px);line-height:1.3;white-space:nowrap}.card p.t{margin-top:4px;font-size:13.5px;line-height:1.65}
+.card .sp1{margin-top:9px;padding-top:9px;gap:6px;border-top-width:1px}.card .sp1 .n{font-size:31px}.card .sp1 small{font-size:13px}.card .sp1 em{font-size:12.5px}.card .cap{margin-top:6px;font-size:11.5px;line-height:1.55}
+.go{bottom:calc(var(--lb) + 42px);gap:6px}.go i{height:26px}
+.dots{display:none}.bar1{top:0;bottom:auto;height:4px;z-index:51}}
 /* 高さがとても大きい画面（一覧で見せるとき）は、固定せずに自動で進める */
 .flat .story{height:auto}.flat .pin{position:relative;height:880px;min-height:0}.flat .hd{position:relative;z-index:5}.flat .hero .btn{top:auto}
 @media (max-width:720px){.flat .pin{height:844px}.flat .ov.hero .btn{top:594px}}
@@ -95,7 +101,7 @@ body{margin:0;background:#fffaf1}
 .nt .tx{position:relative;width:100%;padding:0 clamp(18px,6vw,96px) clamp(44px,9vh,96px);text-align:right;background:linear-gradient(0deg,rgba(7,13,28,.72),rgba(7,13,28,0))}
 .nt h2{font-size:clamp(64px,13vw,200px);line-height:1;letter-spacing:-.05em}
 .nt p{margin-top:16px;font-size:clamp(16px,1.6vw,21px);font-weight:700;color:#ffe2b8}
-@media (max-width:720px){.nt img{object-position:34% 50%}.nt .tx{text-align:left;padding-top:120px}}
+@media (max-width:720px){.nt h2{font-size:clamp(50px,17vw,72px);white-space:nowrap}.nt img{object-position:34% 50%}.nt .tx{text-align:left;padding-top:120px}}
 
 /* ---- 色のスタジオ ---- */
 .st{position:relative;background:var(--bg,#f6bf4e);transition:background .7s;overflow:hidden}
@@ -111,8 +117,8 @@ body{margin:0;background:#fffaf1}
 .cl button[aria-pressed=true]{transform:translateY(-12px) scale(1.08)}
 .cl button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-20px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--ink)}
 .cn{min-width:12em}.cn b{display:block;font-size:clamp(24px,2.6vw,36px);font-weight:900;line-height:1.25}.cn small{font-size:13px;font-weight:700;opacity:.8}
-.vb{display:flex;gap:8px}.vb button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:rgba(255,255,255,.78);font-size:14px;font-weight:900;transition:background .2s}.vb button:hover{background:#fff}.vb button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media (max-width:720px){.stv{height:calc(100svh - 40px);min-height:620px;max-height:760px}.stc .w{gap:14px}.cn{order:-1;width:100%}.cl button{width:58px;height:58px}.vb{width:100%;gap:6px}.vb button{flex:1 1 auto;padding:0 8px;font-size:13px;letter-spacing:0;white-space:nowrap}}
+.vb{display:flex;gap:8px}.vb button{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:rgba(255,255,255,.78);font-size:14px;font-weight:900;transition:background .2s}@media (hover:hover){.vb button:hover{background:#fff}}.vb button[aria-pressed=true]{background:var(--ink);color:#fff}
+@media (max-width:720px){.stv{height:calc(100vh - 78px);height:calc(100svh - 78px);min-height:470px;max-height:660px}.sth{top:26px}.sth h2{font-size:32px}.sth p{margin-top:0;font-size:14px}.stc{bottom:18px}.stc .w{gap:16px}.cn{order:-1;width:100%;display:flex;align-items:baseline;gap:10px}.cn b{font-size:clamp(17px,5.3vw,21px);white-space:nowrap}.cn small{font-size:12px;white-space:nowrap}.cl{width:100%;gap:12px}.cl button{width:54px;height:54px;border-radius:17px}.cl button[aria-pressed=true]{transform:translateY(-4px) scale(1.06)}.cl button[aria-pressed=true]::after{bottom:-15px}.vb{width:100%;gap:6px}.vb button{flex:1 1 auto;padding:0 8px;font-size:13px;letter-spacing:0;white-space:nowrap}}
 
 /* ---- 親子の写真と、大きさ ---- */
 .sz{padding:clamp(70px,11vw,150px) 0 clamp(60px,8vw,110px)}
@@ -144,11 +150,12 @@ body{margin:0;background:#fffaf1}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.sg button{min-height:54px;border-radius:14px;border:2px solid #38506f;background:none;color:#fff;font-weight:900}.sg button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
 .es{position:relative;background:#fffdf7;color:var(--ink);padding:34px clamp(20px,3vw,34px) 30px;transform:rotate(1.2deg);box-shadow:0 40px 70px -40px #000}
 .es::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;background:radial-gradient(circle at 9px 0,#fffdf7 8px,transparent 8.5px) 0 0/18px 12px repeat-x}
-.es .hd2{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;border-bottom:3px double var(--ink);padding-bottom:12px}.es .hd2 span{font-size:12px;color:var(--sub);font-weight:700}
+.es .hd2{display:flex;flex-wrap:wrap;gap:0 12px;justify-content:space-between;align-items:baseline;white-space:nowrap;font-weight:900;border-bottom:3px double var(--ink);padding-bottom:12px}.es .hd2 span{font-size:12px;color:var(--sub);font-weight:700}
 .es .mm{margin-top:18px;display:flex;align-items:baseline;gap:8px;font-weight:900}.es .mm .n{font-size:clamp(56px,6.6vw,88px);line-height:1}
 .es dl{margin:16px 0 0;font-size:14px}.es dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed #cfc6b2}.es dt{color:var(--sub);font-weight:700}.es dd{margin:0;font-weight:900}
 .es .cap{margin-top:12px}
 @media (max-width:900px){.pyg{grid-template-columns:minmax(0,1fr)}.es{transform:none}}
+@media (max-width:480px){.gr{gap:8px}.gr button{padding:16px 13px 14px}.gr button .d{font-size:12.5px;overflow-wrap:anywhere}.gr button .p{font-size:17px}}
 
 /* ---- 試乗コース ---- */
 .cs{padding:clamp(70px,10vw,140px) 0;background:#dff0d8;overflow:hidden}
@@ -192,17 +199,19 @@ body{margin:0;background:#fffaf1}
 .tm{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tm button{min-height:54px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:18px;line-height:1.1}.tm button small{display:block;font-size:10px;font-weight:700}
 .ph2{padding:18px;border-radius:14px;background:#f7f1e3;font-size:14px;font-weight:700;color:var(--sub);text-align:center}
 .fm label{display:block;font-size:14px;font-weight:900}.fm label + label{margin-top:16px}.fm label small{margin-left:8px;padding:1px 8px;border-radius:6px;background:var(--sun);color:#fff;font-size:11px}.fm label small.o{background:#e8e1d2;color:var(--sub)}
-.fm input[type=text],.fm input[type=tel],.fm select{display:block;width:100%;min-height:56px;margin-top:6px;padding:0 16px;border:2px solid #cfc6b2;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}.fm input:focus,.fm select:focus{border-color:var(--ink);outline:0}
+.fm input[type=text],.fm input[type=tel],.fm select{display:block;width:100%;min-height:56px;margin-top:6px;padding:0 16px;border:2px solid #cfc6b2;border-radius:14px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}.fm select{-webkit-appearance:none;appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2313233b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center}.fm input:focus,.fm select:focus{border-color:var(--ink);outline:0}
 .err{margin-top:6px;font-size:13px;font-weight:700;color:#c02c1c}
 .fm .btn{width:100%;margin-top:20px;min-height:66px;font-size:18px}
-.tk{position:sticky;top:90px;background:var(--ink);color:#fff;border-radius:30px;overflow:hidden}.flat .tk{position:relative;top:0}
+.tk{position:sticky;top:90px;color:#fff;border-radius:30px;overflow:hidden}.flat .tk{position:relative;top:0}
 .tk .im{position:relative;aspect-ratio:1100/520;background:var(--bg);transition:background .5s}.tk .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tk .bd{padding:22px 26px 26px;position:relative;border-top:3px dashed rgba(255,255,255,.35)}
+.tk .bd{padding:22px 26px 26px;position:relative;background:var(--ink);border-top:3px dashed rgba(255,255,255,.35)}
 .tk .bd::before,.tk .bd::after{content:"";position:absolute;top:-16px;width:30px;height:30px;border-radius:50%;background:var(--sun2)}.tk .bd::before{left:-15px}.tk .bd::after{right:-15px}
 .tk .dt{display:flex;align-items:baseline;gap:10px;font-weight:900}.tk .dt .n{font-size:50px;line-height:1}
 .tk dl{margin:16px 0 0;font-size:14px}.tk dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #34496a}.tk dt{color:#a9b9d0;font-weight:700}.tk dd{margin:0;font-weight:900;text-align:right}
 .ok{padding:28px;border-radius:22px;background:#e4f5e9;font-weight:700}.ok b{display:block;font-size:22px;font-weight:900}
 @media (max-width:900px){.bkg{grid-template-columns:minmax(0,1fr)}.tk{position:relative;top:0}.tk .im{aspect-ratio:1100/400}.day button{min-height:66px}.tm{grid-template-columns:repeat(4,1fr)}.tm button{font-size:16px}}
+
+@media (max-width:720px){.inf{padding:22px 20px}.inf h2{font-size:clamp(20px,6.6vw,27px);white-space:nowrap}.inf dl{grid-template-columns:5em 1fr}}
 
 /* ---- 質問・最後 ---- */
 .fq{padding:clamp(60px,8vw,110px) 0}
@@ -222,10 +231,26 @@ body{margin:0;background:#fffaf1}
 @media (min-width:721px){.fb{display:none}}
 .flat .fb{display:none}
 @media (prefers-reduced-motion:reduce){.hn *,.hn *::before,.hn *::after{animation:none !important;transition:none !important}}
+/* ---- 指で操作するとき ---- */
+.hn button,.hn a,.hn label,.hn select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hn input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.hn button,.hn canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.hn button:active:not(:disabled),.hn a:active{opacity:.7}}
+.smp a{padding:9px 6px;margin:-9px -6px}.ft a,.co p a{display:inline-block;padding:10px 0}.lg{padding:6px 0;white-space:nowrap}.hd .btn{white-space:nowrap}
+@media (max-width:350px){.hdin{gap:10px;padding:0 12px}.hd .btn{padding:0 11px;font-size:13px;letter-spacing:0}.lg{font-size:14.5px;gap:7px}}
+@media (max-width:900px){.hdin{transition:transform .3s,background .3s}.hd.up:not(:has(:focus-visible)) .hdin{transform:translateY(-102%)}}
+/* ---- 横向きのスマホ ---- */
+@media (max-height:480px) and (orientation:landscape) and (max-width:960px){
+.pin{min-height:0}.go,.dots{display:none}
+.hero{top:60px;margin-top:0;width:50vw}.hero .nm,.hero .ld{display:none}.hero h1{font-size:clamp(28px,12.5vh,48px)}.ov.hero .btn{position:static;margin-top:14px;min-height:46px;padding:0 20px;font-size:15px}
+.clk{left:clamp(18px,6vw,60px);right:auto;top:58px;display:flex;align-items:flex-end;gap:10px;line-height:.8}.clk b{font-size:40px}.clk span{margin:0;padding:2px 10px;font-size:12.5px}
+.card{left:clamp(12px,5vw,54px);right:auto;width:46vw;bottom:calc(var(--lb) + 10px);padding:11px 15px 10px;border-radius:18px}.card h2{font-size:clamp(15px,2.35vw,19px);white-space:nowrap}.card p.t{margin-top:2px;font-size:12px;line-height:1.55}.card .sp1{margin-top:6px;padding-top:6px;border-top-width:1px}.card .sp1 .n{font-size:22px}.card .sp1 em{font-size:12px}.card .cap{margin-top:3px;font-size:11px;line-height:1.45}
+.stv{height:calc(100svh + 90px);min-height:420px}
+}
 </style>
 </helmet>
 <div class="hn {{flatCls}}">
-<p class="smp">制作サンプル（架空の販売店・架空の車です）<a href="/samples/">サンプル一覧へ</a></p>
+<p class="smp"><span>制作サンプル<span class="pc">（架空の販売店・架空の車です）</span><span class="sp">（架空の車です）</span></span><a href="/samples/">サンプル一覧へ</a></p>
 <header class="hd {{hdCls}}"><div class="hdin">
 <a class="lg" href="#top" aria-label="ひなたモータース みなと店"><svg width="38" height="30" viewBox="0 0 38 30" aria-hidden="true"><path d="M5 21a14 14 0 0 1 28 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"></path><path d="M3 27h32" stroke="#ff6b2c" stroke-width="5" stroke-linecap="round"></path></svg><span>ひなたモータース<small>みなと店</small></span></a>
 <nav aria-label="ページ内リンク"><a href="#color">色をえらぶ</a><a href="#pay">月々</a><a href="#course">試乗コース</a><a href="#shop">お店</a></nav>
@@ -234,7 +259,7 @@ body{margin:0;background:#fffaf1}
 
 <section id="top" class="story">
 <div class="{{pinCls}}">
-<div class="po"><picture><source media="(max-width: 720px)" srcset="/_blob/7f3b5b4103f95d94608506e88cc30eb3" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 720px)" srcset="{{posterSp}}" /><img src="{{poster}}" alt="" width="1440" height="810" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="架空の車HINATAと過ごす1日の3D。朝の海沿い、保育園の送り、買い物、せまい道、夜の帰り道へと進みます"></canvas>
 <div class="ov hero {{heroOn}}">
 <p class="nm"><b class="n">HINATA</b>新型の試乗車、あります</p>
@@ -254,7 +279,7 @@ body{margin:0;background:#fffaf1}
 
 <section id="color" class="st" style="--bg: {{stBg}}">
 <div class="{{stCls}}">
-<img class="po" src="/_blob/888ff1a44a556877eb7cff41900e9411" alt="" width="1440" height="810" loading="lazy" decoding="async" />
+<picture><source media="(max-width: 720px)" srcset="/_blob/83f50f7ea5c9d133bb0fc2efda557601" /><img class="po" src="/_blob/888ff1a44a556877eb7cff41900e9411" alt="" width="1440" height="810" loading="lazy" decoding="async" /></picture>
 <canvas role="img" aria-label="架空の車HINATAを、色を変えながら回して見られる3D"></canvas>
 <div class="sth"><div class="w"><h2>どの色で、帰る？</h2><p>指でなぞると、ぐるっと回せます。</p></div></div>
 <div class="stc"><div class="w">
@@ -317,8 +342,8 @@ body{margin:0;background:#fffaf1}
 
 <section id="shop" class="sh"><img class="bg" src="/_blob/e8090f4d0e4fdaed7d3d48f2cab88551" alt="ミント色のHINATAが置かれた、明るいガラス張りの店内" width="1536" height="1024" loading="lazy" decoding="async" />
 <div class="w shp"><div class="shc">
-<div class="inf"><h2>キッズスペースの横で、<br class="pc" />ゆっくり話せます。</h2>
-<dl><dt>場所</dt><dd>みなと市中央3-1-1（架空の住所）<br />駐車場8台、うち試乗用2台</dd><dt>営業時間</dt><dd>10:00〜18:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>設備</dt><dd>キッズスペース、おむつ交換台、授乳室、チャイルドシートの貸し出し</dd></dl></div>
+<div class="inf"><h2>キッズスペースの横で、<br />ゆっくり話せます。</h2>
+<dl><dt>場所</dt><dd>みなと市中央3-1-1<span class="nw">（架空の住所）</span><br />駐車場8台、うち試乗用2台</dd><dt>営業時間</dt><dd>10:00〜18:00</dd><dt>定休日</dt><dd>水曜日</dd><dt>設備</dt><dd>キッズスペース、<span class="nw">おむつ交換台</span>、授乳室、<span class="nw">チャイルドシートの貸し出し</span></dd></dl></div>
 <div class="ps"><p class="bb">試乗のあとに、その場で契約をお願いすることはありません。乗った感じを、まず持ち帰ってください。</p><img src="/_blob/fdcc04ba8a9dd9a626f3604be3660e54" alt="車のキーを持って案内する販売スタッフ" width="800" height="1200" loading="lazy" decoding="async" /><p class="who">森 健太<small>試乗の担当（架空の人物・AI画像）</small></p></div>
 </div></div></section>
 
@@ -327,7 +352,7 @@ body{margin:0;background:#fffaf1}
 <div class="bkg">
 <div class="sl">
 <div class="q"><h3>日にち</h3><div class="day"><sc-for list="{{days}}" as="d" hint-placeholder-count="10"><button type="button" class="{{d.cls}}" disabled="{{d.off}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}"><small>{{d.w}}</small><span class="n">{{d.n}}</span></button></sc-for></div></div>
-<div class="q"><h3>時間</h3><sc-if value="{{noDay}}"><p class="ph2 pickhint">日にちを選ぶと、空いている時間が出ます</p></sc-if><sc-if value="{{hasDay}}"><div class="tm"><sc-for list="{{slots}}" as="t" hint-placeholder-count="8"><button type="button" class="slot n" disabled="{{t.off}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}<small>{{t.s}}</small></button></sc-for></div></sc-if></div>
+<div class="q"><h3>時間</h3><sc-if value="{{noDay}}"><p class="ph2 pickhint">日にちを選ぶと、空き時間が出ます</p></sc-if><sc-if value="{{hasDay}}"><div class="tm"><sc-for list="{{slots}}" as="t" hint-placeholder-count="8"><button type="button" class="slot n" disabled="{{t.off}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}<small>{{t.s}}</small></button></sc-for></div></sc-if></div>
 <sc-if value="{{showForm}}"><form class="q fm" onSubmit="{{submit}}" novalidate="">
 <label>お名前<small>必須</small><input id="nm" type="text" autocomplete="name" value="{{nm}}" onInput="{{setNm}}" /></label><sc-if value="{{errNm}}"><p class="err">お名前を入力してください</p></sc-if>
 <label>電話番号<small>必須</small><input id="tel" type="tel" autocomplete="tel" inputmode="tel" value="{{tel}}" onInput="{{setTel}}" /></label><sc-if value="{{errTel}}"><p class="err">0から始まる10〜11けたの番号を入力してください</p></sc-if>
@@ -341,18 +366,18 @@ body{margin:0;background:#fffaf1}
 </div>
 </div></section>
 
-<section class="fq"><div class="w fqg"><h2>来る前に、<br class="pc" />よく聞かれること</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><li><button type="button" class="fqb" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div></section>
+<section class="fq"><div class="w fqg"><h2>来る前に、<br />よく聞かれること</h2><ul><sc-for list="{{faqs}}" as="f" hint-placeholder-count="4"><li><button type="button" class="fqb" aria-expanded="{{f.exp}}" onClick="{{f.toggle}}">{{f.q}}<i>{{f.sign}}</i></button><sc-if value="{{f.open}}"><p>{{f.a}}</p></sc-if></li></sc-for></ul></div></section>
 
 <section class="ls"><img src="/_blob/d7612f95f22260628eb86dbae807cec5" alt="朝の海辺で、HINATAの横に立つ5人の家族" width="1536" height="1024" loading="lazy" decoding="async" /><div class="w"><h2>次の週末、<br class="sp" />乗りに来ませんか。</h2><a class="btn" href="#book" data-track="cta_click" data-label="last">試乗の日時を選ぶ</a></div></section>
 <footer class="ft"><div class="w"><p>このページは、LP制作のサンプルです。ひなたモータース・HINATA・スタッフ・住所・金額・仕様は、すべて架空のものです。</p><p>人物・店内・車の写真はAIで作成したイメージです。運転支援の図はイメージで、作動には条件があります。過信せず、安全運転をお願いします。</p><p><a href="/samples/">ほかのサンプルを見る</a>　<a href="/">制作者のサイト</a></p></div></footer>
 <div class="fb {{fbCls}}"><a class="btn" href="#book" data-track="cta_click" data-label="bar">試乗の日時を選ぶ</a></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10224}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10244}}'>
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { ch: 0, lite: false, dusk: false, v3d: 'wait', s3d: 'wait', flat: false, solid: false, bar: false, moved: false, color: 'sun', view: 0, door: false, grade: 0, down: 40, n: 60, course: 0, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
+    this.state = { ch: 0, lite: false, dusk: false, v3d: 'wait', s3d: 'wait', flat: false, solid: false, bar: false, up: false, moved: false, color: 'sun', view: 0, door: false, grade: 0, down: 40, n: 60, course: 0, day: -1, slot: -1, nm: '', tel: '', cs: '', tried: false, sent: false, faq: 0 };
   }
   componentDidMount() {
     if (window.__DC_SSR) return;
@@ -371,26 +396,39 @@ class Component extends DCLogic {
       const c = chOf(p), mv = p > 0.012, lt = p > 0.692, dk = p > 0.845; if (c !== this.state.ch || mv !== this.state.moved || lt !== this.state.lite || dk !== this.state.dusk) this.setState({ ch: c, moved: mv, lite: lt, dusk: dk });
     };
     this._scroll = () => {
-      this._tick = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight;
-      if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - vh))));
-      const solid = !this.state.flat && r.bottom < vh - 2, bar = r.bottom < vh * 0.4; if (solid !== this.state.solid || bar !== this.state.bar) this.setState({ solid: solid, bar: bar });
+      this._tick = 0; const r = story.getBoundingClientRect(), vh = window.innerHeight, ph = pin.offsetHeight, y = window.scrollY, d = y - (this._y || 0);
+      if (!this.state.flat) this._apply(Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - ph))));
+      // 下へ読み進めている間は、上の帯をしまう（スマホだけ。少し戻すと出てくる）
+      if (Math.abs(d) > 8) { this._y = y; if (y + vh < document.documentElement.scrollHeight - 60) this._up = d > 0; }
+      const solid = !this.state.flat && r.bottom < ph - 2, bar = r.bottom < vh * 0.4, up = !!(this._up && r.bottom < vh * 0.4); if (solid !== this.state.solid || bar !== this.state.bar || up !== this.state.up) this.setState({ solid: solid, bar: bar, up: up });
     };
     this._on = () => { if (!this._tick) this._tick = requestAnimationFrame(this._scroll); };
-    window.addEventListener('scroll', this._on, { passive: true }); window.addEventListener('resize', this._on); this._scroll();
+    window.addEventListener('scroll', this._on, { passive: true }); this._size = () => { this._on(); this._free(); }; window.addEventListener('resize', this._size);
+    // 文字のない所（上下の位置）を3Dに伝えて、車がその真ん中に来るようにする
+    this._free = () => {
+      const bt = (e) => { let y = e.offsetHeight; for (let n = e; n && n !== pin && n !== stv; n = n.offsetParent) y += n.offsetTop; return y; }, tp = (e) => bt(e) - e.offsetHeight, ck = bt(clk.parentNode);
+      if (this._v) this._v.setFree([[bt(root.querySelector('.hero h1')), tp(root.querySelector('.hero .btn'))]].concat([...pin.querySelectorAll('.card')].map((c) => [ck, tp(c)])));
+      if (this._s) this._s.setFree(window.innerWidth <= 720 ? [bt(stv.querySelector('.sth p')), tp(stv.querySelector('.cn'))] : null);
+    };
+    this._scroll();
     if (flat) { let t = 0; const st = [0.03, 0.30, 0.55, 0.78, 0.96]; this._auto = setInterval(() => { t = (t + 1) % 5; this._goto(st[t]); }, 5200); }
     this._goto = (q) => { const a = this._p, t0 = performance.now(); cancelAnimationFrame(this._gr); const f = (n) => { const k = Math.min(1, (n - t0) / 1600), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; this._apply(a + (q - a) * e); if (k < 1) this._gr = requestAnimationFrame(f); }; this._gr = requestAnimationFrame(f); };
-    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/88dcb723a477b4037fd7bdb8cb7bee16'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
-    const boot = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; this._v = await window.LP3D.dealerDrive(pin.querySelector('canvas'), { color: this.state.color, p: this._p }); this._v.jump(this._p); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } }, () => this.setState({ v3d: 'off' }));
+    const load = (cb, ng) => { if (window.LP3D) { cb(); return; } if (this._ld) { this._ld.push([cb, ng]); return; } this._ld = [[cb, ng]]; const s = document.createElement('script'); s.src = '/_blob/1726e177e606b7177d4c766ddca9e36f'; s.async = true; s.onload = () => this._ld.forEach((f) => f[0]()); s.onerror = () => this._ld.forEach((f) => f[1]()); document.head.appendChild(s); };
+    const keep = (cv, key, again) => { cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.setState({ [key]: 'off' }); }); cv.addEventListener('webglcontextrestored', () => { if (this[again.k]) { this[again.k].dispose(); this[again.k] = null; } again.f(); }); };
+    const boot = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; this._v = await window.LP3D.dealerDrive(pin.querySelector('canvas'), { color: this.state.color, p: this._p }); this._v.jump(this._p); this._free(); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } }, () => this.setState({ v3d: 'off' }));
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 900 }); else setTimeout(boot, 300);
-    const io = new IntersectionObserver((es) => { if (!es.some((e) => e.isIntersecting)) return; io.disconnect(); load(async () => { try { if (!window.LP3D.ok()) throw 0; this._s = await window.LP3D.dealerStudio(stv.querySelector('canvas'), { color: this.state.color }); this.setState({ s3d: 'on' }); } catch (e) { this.setState({ s3d: 'off' }); } }, () => this.setState({ s3d: 'off' })); }, { rootMargin: '900px' }); io.observe(stv); this._io = io;
+    const studio = () => load(async () => { try { if (!window.LP3D.ok()) throw 0; this._s = await window.LP3D.dealerStudio(stv.querySelector('canvas'), { color: this.state.color }); this._free(); this.setState({ s3d: 'on' }); } catch (e) { this.setState({ s3d: 'off' }); } }, () => this.setState({ s3d: 'off' }));
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); studio(); } }, { rootMargin: '900px' }); io.observe(stv); this._io = io;
+    keep(pin.querySelector('canvas'), 'v3d', { k: '_v', f: boot }); keep(stv.querySelector('canvas'), 's3d', { k: '_s', f: studio });
   }
   componentDidUpdate() { if (this._clk) this._clk(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._on); clearInterval(this._auto); if (this._io) this._io.disconnect(); if (this._v) this._v.dispose(); if (this._s) this._s.dispose(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._size); clearInterval(this._auto); if (this._io) this._io.disconnect(); if (this._v) this._v.dispose(); if (this._s) this._s.dispose(); }
   renderVals() {
+    const kj = (t) => t.replace(/[ァ-ヺー]+/g, (m) => m.split('').join('\u2060')); // カタカナの言葉を、途中で折り返さない
     const s = this.state, fmt = (v) => Math.round(v).toLocaleString('ja-JP'), b = (v) => (v ? 'true' : 'false');
     const CH = [
       ['ドアは、横に開く。', '両側がスライドドア。となりの車との間がせまい駐車場でも、子どもが自分で乗り降りできます。', '80', 'cm', 'ドアが開く長さ', '', '保育園へ'],
-      ['席をたたまなくても、この広さ。', 'ベビーカーを立てたまま、まとめ買いの荷物まで。床が低いので、重い物も持ち上げずに載せられます。', '55', 'cm', '荷室の床の高さ', '', 'まとめ買い'],
+      ['席をたたまなくても、この広さ。', 'ベビーカーを立てたまま、まとめ買いの荷物まで。床が低いので、重い⁠物も持ち上げずに載せられます。', '55', 'cm', '荷室の床の高さ', '', 'まとめ買い'],
       ['行き止まりでも、あわてない。', '白い点線は、ハンドルをいっぱいに切って回れる大きさ。切り返しなしで、くるっとUターン。', '4.9', 'm', '最小回転半径', '', '帰りのせまい道'],
       ['暗いところは、車も見ている。', '前の歩行者に近づきすぎると、音と表示で知らせます。', '2', 'つ', 'カメラとレーダー', '図はイメージです。作動には条件があります。過信せず、安全運転を。', '夜の帰り道']
     ];
@@ -399,7 +437,7 @@ class Component extends DCLogic {
     const colors = COL.map((c) => ({ name: c[1], hex: c[2], on: b(s.color === c[0]), pick: () => { if (this.state.color === c[0]) return; this.setState({ color: c[0] }); if (this._s) this._s.setColor(c[0]); if (this._v) this._v.setColor(c[0]); } }));
     const VW = [['front', 'ななめ'], ['side', '横から'], ['face', '顔']];
     const views = VW.map((v, i) => ({ t: v[1], on: b(s.view === i), pick: () => { this.setState({ view: i }); if (this._s) this._s.view(v[0]); } })).concat([{ t: s.door ? 'ドアを閉める' : 'ドアを開ける', on: b(s.door), pick: () => { const d = !this.state.door; this.setState({ door: d }); if (this._s) { this._s.open(d); if (d) this._s.view('front'); } } }]);
-    const GR = [['X', '必要なものを、ひととおり。片側の電動スライドドアつき。', 2480000], ['G', '両側が電動スライドドア。シートヒーターと、大きい画面。', 2780000]];
+    const GR = [['X', '必要なものを、ひととおり。片側の電動スライドドア​つき。', 2480000], ['G', '両側が電動スライドドア。シートヒーターと、大きい画面。', 2780000]];
     const g = GR[s.grade], price = g[2], down = s.down * 10000, pr = price - down, r = 0.039 / 12, n = s.n;
     const pay = pr * r / (1 - Math.pow(1 + r, -n)), monthly = Math.floor(pay / 100) * 100, total = Math.round(pay * n), first = total - monthly * (n - 1);
     const CO = [['A', 'せまい道のコース', '住宅街の角と、細い路地', '15', '#ff6b2c', 'M450 470V400H340V560H450V470'], ['B', '海沿いのコース', '信号の少ない、流れのいい道', '25', '#1d7fc7', 'M450 470V400H250V206C330 214 410 222 500 212S600 202 640 200V400H450V470'], ['C', '駐車のコース', '大型店の駐車場で、車庫入れ', '20', '#8a4fc2', 'M450 470V400H640V320H704V250H640V400H450V470']];
@@ -409,16 +447,16 @@ class Component extends DCLogic {
     const slots = TM.map((t, ti) => { const off = !sel || ((s.day * 7 + ti * 3 + (sel.d.getDay() === 6 ? 2 : 0)) % 5) === 0; return { t: t, s: off ? '満席' : '空き', off: off, on: b(s.slot === ti), pick: () => this.setState({ slot: ti, sent: false }) }; });
     const telOk = /^0\d{9,10}$/.test(s.tel.replace(/[‐－ー\-\s]/g, '').replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248))), nmOk = s.nm.trim().length > 0;
     const FQ = [['試乗だけでも大丈夫ですか？', 'はい。試乗だけでもお気軽にどうぞ。その場でのご契約をお願いすることはありません。'], ['運転免許証は必要ですか？', '必要です。試乗の前に確認させていただきます。'], ['子どもを連れて行けますか？', '一緒に乗れます。チャイルドシートの貸し出しもありますので、予約のときにお知らせください。'], ['予約の変更はできますか？', 'お電話か、予約完了のメールに書かれた連絡先から変更できます。']];
-    const PO = ['/_blob/53c82907ad6be658fea416c69fd33e95', '/_blob/972fed40feffe7becab8ad786e604061', '/_blob/e178a4f84109a362430d0dc471adccec', '/_blob/d432a0aa2bd594ee7c9f16d7f3bf35c1', '/_blob/8bcaea484ac34f7bb6b9bf61d8a0b3bb'], TK = { sun: '/_blob/cf5e7b1aaca5926f52aa83837b60c152', mint: '/_blob/e093cc698555ef0cfabbe95c16c38774', pearl: '/_blob/2e373de2a0e6d056af3ec0e5b406739c', sky: '/_blob/90bfe5fc2943caba6253873b6e98664a' };
+    const PO = ['/_blob/53c82907ad6be658fea416c69fd33e95', '/_blob/972fed40feffe7becab8ad786e604061', '/_blob/e178a4f84109a362430d0dc471adccec', '/_blob/d432a0aa2bd594ee7c9f16d7f3bf35c1', '/_blob/8bcaea484ac34f7bb6b9bf61d8a0b3bb'], PS = ['/_blob/8b1ba598d44b2baa514747d22015b80d', '/_blob/72fc38e2f73fe418e43078e968dfafde', '/_blob/8b9b1669b28875527b24ae06266724ba', '/_blob/5cc96ad728a93224c99476983c6f1718', '/_blob/bbd3e762e221a7c7120270d8718aae9c'], TK = { sun: '/_blob/cf5e7b1aaca5926f52aa83837b60c152', mint: '/_blob/e093cc698555ef0cfabbe95c16c38774', pearl: '/_blob/2e373de2a0e6d056af3ec0e5b406739c', sky: '/_blob/90bfe5fc2943caba6253873b6e98664a' };
     const dl = sel ? (sel.d.getMonth() + 1) + '月' + sel.n + '日（' + sel.w + '）' : '日にち未定';
-    const go = (i) => () => { const q = [0, 0.30, 0.55, 0.78, 0.97][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el.story, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - window.innerHeight), behavior: 'smooth' }); };
+    const go = (i) => () => { const q = [0, 0.30, 0.55, 0.78, 0.97][i]; clearInterval(this._auto); if (this.state.flat) { this._goto(q); return; } const st = this._el.story, y = st.getBoundingClientRect().top + window.scrollY; window.scrollTo({ top: y + q * (st.offsetHeight - this._el.pin.offsetHeight), behavior: 'smooth' }); };
     return {
-      flatCls: s.flat ? 'flat' : '', hdCls: (s.solid ? 'solid' : '') + (!s.solid && s.dusk ? ' night' : ''), pinCls: 'pin c' + s.ch + (s.lite ? ' lt' : '') + (s.dusk ? ' dk' : '') + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0],
+      flatCls: s.flat ? 'flat' : '', hdCls: (s.solid ? 'solid' : '') + (s.up ? ' up' : '') + (!s.solid && s.dusk ? ' night' : ''), pinCls: 'pin c' + s.ch + (s.lite ? ' lt' : '') + (s.dusk ? ' dk' : '') + (s.v3d === 'on' ? ' on' : ''), poster: s.v3d === 'off' ? PO[s.ch] : PO[0], posterSp: s.v3d === 'off' ? PS[s.ch] : PS[0],
       heroOn: s.ch === 0 ? 'on' : '', goOp: s.moved || s.flat ? 0 : 1, place: s.ch ? CH[s.ch - 1][6] : '海沿いの道', fbCls: s.bar ? 'on' : '',
-      chs: CH.map((c, i) => ({ h: c[0], t: c[1], v: c[2], u: c[3], k: c[4], note: c[5], on: s.ch === i + 1 ? 'on' : '' })),
+      chs: CH.map((c, i) => ({ h: c[0], t: kj(c[1]), v: c[2], u: c[3], k: c[4], note: c[5], on: s.ch === i + 1 ? 'on' : '' })),
       dots: ['出発', '保育園', '買い物', 'せまい道', '夜道'].map((t, i) => ({ t: t, on: b(s.ch === i), go: go(i) })),
       stBg: col[4], stCls: 'stv' + (s.s3d === 'on' ? ' on' : ''), cname: col[1], cnote: col[3], colors: colors, views: views,
-      grades: GR.map((x, i) => ({ k: x[0], d: x[1], p: fmt(x[2]) + '円', on: b(s.grade === i), pick: () => this.setState({ grade: i }) })), gname: g[0], price: fmt(price),
+      grades: GR.map((x, i) => ({ k: x[0], d: kj(x[1]), p: fmt(x[2]) + '円', on: b(s.grade === i), pick: () => this.setState({ grade: i }) })), gname: g[0], price: fmt(price),
       downM: s.down, downP: (s.down / 1.2) + '%', downS: s.down ? s.down + '万円' : 'なし', downY: fmt(down), setDown: (e) => this.setState({ down: Number(e.target.value) }),
       ns: [36, 48, 60, 72].map((v) => ({ label: v + '回', on: b(n === v), pick: () => this.setState({ n: v }) })), n: n, years: n / 12, monthly: fmt(monthly), first: fmt(first), fee: fmt(total - pr), grand: fmt(total + down),
       courses: CO.map((c, i) => ({ k: c[0], t: c[1], s: c[2], m: c[3], c: c[4], on: b(s.course === i), pick: () => this.setState({ course: i }) })), courseName: CO[s.course][1], routeD: CO[s.course][5], r0: s.course === 0 ? 'on' : '', r1: s.course === 1 ? 'on' : '', r2: s.course === 2 ? 'on' : '',

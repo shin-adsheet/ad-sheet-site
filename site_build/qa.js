@@ -187,7 +187,7 @@ async function open(browser, base, url, vp, js = true) {
   // JSなしでも中身が見える（SSR）：HTMLそのものに本文が入っているか
   for (const [f, name] of [['index.html', 'top'], ['tool/index.html', 'tool']]) {
     const html = fs.readFileSync(path.join(DIST, f), 'utf8');
-    const root = html.slice(html.indexOf('<div id="dc-root">'), html.indexOf('<script src="/assets/js/dc-lite.js'));
+    const root = html.slice(html.indexOf('<div id="dc-root"'), html.indexOf('<script src="/assets/js/dc-lite.js'));
     const text = root.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
     ok(`${name}: JSなしでも本文が出る（検索エンジン向け）`, text.length > 3000, `${text.length}文字`);
   }
