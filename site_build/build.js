@@ -62,9 +62,9 @@ const IMG_FILES = {
   'adsheet/logo_mark.png': W + '/adsheet/logo_mark_web.png' // 128px・減色（元は381px）
 };
 for (const [, [id, file, rel]] of Object.entries(CAR_BLOBS)) IMG_FILES[rel] = path.join(W, file);
-// LINEで届く動画の見本（LINEのURLを入れたときだけ公開する）
-BLOB['2a3f1b081ddc0514b026db192dba5741'] = 'line/teaser.mp4'; BLOB['262035c9fc8e436ab4257d683240ec01'] = 'line/teaser_poster.webp';
-if (LINE_URL || process.env.CANVAS) for (const f of ['teaser.mp4', 'teaser_poster.webp']) IMG_FILES['line/' + f] = path.join(B, 'line', f);
+// トップの1分の動画（元は video_lp/）。キャンバスに上げた番号 → 公開パス
+const TOPMOV = JSON.parse(fs.readFileSync(path.join(B, 'top', 'blobs.json'), 'utf8'));
+for (const [id, f] of Object.entries(TOPMOV)) { BLOB[id] = 'top/' + f; IMG_FILES['top/' + f] = path.join(B, 'top', f); }
 // 制作サンプル（/samples/〜）の画像
 const SAMPLES = [
   { slug: 'dealer', title: '新型HINATA 試乗のご予約｜ひなたモータース みなと店（制作サンプル）', desc: '新車ディーラーの試乗予約LPの制作サンプルです。架空の販売店・架空の車で作っています。', label: '新車ディーラー', cv: '試乗の予約', name: '1日を、車と走るLP', c: '#ff6a2b', fg: '#14233a', bg: '#ffc93c',
@@ -182,22 +182,41 @@ function headCommon({ title, desc, url, og, site, robots, theme }) {
 }
 
 // ---- LINE（友だち追加のURLが決まるまで隠す） -----------------------------------
-function lineOn(s) {
-  const to = `href="${LINE_URL}" target="_blank" rel="noopener"`;
-  s = must(s, '<a class="fbt ln" href="#s-line">', `<a class="fbt ln" ${to}>`);
-  s = must(s, '<a class="cta lnbtn" href="#s-line">', `<a class="cta lnbtn" ${to}>`);
-  s = must(s, '方は<br /><a href="#s-line">', `方は<br /><a ${to}>`);
-  const svg = execFileSync('python3', ['-c', 'import segno,sys; segno.make(sys.argv[1], error="m").save(sys.stdout.buffer, kind="svg", border=2, xmldecl=False, svgns=True, dark="#0f1d1b")', LINE_URL]).toString().trim();
-  return must(s, '<span class="lnqb">QR</span>', `<span class="lnqb" style="border: 0" role="img" aria-label="LINEの友だち追加のQRコード">${svg.replace(/ (width|height)="(\d+)"/g, '').replace('<svg ', () => { const w = svg.match(/width="(\d+)"/)[1]; return `<svg viewBox="0 0 ${w} ${w}" `; })}</span>`);
+// data-on="line"（LINEがあるとき）／ data-on="noline"（ないとき）の要素を、まるごと外す
+function cutOn(s, which) {
+  for (let i; (i = s.indexOf(`data-on="${which}"`)) >= 0;) {
+    const a = s.lastIndexOf('<', i), tag = s.slice(a + 1).match(/^[a-z0-9]+/)[0], re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'g');
+    re.lastIndex = a;
+    let depth = 0, m;
+    while ((m = re.exec(s))) { depth += m[1] ? -1 : 1; if (depth === 0) break; }
+    if (!m) throw new Error('閉じが見つかりません: ' + s.slice(a, a + 80));
+    let end = re.lastIndex;
+    if (s[end] === '\n') end++;
+    s = s.slice(0, a) + s.slice(end);
+  }
+  return s;
 }
-function lineOff(s) {
-  s = cutLine(s, '<a class="fv2 ln" href="#s-line">');
-  s = cutDiv(s, '<div id="s-line" ');
-  s = cutLine(s, '<p class="lnx">');
-  s = cutLine(s, "{ q: 'LINEだけの");
-  const a = s.indexOf('<a class="fbt ln" '), b = s.indexOf('</a>', a) + 4;
-  s = s.slice(0, a) + '<a class="fbt qa" href="/inquiry/?type=soudan"><small>気になることだけでも</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v11H4zM4 7.5l8 6 8-6"></path></svg><span>相談・質問する</span></a>' + s.slice(b);
-  if (/s-line|LINEで|lin\.ee/.test(s.replace(/\/\*[\s\S]*?\*\//g, ''))) throw new Error('LINEの部分が残っています');
+function qrSvg() {
+  const svg = execFileSync('python3', ['-c', 'import segno,sys; segno.make(sys.argv[1], error="m").save(sys.stdout.buffer, kind="svg", border=2, xmldecl=False, svgns=True, dark="#0f1d1b")', LINE_URL]).toString().trim();
+  const w = svg.match(/width="(\d+)"/)[1];
+  return `<span class="lnqb" style="border: 0" role="img" aria-label="LINEの友だち追加のQRコード">${svg.replace(/ (width|height)="(\d+)"/g, '').replace('<svg ', `<svg viewBox="0 0 ${w} ${w}" `)}</span>`;
+}
+// トップ（/）と「自分で見る」（/check/）に共通の直し：LINEの有無、ボタンの行き先、下の帯のリンク
+function common(s, self) {
+  if (LINE_URL) {
+    s = cutOn(s, 'noline');
+    s = s.replace(/href="#s-line"/g, `href="${LINE_URL}" target="_blank" rel="noopener"`);
+    s = must(s, '<span class="lnqb">QR</span>', qrSvg());
+  } else {
+    s = cutOn(s, 'line');
+    s = must(s, '[data-on=noline]{display:none!important}', '');
+    s = s.split('\n').filter((l) => !/^(\.(lnc|lnbtn|lnqr|lnqb|fv2|fbt\.ln)\b|\/\* LINE)/.test(l)).join('\n');
+    if (/s-line|LINE|lin\.ee/.test(s)) throw new Error('LINEの部分が残っています: ' + s.match(/.{0,40}(s-line|LINE|lin\.ee).{0,20}/)[0]);
+  }
+  const book = BOOKING_URL ? '/shindan/' : '/inquiry/?type=shindan';
+  s = s.replace(/href="[^"]*" data-go="book"/g, `href="${book}" data-go="book"`).replace(/href="[^"]*" data-go="ask"/g, 'href="/inquiry/?type=soudan" data-go="ask"');
+  s = s.replace(/<p class="lk">.*?<\/p>/, () => '<p class="lk">' + [['/tokusho/', '特定商取引法に基づく表記'], ['/privacy/', 'プライバシーポリシー'], ['/inquiry/?type=soudan', 'お問い合わせ'], [self ? '/' : '/check/', self ? 'トップページ' : '自分で見る方法'], ['/lp/car/', '新車ディーラーの方へ'], ['/samples/', 'LP制作サンプル'], ['/tool/', '広告レポート自動化ツール「アドシート」']].map(([u, t]) => `<a href="${u}">${t}</a>`).join('') + '</p>');
+  if (!s.includes('href="/tokusho/"')) throw new Error('下の帯のリンクが入っていません');
   return s;
 }
 
@@ -214,24 +233,27 @@ const MAIN = [
     og: 'og-top.png',
     fix(s) {
       if (process.env.CANVAS) return s; // 確認用：キャンバスと同じ中身で書き出す
-      s = cutDiv(s, '<div id="s-dl" '); // 無料資料ブロック（資料の準備ができるまで隠す）
-      s = LINE_URL ? lineOn(s) : lineOff(s);
-      s = must(s, 'href="https://www.linkedin.com/"', `href="${LINKEDIN}"`, 2);
+      s = common(s, false);
+      s = must(s, 'href="https://www.linkedin.com/"', `href="${LINKEDIN}"`);
       s = must(s, 'href="https://workspace.google.com/marketplace/app/%F0%9F%9F%A9%E3%82%A2%E3%83%89%E3%82%B7%E3%83%BC%E3%83%88%E5%BA%83%E5%91%8A%E8%87%AA%E5%8B%95%E6%9B%B8%E3%81%8D%E5%87%BA%E3%81%97%E3%83%84%E3%83%BC%E3%83%AB/761670620603" target="_blank" rel="noopener"', 'href="/tool/"');
-      s = must(s, '<a class="cta" href="#s-booking" style="margin-top: 36px;', `<a class="cta" href="${BOOKING_URL ? '/shindan/' : '/inquiry/?type=shindan'}" style="margin-top: 36px;`);
-      // 予約ページがあるときは、上の帯・1画面目・途中・追従フッターのボタンも、下まで送らずに直接進める
-      if (BOOKING_URL) { s = s.replace(/<a class="(cta|cta hide-sm|fbt sd)" href="#s-booking"/g, '<a class="$1" href="/shindan/"'); if (/class="(cta|fbt)[^"]*" href="#s-booking"/.test(s)) throw new Error('予約ボタンの行き先が残っています'); }
-      s = must(s,
-        '<a href="#s-top" style="color: #e6eeec">特定商取引法に基づく表記</a><a href="#s-top" style="color: #e6eeec">プライバシーポリシー</a><a href="#s-booking" style="color: #e6eeec">お問い合わせ</a>',
-        '<a href="/tokusho/" style="color: #e6eeec">特定商取引法に基づく表記</a><a href="/privacy/" style="color: #e6eeec">プライバシーポリシー</a><a href="/inquiry/?type=shindan" style="color: #e6eeec">お問い合わせ</a><a href="/lp/car/" style="color: #e6eeec">新車ディーラーの方へ</a><a href="/samples/" style="color: #e6eeec">LP制作サンプル</a><a href="/tool/" style="color: #e6eeec">広告レポート自動化ツール「アドシート」</a>');
-      if (BOOKING_URL) s = must(s, 'href="/inquiry/?type=shindan" style="color: #e6eeec">お問い合わせ', 'href="/inquiry/?type=soudan" style="color: #e6eeec">お問い合わせ');
-      // 顧問の解約条件は未確定のため、仮置きの文字を出さない
-      s = s.replace(/\u200b?\[更新・解約の条件\]/, () => '');
-      if (s.includes('更新・解約の条件]')) throw new Error('仮置きの文字が残っています');
-      // アドシートの対応媒体を最新に（/tool/ と合わせる）
-      s = must(s, '公開版の対象は、<wbr />Google広告です。', 'Google・LINEヤフー・Meta・<wbr />Microsoft・TikTokの広告に対応しています。');
-      if (s.includes('#s-dl')) throw new Error('#s-dl への参照が残っています');
+      s = must(s, '<a class="self" href="Check.dc.html">', '<a class="self" href="/check/">');
+      s = must(s, '<a href="#s-me">新車ディーラー向けのページ</a>', '<a href="/lp/car/">新車ディーラー向けのページ</a>');
       return s;
+    }
+  },
+  {
+    key: 'check',
+    out: 'check/index.html',
+    src: W + '/lp2/project/Check.dc.html',
+    url: ORIGIN + '/check/',
+    site: 'しんのWeb広告セカンドオピニオン',
+    title: '広告の管理画面を、自分で見てみる｜しんのWeb広告セカンドオピニオン',
+    desc: '検索広告・ディスプレイ広告・YouTube広告・Meta広告の管理画面で、広告主が見ておきたい所を、画面つきで説明します。見るだけで、設定は変えません。',
+    og: 'og-top.png',
+    fix(s) {
+      if (process.env.CANVAS) return s;
+      s = common(s, true);
+      return must(s, '<a class="brand" href="Main.dc.html">', '<a class="brand" href="/">');
     }
   },
   {
@@ -284,6 +306,10 @@ const LD = {
     { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'しんのWeb広告セカンドオピニオン', inLanguage: 'ja' },
     PERSON,
     { '@type': 'Service', '@id': ORIGIN + '/#service', name: 'しんのWeb広告セカンドオピニオン', serviceType: 'Web広告のセカンドオピニオン', url: ORIGIN + '/', provider: { '@id': ORIGIN + '/#shin' }, areaServed: { '@type': 'Country', name: '日本' }, offers: OFFERS }
+  ] },
+  check: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'しんのWeb広告セカンドオピニオン', item: ORIGIN + '/' },
+    { '@type': 'ListItem', position: 2, name: '自分で見てみる', item: ORIGIN + '/check/' }
   ] },
   tool: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'アドシート', url: ORIGIN + '/tool/', applicationCategory: 'BusinessApplication', operatingSystem: 'Google スプレッドシート', inLanguage: 'ja', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, author: { '@type': 'Person', name: '松崎 慎', url: ORIGIN + '/' } },
   car: { '@context': 'https://schema.org', '@graph': [
@@ -721,7 +747,7 @@ m.save(d + '/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
   write('.nojekyll', '');
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ['/', ...(BOOKING_URL ? ['/shindan/'] : []), '/lp/car/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
+  const urls = ['/', '/check/', ...(BOOKING_URL ? ['/shindan/'] : []), '/lp/car/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
   // SSR：ブラウザで初回描画した結果をHTMLに焼き込む

@@ -6,7 +6,9 @@
 
 | 場所 | 中身 |
 |---|---|
-| `lp2/project/Main.dc.html` | セカンドオピニオンのページ（/）の元データ（Claude Design の x-dc 形式） |
+| `lp2/parts/` | セカンドオピニオンのページ（/）と「自分で見る」（/check/）の部品。**直すのはここ**（下の「トップと『自分で見る』の直し方」） |
+| `lp2/project/Main.dc.html` ・ `Check.dc.html` | 上の部品から作られる元データ（Claude Design の x-dc 形式）。手で直さない |
+| `video_lp/` | トップに置く「1分でわかります」の動画の元（64秒・4:5） |
 | `adsheet/project/Main.dc.html` | アドシートのページ（/tool/）の元データ |
 | `site_src/pages/` | 旧Googleサイトから移した本文（利用規約・プライバシー・特商法・FAQ・使い方・お問い合わせ） |
 | `site_build/src/dc-lite.js` | x-dc を静的サイトで動かす小さな実行環境 |
@@ -24,10 +26,40 @@ node qa.js      # 動作チェック
 
 `dist/` の中身を `main` ブランチのルートにコピーして push すると公開されます。
 
+## トップと「自分で見る」の直し方
+
+スマホで見やすいように、トップは「読まなくても伝わるもの」だけにしてあります（390×664 で約14画面。くわしい説明は「＋」のボタンで開く小窓の中）。足すときは、小窓か `/check/` に入れます。
+
+```sh
+cd lp2/parts
+python3 compose_top.py                 # Main.dc.html と Check.dc.html を作る（絵・よくある質問・動画の章もこの中）
+node preview.js 390 664 名前           # 部品のまま撮って確かめる（LINE=1 でLINE入り、SHEETS=1 で小窓も）
+cd ../../site_build && node build.js && node qa.js && node car_qa.js
+python3 preview_page.py /tmp/preview   # 公開前に、本人だけが開ける見本ページにするときのまとまり
+```
+
+| 部品 | 中身 |
+|---|---|
+| `top_body.html` ・ `top.css` ・ `top_code.js` | トップの本文・見た目・動き |
+| `top_sheets.html` | 「＋」で開く小窓（調査、5日間のやり取り、見る項目、顧問でやること、実績）。`data-sheet="d-…"` のボタンで開く |
+| `check_body.html` ・ `check_acc.html` ・ `check.css` ・ `check_code.js` | 「自分で見る」ページ |
+| `heights.json` | Claude Design に置くときの高さ |
+
+- `data-on="line"` ＝ LINEのURLがあるときだけ残す。`data-on="noline"` ＝ ないときだけ残す。
+- `data-go="book"` ＝ 無料診断の予約へ（`/shindan/` か `/inquiry/?type=shindan`）。`data-go="ask"` ＝ 相談・質問へ（`/inquiry/?type=soudan`）。
+- カードが下から上がる動きは、透明にはしない（ページ全体を1枚で撮ったときに空白になるため）。
+
+### 1分の動画（`video_lp/`）
+
+- `bash video_lp/all.sh` で書き出し → `out/lp60.mp4`（1080×1350・音つき。XやLINEにも使える）と `out/web.mp4`（864×1080・約4MB）。`web.mp4` と最初の1コマを `site_build/top/movie.mp4`・`movie.webp` に置く（番号は `site_build/top/blobs.json`）。
+- 1つの大きなスプレッドシートの上を、カメラが移動する作り。`kit.js`＝動かす部品、`pics.js`＝絵、`story.js`＝場面と文字、`audio.py`＝BGMと効果音。1場面だけ直すときは `out/s番号.mp4` を消してから。
+- 場面の時刻を変えたら、`lp2/parts/compose_top.py` の `CH`（章の一覧）と `LEN` も合わせる。
+- 音は、画面を押すまで出ない（自動の再生は音なし）。画面の外に出ると止まる。
+
 ## LINEの導線と、LINEで配る動画
 
-トップには、LINEの公式アカウントへ誘導する部分（追従フッターの左のボタン、1画面目の2つ目のボタン、「動画3本で、自分で点検できます。」のブロック、最後のCTAの下、よくある質問）が入っています。
-友だち追加のURLが決まるまでは、`build.js` がまとめて外して書き出します（追従フッターの左は「相談・質問する」→ `/inquiry/?type=soudan`）。
+トップには、LINEの公式アカウントへ誘導する部分（追従フッターの左のボタン、1画面目の2つ目のボタン、「見るのは、この4つ」の下のカード、よくある質問の1つ）が入っています。「自分で見る」（/check/）にも同じカードがあります。
+友だち追加のURLが決まるまでは、`build.js` がまとめて外して書き出します（追従フッターの左は「相談・質問する」→ `/inquiry/?type=soudan`）。「先に、自分で見てみたい方へ」→ `/check/` は、どちらのときも出ます。
 
 ```sh
 # URLが決まったら：build.js の LINE_URL に入れる（または下のように渡す）→ 書き出し → qa.js → main へ
@@ -45,7 +77,7 @@ BOOKING_URL=https://calendar.google.com/calendar/appointments/schedules/xxxx nod
 BOOKING_URL=mock LINE_URL=https://lin.ee/xxxxxxx node build.js   # 日時の所だけ見本にして見た目を確かめる（公開しない）
 ```
 
-入れると、`/shindan/` ができ、トップの6か所とディーラー版の6か所の予約ボタンが直接そこへ進み、`/inquiry/?type=shindan` で来た人も移ります。ページの中身は `site_build/shindan.js`。
+入れると、`/shindan/` ができ、トップ・「自分で見る」・ディーラー版の予約ボタンがすべて直接そこへ進み、`/inquiry/?type=shindan` で来た人も移ります。ページの中身は `site_build/shindan.js`。
 
 ## LINEの下に出るメニュー（リッチメニュー）
 
@@ -63,7 +95,7 @@ BOOKING_URL=mock LINE_URL=https://lin.ee/xxxxxxx node build.js   # 日時の所�
 | `video_line/all.sh` | 1本目の書き出し（章ごとのファイル → つなぐ → 音をつける）→ `out/line_video.mp4`。1章だけ直すときは、その `out/c?.mp4` を消してから実行 |
 | `video_line/still.mjs` ・ `sheet.mjs` | 静止画と、流れの確認（2本目は `PAGE=index2.html` をつける。時刻は `#せりふの番号+秒` でも指定できる）。`index.html?play` をブラウザで開くと再生できる |
 | `video_line/pics.mjs` ・ `cards_long.mjs` | 表紙と、動画のあとに送る「保存版の1枚」の画像 |
-| `site_build/line/` | LPに載せる、動画の見本（9秒・音なし）とポスター画像 |
+| `site_build/line/` | 動画の見本（9秒・音なし）とポスター画像。短くしたトップでは使っていない |
 
 ## 新車ディーラー版（/lp/car/）
 

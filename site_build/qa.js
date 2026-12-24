@@ -6,6 +6,7 @@ const { chromium } = require('playwright');
 const DIST = path.join(__dirname, 'dist');
 const BOOK = fs.existsSync(path.join(DIST, 'shindan/index.html')); // 予約ページ（BOOKING_URL）を入れて書き出したか
 const OUT = path.join(__dirname, 'qa');
+const NGF = path.join(__dirname, 'ng_words.local.txt'), NGW = fs.existsSync(NGF) ? fs.readFileSync(NGF, 'utf8').split('\n').map((w) => w.trim()).filter(Boolean) : []; // ページに出してはいけない言葉（1行に1つ。手元だけに置き、公開のリポジトリには入れない）
 fs.mkdirSync(OUT, { recursive: true });
 
 const LOCAL_FONTS = `@font-face{font-family:'Noto Sans JP';font-weight:400;src:local('Noto Sans CJK JP')}
@@ -18,21 +19,23 @@ const LOCAL_FONTS = `@font-face{font-family:'Noto Sans JP';font-weight:400;src:l
 @font-face{font-family:'Zen Kaku Gothic New';font-weight:900;src:local('Noto Sans CJK JP Black')}`;
 
 function serve() {
-  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+  const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.mp4': 'video/mp4' };
   const srv = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     if (p.endsWith('/')) p += 'index.html';
     let f = path.join(DIST, p);
     if (fs.existsSync(f) && fs.statSync(f).isDirectory()) { res.writeHead(301, { location: encodeURI(p + '/') }); res.end(); return; }
     if (!fs.existsSync(f)) { res.writeHead(404, { 'content-type': 'text/html; charset=utf-8' }); fs.createReadStream(path.join(DIST, '404.html')).pipe(res); return; }
-    res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' });
+    const size = fs.statSync(f).size, rg = /bytes=(\d+)-(\d*)/.exec(req.headers.range || ''), type = types[path.extname(f)] || 'application/octet-stream';
+    if (rg) { const st = +rg[1], en = rg[2] ? +rg[2] : size - 1; res.writeHead(206, { 'content-type': type, 'accept-ranges': 'bytes', 'content-range': `bytes ${st}-${en}/${size}`, 'content-length': en - st + 1 }); fs.createReadStream(f, { start: st, end: en }).pipe(res); return; }
+    res.writeHead(200, { 'content-type': type, 'accept-ranges': 'bytes', 'content-length': size });
     fs.createReadStream(f).pipe(res);
   });
   return new Promise((r) => srv.listen(0, '127.0.0.1', () => r(srv)));
 }
 
 const results = [];
-const ok = (name, cond, info) => { results.push(`${cond ? 'OK ' : 'NG '} ${name}${info ? ' — ' + info : ''}`); };
+const ok = (name, cond, info) => { const l = `${cond ? 'OK ' : 'NG '} ${name}${info ? ' — ' + info : ''}`; results.push(l); if (process.env.LIVE) console.log(l); };
 
 async function open(browser, base, url, vp, js = true) {
   const ctx = await browser.newContext({ viewport: vp, javaScriptEnabled: js, deviceScaleFactor: 1 });
@@ -139,63 +142,106 @@ async function open(browser, base, url, vp, js = true) {
   }
 
   // ---- / (セカンドオピニオン) ------------------------------------------------
-  {
-    const { ctx, page, errors } = await open(browser, base, '/', { width: 1440, height: 900 });
+  const BK = BOOK ? '/shindan/' : '/inquiry/?type=shindan';
+  for (const [W, H, name] of [[1440, 900, 'top'], [390, 664, 'top(スマホ)']]) {
+    const { ctx, page, errors } = await open(browser, base, '/', { width: W, height: H });
     await page.waitForSelector('#dc-root[data-dc="live"]');
     await page.waitForTimeout(500);
     const muts = await page.evaluate(() => window.__muts);
-    ok('top: ハイドレーションでDOMを作り直していない', muts === 0, `変化したノード ${muts}`);
-    const cv = await page.evaluate(() => { const c = document.getElementById('adv3d'); return c ? c.width : -1; });
-    ok('top: 3Dグラフ（canvas）が動き出す', cv > 300, `canvas幅 ${cv}`);
-    // スクロールで、上の数式バーの現在地（セル番号）が変わる
-    const ref = () => page.evaluate(() => document.querySelector('.hdr .mono').firstElementChild.textContent.trim());
-    const cur0 = await ref();
-    await page.evaluate(() => document.getElementById('s-plan').scrollIntoView());
+    ok(`${name}: ハイドレーションでDOMを作り直していない`, muts === 0, `変化したノード ${muts}`);
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+    ok(`${name}: 長さが増えすぎていない`, tall < (W > 900 ? 11500 : 10400), `${tall}px・${(tall / H).toFixed(1)}画面`);
+    ok(`${name}: 横スクロールが出ない`, (await page.evaluate(() => document.documentElement.scrollWidth)) <= W);
+    const fold = await page.evaluate(() => { const r = document.querySelector('.acts .btn').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; });
+    ok(`${name}: 予約ボタンが1画面目に入っている`, fold[1] < H, fold.join('〜'));
+    // 追従フッター：はじめは隠れていて、ボタンが見えなくなったら出る。中身は2つ
+    const bar = () => page.evaluate(() => { const n = document.querySelector('.ftb'), r = n.getBoundingClientRect(); return { on: getComputedStyle(n).visibility === 'visible' && Math.abs(r.bottom - innerHeight) < 1.5, a: [...n.querySelectorAll('a')].map((e) => [e.querySelector('span').textContent, e.getAttribute('href')]) }; });
+    const b0 = await bar();
+    await page.evaluate(() => document.getElementById('s-problem').scrollIntoView());
     await page.waitForTimeout(700);
-    const cur1 = await ref();
-    ok('top: スクロールで上の数式バーの現在地が変わる', cur0 !== cur1, `${cur0}→${cur1}`);
-    // 追従フッター：2つのボタン。LINEのURLが無いあいだは「相談・質問する」、あればLINEへ
-    const ft = await page.evaluate(() => { const n = document.querySelector('.ftb'), r = n.getBoundingClientRect(); return { a: [...n.querySelectorAll('a')].map((e) => [e.querySelector('span').textContent, e.getAttribute('href')]), stick: Math.abs(r.bottom - innerHeight) < 1, h: Math.round(r.height) }; });
-    ok('top: 追従フッターはボタン2つで、下に付いてくる', ft.a.length === 2 && ft.stick && ft.a[1][1] === (BOOK ? '/shindan/' : '#s-booking') && (ft.a[0][1] === '/inquiry/?type=soudan' || /^https:\/\/(lin\.ee|line\.me)\//.test(ft.a[0][1])), JSON.stringify(ft));
-    ok('top: 「水まわり」の表記が残っていない', !(await page.evaluate(() => document.body.innerText)).includes('水まわり'));
-    const cvAfter = await page.evaluate(() => { const c = document.getElementById('adv3d'); return c && c.isConnected && c.width; });
-    ok('top: 状態が変わっても canvas は同じ要素のまま', cvAfter > 300);
-    // FAQ
-    const fq = page.locator('button.fq');
-    const nq = await fq.count();
-    const exp0 = await fq.nth(1).getAttribute('aria-expanded');
-    await fq.nth(1).click();
-    await page.waitForTimeout(120);
-    const exp1 = await fq.nth(1).getAttribute('aria-expanded');
-    ok('top: よくある質問が開閉する', exp0 !== exp1, `${nq}問 ${exp0}→${exp1}`);
-    // 資料DLが消えている
-    ok('top: 無料資料のブロックを隠している', (await page.locator('#s-dl').count()) === 0 && (await page.locator('a[href="#s-dl"]').count()) === 0);
-    // リンク
+    const b1 = await bar();
+    ok(`${name}: 追従フッターは、スクロールしたら出る`, !b0.on && b1.on);
+    ok(`${name}: 追従フッターのボタンは2つ`, b1.a.length === 2 && b1.a[1][1] === BK && (b1.a[0][1] === '/inquiry/?type=soudan' || /^https:\/\/(lin\.ee|line\.me)\//.test(b1.a[0][1])), JSON.stringify(b1.a));
+    // こんなこと、ありませんか
+    const m0 = await page.locator('.ckm').textContent();
+    await page.locator('.ck').nth(1).click();
+    const m1 = await page.locator('.ckm').textContent();
+    ok(`${name}: 当てはまるものを押すと、言葉が変わる`, m0 !== m1 && (await page.locator('.ck[aria-pressed=true]').count()) === 1, m1);
+    // 下から出る「くわしく」：開く → ×／Esc／戻る で閉じる。位置は動かない
+    for (const [i, id] of ['d-survey', 'd-case', 'd-check', 'd-adv', 'd-work'].entries()) {
+      const btn = page.locator(`[data-sheet=${id}]`);
+      await btn.scrollIntoViewIfNeeded(); await page.waitForTimeout(150);
+      const y0 = await page.evaluate(() => scrollY);
+      await btn.click(); await page.waitForTimeout(420);
+      const st = await page.evaluate((q) => { const d = document.getElementById(q), b = d.querySelector('.shb'), r = d.getBoundingClientRect(); return { open: d.open, over: b.scrollWidth - b.clientWidth, in: r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, book: d.querySelector('.shf a').getAttribute('href') }; }, id);
+      if (i % 3 === 0) await page.locator(`#${id} .shx`).click(); else if (i % 3 === 1) await page.keyboard.press('Escape'); else await page.goBack();
+      await page.waitForTimeout(350);
+      const cl = await page.evaluate((q) => ({ shut: !document.getElementById(q).open && document.documentElement.style.overflow === '', y: scrollY, path: location.pathname }), id);
+      ok(`${name}: 「くわしく」${id} が開いて、${['×', 'Esc', '戻る'][i % 3]}で閉じる`, st.open && st.over <= 0 && st.in && st.book === BK && cl.shut && Math.abs(cl.y - y0) < 2 && cl.path === '/', JSON.stringify({ ...st, ...cl, y0 }));
+    }
+    // 料金の「くわしく」（スマホだけ）
+    if (W < 900) { const pb = page.locator('.plb').first(); await pb.scrollIntoViewIfNeeded(); const v0 = await page.locator('.plx').first().isVisible(); await pb.click(); ok(`${name}: 料金の「くわしく」が開く`, !v0 && (await page.locator('.plx').first().isVisible())); } else ok(`${name}: 料金の中身は、はじめから見えている`, await page.locator('.plx').first().isVisible());
+    // よくある質問
+    const q = page.locator('.fqs details');
+    await q.nth(1).locator('summary').click(); await page.waitForTimeout(120);
+    const vis0 = await page.locator('.fqs details:visible').count();
+    await page.locator('[data-allfaq]').click();
+    const vis1 = await page.locator('.fqs details:visible').count();
+    ok(`${name}: よくある質問が開く・ほかの質問も出る`, (await q.nth(1).getAttribute('open')) !== null && vis1 > vis0, `${vis0}→${vis1}問`);
+    // 1分の動画
+    const mv = await page.evaluate(() => { const v = document.querySelector('.mvf video'); return { pre: v.getAttribute('preload'), poster: v.getAttribute('poster'), src: v.getAttribute('src'), h264: v.canPlayType('video/mp4; codecs="avc1.640028"') }; });
+    ok(`${name}: 動画は、見えるまで読み込まない`, mv.pre === 'none' && /\/top\/.*\.(webp|jpg)$/.test(mv.poster) && /\/top\/.*\.mp4$/.test(mv.src), JSON.stringify(mv));
+    if (mv.h264) {
+      await page.evaluate(() => document.querySelector('.mvf').scrollIntoView({ block: 'center' }));
+      await page.waitForFunction(() => document.querySelector('.mvf video').currentTime > 0.6, null, { timeout: 15000 }).catch(() => {});
+      const p1 = await page.evaluate(() => { const v = document.querySelector('.mvf video'); return { t: v.currentTime, muted: v.muted, paused: v.paused, len: v.duration, need: +document.querySelector('.mvc').dataset.len }; });
+      ok(`${name}: 見えたら、音なしで流れる`, p1.t > 0.5 && p1.muted && !p1.paused && Math.abs(p1.len - p1.need) < 0.4, JSON.stringify(p1));
+      await page.evaluate(() => document.querySelector('.mvc').scrollIntoView({ block: 'center' })); await page.waitForTimeout(200);
+      await page.locator('.mvc button').nth(4).click(); await page.waitForTimeout(700);
+      const p2 = await page.evaluate(() => ({ t: document.querySelector('.mvf video').currentTime, name: document.querySelector('.mvt b').textContent, to: document.querySelector('.mvt a').getAttribute('href'), cur: document.querySelectorAll('.mvc [aria-current]').length }));
+      ok(`${name}: 場面を押すと、そこへ飛ぶ`, p2.t >= 34 && p2.t < 37 && p2.to === '#s-check' && p2.cur === 1, JSON.stringify(p2));
+      await page.locator('.mvs').click(); ok(`${name}: 音のボタン`, !(await page.evaluate(() => document.querySelector('.mvf video').muted)) && (await page.locator('.mvs').getAttribute('aria-pressed')) === 'true');
+      await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500);
+      ok(`${name}: 見えなくなったら止まる`, await page.evaluate(() => document.querySelector('.mvf video').paused));
+      await page.evaluate(() => { const v = document.querySelector('.mvf video'); document.querySelector('.mvf').scrollIntoView({ block: 'center' }); v.currentTime = v.duration - 0.6; });
+      await page.waitForSelector('.mvf.end', { timeout: 8000 }).catch(() => {});
+      const p3 = await page.evaluate(() => { const g = document.querySelector('.mvgo'), r = g.getBoundingClientRect(); return { end: document.querySelector('.mvf').classList.contains('end'), href: g.getAttribute('href'), w: Math.round(r.width), h: Math.round(r.height), again: document.querySelector('.mvre').offsetParent !== null }; });
+      ok(`${name}: 終わったら、予約ボタンと「もう一度見る」が出る`, p3.end && p3.href === BK && p3.w > 200 && p3.h > 44 && p3.again, JSON.stringify(p3));
+      await page.screenshot({ path: path.join(OUT, `top_movie_${W}.png`) });
+      await page.locator('.mvre').click(); await page.waitForTimeout(500);
+      ok(`${name}: もう一度見る`, await page.evaluate(() => { const v = document.querySelector('.mvf video'); return !v.paused && v.currentTime < 3; }));
+    } else ok(`${name}: このブラウザは動画を再生できないので、流れるかは別に確認`, true);
+    // リンクと言葉
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')));
-    ok('top: 予約ボタンの行き先', BOOK ? hrefs.filter((h) => h === '/shindan/').length === 6 && !hrefs.includes('/inquiry/?type=shindan') : hrefs.includes('/inquiry/?type=shindan'), BOOK ? '予約ページへ直接' : 'お問い合わせ（無料診断）へ');
-    ok('top: LinkedInのURLが本人のもの', hrefs.filter((h) => h && h.includes('linkedin.com/in/')).length === 2);
-    ok('top: フッターの特商法・プライバシー', hrefs.includes('/tokusho/') && hrefs.includes('/privacy/') && hrefs.includes('/tool/'));
-    ok('top: エラーなし', errors.length === 0, errors.join(' / '));
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(OUT, 'top_1440.png') });
+    ok(`${name}: 予約ボタンの行き先`, hrefs.filter((h) => h === BK).length === 10 && !hrefs.includes(BOOK ? '/inquiry/?type=shindan' : '/shindan/'), `${hrefs.filter((h) => h === BK).length}か所 ${BK}`);
+    ok(`${name}: LinkedInのURLが本人のもの`, hrefs.filter((h) => h && h.includes('linkedin.com/in/')).length === 1);
+    ok(`${name}: 下の帯と、別ページへのリンク`, ['/tokusho/', '/privacy/', '/tool/', '/check/', '/lp/car/', '/samples/'].every((u) => hrefs.includes(u)) && !hrefs.some((h) => /_blob|#s-line|claude|dc\.html/.test(h || '')));
+    const tx = await page.evaluate(() => document.body.textContent);
+    ok(`${name}: 出してはいけない言葉がない`, !/要確認|undefined|\{\{|%[A-Z]+/.test(tx) && !NGW.some((w) => tx.includes(w)));
+    ok(`${name}: エラーなし`, errors.length === 0, errors.join(' / '));
+    await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(OUT, `top_${W}.png`) });
     await ctx.close();
   }
+  // ---- /check/（自分で見る） ------------------------------------------------
   {
-    const { ctx, page, errors } = await open(browser, base, '/', { width: 390, height: 844 });
-    await page.waitForSelector('#dc-root[data-dc="live"]');
-    await page.waitForTimeout(2500);
-    await page.screenshot({ path: path.join(OUT, 'top_390.png') });
-    ok('top(スマホ): 横スクロールが出ない', (await page.evaluate(() => document.documentElement.scrollWidth)) <= 390);
-    ok('top(スマホ): エラーなし', errors.length === 0, errors.join(' / '));
+    const { ctx, page, errors } = await open(browser, base, '/check/', { width: 390, height: 664 });
+    await page.waitForSelector('#dc-root[data-dc="live"]'); await page.waitForTimeout(400);
+    const d = page.locator('.ac'); const n = await d.count(), o0 = await page.locator('.ac[open]').count();
+    for (let i = 1; i < n; i++) await d.nth(i).locator('summary').click();
+    ok('check: 4つの画面が開く', n === 4 && o0 === 1 && (await page.locator('.ac[open]').count()) === 4);
+    const hrefs = await page.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')));
+    ok('check: リンク', hrefs.includes('/') && hrefs.includes(BK) && hrefs.includes('/inquiry/?type=soudan') && !hrefs.some((h) => /^#k-|_blob|claude|dc\.html/.test(h || '')), JSON.stringify([...new Set(hrefs)]));
+    ok('check: 横スクロールが出ない', (await page.evaluate(() => document.documentElement.scrollWidth)) <= 390);
+    ok('check: エラーなし', errors.length === 0, errors.join(' / '));
     await ctx.close();
   }
   // JSなしでも中身が見える（SSR）：HTMLそのものに本文が入っているか
-  for (const [f, name] of [['index.html', 'top'], ['tool/index.html', 'tool']]) {
+  for (const [f, name] of [['index.html', 'top'], ['check/index.html', 'check'], ['tool/index.html', 'tool']]) {
     const html = fs.readFileSync(path.join(DIST, f), 'utf8');
     const root = html.slice(html.indexOf('<div id="dc-root"'), html.indexOf('<script src="/assets/js/dc-lite.js'));
     const text = root.replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, '');
-    ok(`${name}: JSなしでも本文が出る（検索エンジン向け）`, text.length > 3000, `${text.length}文字`);
+    ok(`${name}: JSなしでも本文が出る（検索エンジン向け）`, text.length > (name === 'check' ? 900 : 3000), `${text.length}文字`);
   }
 
   // ---- 移したページ ---------------------------------------------------------

@@ -9,7 +9,7 @@
 import base64, json, os, subprocess, sys, time, urllib.error, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', 'qa', 'webkit'); os.makedirs(OUT, exist_ok=True)
 WD, SV, DP = 4466, 4470, ':77'
-PAGE = {'index': '/samples/', 'top': '/', 'car': '/lp/car/', 'tool': '/tool/', 'inquiry': '/inquiry/'}
+PAGE = {'index': '/samples/', 'top': '/', 'check': '/check/', 'car': '/lp/car/', 'tool': '/tool/', 'inquiry': '/inquiry/'}
 
 
 def rq(m, path, body=None):
