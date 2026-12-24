@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>LINE用の動画（撮影用）</title><link rel="stylesheet" href="style.css"></head>
+<body><script src="engine.js"></script><script src="scenes.js"></script><script src="story.js"></script>
+<script>finish(); seek(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = Promise.all([document.fonts.load('900 40px LatoV', '0123456789¥,'), document.fonts.load('600 40px PlexV', 'ABCDEF=()0123456789¥,'), ...[...document.images].map((i) => i.decode())]).then(() => true);
+// 確認用：?play で再生
+if (new URLSearchParams(location.search).has('play')) { document.body.style.zoom = Math.min(1, innerHeight / 1920); const z = performance.now(); (function f(n) { seek(((n - z) / 1000) % LEN); requestAnimationFrame(f); })(z); }</script></body></html>

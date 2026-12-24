@@ -146,12 +146,17 @@ async function open(browser, base, url, vp, js = true) {
     ok('top: ハイドレーションでDOMを作り直していない', muts === 0, `変化したノード ${muts}`);
     const cv = await page.evaluate(() => { const c = document.getElementById('adv3d'); return c ? c.width : -1; });
     ok('top: 3Dグラフ（canvas）が動き出す', cv > 300, `canvas幅 ${cv}`);
-    // スクロールで目次の現在地が変わる
-    const cur0 = await page.evaluate(() => { const a = document.querySelector('.stab[aria-current="true"]'); return a && a.textContent; });
+    // スクロールで、上の数式バーの現在地（セル番号）が変わる
+    const ref = () => page.evaluate(() => document.querySelector('.hdr .mono').firstElementChild.textContent.trim());
+    const cur0 = await ref();
     await page.evaluate(() => document.getElementById('s-plan').scrollIntoView());
     await page.waitForTimeout(700);
-    const cur1 = await page.evaluate(() => { const a = document.querySelector('.stab[aria-current="true"]'); return a && a.textContent; });
-    ok('top: スクロールで下の目次の現在地が変わる', cur0 !== cur1, `${cur0}→${cur1}`);
+    const cur1 = await ref();
+    ok('top: スクロールで上の数式バーの現在地が変わる', cur0 !== cur1, `${cur0}→${cur1}`);
+    // 追従フッター：2つのボタン。LINEのURLが無いあいだは「相談・質問する」、あればLINEへ
+    const ft = await page.evaluate(() => { const n = document.querySelector('.ftb'), r = n.getBoundingClientRect(); return { a: [...n.querySelectorAll('a')].map((e) => [e.querySelector('span').textContent, e.getAttribute('href')]), stick: Math.abs(r.bottom - innerHeight) < 1, h: Math.round(r.height) }; });
+    ok('top: 追従フッターはボタン2つで、下に付いてくる', ft.a.length === 2 && ft.stick && ft.a[1][1] === '#s-booking' && (ft.a[0][1] === '/inquiry/?type=soudan' || /^https:\/\/(lin\.ee|line\.me)\//.test(ft.a[0][1])), JSON.stringify(ft));
+    ok('top: 「水まわり」の表記が残っていない', !(await page.evaluate(() => document.body.innerText)).includes('水まわり'));
     const cvAfter = await page.evaluate(() => { const c = document.getElementById('adv3d'); return c && c.isConnected && c.width; });
     ok('top: 状態が変わっても canvas は同じ要素のまま', cvAfter > 300);
     // FAQ

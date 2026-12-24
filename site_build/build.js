@@ -15,6 +15,9 @@ const ORIGIN = 'https://www.ad-sheet.com';
 
 const LINKEDIN = 'https://www.linkedin.com/in/%E6%85%8E-%E6%9D%BE%E5%B4%8E-8b23803ba/';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdswC5UjuD4xbpkot6UeyFmtm77O5Uh14fyrtG80Y8fx3Pjcw/viewform';
+// LINE公式アカウントの友だち追加URL（https://lin.ee/… の形）。空のあいだは、公開サイトにLINEの部分を出さない
+//   入れると、追従フッター・トップの2つ目のボタン・LINEのブロック（QRつき）・よくある質問が出る
+const LINE_URL = process.env.LINE_URL || '';
 const BILLING = 'https://billing.stripe.com/p/login/bIY15B23Qe9lf04eUU';
 
 // アップロード画像ID → 公開パス（同じ画像は1つにまとめる）
@@ -55,6 +58,9 @@ const IMG_FILES = {
   'adsheet/logo_mark.png': W + '/adsheet/logo_mark_web.png' // 128px・減色（元は381px）
 };
 for (const [, [id, file, rel]] of Object.entries(CAR_BLOBS)) IMG_FILES[rel] = path.join(W, file);
+// LINEで届く動画の見本（LINEのURLを入れたときだけ公開する）
+BLOB['2a3f1b081ddc0514b026db192dba5741'] = 'line/teaser.mp4'; BLOB['262035c9fc8e436ab4257d683240ec01'] = 'line/teaser_poster.webp';
+if (LINE_URL || process.env.CANVAS) for (const f of ['teaser.mp4', 'teaser_poster.webp']) IMG_FILES['line/' + f] = path.join(B, 'line', f);
 // 制作サンプル（/samples/〜）の画像
 const SAMPLES = [
   { slug: 'dealer', title: '新型HINATA 試乗のご予約｜ひなたモータース みなと店（制作サンプル）', desc: '新車ディーラーの試乗予約LPの制作サンプルです。架空の販売店・架空の車で作っています。', label: '新車ディーラー', cv: '試乗の予約', name: '1日を、車と走るLP', c: '#ff6a2b', fg: '#14233a', bg: '#ffc93c',
@@ -171,6 +177,26 @@ function headCommon({ title, desc, url, og, site, robots, theme }) {
   ].filter(Boolean).join('\n');
 }
 
+// ---- LINE（友だち追加のURLが決まるまで隠す） -----------------------------------
+function lineOn(s) {
+  const to = `href="${LINE_URL}" target="_blank" rel="noopener"`;
+  s = must(s, '<a class="fbt ln" href="#s-line">', `<a class="fbt ln" ${to}>`);
+  s = must(s, '<a class="cta lnbtn" href="#s-line">', `<a class="cta lnbtn" ${to}>`);
+  s = must(s, '方は<br /><a href="#s-line">', `方は<br /><a ${to}>`);
+  const svg = execFileSync('python3', ['-c', 'import segno,sys; segno.make(sys.argv[1], error="m").save(sys.stdout.buffer, kind="svg", border=2, xmldecl=False, svgns=True, dark="#0f1d1b")', LINE_URL]).toString().trim();
+  return must(s, '<span class="lnqb">QR</span>', `<span class="lnqb" style="border: 0" role="img" aria-label="LINEの友だち追加のQRコード">${svg.replace(/ (width|height)="(\d+)"/g, '').replace('<svg ', () => { const w = svg.match(/width="(\d+)"/)[1]; return `<svg viewBox="0 0 ${w} ${w}" `; })}</span>`);
+}
+function lineOff(s) {
+  s = cutLine(s, '<a class="fv2 ln" href="#s-line">');
+  s = cutDiv(s, '<div id="s-line" ');
+  s = cutLine(s, '<p class="lnx">');
+  s = cutLine(s, "{ q: 'LINEだけの");
+  const a = s.indexOf('<a class="fbt ln" '), b = s.indexOf('</a>', a) + 4;
+  s = s.slice(0, a) + '<a class="fbt qa" href="/inquiry/?type=soudan"><small>気になることだけでも</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v11H4zM4 7.5l8 6 8-6"></path></svg><span>相談・質問する</span></a>' + s.slice(b);
+  if (/s-line|LINEで|lin\.ee/.test(s.replace(/\/\*[\s\S]*?\*\//g, ''))) throw new Error('LINEの部分が残っています');
+  return s;
+}
+
 // ---- 2つのメインページ（x-dc から変換） ---------------------------------------
 const MAIN = [
   {
@@ -183,8 +209,9 @@ const MAIN = [
     desc: '大手代理店に広告を任せている会社へ。代理店は替えずに、運用の現場を知る第三者がレポートと広告アカウントをチェックして、ムダと伸びしろを見つけます。診断は無料、オンラインで60分。',
     og: 'og-top.png',
     fix(s) {
-      s = cutLine(s, '<a class="fv2" href="#s-dl">'); // 無料資料ボタン（資料の準備ができるまで隠す）
-      s = cutDiv(s, '<div id="s-dl" '); // 無料資料ブロック
+      if (process.env.CANVAS) return s; // 確認用：キャンバスと同じ中身で書き出す
+      s = cutDiv(s, '<div id="s-dl" '); // 無料資料ブロック（資料の準備ができるまで隠す）
+      s = LINE_URL ? lineOn(s) : lineOff(s);
       s = must(s, 'href="https://www.linkedin.com/"', `href="${LINKEDIN}"`, 2);
       s = must(s, 'href="https://workspace.google.com/marketplace/app/%F0%9F%9F%A9%E3%82%A2%E3%83%89%E3%82%B7%E3%83%BC%E3%83%88%E5%BA%83%E5%91%8A%E8%87%AA%E5%8B%95%E6%9B%B8%E3%81%8D%E5%87%BA%E3%81%97%E3%83%84%E3%83%BC%E3%83%AB/761670620603" target="_blank" rel="noopener"', 'href="/tool/"');
       s = must(s, '<a class="cta" href="#s-booking" style="margin-top: 36px;', '<a class="cta" href="/inquiry/?type=shindan" style="margin-top: 36px;');
@@ -530,7 +557,25 @@ function inquiryPage() {
     'entry.1674989680.other_option_response': '無料診断（セカンドオピニオン）の予約',
     'entry.1665734970': '【無料診断の予約】\n見てほしい広告媒体：\n月の広告費（だいたい）：\n気になっていること：\nご都合のよい日時（候補を2〜3つ）：'
   }).toString();
-  const body = `<div class="callout" id="shindan" hidden>
+  const prefillAsk = new URLSearchParams({
+    embedded: 'true',
+    usp: 'pp_url',
+    'entry.1674989680': '__other_option__',
+    'entry.1674989680.other_option_response': '広告の相談・質問（セカンドオピニオン）',
+    'entry.1665734970': '【広告の相談・質問】\n使っている広告媒体：\n気になっていること：'
+  }).toString();
+  const body = `<div class="callout" id="soudan" hidden>
+<h2>気になることだけでも、どうぞ</h2>
+<p>「代理店のレポートのここが分からない」「この数字は普通なの？」といった質問だけでも大丈夫です。</p>
+<ol>
+<li>メールアドレスを入れる</li>
+<li>「お問い合わせ項目」は、そのままでOK（相談用の内容が入っています）</li>
+<li>「お問い合わせ内容」に、気になっていることを書いて送信</li>
+</ol>
+<p class="small">お返事は、メールでお送りします。会社名や金額は、書かなくても大丈夫です。</p>
+<a class="back" href="/">セカンドオピニオンのページに戻る</a>
+</div>
+<div class="callout" id="shindan" hidden>
 <h2>ご予約の流れ</h2>
 <p>下のフォームから、広告の無料診断（セカンドオピニオン）の予約を受け付けています。</p>
 <ol>
@@ -552,21 +597,22 @@ function inquiryPage() {
   const extra = `<script>
 (function () {
   var q = new URLSearchParams(location.search);
-  if (q.get('type') !== 'shindan') return;
-  var c = document.getElementById('shindan');
+  var ask = q.get('type') === 'soudan';
+  if (!ask && q.get('type') !== 'shindan') return;
+  var c = document.getElementById(ask ? 'soudan' : 'shindan');
   c.hidden = false;
   document.getElementById('tool-info').hidden = true;
   var h = document.querySelector('.ttl h1');
-  if (h) h.textContent = '無料診断のご予約';
+  if (h) h.textContent = ask ? '広告のご相談・ご質問' : '無料診断のご予約';
   var eb = document.querySelector('.ttl .eb a');
   if (eb) { eb.textContent = 'しんのWeb広告セカンドオピニオン'; eb.setAttribute('href', '/'); }
   var car = q.get('from') === 'car';
   var f = document.getElementById('gform');
-  var pre = car ? ${JSON.stringify(prefillCar)} : ${JSON.stringify(prefill)};
+  var pre = ask ? ${JSON.stringify(prefillAsk)} : car ? ${JSON.stringify(prefillCar)} : ${JSON.stringify(prefill)};
   f.src = ${JSON.stringify(FORM + '?')} + pre;
   document.getElementById('gform-open').href = ${JSON.stringify(FORM + '?')} + pre.replace('embedded=true&', '');
   if (car) { var back = c.querySelector('.back'); if (back) { back.setAttribute('href', '/lp/car/'); back.textContent = '新車ディーラー版のページに戻る'; } }
-  document.title = '無料診断のご予約｜しんのWeb広告セカンドオピニオン';
+  document.title = (ask ? '広告のご相談・ご質問' : '無料診断のご予約') + '｜しんのWeb広告セカンドオピニオン';
 })();
 </script>`;
   return docShell({ path: '/inquiry/', title: 'お問い合わせ｜アドシート', desc: 'アドシートと、Web広告のセカンドオピニオン（無料診断）へのお問い合わせはこちらのフォームからどうぞ。', h1: 'お問い合わせ', body, extra });

@@ -24,6 +24,25 @@ node qa.js      # 動作チェック
 
 `dist/` の中身を `main` ブランチのルートにコピーして push すると公開されます。
 
+## LINEの導線と、LINEで配る動画
+
+トップには、LINEの公式アカウントへ誘導する部分（追従フッターの左のボタン、1画面目の2つ目のボタン、「見る場所、動画で送ります。」のブロック、最後のCTAの下、よくある質問）が入っています。
+友だち追加のURLが決まるまでは、`build.js` がまとめて外して書き出します（追従フッターの左は「相談・質問する」→ `/inquiry/?type=soudan`）。
+
+```sh
+# URLが決まったら：build.js の LINE_URL に入れる（または下のように渡す）→ 書き出し → qa.js → main へ
+LINE_URL=https://lin.ee/xxxxxxx node build.js   # QRコードも自動で入る（python3 の segno を使う）
+CANVAS=1 node build.js                          # Claude Design のキャンバスと同じ中身で書き出す（確認用。公開しない）
+```
+
+| 場所 | 中身 |
+|---|---|
+| `video_line/` | LINEで配る動画（1080×1920・30fps・91秒）の元。`engine.js`＝時計を1コマずつ進める仕組み、`scenes.js`＝管理画面などの共通部品、`story.js`＝場面と文字、`audio.py`＝BGMと効果音 |
+| `video_line/all.sh` | 書き出し（章ごとのファイル → つなぐ → 音をつける）→ `out/line_video.mp4`。1章だけ直すときは、その `out/c?.mp4` を消してから実行 |
+| `video_line/still.mjs` ・ `sheet.mjs` | 静止画と、流れの確認。`index.html?play` をブラウザで開くと再生できる |
+| `video_line/pics.mjs` | 表紙と、保存版の1枚（`card.html`）の画像 |
+| `site_build/line/` | LPに載せる、動画の見本（9秒・音なし）とポスター画像 |
+
 ## 新車ディーラー版（/lp/car/）
 
 | 場所 | 中身 |
