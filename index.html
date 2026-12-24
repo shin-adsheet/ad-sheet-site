@@ -44,7 +44,7 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 @media (max-width:560px){.hide-sm{display:none}}
 .cta{text-decoration:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s ease}
 .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--ac) 80%,transparent)}
-.cta:focus-visible,.chk:focus-visible,.stab:focus-visible,.fq:focus-visible{outline:3px solid #FBBC04;outline-offset:2px}
+.cta:focus-visible,.chk:focus-visible,.fbt:focus-visible,.fq:focus-visible{outline:3px solid #FBBC04;outline-offset:2px}
 .kc{display:inline-block;position:relative}
 .kc .a{display:inline-block;animation:kin .85s cubic-bezier(.18,1.45,.38,1) both;animation-delay:calc(var(--i) * 55ms + .15s)}
 .kc .b{position:absolute;left:0;top:0;color:var(--ac);animation:echo 1.2s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i) * 55ms + .3s);pointer-events:none}
@@ -100,9 +100,6 @@ a{color:#0c5e54}a:hover{color:#0f1d1b}
 .chk.on .tf{color:var(--ac-dk);font-weight:600}
 .ckrow{grid-template-columns:44px minmax(0,1fr) 104px}
 @media (max-width:420px){.ckrow{grid-template-columns:36px minmax(0,1fr) 56px}.chk .tf{display:none}.chk .ct{font-size:15px !important;padding:14px 12px !important}}
-.stab{color:#4b5b58;text-decoration:none;transition:background-color .2s ease,color .2s ease}
-.stab:hover{background:#e9efed;color:#0f1d1b}
-.stab.on,.stab.on:hover{background:#ffffff;color:var(--ac-dk);box-shadow:inset 0 3px 0 var(--ac)}
 .ring{animation:ring 14s linear infinite;transform-origin:50% 50%}
 @keyframes ring{to{transform:rotate(360deg)}}
 .fq{background:#ffffff}.fq:hover{background:var(--bg2)}
@@ -223,7 +220,7 @@ br.nopc{display:none}
 .vis .sgrid > div{padding-top:8px !important;padding-bottom:8px !important}
 .fvg{margin-top:72px}
 }
-@media (min-width:1101px) and (max-height:860px){
+@media (min-width:1101px) and (max-height:910px){
 #s-top{padding-top:30px !important}
 .fvh1{margin-top:18px !important;font-size:clamp(52px,5.4vw,80px) !important}
 .fvcopy{margin-top:22px}
@@ -233,7 +230,7 @@ br.nopc{display:none}
 .vis{--cw:clamp(140px,11.5vw,170px)}
 .vis .sgrid > div{padding-top:7px !important;padding-bottom:7px !important}
 }
-@media (min-width:1101px) and (max-height:790px){
+@media (min-width:1101px) and (max-height:830px){
 #s-top{padding-top:22px !important}
 .fvh1{margin-top:14px !important;font-size:clamp(48px,5vw,70px) !important}
 .fvcopy{margin-top:18px}
@@ -291,7 +288,7 @@ br.nopc{display:none}
 .cs .csn .num{font-size:clamp(56px,6.4vw,78px);line-height:1;color:#fff}
 .cs .csn .u{font-size:20px;font-weight:900}
 .cs .ba{margin-top:22px;display:grid;gap:10px}
-.cs .bar{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:center;gap:10px;font-size:12px;color:#c9d6d3}
+.cs .bar{display:grid;grid-template-columns:6.3em minmax(0,1fr);align-items:center;gap:10px;font-size:12px;color:#c9d6d3}
 .cs .bar .t{position:relative;height:30px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden}
 .cs .bar .t i{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.22);border-radius:6px;transform-origin:left;animation:bargrow 1.4s cubic-bezier(.2,.8,.2,1) both}
 .cs .bar.on .t i{background:var(--ac)}
@@ -346,6 +343,83 @@ br.nopc{display:none}
 .ty,.tyl{clip-path:none}.lg{opacity:1}
 }
 
+/* 追従フッター（2つのボタン） */
+.ftb{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;border-top:1px solid #cfd9d6;box-shadow:0 -10px 26px -14px rgba(15,29,27,.2);padding-bottom:env(safe-area-inset-bottom)}
+.ftbi{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:14px 12px 8px}
+.lp .ftbl{display:none}
+.fbt{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:7px 6px 5px;border-radius:12px;color:#ffffff;font-size:16px;font-weight:900;letter-spacing:.02em;line-height:1.3;text-decoration:none;white-space:nowrap;box-shadow:0 10px 20px -14px rgba(15,29,27,.7);transition:transform .2s ease,filter .2s ease}
+.fbt:hover{color:#ffffff;transform:translateY(-2px);filter:brightness(1.05)}
+.fbt svg{flex:none}
+.fbt.ln{background:#06C755}
+.fbt.sd{background:var(--ac)}
+.fbt.qa,.fbt.qa:hover{background:#ffffff;color:#0f1d1b;border:2px solid #0f1d1b}
+.fbt.qa small{border-color:#0f1d1b;color:#0f1d1b;top:-12px}
+.fbt small{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:0 10px;border-radius:999px;background:#ffffff;border:1.5px solid #06C755;color:#04713a;font-size:11px;font-weight:900;letter-spacing:.02em;line-height:18px;white-space:nowrap}
+.fbt.sd small{border-color:var(--ac);color:var(--ac-dk)}
+@media (max-width:359px){.fbt{font-size:15px;gap:5px}.fbt small{font-size:10px;padding:0 7px}}
+@media (min-width:861px){
+.ftbi{gap:14px;padding:14px 20px 8px}
+.lp .ftbl{display:block;flex:1;min-width:0;margin:0;font-size:13px;font-weight:700;line-height:1.5;color:#4b5b58}
+.ftbl b{display:block;font-size:17px;font-weight:900;color:#0f1d1b}
+.fbt{flex:0 0 272px;min-height:50px;font-size:17px}
+}
+@media (max-width:860px){
+.hdr{top:-55px !important}
+.lp [data-sec]{scroll-margin-top:34px !important}
+.lnb,.dl{scroll-margin-top:52px !important}
+}
+@media (max-width:560px){
+#s-top{padding-top:26px !important}
+.fvh1{margin-top:20px !important}
+.fvcopy{margin-top:34px !important}
+.fvcopy > p:nth-child(2){margin-top:14px !important;line-height:2 !important}
+.fvcopy > div{margin-top:24px !important}
+}
+/* LINEで動画を送るブロック */
+.fv2.ln{min-height:64px;padding:8px 24px 8px 20px;border-color:#06C755;gap:12px}
+.fv2.ln svg{color:#06C755;flex:none}
+.fv2.ln span{display:flex;flex-direction:column;align-items:flex-start;font-size:16px;line-height:1.35}
+.fv2.ln small{font-size:12px;font-weight:700;color:#4b5b58}
+.lnb{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);grid-template-areas:"t p" "g p";grid-template-rows:1fr auto;gap:28px clamp(28px,4vw,56px);align-items:center;padding:clamp(28px,4vw,52px);background:#ffffff;border:2px solid #06C755;border-radius:24px;box-shadow:0 34px 70px -46px rgba(4,113,58,.55)}
+.lnt{grid-area:t;min-width:0;align-self:end}
+.lng{grid-area:g;min-width:0;align-self:start}
+.lnh{margin:10px 0 0;font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.45;letter-spacing:.02em}
+.lnl{margin:16px 0 0;font-size:15px;line-height:2.1;color:#2c3b38}
+.lnc{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.lnc li{position:relative;padding:6px 13px;background:#eafaf0;border:1px solid #a9e6c1;border-radius:999px;font-size:13px;font-weight:900;line-height:1.5;color:#0f1d1b;white-space:nowrap}
+.lnc li.new{display:inline-flex;align-items:center;gap:7px;padding-left:5px}
+.lnc em{padding:1px 9px;border-radius:999px;background:#04713a;color:#ffffff;font-size:11px;font-weight:900;font-style:normal}
+.lns{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:16px}
+.lns li{counter-increment:n;position:relative;padding-left:48px;min-height:36px}
+.lns li::before{content:counter(n);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:10px;background:#0f1d1b;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Lato','Noto Sans JP',sans-serif;font-size:17px;font-weight:900}
+.lns li:not(:last-child)::after{content:"";position:absolute;left:16px;top:40px;bottom:-10px;width:2px;background:#cfd9d6}
+.lns b{display:block;font-size:16px;font-weight:900;line-height:1.7}
+.lns span{display:block;margin-top:2px;font-size:13px;font-weight:700;line-height:1.8;color:#4b5b58}
+.lngo{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px}
+.lnbtn{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:66px;padding:0 30px 0 24px;border-radius:999px;background:#06C755;color:#ffffff;font-size:18px;font-weight:900;letter-spacing:.03em;white-space:nowrap}
+.lnbtn:hover{color:#ffffff}
+.lnqr{display:flex;align-items:center;gap:12px}
+.lnqb{flex:none;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border:2px dashed #8a9794;border-radius:10px;font-size:14px;font-weight:900;color:#4b5b58}
+.lnqb svg{display:block;width:100%;height:100%}
+.lnqr p{margin:0;font-size:12px;font-weight:700;line-height:1.7;color:#4b5b58}
+.lnp{grid-area:p;min-width:0;text-align:center}
+.lnph{width:100%;max-width:290px;margin:0 auto;background:#e4eeea;border:9px solid #0f1d1b;border-radius:38px;overflow:hidden;box-shadow:0 34px 60px -34px rgba(15,29,27,.6);text-align:left}
+.lnhd{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;background:#ffffff;border-bottom:1px solid #cfd9d6;font-size:13px;color:#0f1d1b}
+.lnbd{padding:14px 12px 18px;display:grid;gap:12px}
+.lnm{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.lnav{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.lnm p{margin:0;max-width:200px;padding:9px 12px;border-radius:4px 16px 16px 16px;background:#ffffff;font-size:12.5px;font-weight:700;line-height:1.75;color:#0f1d1b}
+.lnm.me{justify-content:flex-end}
+.lnm.me p{border-radius:16px 4px 16px 16px;background:#8ae69b}
+.lnvid{position:relative;width:186px;max-width:100%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0f1d1b}
+.lnvid video{display:block;width:100%;height:100%;object-fit:cover}
+.lnn{margin:12px 0 0;font-size:12px;line-height:1.8;color:#4b5b58}
+.lnx{margin:26px 0 0;padding-top:22px;border-top:1px dashed #cfd9d6;font-size:14px;font-weight:700;line-height:2;color:#2c3b38}
+.lnx a{margin-top:8px;display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border:2px solid #06C755;border-radius:999px;background:#ffffff;color:#0f1d1b;font-size:15px;font-weight:900;text-decoration:none;white-space:nowrap}
+.lnx a svg{color:#06C755}
+.lnx a:focus-visible{outline:3px solid #FBBC04;outline-offset:2px}
+@media (max-width:860px){.lnb{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "g";grid-template-rows:none}.lnqr{display:none}}
+@media (max-width:560px){.lnb{padding:28px 20px 26px;gap:32px}.fv2.ln,.lnbtn{width:100%}.fv2.ln{justify-content:center}}
 /* 仕上げ：余白とスマホの並び */
 .mk{margin-top:clamp(56px,8vw,112px)}
 .csgo{margin-top:16px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:9px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:13px;font-weight:900;line-height:1.4;color:#ffffff;text-decoration:none;transition:background .2s ease}
@@ -403,9 +477,9 @@ a,button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-co
 </style>
 </head>
 <body>
-<div id="dc-root" data-k="top"><div class="lp" style="--ac: #138275; min-height: 100vh; background: #ffffff; color: #0f1d1b; font-family: 'Noto Sans JP', sans-serif; font-weight: 500; padding-bottom: 56px; overflow-x: clip">
+<div id="dc-root" data-k="top"><div class="lp" style="--ac: #138275; min-height: 100vh; background: #ffffff; color: #0f1d1b; font-family: 'Noto Sans JP', sans-serif; font-weight: 500; padding-bottom: 78px; overflow-x: clip">
 
-<header style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); border-bottom: 1px solid #dfe6e4">
+<header class="hdr" style="position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); border-bottom: 1px solid #dfe6e4">
 <div style="max-width: 1200px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px">
 <a href="#s-top" style="display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: #0f1d1b">
 <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" style="flex: none"><g transform="rotate(-90 18 18)" fill="none" stroke-width="5"><circle cx="18" cy="18" r="14" stroke="#EA4335" stroke-dasharray="22 66"></circle><circle cx="18" cy="18" r="14" stroke="#FBBC04" stroke-dasharray="22 66" stroke-dashoffset="-22"></circle><circle cx="18" cy="18" r="14" stroke="#34A853" stroke-dasharray="22 66" stroke-dashoffset="-44"></circle><circle cx="18" cy="18" r="14" stroke="#4285F4" stroke-dasharray="22 66" stroke-dashoffset="-66"></circle></g><rect x="11.5" y="11.5" width="13" height="13" rx="3.5" fill="#34A853"></rect></svg>
@@ -1164,12 +1238,12 @@ a,button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-co
 <div class="g3 csrow swp" style="margin-top: 36px">
 <div class="rv cs"><p class="csl">スポーツインナー（EC）</p><p class="csk">広告経由の年間売上</p><p class="csn"><span class="num">5.7</span><span class="u">倍</span></p><div class="ba"><div class="bar"><span>2023年</span><span class="t"><i style="width: 17.6%"></i><b>463万円</b></span></div><div class="bar on"><span>2025年</span><span class="t"><i style="width: 100%"></i><b>2,630万円</b></span></div></div><div class="chips"><span>ROAS <em>193%→225%</em></span><span>客単価 <em>4,607→5,657円</em></span></div><p class="csd">広告費を広げながら、<wbr>効率も上げました。<wbr>2026年はROAS 320%で推移中。</p></div>
 <div class="rv cs"><p class="csl">新車ディーラー</p><p class="csk">広告からの成果の数（CV）</p><p class="csn"><span class="num">2</span><span class="u">倍以上</span></p><div class="ba"><div class="bar"><span>任された当初</span><span class="t"><i style="width: 45%"></i><b>基準</b></span></div><div class="bar on"><span>いま</span><span class="t"><i style="width: 100%"></i><b>2倍以上</b></span></div></div><div class="chips"><span>CPA <em>3割以上改善</em></span><span>中古車の成約 <em>約2倍</em></span><span>任される予算 <em>約1.5倍</em></span></div><p class="csd"><b style="color: #ffffff">5年以上、継続して担当。</b><wbr>検索からSNS・動画まで<wbr>運用し、<wbr>任される予算も増えてきました。</p><a class="csgo" href="/lp/car/"><span>新車ディーラー向けの<wbr>ページを見る</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
-<div class="rv cs"><p class="csl">水まわり修理</p><p class="csk">管理画面と、実際の数字のズレ</p><p class="csn"><span class="num">2.5</span><span class="u">倍</span></p><div class="ba"><div class="bar"><span>管理画面</span><span class="t"><i style="width: 40%"></i><b>CPA 1.9万円</b></span></div><div class="bar ng"><span>実際の案件</span><span class="t"><i style="width: 100%"></i><b>CPA 4.7万円</b></span></div></div><div class="chips"><span>成果の薄い29語に <em>約620万円</em></span></div><p class="csd">通話の中身まで照合して、<wbr>“好調”に見えていた<wbr>数字の実態を、<wbr>洗い出しました。</p></div>
+<div class="rv cs"><p class="csl">リフォーム関連</p><p class="csk">管理画面と、実際の数字のズレ</p><p class="csn"><span class="num">2.5</span><span class="u">倍</span></p><div class="ba"><div class="bar"><span>管理画面</span><span class="t"><i style="width: 40%"></i><b>CPA 1.9万円</b></span></div><div class="bar ng"><span>実際の案件</span><span class="t"><i style="width: 100%"></i><b>CPA 4.7万円</b></span></div></div><div class="chips"><span>成果の薄い29語に <em>約620万円</em></span></div><p class="csd">通話の中身まで照合して、<wbr>“好調”に見えていた<wbr>数字の実態を、<wbr>洗い出しました。</p></div>
 </div>
 <p class="swh" aria-hidden="true"><span>横にスワイプして、ほかの実績も</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></p>
 <div class="rv" style="margin-top: 20px; background: #ffffff; border: 1px solid #cfd9d6; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px -34px rgba(15,29,27,.35)">
 <div class="mono" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid #dfe6e4; font-size: 12px"><span style="font-style: italic; font-weight: 600; color: #5f6d6a">fx</span>=改善実績(そのほかの業種)</div>
-<div class="mono rhead" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); background: #f1f4f3; border-bottom: 1px solid #dfe6e4; font-size: 12px; font-weight: 600; color: #4b5b58"><span style="padding: 9px 14px; border-right: 1px solid #dfe6e4">A 業種</span><span style="padding: 9px 14px; border-right: 1px solid #dfe6e4">B 成果</span><span style="padding: 9px 14px">C 効率</span></div><div class="rrow" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); border-bottom: 1px solid #dfe6e4; "><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere">ベビー用品の雑貨店</span><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▲</span> 200%増</span><span style="padding: 16px 14px; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▼</span> 30%改善</span></div><div class="rrow" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); border-bottom: 1px solid #dfe6e4; "><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere">リフォーム</span><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6">維持</span><span style="padding: 16px 14px; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▼</span> 30%改善</span><span style="grid-column: 1 / -1; padding: 0 14px 16px; font-size: 13px; font-weight: 700; line-height: 1.9; color: #4b5b58; word-break: keep-all; overflow-wrap: anywhere">同じ件数を、<wbr>3割安く獲得。</span></div><div class="rrow" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);  "><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere">人材派遣（電機系）</span><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▲</span> 120%増</span><span style="padding: 16px 14px; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▼</span> 20%改善</span></div>
+<div class="mono rhead" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); background: #f1f4f3; border-bottom: 1px solid #dfe6e4; font-size: 12px; font-weight: 600; color: #4b5b58"><span style="padding: 9px 14px; border-right: 1px solid #dfe6e4">A 業種</span><span style="padding: 9px 14px; border-right: 1px solid #dfe6e4">B 成果</span><span style="padding: 9px 14px">C 効率</span></div><div class="rrow" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); border-bottom: 1px solid #dfe6e4; "><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere">ベビー用品の雑貨店</span><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▲</span> 200%増</span><span style="padding: 16px 14px; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▼</span> 30%改善</span></div><div class="rrow" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); border-bottom: 1px solid #dfe6e4; "><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere">リフォーム<wbr>（別の案件）</span><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6">維持</span><span style="padding: 16px 14px; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▼</span> 30%改善</span><span style="grid-column: 1 / -1; padding: 0 14px 16px; font-size: 13px; font-weight: 700; line-height: 1.9; color: #4b5b58; word-break: keep-all; overflow-wrap: anywhere">同じ件数を、<wbr>3割安く獲得。</span></div><div class="rrow" style="display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);  "><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere">人材派遣（電機系）</span><span style="padding: 16px 14px; border-right: 1px solid #dfe6e4; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▲</span> 120%増</span><span style="padding: 16px 14px; font-size: 15px; font-weight: 900; line-height: 1.6"><span style="color: #1e8e3e">▼</span> 20%改善</span></div>
 </div>
 <div class="rv g3" style="margin-top: 16px">
 <div style="padding: 22px; background: #ffffff; border: 1px solid #cfd9d6; border-radius: 16px"><p style="margin: 0; font-size: 13px; font-weight: 700; color: #4b5b58">アドアフィリエイト（個人）</p><p style="margin: 8px 0 0; font-size: 17px; font-weight: 900; line-height: 1.7">年間売上 最高<span class="num" style="font-size: 30px; color: var(--ac-dk)"> 2,000</span>万円</p><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.9; color: #4b5b58">LP・広告画像・運用を<wbr>1人で担当。<wbr>広告費 約1,700万円で、<wbr>成果 7,800件超。</p></div>
@@ -1269,46 +1343,16 @@ a,button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-co
 </div>
 </footer>
 
-<nav aria-label="セクション" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: stretch; height: 48px; background: #f1f4f3; border-top: 1px solid #cfd9d6">
-<span aria-hidden="true" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; border-right: 1px solid #cfd9d6; color: #4b5b58"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
-<div style="flex: 1; min-width: 0; display: flex; align-items: stretch; overflow-x: auto">
-
-<a class="stab on" href="#s-top" aria-current="true" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">トップ</a>
-
-<a class="stab " href="#s-q" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">問い</a>
-
-<a class="stab " href="#s-problem" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">チェック</a>
-
-<a class="stab " href="#s-issue" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">問題点</a>
-
-<a class="stab " href="#s-turn" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">考え方</a>
-
-<a class="stab " href="#s-check" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">点検</a>
-
-<a class="stab " href="#s-self" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">セルフチェック</a>
-
-<a class="stab " href="#s-find" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">所見</a>
-
-<a class="stab " href="#s-next" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">次の一手</a>
-
-<a class="stab " href="#s-plan" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">料金</a>
-
-<a class="stab " href="#s-adv" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">顧問</a>
-
-<a class="stab " href="#s-tool" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">ツール</a>
-
-<a class="stab " href="#s-me" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">担当者</a>
-
-<a class="stab " href="#s-faq" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">FAQ</a>
-
-<a class="stab " href="#s-booking" aria-current="false" style="flex: none; display: flex; align-items: center; padding: 0 16px; border-right: 1px solid #dfe6e4; font-size: 13px; font-weight: 700; white-space: nowrap">無料診断</a>
-
+<nav class="ftb" aria-label="相談と予約">
+<div class="ftbi">
+<p class="ftbl"><span>代理店は、そのままで。</span><b>まずは、無料の診断から。</b></p>
+<a class="fbt qa" href="/inquiry/?type=soudan"><small>気になることだけでも</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16v11H4zM4 7.5l8 6 8-6"></path></svg><span>相談・質問する</span></a>
+<a class="fbt sd" href="#s-booking"><small>オンライン60分・0円</small><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"></path></svg><span>無料診断を予約</span></a>
 </div>
-<a class="cta" href="#s-booking" style="flex: none; display: flex; align-items: center; padding: 0 18px; background: var(--ac); color: #ffffff; font-size: 13px; font-weight: 900">無料診断</a>
 </nav>
 
 </div></div>
 <script src="/assets/js/dc-lite.js?v=1f3726c646" defer></script>
-<script src="/assets/js/top.js?v=ea55eac81f" defer></script>
+<script src="/assets/js/top.js?v=080c58c161" defer></script>
 </body>
 </html>
