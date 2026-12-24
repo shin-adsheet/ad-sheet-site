@@ -91,7 +91,7 @@ srv.listen(0, '127.0.0.1', async () => {
       const v = await page.evaluate(() => [...document.querySelectorAll('video.pv')].map((x) => ({ src: x.getAttribute('src'), muted: x.muted, poster: x.getAttribute('poster') })));
       ok('car: 縦型動画が2本ある（音なし）', v.length === 2 && v.every((x) => x.muted && x.src.endsWith('.mp4')), JSON.stringify(v));
       const links = await page.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')));
-      ok('car: 予約ボタンが無料診断のフォームへ', links.includes('/inquiry/?type=shindan&from=car'));
+      ok('car: 予約ボタンの行き先', links.includes('/inquiry/?type=shindan&from=car') || links.filter((h) => h === '/shindan/?from=car').length === 6);
       // 画面写真（全体）
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(400);

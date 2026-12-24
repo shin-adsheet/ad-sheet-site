@@ -4,6 +4,7 @@ const path = require('path');
 const http = require('http');
 const { chromium } = require('playwright');
 const DIST = path.join(__dirname, 'dist');
+const BOOK = fs.existsSync(path.join(DIST, 'shindan/index.html')); // 予約ページ（BOOKING_URL）を入れて書き出したか
 const OUT = path.join(__dirname, 'qa');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -155,7 +156,7 @@ async function open(browser, base, url, vp, js = true) {
     ok('top: スクロールで上の数式バーの現在地が変わる', cur0 !== cur1, `${cur0}→${cur1}`);
     // 追従フッター：2つのボタン。LINEのURLが無いあいだは「相談・質問する」、あればLINEへ
     const ft = await page.evaluate(() => { const n = document.querySelector('.ftb'), r = n.getBoundingClientRect(); return { a: [...n.querySelectorAll('a')].map((e) => [e.querySelector('span').textContent, e.getAttribute('href')]), stick: Math.abs(r.bottom - innerHeight) < 1, h: Math.round(r.height) }; });
-    ok('top: 追従フッターはボタン2つで、下に付いてくる', ft.a.length === 2 && ft.stick && ft.a[1][1] === '#s-booking' && (ft.a[0][1] === '/inquiry/?type=soudan' || /^https:\/\/(lin\.ee|line\.me)\//.test(ft.a[0][1])), JSON.stringify(ft));
+    ok('top: 追従フッターはボタン2つで、下に付いてくる', ft.a.length === 2 && ft.stick && ft.a[1][1] === (BOOK ? '/shindan/' : '#s-booking') && (ft.a[0][1] === '/inquiry/?type=soudan' || /^https:\/\/(lin\.ee|line\.me)\//.test(ft.a[0][1])), JSON.stringify(ft));
     ok('top: 「水まわり」の表記が残っていない', !(await page.evaluate(() => document.body.innerText)).includes('水まわり'));
     const cvAfter = await page.evaluate(() => { const c = document.getElementById('adv3d'); return c && c.isConnected && c.width; });
     ok('top: 状態が変わっても canvas は同じ要素のまま', cvAfter > 300);
@@ -171,7 +172,7 @@ async function open(browser, base, url, vp, js = true) {
     ok('top: 無料資料のブロックを隠している', (await page.locator('#s-dl').count()) === 0 && (await page.locator('a[href="#s-dl"]').count()) === 0);
     // リンク
     const hrefs = await page.evaluate(() => [...document.querySelectorAll('a')].map((a) => a.getAttribute('href')));
-    ok('top: 予約ボタンがお問い合わせ（無料診断）へ', hrefs.includes('/inquiry/?type=shindan'));
+    ok('top: 予約ボタンの行き先', BOOK ? hrefs.filter((h) => h === '/shindan/').length === 6 && !hrefs.includes('/inquiry/?type=shindan') : hrefs.includes('/inquiry/?type=shindan'), BOOK ? '予約ページへ直接' : 'お問い合わせ（無料診断）へ');
     ok('top: LinkedInのURLが本人のもの', hrefs.filter((h) => h && h.includes('linkedin.com/in/')).length === 2);
     ok('top: フッターの特商法・プライバシー', hrefs.includes('/tokusho/') && hrefs.includes('/privacy/') && hrefs.includes('/tool/'));
     ok('top: エラーなし', errors.length === 0, errors.join(' / '));
@@ -198,16 +199,18 @@ async function open(browser, base, url, vp, js = true) {
   }
 
   // ---- 移したページ ---------------------------------------------------------
-  for (const [url, name] of [['/tos/', 'tos'], ['/privacy/', 'privacy'], ['/tokusho/', 'tokusho'], ['/faq/', 'faq'], ['/how-to-use/', 'how'], ['/inquiry/?type=shindan', 'inquiry'], ['/nai-page', '404']]) {
+  for (const [url, name] of [['/tos/', 'tos'], ['/privacy/', 'privacy'], ['/tokusho/', 'tokusho'], ['/faq/', 'faq'], ['/how-to-use/', 'how'], [BOOK ? '/inquiry/?type=soudan' : '/inquiry/?type=shindan', 'inquiry'], ...(BOOK ? [['/shindan/', 'shindan'], ['/inquiry/?type=shindan&from=car', 'goto']] : []), ['/nai-page', '404']]) {
     for (const w of [390, 1280]) {
       const { ctx, page, errors } = await open(browser, base, url, { width: w, height: 900 });
       await page.waitForTimeout(300);
       if (w === 390) ok(`${name}: 横スクロールが出ない`, (await page.evaluate(() => document.documentElement.scrollWidth)) <= 390);
       if (name === 'inquiry' && w === 390) {
-        ok('inquiry: 無料診断の案内が出る', await page.locator('#shindan').isVisible());
+        ok('inquiry: 案内が出る', await page.locator(BOOK ? '#soudan' : '#shindan').isVisible());
         const src = await page.getAttribute('#gform', 'src');
         ok('inquiry: フォームに予約用の内容が入る', /other_option_response=/.test(src) && /entry\.1665734970=/.test(src));
       }
+      if (name === 'goto' && w === 390) ok('inquiry: 無料診断で来た人は予約ページへ移る', new URL(page.url()).pathname + new URL(page.url()).search === '/shindan/?from=car' && (await page.locator('#back').getAttribute('href')) === '/lp/car/', page.url());
+      if (name === 'shindan' && w === 390) ok('shindan: 日時を選ぶ所が1画面目に入る', (await page.locator('#cal').boundingBox()).y < 420);
       ok(`${name}(${w}): エラーなし`, errors.length === 0, errors.join(' / '));
       await page.screenshot({ path: path.join(OUT, `${name}_${w}.png`), fullPage: w === 390 && ['tokusho', 'inquiry', '404'].includes(name) });
       await ctx.close();

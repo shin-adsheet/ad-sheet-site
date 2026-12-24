@@ -18,6 +18,10 @@ const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdswC5UjuD4xbpkot6UeyFmtm
 // LINE公式アカウントの友だち追加URL（https://lin.ee/… の形）。空のあいだは、公開サイトにLINEの部分を出さない
 //   入れると、追従フッター・トップの2つ目のボタン・LINEのブロック（QRつき）・よくある質問が出る
 const LINE_URL = process.env.LINE_URL || '';
+// 無料診断の予約：Googleカレンダーの予約ページのURL（https://calendar.google.com/calendar/appointments/schedules/… の形）
+//   入れると、/shindan/ ができて、「無料診断を予約」のボタンがすべてそこへ直接進む。空のあいだは、これまでどおりお問い合わせフォームへ
+//   BOOKING_URL=mock で、日時の部分だけ見本にして書き出せる（確認用。公開しない）
+const BOOKING_URL = process.env.BOOKING_URL || '';
 const BILLING = 'https://billing.stripe.com/p/login/bIY15B23Qe9lf04eUU';
 
 // アップロード画像ID → 公開パス（同じ画像は1つにまとめる）
@@ -214,10 +218,13 @@ const MAIN = [
       s = LINE_URL ? lineOn(s) : lineOff(s);
       s = must(s, 'href="https://www.linkedin.com/"', `href="${LINKEDIN}"`, 2);
       s = must(s, 'href="https://workspace.google.com/marketplace/app/%F0%9F%9F%A9%E3%82%A2%E3%83%89%E3%82%B7%E3%83%BC%E3%83%88%E5%BA%83%E5%91%8A%E8%87%AA%E5%8B%95%E6%9B%B8%E3%81%8D%E5%87%BA%E3%81%97%E3%83%84%E3%83%BC%E3%83%AB/761670620603" target="_blank" rel="noopener"', 'href="/tool/"');
-      s = must(s, '<a class="cta" href="#s-booking" style="margin-top: 36px;', '<a class="cta" href="/inquiry/?type=shindan" style="margin-top: 36px;');
+      s = must(s, '<a class="cta" href="#s-booking" style="margin-top: 36px;', `<a class="cta" href="${BOOKING_URL ? '/shindan/' : '/inquiry/?type=shindan'}" style="margin-top: 36px;`);
+      // 予約ページがあるときは、上の帯・1画面目・途中・追従フッターのボタンも、下まで送らずに直接進める
+      if (BOOKING_URL) { s = s.replace(/<a class="(cta|cta hide-sm|fbt sd)" href="#s-booking"/g, '<a class="$1" href="/shindan/"'); if (/class="(cta|fbt)[^"]*" href="#s-booking"/.test(s)) throw new Error('予約ボタンの行き先が残っています'); }
       s = must(s,
         '<a href="#s-top" style="color: #e6eeec">特定商取引法に基づく表記</a><a href="#s-top" style="color: #e6eeec">プライバシーポリシー</a><a href="#s-booking" style="color: #e6eeec">お問い合わせ</a>',
         '<a href="/tokusho/" style="color: #e6eeec">特定商取引法に基づく表記</a><a href="/privacy/" style="color: #e6eeec">プライバシーポリシー</a><a href="/inquiry/?type=shindan" style="color: #e6eeec">お問い合わせ</a><a href="/lp/car/" style="color: #e6eeec">新車ディーラーの方へ</a><a href="/samples/" style="color: #e6eeec">LP制作サンプル</a><a href="/tool/" style="color: #e6eeec">広告レポート自動化ツール「アドシート」</a>');
+      if (BOOKING_URL) s = must(s, 'href="/inquiry/?type=shindan" style="color: #e6eeec">お問い合わせ', 'href="/inquiry/?type=soudan" style="color: #e6eeec">お問い合わせ');
       // 顧問の解約条件は未確定のため、仮置きの文字を出さない
       s = s.replace(/\u200b?\[更新・解約の条件\]/, () => '');
       if (s.includes('更新・解約の条件]')) throw new Error('仮置きの文字が残っています');
@@ -261,7 +268,7 @@ const MAIN = [
     title: '新車ディーラーのWeb広告セカンドオピニオン｜代理店の広告を、来店につながる数字で無料点検',
     desc: '新車ディーラーの広告を5年以上運用している担当者が、代理店のレポートと広告アカウントを点検します。配信面・計測・自動の設定など8か所をチェック。代理店はそのままで、まずは無料点検から。',
     og: 'og-car.png',
-    fix(s) { return s; }
+    fix(s) { return BOOKING_URL ? must(must(s, 'href="/inquiry/?type=shindan&amp;from=car"', 'href="/shindan/?from=car"', 2), 'href="#c-book"', 'href="/shindan/?from=car"', 4) : s; }
   }
 ];
 
@@ -599,6 +606,7 @@ function inquiryPage() {
   var q = new URLSearchParams(location.search);
   var ask = q.get('type') === 'soudan';
   if (!ask && q.get('type') !== 'shindan') return;
+  ${BOOKING_URL ? "if (!ask) { location.replace('/shindan/' + (q.get('from') === 'car' ? '?from=car' : '')); return; }" : ''}
   var c = document.getElementById(ask ? 'soudan' : 'shindan');
   c.hidden = false;
   document.getElementById('tool-info').hidden = true;
@@ -697,6 +705,10 @@ m.save(d + '/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     write(`${key}/index.html`, docShell({ path: `/${key}/`, title: meta.title, desc: meta.desc, h1: meta.h1, body: docBody(key) }));
   }
   write('inquiry/index.html', inquiryPage());
+  if (BOOKING_URL) write('shindan/index.html', require('./shindan.js')({
+    booking: BOOKING_URL, line: LINE_URL, origin: ORIGIN,
+    head: headCommon({ title: '無料診断の予約｜しんのWeb広告セカンドオピニオン', desc: '空いている日時を選ぶだけで、広告の無料診断（オンライン60分）を予約できます。今の代理店は、そのままで大丈夫です。', url: ORIGIN + '/shindan/', og: 'og-top.png', site: 'しんのWeb広告セカンドオピニオン' })
+  }));
   write('ホーム/index.html', `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><title>アドシート</title><meta name="robots" content="noindex"><link rel="canonical" href="${ORIGIN}/tool/"><meta http-equiv="refresh" content="0; url=/tool/"></head>
 <body><p><a href="/tool/">アドシートのページへ移動します</a></p><script>location.replace('/tool/' + location.hash);</script></body></html>
@@ -709,7 +721,7 @@ m.save(d + '/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
   write('.nojekyll', '');
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ['/', '/lp/car/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
+  const urls = ['/', ...(BOOKING_URL ? ['/shindan/'] : []), '/lp/car/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
   // SSR：ブラウザで初回描画した結果をHTMLに焼き込む

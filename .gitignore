@@ -6,3 +6,5 @@ site_build/og/*.png
 site_build/qa/
 __pycache__/
 video_line/out/
+line_menu/out/
+line_menu/cover1.jpg

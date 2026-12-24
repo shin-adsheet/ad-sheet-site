@@ -35,6 +35,22 @@ LINE_URL=https://lin.ee/xxxxxxx node build.js   # QRコードも自動で入る�
 CANVAS=1 node build.js                          # Claude Design のキャンバスと同じ中身で書き出す（確認用。公開しない）
 ```
 
+## 無料診断の予約ページ（/shindan/）
+
+日時は Google カレンダーの予約ページ（予約スケジュール）を埋め込みます。URLが決まるまでは作られず、「無料診断を予約」はお問い合わせフォームへ進みます。
+
+```sh
+# URLが決まったら：build.js の BOOKING_URL に入れる（または下のように渡す）→ 書き出し → qa.js と car_qa.js → main へ
+BOOKING_URL=https://calendar.google.com/calendar/appointments/schedules/xxxx node build.js
+BOOKING_URL=mock LINE_URL=https://lin.ee/xxxxxxx node build.js   # 日時の所だけ見本にして見た目を確かめる（公開しない）
+```
+
+入れると、`/shindan/` ができ、トップの6か所とディーラー版の6か所の予約ボタンが直接そこへ進み、`/inquiry/?type=shindan` で来た人も移ります。ページの中身は `site_build/shindan.js`。
+
+## LINEの下に出るメニュー（リッチメニュー）
+
+`line_menu/menu.html` を `node line_menu/render.mjs` で書き出します（`out/menu.jpg` 2500×1686 と、トーク画面での見え方のイメージ）。
+
 | 場所 | 中身 |
 |---|---|
 | `video_line/` | LINEで配る動画3本（1080×1920・30fps）の元。`engine.js`＝時計を1コマずつ進める仕組み、`parts.js`＝管理画面などの共通部品 |
