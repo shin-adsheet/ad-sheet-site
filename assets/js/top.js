@@ -60,7 +60,7 @@ class Component extends DCLogic {
     this._vio = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) { v.pause(); return; }
       const p = v.play();
-      if (p && p.catch) p.catch(() => { if (v.isConnected && e.isIntersecting) v.controls = true; });
+      if (p && p.catch) p.catch(() => { if (v.isConnected && !v.error) v.controls = true; });
     }), { threshold: 0.35 });
     this._vio.observe(v);
   }
