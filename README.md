@@ -26,7 +26,7 @@ node qa.js      # 動作チェック
 
 ## LINEの導線と、LINEで配る動画
 
-トップには、LINEの公式アカウントへ誘導する部分（追従フッターの左のボタン、1画面目の2つ目のボタン、「見る場所、動画で送ります。」のブロック、最後のCTAの下、よくある質問）が入っています。
+トップには、LINEの公式アカウントへ誘導する部分（追従フッターの左のボタン、1画面目の2つ目のボタン、「動画3本で、自分で点検できます。」のブロック、最後のCTAの下、よくある質問）が入っています。
 友だち追加のURLが決まるまでは、`build.js` がまとめて外して書き出します（追従フッターの左は「相談・質問する」→ `/inquiry/?type=soudan`）。
 
 ```sh
@@ -37,10 +37,13 @@ CANVAS=1 node build.js                          # Claude Design のキャンバ�
 
 | 場所 | 中身 |
 |---|---|
-| `video_line/` | LINEで配る動画（1080×1920・30fps・91秒）の元。`engine.js`＝時計を1コマずつ進める仕組み、`scenes.js`＝管理画面などの共通部品、`story.js`＝場面と文字、`audio.py`＝BGMと効果音 |
-| `video_line/all.sh` | 書き出し（章ごとのファイル → つなぐ → 音をつける）→ `out/line_video.mp4`。1章だけ直すときは、その `out/c?.mp4` を消してから実行 |
-| `video_line/still.mjs` ・ `sheet.mjs` | 静止画と、流れの確認。`index.html?play` をブラウザで開くと再生できる |
-| `video_line/pics.mjs` | 表紙と、保存版の1枚（`card.html`）の画像 |
+| `video_line/` | LINEで配る動画3本（1080×1920・30fps）の元。`engine.js`＝時計を1コマずつ進める仕組み、`parts.js`＝管理画面などの共通部品 |
+| 1本目「見る」（91秒） | `index.html`、`scenes.js`＝上下の枠、`story.js`＝場面と文字、`audio.py`＝BGMと効果音 |
+| 2本目「読む」・3本目「聞く」 | `index2.html`＋`story2.js`、`index3.html`＋`story3.js`。`long.js`・`long.css`＝くわしい版の部品（せりふを `say()` で順に並べると、時刻が自動で決まる）、`audio_long.py`＝BGMと効果音 |
+| `video_line/all_long.sh` | `bash all_long.sh 2` ・ `bash all_long.sh 3` で書き出し → `out/video2.mp4` ・ `out/video3.mp4`。章ごとに1ファイルなので、1章だけ直すときは、その章の `out/v2_*.mp4` を消してから実行 |
+| `video_line/all.sh` | 1本目の書き出し（章ごとのファイル → つなぐ → 音をつける）→ `out/line_video.mp4`。1章だけ直すときは、その `out/c?.mp4` を消してから実行 |
+| `video_line/still.mjs` ・ `sheet.mjs` | 静止画と、流れの確認（2本目は `PAGE=index2.html` をつける。時刻は `#せりふの番号+秒` でも指定できる）。`index.html?play` をブラウザで開くと再生できる |
+| `video_line/pics.mjs` ・ `cards_long.mjs` | 表紙と、動画のあとに送る「保存版の1枚」の画像 |
 | `site_build/line/` | LPに載せる、動画の見本（9秒・音なし）とポスター画像 |
 
 ## 新車ディーラー版（/lp/car/）

@@ -1,0 +1,57 @@
+/* 2本目・3本目（くわしい版）。上：数式バー、中：説明の絵、下：話すところ、いちばん下：章のタブ */
+#tabs.lg>div{font-size:27px;gap:7px;letter-spacing:-.03em}
+#tabs.lg>div .num{font-size:28px}
+#tabs.w4>div{font-size:36px;gap:10px;letter-spacing:-.02em}
+#tabs.w4>div .num{font-size:38px}
+#tabs.lg .dn{color:var(--ac)}
+#tabs.lg .dn .pg{width:100%!important;opacity:.45}
+/* 話すところ */
+#talk{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:30;pointer-events:none}
+.tk{position:absolute;left:26px;top:1418px;width:772px;height:352px;background:#fff;border:9px solid var(--ink);border-radius:54px;box-shadow:0 22px 0 -8px rgba(15,29,27,.16);transform-origin:96% 70%}
+.tk svg{position:absolute;right:-63px;top:176px;width:66px;height:74px}
+.tl{position:absolute;left:35px;top:1427px;width:754px;height:334px;display:flex;flex-direction:column;justify-content:center;padding-left:36px;font-size:51px;font-weight:900;line-height:1.56;letter-spacing:.005em;white-space:nowrap}
+.tl .c{display:inline-block}
+.tl .t-m,.tl .t-y,.tl .t-r,.tl .t-a{position:relative;display:inline-block;isolation:isolate}
+.tl .t-m .mk{position:absolute;left:-.04em;right:-.04em;bottom:.12em;height:.4em;background:#8fdcc6;transform-origin:0 50%;z-index:-1}
+.tl .t-r{color:#d92f20}.tl .t-a{color:var(--ac)}.tl .t-y{color:#9a6a00}
+.tm{position:absolute;right:-26px;bottom:52px;transform-origin:50% 100%}
+/* 見出し（絵の上） */
+.cap.h{line-height:1.36}
+/* 章の扉 */
+.cd-n{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:520px;line-height:1;color:#fff}
+.cd-i{position:absolute;left:0;right:0;top:430px;display:flex;justify-content:center;color:#fff}
+.cd-t{position:absolute;left:0;right:0;top:930px;text-align:center;font-weight:900;font-size:132px;line-height:1.3;color:#fff;letter-spacing:.02em;white-space:nowrap}
+.cd-s{position:absolute;left:0;right:0;top:1150px;display:flex;justify-content:center}
+.cd-s span{padding:14px 44px 20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:900;font-size:50px;white-space:nowrap}
+/* 窓 */
+.win .vw{position:absolute;left:0;right:0;top:66px;bottom:0;overflow:hidden;background:#fff}
+.win.pp .strip{background:#e9efed;color:var(--ink)}
+/* 表 */
+.gh{position:absolute;left:0;right:0;display:flex;align-items:center;background:#f1f3f4;border-bottom:3px solid #dadce0;color:#5f6368;font-weight:700}
+.gr{position:absolute;left:0;right:0;display:flex;align-items:center;border-bottom:3px solid #e8eaed;background:#fff}
+.gc{position:relative;white-space:nowrap;font-weight:900;letter-spacing:-.02em}
+.gc.r{text-align:right}
+.gc small{display:block;font-size:.66em;line-height:1.3;color:#5f6368;font-weight:700;letter-spacing:0}
+.gb{position:absolute;inset:0;transform-origin:0 50%}
+.gb.g{background:#d9f3e6;border-left:16px solid #34A853}.gb.y{background:#fff0c2;border-left:16px solid #FBBC04}.gb.r{background:#fde0dc;border-left:16px solid #EA4335}
+.gt{position:absolute;padding:3px 20px 7px;border-radius:12px;color:#fff;background:var(--red);font-weight:900;line-height:1.4;white-space:nowrap;transform-origin:0 50%;z-index:4}
+.gt.g{background:#1e8e4e}.gt.y{background:#FBBC04;color:var(--ink)}.gt.k{background:var(--ink)}
+.gf{position:absolute;inset:-3px;border:9px solid var(--red);border-radius:16px;z-index:5}
+.gf.y{border-color:#FBBC04}.gf.g{border-color:#138275}
+/* ふだ */
+.chip{display:inline-flex;align-items:center;gap:14px;padding:12px 28px 16px;border-radius:18px;background:#fff;font-weight:900;white-space:nowrap}
+.dot{display:inline-block;width:.72em;height:.72em;border-radius:50%}
+.pl{position:absolute;display:flex;justify-content:center;left:0;right:0}
+/* 会話 */
+.cw{position:absolute;left:34px;width:1012px;border-radius:40px;overflow:hidden;background:#e4ecea;border:6px solid var(--ink);box-shadow:0 50px 80px -50px rgba(15,29,27,.6)}
+.cw .hd{display:flex;align-items:center;gap:18px;height:88px;padding:0 30px;background:#fff;border-bottom:3px solid var(--line);font-size:36px;font-weight:900}
+.cw .hd em{margin-left:auto;font-style:normal;font-size:26px;color:#6b7a76}
+.mb{position:absolute;padding:24px 34px 30px;font-weight:900;font-size:50px;line-height:1.5;white-space:nowrap}
+.mb.me{border-radius:36px 8px 36px 36px;background:#8ae69b;transform-origin:100% 0}
+.mb.ag{border-radius:8px 36px 36px 36px;background:#fff;transform-origin:0 0}
+.ic-p{position:absolute;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.tys{display:inline-flex;gap:14px;padding:18px 4px}
+.tys i{width:20px;height:20px;border-radius:50%;background:#8a9794}
+/* 紙のレポート */
+.rep{position:absolute;background:#fff;border-radius:16px;box-shadow:0 60px 90px -50px rgba(15,29,27,.7),0 0 0 3px #dfe6e4;transform-origin:50% 40%}
+.eq{position:absolute;left:0;right:0;text-align:center;color:#fff;font-weight:900;white-space:nowrap}
