@@ -23,6 +23,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     this._alive = false;
     if (this._io) this._io.disconnect();
+    if (this._vio) this._vio.disconnect();
     if (this._chart) this._chart.stop();
     if (this._bootTimer) clearTimeout(this._bootTimer);
   }
@@ -47,6 +48,21 @@ class Component extends DCLogic {
       Array.prototype.forEach.call(secs, (s) => this._io.observe(s));
     }
     if (cv && !this._chart) this.startChart();
+    this.watchVideo();
+  }
+
+  // 動画の見本：画面に入ったときだけ、音なしで流す
+  watchVideo() {
+    const v = document.querySelector('.lnvid video');
+    if (!v || this._vio || !('IntersectionObserver' in window)) return;
+    v.muted = true; v.loop = true; v.playsInline = true;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+    this._vio = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) { v.pause(); return; }
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { if (v.isConnected && e.isIntersecting) v.controls = true; });
+    }), { threshold: 0.35 });
+    this._vio.observe(v);
   }
 
   startChart() {
