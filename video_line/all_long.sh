@@ -1,5 +1,5 @@
 #!/bin/bash
-# くわしい版（2本目・3本目）を全部書き出す：  bash all_long.sh 2   （章ごとに1ファイル。1章だけ直すときは out/v2_*.mp4 のその章を消してから）
+# くわしい版（2本目・3本目・番外編1〜3＝4〜6）を全部書き出す：  bash all_long.sh 2   （章ごとに1ファイル。1章だけ直すときは out/v2_*.mp4 のその章を消してから）
 cd "$(dirname "$0")"; n=$1; export PAGE=index$n.html NODE_PATH=/opt/npm-tools/node_modules; node meta.mjs out/meta$n.json || exit 1
 python3 - $n > out/seg$n.txt <<'P'
 import json,sys

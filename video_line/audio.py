@@ -116,7 +116,7 @@ for s in S:
     elif k == 'stamp': tt = T(.22); put(np.sin(2 * np.pi * (70 * tt + 90 * .02 * (1 - np.exp(-tt / .02)))) * np.exp(-tt / .06) + .5 * bp(rng.standard_normal(len(tt)), 300, 2600) * np.exp(-tt / .018), t, .74 * v, 0, .2)
     elif k == 'sort': [put(pluck(f(m('D5') + q), .16), t + i * .055, .24, -.3 + i * .15, .2) for i, q in enumerate((0, 4, 7, 12, 16))]
     elif k == 'ask': [put(bell(f(m(n)), 1.2), t + i * .07, .24, -.25 + i * .25, .8) for i, n in enumerate(('D6', 'F#6', 'A6'))]
-    elif k == 'step': put(marimba(f(m(STEP[int(s['x'])]) + 12), .5), t, .5, -.3 + .15 * s['x'], .5)
+    elif k == 'step': i = min(int(s['x']), len(STEP) - 1); put(marimba(f(m(STEP[i]) + 12), .5), t, .5, -.3 + .15 * min(i, 4), .5)
     elif k == 'gem': [put(bell(f(m(n) + 12), .5), t + i * .045, .17, .3, .6) for i, n in enumerate(('B5', 'D6', 'F#6'))]
     elif k == 'tap': tt = T(.12); put(np.sin(2 * np.pi * 190 * tt) * np.exp(-tt / .025) + .4 * lp(rng.standard_normal(len(tt)), 2400) * np.exp(-tt / .006), t, .7)
     elif k == 'miss': tt = T(.42); p = 2 * np.pi * np.cumsum(np.where(tt < .16, 392, 294) * (1 + .012 * np.sin(2 * np.pi * 26 * tt))) / SR; put(lp(np.sign(np.sin(p)) * .5, 1900) * np.minimum(1, tt / .006) * np.where((tt > .14) & (tt < .17), 0, 1) * np.exp(-np.maximum(0, tt - .3) / .04), t, .24, 0, .2)
