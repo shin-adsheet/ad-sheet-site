@@ -41,7 +41,7 @@ h1,h2,h3,p,ul{margin:0}button,input,select,textarea{font:inherit;color:inherit}
 <style>
 .top{background:var(--sun)}
 .top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,3.6vw,48px)}
-h1{font-size:clamp(30px,4.6vw,50px);line-height:1.16;font-weight:900;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.16;font-weight:900;letter-spacing:-.01em}h1 span{display:inline-block}
 .top .ld{margin-top:16px;max-width:34em;font-weight:700}
 .lb{position:relative;background:#fff;border-radius:10px;padding:16px 18px 14px;box-shadow:0 22px 34px -22px rgba(80,54,0,.75);transform:rotate(-1.4deg)}
 .lb dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:3px 10px;font-size:14px;line-height:1.5}
@@ -55,7 +55,7 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.16;font-weight:900;letter-spac
 </style>
 <section class="top"><div class="w">
 <div>
-<h1>広告の消費期限チェッカー</h1>
+<h1><span>広告の</span><span>消費期限</span><span>チェッカー</span></h1>
 <p class="ld">広告の一覧を貼るだけで、過ぎた期限と、もうすぐ切れる期限を見つけます。貼った内容は、このページの外に送りません。</p>
 </div>
 <div class="lb" aria-live="polite">
@@ -115,7 +115,7 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.16;font-weight:900;letter-spac
 .li .m b{color:var(--red)}.li .d{font-size:13px;font-weight:900;margin-top:6px;grid-column:1}
 @media(max-width:560px){.li li{grid-template-columns:minmax(0,1fr)}.li .kd{display:flex;align-items:center;gap:10px}.li .d{margin:0}}
 .nil{margin-top:16px;padding:26px 20px;border-radius:16px;background:var(--bg2);font-weight:700}
-.nx{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px;padding:18px 20px;border-radius:16px;background:#fcefc7}.nx p{flex:1 1 260px;font-size:14px;line-height:1.75}.nx b{display:block;font-size:16px}.nx .bt{text-decoration:none;color:var(--ink)}
+.nx{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px;padding:18px 20px;border-radius:16px;background:#fcefc7}.nx p{flex:1 1 260px;font-size:14px;line-height:1.75}.nx b{display:block;font-size:16px}.nx .ls{display:flex;flex-wrap:wrap;gap:8px}.nx .bt{text-decoration:none;color:var(--ink)}
 .ft{background:var(--night);color:#e6eeec;font-size:13px}.ft .w{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px}.ft{align-items:center}.ft a{color:#e6eeec;padding:11px 0}
 </style>
 <section class="out">
@@ -125,7 +125,7 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.16;font-weight:900;letter-spac
 <p class="sm" id="msg" role="status" style="min-height:1.8em;margin-top:6px"></p>
 <ul class="li" id="li"></ul>
 <p class="nil" id="nil" hidden></p>
-<div class="nx"><p><b>この道具で分からないこと</b>リンク先のページの期限と合っているか。画像や動画の中の文字。どちらも、人の目での点検が必要です。</p><a class="bt" href="https://www.ad-sheet.com/inquiry/?type=soudan&amp;from=kigen">点検を相談する</a></div>
+<div class="nx"><p><b>この道具で分からないこと</b>リンク先のページの期限と合っているか。画像や動画の中の文字。どちらも、人の目での点検が必要です。</p><div class="ls"><a class="bt" href="https://www.ad-sheet.com/lp/kigen/">毎朝の見張りを見る</a><a class="bt" href="https://www.ad-sheet.com/inquiry/?type=soudan&amp;from=kigen">点検を相談する</a></div></div>
 </section>
 </div></main>
 <footer class="ft"><div class="w"><span>運営：アドシート（松崎 慎）</span><a href="https://www.ad-sheet.com/">しんのWeb広告セカンドオピニオン</a><span>判定は目安です。画像や動画の中の文字は読めません。法律の判断はしません。</span></div></footer>
