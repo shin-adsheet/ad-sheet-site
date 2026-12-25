@@ -42,10 +42,10 @@
   "3bcdc558f79223571a87daf41b03c90a"
  ],
  "pit": [
-  "95949b6a81984a0e2d341a894784bc2b",
+  "0d0ee31c21fdbf735154bee554a4fa90",
   "carlp/assets/pit.webp",
-  "lp-car/pit.3f83e0e6.webp",
-  "3f83e0e6b9163df52c4506e989e84b79"
+  "lp-car/pit.44ece709.webp",
+  "44ece709bc7a0f51db0619a7c556fdfe"
  ],
  "hero": [
   "201f87a9896c85e348c1d5bd6e55d1e0",
@@ -108,10 +108,10 @@
   "4ff18ce2eecc15383128d824990b5135"
  ],
  "js3d": [
-  "047a3168f1703b49dc3e93cf411abf2a",
+  "c1eec8968ce28163b5fcf4f9f0f5e376",
   "lp3d/dist/carlp3d.js",
-  "lp-car/js3d.c4c181a0.js",
-  "c4c181a0d3f3f6eae8e312804fe5a657"
+  "lp-car/js3d.022a91dd.js",
+  "022a91dd9828373d5c677316b67cd982"
  ],
  "hero_pc": [
   "24968b5a40f169b00d620e4958a42541",
