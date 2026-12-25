@@ -99,7 +99,7 @@ BOOKING_URL=mock LINE_URL=https://lin.ee/xxxxxxx node build.js   # 日時の所�
 
 ## 新車ディーラー版（/lp/car/）
 
-トップと同じ「短く・絵で伝わる」形です（390×664 で約15画面。くわしい説明は「＋」の小窓の中）。見た目の土台は、トップの `lp2/parts/top.css` をそのまま使います。
+トップと同じ「短く・絵で伝わる」形です（390×664 で約16画面。くわしい説明は「＋」の小窓の中）。見た目の土台は、トップの `lp2/parts/top.css` をそのまま使います。
 
 ```sh
 cd carlp/parts
