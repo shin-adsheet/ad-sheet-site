@@ -759,7 +759,7 @@ m.save(d + '/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
   write('CNAME', 'www.ad-sheet.com\n');
   write('.nojekyll', '');
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const urls = ['/', '/check/', ...(BOOKING_URL ? ['/shindan/'] : []), '/lp/car/', '/lp/kigen/', '/lp/kigen/check/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
