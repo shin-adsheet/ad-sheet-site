@@ -93,6 +93,7 @@
 .adg figcaption{margin-top:7px;font-size:16px;font-weight:900;line-height:1.4}.adg small{display:block;font-size:12.5px;font-weight:700;color:#a9bab6}
 .cad .note{color:#a9bab6}
 /* 人：任されている広告費 */
+.mes .w{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 16px 13px}.mes .w small{margin:0}.mes .w .num{margin:0 1px}
 .grow{margin-top:10px;padding:16px 16px 14px;border-radius:18px;background:rgba(255,255,255,.08)}
 .grow p{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;line-height:1.4}
 .grow small{font-size:13px;font-weight:700;color:#cfe0dc}.grow b{font-size:16px;font-weight:900}.grow .num{font-size:27px}
@@ -129,10 +130,11 @@
 @media (max-width:560px){.brand small{display:none}}
 @media (min-width:900px) and (max-width:1139px){.brand small{display:none}}
 @media (max-width:380px){.pcb .nx{padding:0 18px;font-size:16px}}
-@media (max-width:340px){.pill{font-size:12px;padding:5px 12px 5px 9px;white-space:nowrap}.cvs{margin-top:-6px}}
+@media (max-width:340px){.mes small{font-size:12px;letter-spacing:-.05em}.pill{font-size:12px;padding:5px 12px 5px 9px;white-space:nowrap}.cvs{margin-top:-6px}}
 @media (max-width:560px) and (max-height:610px){.cth{padding-top:12px}.ch1{font-size:clamp(35px,10.6vw,42px)}.cvs{height:clamp(190px,56vw,230px)}}
 @media (min-width:561px) and (max-width:899px){.stv{--la:112px;--lb:128px}.cth{text-align:center;padding-top:34px}.cvs{height:52vw}.cis{grid-template-columns:repeat(3,minmax(0,1fr))}.cis p{font-size:16px;padding:12px 8px 14px}.adg{max-width:560px}.pcd,.pcb{max-width:560px;margin-left:auto;margin-right:auto}}
 @media (min-width:900px){
+.mes .w{padding:14px 24px 17px}
 .brand small{font-size:13px;margin-left:12px;padding:3px 12px 4px}
 .arug{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0 72px;align-items:center}
 .dash{margin-top:0;padding:44px 36px 34px;border-radius:34px}.gz{width:320px}.lps{margin-top:26px}.lps svg{width:42px;height:42px}.lps small{font-size:15px}.dash .ckm{font-size:17px;margin-top:20px}

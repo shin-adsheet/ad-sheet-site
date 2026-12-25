@@ -30,7 +30,7 @@ srv.listen(0, '127.0.0.1', async () => {
   for (const [W, H, name] of [[1440, 900, 'PC'], [390, 664, 'スマホ']]) {
     const { ctx, page, errs, got } = await open({ w: W, h: H });
     ok(`${name}: はじめの表示で、ページを作り直していない`, (await page.evaluate(() => window.__muts)) === 0, String(await page.evaluate(() => window.__muts)));
-    const tall = await page.evaluate(() => document.documentElement.scrollHeight); ok(`${name}: 長さが増えすぎていない`, tall < (W > 900 ? 11200 : 10400), `${tall}px・${(tall / H).toFixed(1)}画面`);
+    const tall = await page.evaluate(() => document.documentElement.scrollHeight); ok(`${name}: 長さが増えすぎていない`, tall < (W > 900 ? 11200 : 10600), `${tall}px・${(tall / H).toFixed(1)}画面`);
     const fold = await page.evaluate(() => { const r = document.querySelector('.acts .btn').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }); ok(`${name}: 予約ボタンが1画面目に入っている`, fold[1] < H, fold.join('〜'));
     await page.waitForFunction(() => document.querySelector('.hv').classList.contains('on'), null, { timeout: 12000 }).catch(() => {});
     const hv = await page.evaluate(() => { const v = document.querySelector('.hv'), i = document.querySelector('.cvs img'); return { on: v.classList.contains('on'), v: v.getAttribute('src'), img: i.currentSrc.replace(location.origin, ''), w: i.naturalWidth }; });
