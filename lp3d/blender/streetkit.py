@@ -66,7 +66,7 @@ def hedge():
     i = Item('hedge')
     for k in range(6): i.ball(.42, (-1.5 + k * .6, 0, .36), ('#57ae6e', '#66bd7c', '#4fa566')[k % 3], 14, (1.05, .85, 1))
     return i.done()
-STREET = [house_a, house_b, nursery, market, cartshop, bag, stroller, cooler, rail, signal, hedge, tree, bush, streetlamp, box_, person_parts]
+STREET = [house_a, house_b, nursery, market, cartshop, bag, stroller, cooler, rail, signal, hedge, tree, bush, streetlamp, box_]
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'show'; reset(); obs = make_all(STREET); print(sum(tri_count([o]) for o in obs))
     wins = [o for o in obs if o.name.endswith('_win')]; rest = [o for o in obs if o not in wins]

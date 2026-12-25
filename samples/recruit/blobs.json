@@ -1,15 +1,15 @@
 {
  "po": [
-  "63782caddfca5e3e243bc51b86e1292b",
+  "5c55187032c68ec29c584242f1ddb166",
   "samples/recruit/assets/po.webp",
-  "samples/recruit/po.8241d0.webp",
-  "8241d0181e775c6d1d550c4cfde5250a"
+  "samples/recruit/po.5c5518.webp",
+  "5c55187032c68ec29c584242f1ddb166"
  ],
  "po_sp": [
-  "800149bfb9530ed70093ee305625f1a1",
+  "70caece2eac6ab620b740c898534b91f",
   "samples/recruit/assets/po_sp.webp",
-  "samples/recruit/po_sp.f52536.webp",
-  "f525361d6ddea3740e1c9731889d5e5b"
+  "samples/recruit/po_sp.70caec.webp",
+  "70caece2eac6ab620b740c898534b91f"
  ],
  "goods": [
   "cb8d219ba19e275fdc53c7f3dc5593c5",
@@ -18,34 +18,34 @@
   "bae8d17eceabcdaf18ae6958746f5706"
  ],
  "job0": [
-  "f8de0cfaf3d101716eec0c207caa42a7",
+  "5d600327f37d773a03aa251c8c81f005",
   "samples/recruit/assets/job0.webp",
-  "samples/recruit/job0.d75a16.webp",
-  "d75a16a8fc87a7f1e069ee22079b13e0"
+  "samples/recruit/job0.5d6003.webp",
+  "5d600327f37d773a03aa251c8c81f005"
  ],
  "job1": [
-  "d75e36d916a8b49eda1b8289b800ab4f",
+  "8efdbffd047b30585d257e4b0a20253d",
   "samples/recruit/assets/job1.webp",
-  "samples/recruit/job1.b1d707.webp",
-  "b1d7070091be732900b75b0d20453a83"
+  "samples/recruit/job1.8efdbf.webp",
+  "8efdbffd047b30585d257e4b0a20253d"
  ],
  "job2": [
-  "e82c0d796241cdb8ec3a59e26317ccbf",
+  "c0a564546fca39184f1b6c8ef295d680",
   "samples/recruit/assets/job2.webp",
-  "samples/recruit/job2.0b6448.webp",
-  "0b6448a348c15130958614b564ea8dc2"
+  "samples/recruit/job2.c0a564.webp",
+  "c0a564546fca39184f1b6c8ef295d680"
  ],
  "job3": [
-  "ccd93721e24b2cd247abeefff4cde4b4",
+  "f3be3ef908dab838c9b57062fad9619f",
   "samples/recruit/assets/job3.webp",
-  "samples/recruit/job3.edc1e0.webp",
-  "edc1e0387d58d126a61db2fd2bc49a76"
+  "samples/recruit/job3.f3be3e.webp",
+  "f3be3ef908dab838c9b57062fad9619f"
  ],
  "job4": [
-  "e484bb79f93908a2d1d9cc5ead90b739",
+  "dd37ae571a0a32dda3f6cf99d4fdae83",
   "samples/recruit/assets/job4.webp",
-  "samples/recruit/job4.7d8c30.webp",
-  "7d8c308ec86e2f5e7f1aea43b6a7d2cd"
+  "samples/recruit/job4.dd37ae.webp",
+  "dd37ae571a0a32dda3f6cf99d4fdae83"
  ],
  "morning": [
   "8149294bd5f707c355ad91264acb6079",
@@ -90,9 +90,9 @@
   "3356750e8343c408d2c82d911d43ade7"
  ],
  "js3d": [
-  "9a3b3c9b431db5f512b0eb0578751d44",
+  "2d314b30cc09dac1e4a1a45e04b18b19",
   "lp3d/dist/recruit3d.js",
-  "samples/recruit3d.29679dd3.js",
-  "29679dd37eb831cf6c00a9a5a723873b"
+  "samples/recruit3d.2d314b30.js",
+  "2d314b30cc09dac1e4a1a45e04b18b19"
  ]
 }

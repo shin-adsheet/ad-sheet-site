@@ -252,7 +252,7 @@ class Component extends DCLogic {
     // スマホ：はじめは見出しとボタンのあいだに小さく、体験が始まったら伝票の下に大きく、棚を写す
     this._free = (dur) => {
       if (!this._v) return; if (window.innerWidth > 860 || flat) { this._v.setFree(null, 0); return; } const t = root.querySelector('.ttl'), g = root.querySelector('.go2'), l = root.querySelector('.fv .sl'), h = fv.offsetHeight;
-      if (t && g) this._v.setFree([t.offsetTop + t.offsetHeight + 20, g.offsetTop - 2, 1.1], dur); else if (l) { const b = l.offsetTop + l.offsetHeight, low = b + 74 > h * 0.52; this._v.setFree([low ? b + 14 : b + 74, h - 4, low ? 0 : 0.86], dur); }
+      if (t && g) this._v.setFree([t.offsetTop + t.offsetHeight + 20, g.offsetTop - 2], dur); else if (l) { const b = l.offsetTop + l.offsetHeight, low = b + 74 > h * 0.52; this._v.setFree([low ? b + 14 : b + 74, h - 4], dur); }
     };
     this._scroll();
     const go = async () => { try { if (!window.LP3D || !window.LP3D.ok()) throw 0; if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('900 40px "Noto Sans JP"', 'A'), new Promise((r) => setTimeout(r, 400))]); this._v = await window.LP3D.pickGame(fv.querySelector('canvas'), { onPick: (i) => this.pick(i) }); this._free(0); this.setState({ v3d: 'on' }); } catch (e) { this.setState({ v3d: 'off' }); } };

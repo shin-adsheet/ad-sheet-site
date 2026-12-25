@@ -1,4 +1,4 @@
-"""引っ越し・採用のページ用：おもちゃのような質感の家具・トラック・人・倉庫の部品"""
+"""引っ越し・採用のページ用：おもちゃのような質感の家具・トラック・小鳥・倉庫の部品（3Dの人は置かない）"""
 import sys; sys.path.insert(0, '/home/claude/work/lp3d/blender')
 from lib import *
 from surf import *
@@ -206,29 +206,11 @@ def brim(r0, ln, z0, th=.014, cy=0, spread=64, drop=.030, lift=.026):
     for i in range(nu - 1): F.append((at(0, i, 0), at(1, i, 0), at(1, i + 1, 0), at(0, i + 1, 0))); F.append((at(0, i, nt - 1), at(0, i + 1, nt - 1), at(1, i + 1, nt - 1), at(1, i, nt - 1)))
     o = mesh_obj('brim', V, F); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); shade_smooth(o, 70); return o
 
-# ---- 人（おもちゃの体形。原点は足もと、正面は -Y） ------------------------------------------
-def person_parts():
-    out = []; SKIN = '#f6cfae'
-    h = Item('p_head'); h.surf(loft(*zip(*[(z, r * 1.02, r * .98, 0) for z, r in [(1.02 + .40 * (1 - math.cos(math.pi * k / 16)) / 2, .215 * math.sin(math.pi * k / 16) ** .82) for k in range(1, 16)]]), None, 2.3, 40, True, True, 3), SKIN)
-    for x in (-.075, .075): h.ball(1, (x, -.208, 1.215), '#2a211c', 14, (.021, .012, .029))
-    for x in (-.125, .125): h.ball(1, (x, -.185, 1.150), '#f4a58e', 14, (.030, .010, .018))
-    h.pipe([(-.040, -.214, 1.142), (-.022, -.219, 1.130), (0, -.221, 1.126), (.022, -.219, 1.130), (.040, -.214, 1.142)], .0065, '#a4503c', 6); h.ball(.020, (0, -.218, 1.175), '#eebb98', 12)
-    for x in (-.212, .212): h.ball(1, (x, .0, 1.185), SKIN, 14, (.026, .035, .045))
-    h.cyl(.062, .16, (0, .004, .985), '#efc29d', 20, 'Z', .02)
-    out.append(h.done())
-    zz = [.40, .44, .54, .66, .78, .88, .95, .985]; t = Item('p_torso'); t.surf(loft(zz, [.155, .172, .178, .172, .168, .160, .125, .075], [.112, .126, .132, .128, .122, .112, .088, .06], [0] * 8, None, 3.0, 36, True, True, 3), WHITE); out.append(t.done())     # 色はJSで変える
-    v = Item('p_vest'); L = loft([.47, .52, .62, .74, .85, .93], [.186, .190, .187, .182, .174, .150], [.139, .144, .141, .136, .127, .108], [0] * 6, None, 3.0, 36, False, False, 1); v.surf(L, '#ffd23a')
-    v.surf(loft([.585, .625], [.1905, .190], [.1445, .1440], [0] * 2, None, 3.0, 36, False, False, 1), '#f4f6f4'); v.surf(loft([.70, .735], [.187, .185], [.141, .139], [0] * 2, None, 3.0, 36, False, False, 1), '#f4f6f4'); out.append(v.done())
-    a = Item('p_arm'); a.pipe([(0, 0, 0), (0, 0, -.09), (0, -.006, -.20), (0, -.016, -.275)], [.052, .056, .050, .046], WHITE, 14); a.ball(.053, (0, 0, .0), WHITE, 16); out.append(a.done())
-    hd = Item('p_hand'); hd.ball(.052, (0, -.018, -.315), SKIN, 16); out.append(hd.done())
-    l = Item('p_leg'); l.pipe([(0, 0, .02), (0, 0, -.10), (0, 0, -.30)], [.078, .078, .066], WHITE, 16); out.append(l.done())
-    sh = Item('p_shoe'); sh.box((.125, .215, .095), (0, -.030, -.375), WHITE, .042, 4); sh.box((.130, .222, .030), (0, -.030, -.412), OFF, .012, 2); out.append(sh.done())
+# ---- 帽子とヘルメット（3Dの人は置かない。働く場所だとわかるように、荷物の上に置く。高さは頭にかぶる位置のまま） ----
+def wear():
+    out = []
     cp = Item('p_cap'); cp.surf(loft([1.268, 1.305, 1.352, 1.400, 1.434, 1.453], [.227, .231, .218, .181, .119, .05], [.223, .227, .214, .177, .115, .05], [0] * 6, None, 2.2, 40, True, False, 3), WHITE); cp.put(brim(.222, .150, 1.292), WHITE); cp.ball(.018, (0, 0, 1.460), WHITE, 12); out.append(cp.done())
     hm = Item('p_helmet'); hm.surf(loft([1.265, 1.30, 1.36, 1.42, 1.465, 1.49], [.240, .244, .232, .190, .122, .05], [.240, .244, .232, .190, .122, .05], [0] * 6, None, 2.1, 40, True, False, 3), YEL); hm.surf(loft([1.255, 1.268], [.262, .256], [.275, .268], [0] * 2, [-.012] * 2, 2.1, 40, False, False, 1), YEL); hm.box((.05, .40, .04), (0, 0, 1.462), WHITE, .018, 3); out.append(hm.done())
-    h1 = Item('p_hairM'); h1.surf(loft([1.17, 1.20, 1.27, 1.31], [.212, .221, .224, .200], [.186, .196, .208, .19], [0] * 4, [.036, .030, .020, .015], 2.3, 40, True, False, 2), '#2c211b'); out.append(h1.done())
-    ht = Item('p_hairTop'); ht.surf(loft([1.255, 1.29, 1.34, 1.40, 1.435, 1.45], [.226, .230, .220, .175, .110, .04], [.214, .220, .214, .176, .112, .04], [0] * 6, [.022, .014, .006, 0, 0, 0], 2.3, 40, True, False, 3), WHITE)
-    ht.ball(1, (-.05, -.165, 1.335), WHITE, 18, (.13, .055, .060)); ht.ball(1, (.085, -.160, 1.340), WHITE, 18, (.10, .055, .050)); out.append(ht.done())
-    h2 = Item('p_hairF'); h2.surf(loft([1.02, 1.04, 1.10, 1.20, 1.27, 1.31], [.185, .205, .226, .230, .225, .200], [.105, .125, .150, .188, .208, .19], [0] * 6, [.090, .085, .068, .042, .022, .015], 2.3, 40, True, True, 2), '#4a3326'); h2.ball(.070, (0, .235, 1.17), '#4a3326', 18); out.append(h2.done())
     return out
 
 # ---- 小鳥のマスコット（原点は体の中心、正面は -Y） ------------------------------------------
@@ -379,7 +361,7 @@ def goods():
 WARE = [bin_, pickshelf, carton, conveyor, pallet, rack, forklift, goods]
 
 FURN = [fridge, washer, bed, tv, sofa, cupboard, desk, shelf, bike, microwave, aircon, cases, table, plant, lamp, box_, rug]
-MOVE_EXTRA = [truck_cab, wheel_t, person_parts, bird, tree, bush, streetlamp]
+MOVE_EXTRA = [truck_cab, wheel_t, bird, tree, bush, streetlamp]
 # ---- 焼き込み：色 × かげり を1つの頂点カラーにまとめる ---------------------------------
 def finish(obs, samples=40, dist=.5, floor=True, strength=1.0):
     sc = bpy.context.scene
@@ -406,7 +388,7 @@ if __name__ == '__main__':
     reset()
     if mode == 'export':
         obs = make_all(FURN + MOVE_EXTRA + [room]); finish(obs, 48, .5, True, .85); export_glb('/home/claude/work/lp3d/models/moving_raw.glb', obs)
-        reset(); obs = make_all(WARE + [person_parts, box_]); finish(obs, 48, .4, True, .85); export_glb('/home/claude/work/lp3d/models/recruit_raw.glb', obs); sys.exit()
+        reset(); obs = make_all(WARE + [wear, box_]); finish(obs, 48, .4, True, .85); export_glb('/home/claude/work/lp3d/models/recruit_raw.glb', obs); sys.exit()
     obs = make_all({'room': FURN + [room], 'ware': WARE + [box_]}[mode]); print(sum(tri_count([o]) for o in obs), [(o.name, tri_count([o])) for o in obs if tri_count([o]) > 3000])
     finish(obs, 24, .5, True, .85); show_material(); O = {o.name: o for o in obs}
     def inst(n, loc, rz=0, rx=0, sc=1):

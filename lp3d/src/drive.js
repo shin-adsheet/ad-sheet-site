@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Stage, clamp, lerp, smooth, ease, easeOut, easeBack, rng } from './core.js';
 import { loadGlb, parts } from './glb.js';
 import { makeHinata, CAR_COLORS } from './hinata.js';
-import { Kit, clay, walk, wave } from './toy.js';
+import { Kit, clay, beachBall } from './toy.js';
 import streetBytes from '../models/street.glb';
 
 const C = (h) => new THREE.Color(h);
@@ -134,18 +134,14 @@ export async function dealerDrive(canvas, opts = {}) {
   // 半径の線と「4.9m」
   const radM = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0, depthTest: false }), rl = new THREE.Group(); rl.position.y = 0.05; end.add(rl); const bar = new THREE.Mesh(new THREE.BoxGeometry(1, 0.012, 0.075).translate(-0.5, 0, 0), radM); rl.add(bar); const tick = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.012, 0.62), radM); rl.add(tick); bar.renderOrder = tick.renderOrder = 3;
   const lab = (() => { const c = document.createElement('canvas'); c.width = 320; c.height = 144; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); if (g.roundRect) g.roundRect(6, 6, 308, 132, 44); else g.rect(6, 6, 308, 132); g.fill(); g.fillStyle = '#14213d'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const f = opts.font || getComputedStyle(canvas).fontFamily; g.font = `900 96px ${f}`; g.fillText('4.9', 128, 106); g.font = `900 52px ${f}`; g.fillText('m', 242, 106); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const q = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, opacity: 0, depthTest: false, toneMapped: false, fog: false })); q.scale.set(1.78, 0.8, 1); q.renderOrder = 4; return q; })(); rl.add(lab);
-  // 手をふるおばあちゃん、ポスト
-  const gran = K.person({ hair: 'F', hairColor: '#e6e3de', hairTop: '#d9d5cf', top: '#b99bd8', leg: '#6d6276', shoe: '#8a5a44', scale: 0.92 }); end.add(gran); { const [x, z] = on(312, 7.35); gran.position.set(x, 0.14, z); gran.rotation.y = Math.atan2(-x, -z); }
+  // ポスト
   { const g = new THREE.Group(), red = sm('#e2432f', { roughness: 0.5 }), dk = sm('#2b2320'); const add = (geo, m, y, z = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(0, y, z); q.castShadow = true; g.add(q); }; add(new THREE.CylinderGeometry(0.24, 0.26, 0.16, 28), red, 0.08); add(new THREE.CylinderGeometry(0.22, 0.22, 0.92, 28), red, 0.6); add(new THREE.CylinderGeometry(0.27, 0.27, 0.07, 28), red, 1.08); add(new THREE.SphereGeometry(0.25, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.6, 1), red, 1.11); add(new THREE.BoxGeometry(0.26, 0.035, 0.03), dk, 0.94, 0.215); add(new THREE.BoxGeometry(0.2, 0.22, 0.02), sm('#fff6e6'), 0.68, 0.215); const [x, z] = on(18, 7.4); g.position.set(x, 0.14, z); g.rotation.y = -Math.PI / 2; g.scale.setScalar(1.15); end.add(g); }
 
   const CW = POS[4] - 7.4; for (let i = 0; i < 8; i++) flat(3.0, 0.52, lmat, CW, 0.02, -3.3 + i * 0.95); put('signal', CW + 2.0, -4.7, Math.PI / 2);
 
-  // ---- 人 ----
-  const boy = K.person({ hair: 'M', cap: '#ffcf33', top: '#7fc4ea', leg: '#3e5a7a', shoe: '#ff8a5c', scale: 0.62 }), mom = K.person({ hair: 'F', top: '#fff3df', leg: '#7a8f6d', shoe: '#d9b48a', scale: 0.98 }), tea = K.person({ hair: 'F', hairColor: '#6b4a38', top: '#ffb1a0', leg: '#4a6b8a', scale: 0.96 });
-  for (const p of [boy, mom, tea]) world.add(p); tea.position.set(POS[1] + 3.2, 0, -5.6); tea.rotation.y = -0.4;
-  const dad = K.person({ hair: 'M', top: '#4d7fb0', leg: '#c9b48c', shoe: '#ffffff', scale: 1.06 }), girl = K.person({ hair: 'F', top: '#ff9f8a', leg: '#5a6f9a', shoe: '#ffffff', scale: 0.74 }); world.add(dad, girl); dad.position.set(POS[2] - 4.4, 0, 1.5); dad.rotation.y = 1.9; girl.position.set(POS[2] - 4.9, 0, 0.45); girl.rotation.y = 1.6;
+  // ---- 子どものボール（3Dの人は置かない。スライドドアでは自分でのりこみ、夜は道へころがり出る） ----
+  const ball = beachBall(0.25), ball2 = beachBall(0.42); world.add(ball, ball2);
   put('cart', POS[2] - 5.9, 1.0, -0.4);
-  const ped = K.person({ hair: 'M', top: '#8b7fd0', leg: '#2e3b55', scale: 1.0 }); world.add(ped); const pedM = []; ped.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); pedM.push([o.material, o.material.color.clone()]); } });   // 夜は、ヘッドライトに照らされて見えるように明るくする
   // 荷物
   const load = [['stroller', [-1.42, 0.55, -0.32], 0, 0.88], ['box', [-1.62, 0.55, 0.42], 0.2, 1.05], ['cooler', [-1.12, 0.55, 0.40], 0.1, 1.0], ['box', [-1.60, 0.90, 0.40], -0.2, 0.95], ['bag', [-1.92, 0.55, 0.06], 0.3, 1.0]].map(([n, p, r, s], i) => { const g = K.get(n); g.scale.setScalar(s); scene.add(g); return { g, p: new THREE.Vector3(...p), r, from: new THREE.Vector3(-4.0 - (i % 3) * 0.55, 0, 2.6 - i * 0.62) }; });
 
@@ -175,7 +171,7 @@ export async function dealerDrive(canvas, opts = {}) {
   const CAMS = { land: [[1.04, 0.085, 8.3, 0.1, 0.92, 0], [0.40, 0.14, 9.0, 0.0, 1.0, 0], [-0.80, 0.22, 9.4, -0.9, 1.02, 0], [0.02, 1.08, 25.0, 0, 0, 0], [-1.24, 0.13, 13.4, -3.4, 0.92, 0]], port: [[0.98, 0.13, 13.4, 0.1, 0.80, 0], [0.38, 0.17, 17.7, 0.28, 0.86, 0], [-0.80, 0.27, 17.0, -1.0, 0.95, 0], [0.02, 1.10, 36.5, 0, 0, 0], [-1.40, 0.17, 18.5, -3.2, 0.5, 0.3]] };
   const cv = { az: 1, el: .1, d: 9, x: 0, y: 1, z: 0 };
   // 歩行者が止まる位置。横幅がせまい横長の画面では、左の説明カードに隠れないよう右へ寄せる
-  const pedZ = () => { const a = st.w / st.h; return a < 0.95 ? 1.4 : lerp(3.0, 1.2, clamp((a - 1.3) / 0.35, 0, 1)); };
+  const outZ = () => { const a = st.w / st.h; return a < 0.95 ? 1.4 : lerp(3.0, 1.2, clamp((a - 1.3) / 0.35, 0, 1)); };
   function camAt(p) {
     const port = st.w / st.h < 0.95, L = port ? CAMS.port : CAMS.land; const k = [[0, 0], [CH[0][1], 0], [CH[1][0] + 0.01, 1], [CH[1][1], 1], [CH[2][0] + 0.01, 2], [CH[2][1], 2], [CH[3][0] + 0.005, 3], [CH[3][1] - 0.01, 3], [CH[4][0] + 0.01, 4], [1, 4]];
     let a = L[4], b = L[4], t = 0; for (let i = 1; i < k.length; i++) if (p <= k[i][0]) { a = L[k[i - 1][1]]; b = L[k[i][1]]; t = ease((p - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0])); break; }
@@ -201,7 +197,6 @@ export async function dealerDrive(canvas, opts = {}) {
     dome.position.copy(c.position);
   };
   s.cx = 0; s.cz = 0;
-  const hop = (g, a, b, k, h) => { g.position.lerpVectors(a, b, k); g.position.y += Math.sin(Math.PI * k) * h; };
   const va = new THREE.Vector3(), vb = new THREE.Vector3();
   function update(dt, time) {
     s.pp += (s.p - s.pp) * Math.min(1, dt * (st.reduced ? 60 : 7)); if (Math.abs(s.p - s.pp) < 1e-5) s.pp = s.p; const p = s.pp;
@@ -218,21 +213,19 @@ export async function dealerDrive(canvas, opts = {}) {
     const uc = smooth(CH[3][0] - 0.05, CH[3][0] + 0.004, p) * (1 - smooth(CH[3][1] - 0.01, CH[4][0], p)); s.cx = lerp(x, 1.4, uc); s.cz = lerp(z, UC[1], uc);
     // 1：スライドドア
     const op = smooth(0.04, 0.30, k1) * (1 - smooth(0.80, 0.98, k1)); car.slide('R', op);
-    const hk = smooth(0.34, 0.62, k1); va.set(P + 0.55, 0, 3.6); vb.set(P - 0.62, 0.42, 0.42); boy.visible = k1 > 0.001 && k1 < 0.999 || (p > CH[1][0] - 0.06 && p < CH[1][1] + 0.02); mom.visible = tea.visible = p > CH[0][1] && p < CH[2][0]; const wk = smooth(0.0, 0.34, k1);
-    if (hk <= 0) { boy.position.set(POS[1] + 2.4 - 1.85 * wk, 0, 3.9 - 0.3 * wk); boy.rotation.y = -2.2 - wk * 0.9; walk(boy, time, k1 > 0 && k1 < 0.34 ? 1 : 0.15); } else { va.x = POS[1] + 0.55; vb.set(POS[1] - 0.44, 0.42, 0.44); hop(boy, va, vb, hk, 0.42); boy.rotation.y = lerp(-3.1, Math.PI / 2 - Math.PI * 2, hk); walk(boy, 0, 0); const sit = smooth(0.55, 1, hk); boy.userData.leg[0].rotation.x = boy.userData.leg[1].rotation.x = -1.45 * sit; }
-    if (hk > 0.98) boy.position.x = POS[1] - 0.44 + (p > CH[1][1] ? P - POS[1] : 0);
-    mom.position.set(POS[1] + 2.75, 0, 2.5); mom.rotation.y = -1.25; wave(mom, time, 0); wave(tea, time, 1);
+    { const a = seg(k1, 0.06, 0.38), b = seg(k1, 0.38, 0.60), B = [POS[1] + 0.05, 1.85]; ball.visible = p > CH[1][0] - 0.06 && p < CH[3][0];
+      if (b <= 0) ball.position.set(lerp(POS[1] + 2.5, B[0], a), 0.25 + Math.abs(Math.sin(a * Math.PI * 3)) * 0.55 * (1 - a * 0.5), lerp(4.3, B[1], a)); else { const e = ease(b); ball.position.set(lerp(B[0], P + x - 0.46, e), lerp(0.25, 0.925, e) + Math.sin(Math.PI * b) * 0.22, lerp(B[1], z + 0.36, e)); } ball.rotation.set(-(a * 9 + b * 3), 0, a * 8 + b * 2); }
     // 2：荷室
-    const go = smooth(0.03, 0.22, k2) * (1 - smooth(0.90, 1.0, k2)); car.gate(easeOut(go)); dad.visible = girl.visible = p > CH[1][1] && p < CH[3][1]; wave(girl, time, 1); dad.userData.arm[1].rotation.x = -1.2 - Math.sin(time * 3) * 0.12 * (k2 > 0.2 && k2 < 0.85 ? 1 : 0); dad.userData.arm[0].rotation.x = -1.1;
+    const go = smooth(0.03, 0.22, k2) * (1 - smooth(0.90, 1.0, k2)); car.gate(easeOut(go));
     load.forEach((L, i) => { const t0 = 0.22 + i * 0.115, k = clamp((k2 - t0) / 0.15, 0, 1); L.g.visible = p > CH[1][1] + 0.02 && p < CH[3][0]; va.copy(L.from); va.x += POS[2] - P; va.z += 0; vb.copy(L.p); vb.x += x; vb.z += z; const e = ease(k); L.g.position.lerpVectors(va, vb, e); L.g.position.y += Math.sin(Math.PI * e) * 0.95; L.g.rotation.y = L.r + (1 - e) * (0.8 + i); });
     // 3：小回り
     const ak = smooth(CH[3][0] - 0.01, CH[3][0] + 0.02, p) * (1 - smooth(CH[3][1], CH[3][1] + 0.03, p)); arcMat.opacity = ak * 0.95; arcs.visible = ak > 0.01; arcs.rotation.y = 0; trail.material.opacity = ak * 0.62; trail.visible = ak > 0.01; trail.geometry.setDrawRange(0, Math.floor(ease(k3) * 60) * 6);
-    const rk = easeOut(smooth(CH[3][0] - 0.004, CH[3][0] + 0.035, p)) * (1 - smooth(CH[3][1], CH[3][1] + 0.02, p)); radM.opacity = ak; bar.scale.x = Math.max(0.001, 4.9 * rk); tick.position.x = -4.9 * rk; lab.position.set(-3.1 * rk, 0.02, 0); lab.material.opacity = ak * smooth(0.5, 0.95, rk); rl.visible = ak > 0.01; gran.visible = cat.visible = p > CH[2][1]; if (gran.visible) wave(gran, time, 1);
+    const rk = easeOut(smooth(CH[3][0] - 0.004, CH[3][0] + 0.035, p)) * (1 - smooth(CH[3][1], CH[3][1] + 0.02, p)); radM.opacity = ak; bar.scale.x = Math.max(0.001, 4.9 * rk); tick.position.x = -4.9 * rk; lab.position.set(-3.1 * rk, 0.02, 0); lab.material.opacity = ak * smooth(0.5, 0.95, rk); rl.visible = ak > 0.01; cat.visible = p > CH[2][1];
     { const dx = x - 1.4, dz = z - UC[1], want = Math.atan2(dx, dz); let e = want - s.cat; e = Math.atan2(Math.sin(e), Math.cos(e)); s.cat += e * Math.min(1, dt * 5); cat.rotation.y = s.cat * 0.55 + 0.5; catH.rotation.y = clamp(s.cat - cat.rotation.y, -1.2, 1.2); catH.rotation.z = Math.sin(time * 1.3) * 0.04; }
     // 4：夜
-    const T = opts.hour !== undefined ? opts.hour : hour(p); dayAt(T, D); const nk = smooth(17.2, 18.6, T); ped.visible = p > CH[3][1]; const pk = smooth(0.0, 0.62, k4); ped.position.set(CW, 0, lerp(-5.2, pedZ(), pk)); ped.rotation.y = 0; for (const [m, c] of pedM) m.color.copy(c).multiplyScalar(1 + nk * 1.7); walk(ped, time, k4 > 0 && pk < 1 ? 0.9 : 0.05, 6);
+    const T = opts.hour !== undefined ? opts.hour : hour(p); dayAt(T, D); const nk = smooth(17.2, 18.6, T); ball2.visible = p > CH[3][1]; const pk = easeOut(seg(k4, 0.0, 0.66)); ball2.position.set(CW, 0.42 + Math.abs(Math.cos(pk * Math.PI * 3.5)) * 0.75 * (1 - pk) ** 1.3, lerp(-5.4, outZ(), pk)); ball2.rotation.set((ball2.position.z + 5.4) / 0.42, 0, 0.5); ball2.material.color.setScalar(1 + nk * 1.5);
     beamM.uniforms.o.value = nk * 0.30; poolN.opacity = nk * 0.75; car.lights(nk); night.visible = nk > 0.01; night.userData.h0.material.opacity = night.userData.h1.material.opacity = nk * 0.9;
-    const det = smooth(0.12, 0.3, k4) * nk; waves.forEach((m, i) => { const q = ((time * 0.42 + i / 5) % 1); m.scale.setScalar(1.2 + q * 8.2); m.material.opacity = det * (1 - q) * 0.75; m.visible = det > 0.01; }); mark.position.set(ped.position.x, 0.05, ped.position.z); mark.material.opacity = det * (0.65 + 0.35 * Math.sin(time * 6)); mark.scale.setScalar(1 + 0.12 * Math.sin(time * 6));
+    const det = smooth(0.12, 0.3, k4) * nk; waves.forEach((m, i) => { const q = ((time * 0.42 + i / 5) % 1); m.scale.setScalar(1.2 + q * 8.2); m.material.opacity = det * (1 - q) * 0.75; m.visible = det > 0.01; }); mark.position.set(ball2.position.x, 0.05, ball2.position.z); mark.material.opacity = det * (0.65 + 0.35 * Math.sin(time * 6)); mark.scale.setScalar(1.35 + 0.14 * Math.sin(time * 6));
     // 空と光
     SU.top.value.copy(D.top); SU.mid.value.copy(D.mid); SU.low.value.copy(D.low); SU.gnd.value.copy(D.gnd); SU.sd.value.copy(D.sun); SU.sc.value.copy(D.sc); SU.sp.value = 1 - nk * 0.93; SU.st.value = nk; hemi.color.copy(D.hs); hemi.groundColor.copy(D.hg); hemi.intensity = D.hi; sun.color.copy(D.sc); sun.intensity = D.si; v0.copy(D.sun).multiplyScalar(26); sun.position.set(s.cx + v0.x, v0.y, s.cz + v0.z); sun.target.position.set(s.cx, 0, s.cz); scene.environmentIntensity = D.env; renderer.toneMappingExposure = D.ex * 1.12; scene.fog.color.copy(D.low).lerp(D.mid, 0.5); gmat.color.copy(D.grass); rmat.color.copy(D.road); seaMat.uniforms.c.value.copy(D.sea); seaMat.uniforms.l.value.copy(D.low).lerp(D.mid, 0.5); seaMat.uniforms.t.value = time; seaMat.uniforms.sp.value = 1 - nk * 0.8; seaMat.uniforms.fc.value.copy(D.low).lerp(D.mid, 0.35); isl.color.copy(D.mid).multiplyScalar(0.62); cloudM.color.copy(D.low).lerp(C('#ffffff'), 0.5 - nk * 0.5).multiplyScalar(1 - nk * 0.7); cloudM.emissiveIntensity = 0.18 * (1 - nk); glow.emissiveIntensity = D.win * 1.5; glow.color.copy(D.mid).multiplyScalar(1 - nk * 0.8); poolM.opacity = nk * 0.55; haloM.opacity = nk * 0.95; lmat.color.setScalar(1 - nk * 0.45); wmat.color.set('#e9e6dc').multiplyScalar(1 - nk * 0.45); wmats[0].color.set('#ece3d2').multiplyScalar(1 - nk * 0.45);
     if (Math.abs(T - envT) > 0.22) refreshEnv(T);

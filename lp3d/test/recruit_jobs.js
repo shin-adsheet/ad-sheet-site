@@ -1,4 +1,4 @@
-// 採用ページの求人の絵（倉庫の部品と人形を並べて撮る）。使い方は recruit_jobs.cjs
+// 採用ページの求人の絵（倉庫の部品を並べて撮る。3Dの人は置かない）。使い方は recruit_jobs.cjs
 import * as THREE from 'three';
 import { Stage } from '../src/core.js'; import { loadGlb, parts } from '../src/glb.js'; import { Kit } from '../src/toy.js'; import { skyEnv } from '../src/env.js'; import bytes from '../models/recruit.glb';
 export async function spr(cv) {
@@ -8,9 +8,8 @@ export async function spr(cv) {
   const G = new THREE.Group(); st.scene.add(G);
   return { stage: st, kit, set(items, vw) {
     G.clear();
-    for (const [n, x, y, z, ry = 0, s = 1, person] of items) {
-      const o = person ? kit.person(person) : kit.get(n, null, { recv: true }); o.position.set(x, y, z); o.rotation.y = ry; if (Array.isArray(s)) o.scale.set(...s); else o.scale.setScalar(s);
-      if (person && person.pose) { const u = o.userData; if (person.pose === 'carry') u.arm.forEach((a) => { a.rotation.x = -1.35; a.rotation.z = 0; }); if (person.pose === 'drive') { u.arm.forEach((a) => { a.rotation.x = -1.0; }); u.leg.forEach((l) => { l.rotation.x = -1.35; }); } }
+    for (const [n, x, y, z, ry = 0, s = 1, color] of items) {
+      const o = kit.get(n, color || null, { recv: true }); o.position.set(x, y, z); o.rotation.y = ry; if (Array.isArray(s)) o.scale.set(...s); else o.scale.setScalar(s);
       G.add(o);
     }
     st._applyView = () => {

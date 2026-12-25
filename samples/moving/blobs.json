@@ -1,9 +1,9 @@
 {
  "po": [
-  "f6935929b5df66fb3a28c791d63d24f1",
+  "8a5b6395ccd8a0a099e11003392fe314",
   "samples/moving/assets/po.webp",
-  "samples/moving/po.8d7c18.webp",
-  "8d7c18543b0f6a3fe665556508e6b5fd"
+  "samples/moving/po.8a5b63.webp",
+  "8a5b6395ccd8a0a099e11003392fe314"
  ],
  "po_sp": [
   "66ac771144f0459cb5f5b4d8f2e7b684",
@@ -54,9 +54,9 @@
   "8866e509cc5318ac327923878d2f85cf"
  ],
  "js3d": [
-  "ae2256c8543f166f9c5e567c8f050ae5",
+  "466ede3e1b54fbf348962330509b1cba",
   "lp3d/dist/moving3d.js",
-  "samples/moving3d.6ab2c1ea.js",
-  "6ab2c1eac94f205f044f38f22be39e79"
+  "samples/moving3d.466ede3e.js",
+  "466ede3e1b54fbf348962330509b1cba"
  ]
 }

@@ -4,7 +4,7 @@ import { THREE, Stage, clamp, lerp, smooth, easeOut, rng } from './core.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { loadGlb, parts } from './glb.js';
 import { skyEnv } from './env.js';
-import { Kit, clay, wave } from './toy.js';
+import { Kit, clay } from './toy.js';
 
 const G = -0.17, FLOOR = 0.60, ZC = 5.0;      // 地面、荷台の床（地面から）、トラックの中心
 const BEDS = [[1.95, 1.4, 1.25], [3.1, 1.6, 1.85], [4.3, 1.75, 2.0], [4.8, 2.0, 2.15], [6.2, 2.1, 2.3]];
@@ -57,7 +57,7 @@ export async function movingRoom(canvas, opts = {}) {
     const sh = Math.min(0.42, H * 0.26); box(bx.side, L + 0.06, sh, 0.05, 0.02, L / 2, f + sh / 2 - 0.06, W / 2 + 0.05); const sw = Math.min(L * 0.92, sh * 5.12); sign.scale.set(sw, sw / 5.12, 1); sign.position.set(L / 2, f + sh / 2 - 0.06, W / 2 + 0.0765); box(bx.sheet, L, H - sh, 0.01, 0.004, L / 2, f + sh + (H - sh) / 2, W / 2 + 0.05); box(bx.gate, 0.82, 0.06, W * 0.92, 0.025, -0.50, f - 0.10, 0);
     cab.scale.setScalar(s); cab.position.set(L + 0.14, -0.02, 0); const wf = 0.94 * s, wr = 0.76 * s, wz = W / 2 - 0.06, cz = 0.92 * s; [[L + 0.14 + 0.86 * s, cz], [L + 0.14 + 0.86 * s, -cz], [L * 0.27, wz], [L * 0.27, -wz], [L * 0.27 + 0.80 * wr, wz], [L * 0.27 + 0.80 * wr, -wz]].forEach(([x, z], i) => { const ws = i < 2 ? wf : wr; wh[i].position.set(x, 0.36 * ws, z); wh[i].scale.setScalar(ws); wh[i].visible = i < 4 || L > 4.6; }); };
   // ---- 家具 ----
-  const S = { rear: -2.35, dx: 0, sy: 0, vy: 0, hov: null, crew: 0, busy: 0 }; const items = {}; const ghostT = dashTex(); const rayList = [];
+  const S = { rear: -2.35, dx: 0, sy: 0, vy: 0, hov: null, busy: 0 }; const items = {}; const ghostT = dashTex(); const rayList = [];
   for (const k of Object.keys(PLACE)) {
     const g = kit.get(k, null, { recv: true }), w = new THREE.Group(); w.add(g); add(w); const [x, z, ry, y] = PLACE[k]; w.position.set(x, y || 0, z); w.rotation.y = ry; w.userData.key = k; rayList.push(w);
     const sz = SIZE[k]; let gh = null; if (k !== 'aircon') { gh = new THREE.Mesh(new THREE.PlaneGeometry(sz[0] + 0.12, sz[2] + 0.12), new THREE.MeshBasicMaterial({ map: ghostT, transparent: true, opacity: 0, depthWrite: false })); gh.rotation.set(-Math.PI / 2, 0, ry); gh.position.set(x, (y || 0) + (y ? 0.03 : 0.026), z); add(gh); gh.userData.key = k; rayList.push(gh); }
@@ -72,16 +72,13 @@ export async function movingRoom(canvas, opts = {}) {
   const rope = new THREE.BufferGeometry(), rp = new Float32Array(3 * 4 * 24); rope.setAttribute('position', new THREE.BufferAttribute(rp, 3)); const ropes = new THREE.LineSegments(rope, new THREE.LineBasicMaterial({ color: '#12304a' })); ropes.frustumCulled = false; add(ropes);
   // ---- 段ボール ----
   const NB = 60, bs = kit.P.box; const bim = new THREE.InstancedMesh(bs.geometry, clay('#ffffff'), NB); bim.castShadow = bim.receiveShadow = true; bim.frustumCulled = false; add(bim); const bst = Array.from({ length: NB }, () => ({ on: false, k: 0, x: 0, y: 0, z: 0, r: 0, tx: 0, ty: 0, tz: 0, d: 0 })); const m4 = new THREE.Matrix4(), q4 = new THREE.Quaternion(), e4 = new THREE.Euler(), v4 = new THREE.Vector3(), s4 = new THREE.Vector3(); bs.updateMatrix();
-  // ---- 人 ----
-  const CREW = [[-3.35, 6.1, 0.9], [5.95, 5.9, -0.1], [6.05, 4.35, 0.0], [-3.45, 4.6, 1.2]]; const crew = CREW.map(([x, z, r], i) => { const p = kit.person({ hair: i % 2 ? 'F' : 'M', hairColor: i % 2 ? '#4a3326' : '#2c211b', cap: '#5cb9ec', top: '#5cb9ec', leg: '#1b3350', shoe: '#ffffff', scale: 1.06 }); p.position.set(x, G, z); p.rotation.y = r; p.scale.setScalar(0.001); add(p); return { p, k: 0, jump: 0, r }; });
-
   const v = new THREE.Vector3(), u = new THREE.Vector3(); let boxN = 0;
   function start(it) { // いまの場所から目的地へ飛ばす
     const to = tgt(it), from = { p: it.g.position.clone(), r: it.g.rotation.y }; const near = it.fly == null && it.was === it.in && from.p.distanceTo(to.p) < 0.02; if (near) return;
     const swap = !!it.was === !!it.in; const free = birds.filter((b) => !b.job && !b.cap).sort((a, b) => a.p.distanceTo(from.p) - b.p.distanceTo(from.p)); const n = swap ? 0 : Math.min(free.length, it.sz[0] * it.sz[2] > 0.5 ? 2 : 1); if (it.fly) it.fly.birds.forEach((b) => { b.job = null; });
     it.fly = { t: 0, wait: n ? 0.42 : 0, dur: swap ? 0.55 : 1.25, from, to, swap, birds: free.slice(0, n) }; it.fly.birds.forEach((b, i) => { b.job = { it, i, n }; }); it.was = it.in;
   }
-  function land(it) { const f = it.fly; it.fly = null; it.g.position.copy(f.to.p); it.g.rotation.set(0, f.to.r, 0); f.birds.forEach((b) => { b.job = null; }); if (!f.swap) { it.sq = 1; if (it.in) { S.vy -= 0.5 + Math.min(0.8, it.sz[0] * it.sz[1] * it.sz[2]); crew.forEach((c, i) => { c.jump = 1 + i * 0.12; }); lead.hop = 1; } } }
+  function land(it) { const f = it.fly; it.fly = null; it.g.position.copy(f.to.p); it.g.rotation.set(0, f.to.r, 0); f.birds.forEach((b) => { b.job = null; }); if (!f.swap) { it.sq = 1; if (it.in) { S.vy -= 0.5 + Math.min(0.8, it.sz[0] * it.sz[1] * it.sz[2]); lead.hop = 1; } } }
   st.updaters.push((dt, t) => {
     if (st.reduced) dt = Math.max(dt, 0.2);
     // 荷台の大きさ
@@ -113,7 +110,6 @@ export async function movingRoom(canvas, opts = {}) {
     // 段ボール
     let vis = 0; for (let i = 0; i < NB; i++) { const b = bst[i]; b.k = clamp(b.k + (b.on ? dt * 1.9 : -dt * 4) - (b.on && b.d > 0 ? dt * 1.9 : 0), 0, 1); if (b.d > 0) b.d -= dt; const c = Math.min(1, dt * 8); b.x += (b.tx - b.x) * c; b.y += (b.ty - b.y) * c; b.z += (b.tz - b.z) * c; const e = b.k, drop = b.on ? (1 - easeOut(e)) * 3.2 : 0, s = b.on ? Math.min(1, e * 4) : e; if (s > 0.001) vis = i + 1; m4.compose(v4.set(S.rear + S.dx + D.L - b.x, G + FLOOR + b.y + drop + S.sy * 0.5, ZC - D.W / 2 + b.z), q4.setFromEuler(e4.set(0, b.r, 0)), s4.setScalar(Math.max(0.0001, s))); m4.multiply(bs.matrix); bim.setMatrixAt(i, m4); } bim.count = Math.max(1, vis); bim.instanceMatrix.needsUpdate = true;
     // 人
-    crew.forEach((c, i) => { c.k += ((i < S.crew ? 1 : 0) - c.k) * Math.min(1, dt * 7); c.p.visible = c.k > 0.02; c.p.scale.setScalar(1.06 * Math.max(0.001, c.k)); c.jump = Math.max(0, c.jump - dt * 1.7); const jj = clamp(c.jump, 0, 1), h = Math.abs(Math.sin(jj * Math.PI)) * 0.16; c.p.position.y = G + h; const ud = c.p.userData; if (jj > 0) { ud.arm[0].rotation.z = -0.1 - 2.6 * Math.sin(jj * Math.PI); ud.arm[1].rotation.z = 0.1 + 2.6 * Math.sin(jj * Math.PI); } else if (i === 1) wave(c.p, t * 0.8, 1); else { ud.arm[0].rotation.z = -0.1; ud.arm[1].rotation.z = 0.1; } ud.head.rotation.y = Math.sin(t * 0.7 + i * 2) * 0.35; c.p.rotation.y = c.r; });
     // 向き：指を離すと、ゆっくり戻る
     const base = S.base; if (base) { st.view.az = clamp(st.view.az, base.az - 0.55, base.az + 0.5); if (st.idle > 1.2) { st.view.az += (base.az - st.view.az) * Math.min(1, dt * 1.6); st.view.el += (base.el - st.view.el) * Math.min(1, dt * 1.6); } const dd = S.fit(); st.view.dist += (dd - st.view.dist) * Math.min(1, dt * 3); }
   });
@@ -133,16 +129,16 @@ export async function movingRoom(canvas, opts = {}) {
   canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const r = canvas.getBoundingClientRect(); setHov(hit((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2, 0)); }); canvas.addEventListener('pointerleave', () => setHov(null));
   layoutTruck();
   const api = {
-    stage: st, items, S, T, scene, birds, crew, layoutTruck,
-    update(o, instant) { // o = { truck, crew, places: {key:{x,y,z,rot}}, boxes: [{x,y,z,rot}] }
-      const [L, W, H] = BEDS[o.truck]; Object.assign(tD, { L, W, H }); S.crew = o.crew; if (instant) { Object.assign(D, tD); S.rear = S.rearTo(); dirty = true; }
+    stage: st, items, S, T, scene, birds, layoutTruck,
+    update(o, instant) { // o = { truck, places: {key:{x,y,z,rot}}, boxes: [{x,y,z,rot}] }
+      const [L, W, H] = BEDS[o.truck]; Object.assign(tD, { L, W, H }); if (instant) { Object.assign(D, tD); S.rear = S.rearTo(); dirty = true; }
       for (const it of Object.values(items)) { const p = o.places[it.k] || null, a = it.in; it.was = a; const same = (!a && !p) || (a && p && a.x === p.x && a.y === p.y && a.z === p.z && a.rot === p.rot && !instant && a._L === L && a._W === W); it.in = p ? { ...p, _L: L, _W: W } : null; if (instant) { const q = tgt(it); it.fly = null; it.g.position.copy(q.p); it.g.rotation.set(0, q.r, 0); it.was = it.in; } else if (!same) start(it); }
       const n = Math.min(NB, o.boxes.length); let d = 0; for (let i = 0; i < NB; i++) { const b = bst[i], p = o.boxes[i]; if (i < n && p) { b.tx = p.x; b.ty = p.y; b.tz = p.z; b.r = p.rot ? Math.PI / 2 : 0; if (!b.on || instant) { b.x = p.x; b.y = p.y; b.z = p.z; if (!b.on) { b.k = instant ? 1 : 0; b.d = instant ? 0 : (d += 0.045); } } b.on = true; } else b.on = false; } boxN = n; st.start();
     },
     tip() { const q = lead.g.position; v.set(q.x, q.y + 0.42, q.z); return st.project(v); },
     at(k) { const it = items[k]; v.copy(it.g.position); v.y += it.sz[1] + 0.1; return st.project(v); },
     setFree(f) { S.free = f; st.onResize(); st.start(); },
-    cheer() { lead.hop = 1; crew.forEach((c, i) => { c.jump = 1 + i * 0.12; }); },
+    cheer() { lead.hop = 1; },
     dispose() { st.dispose(); }
   };
   return api;

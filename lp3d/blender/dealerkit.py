@@ -4,7 +4,6 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from toykit import *
 
 TEAL, TEAL_D, MINTL, INK, CREAM = '#138275', '#0d5b52', '#cfeae2', '#12211e', '#f6f2e8'
-SKIN = '#f6cfae'
 
 def shop():
     """ショールーム（手前があいた箱庭）。床の上面は z=.18、奥の壁は y=+4.6"""
@@ -127,35 +126,6 @@ def gantry():
     for z in (10.6, 3.6): i.box((.34, 12.6, .30), (.2, 0, z), '#e9f0ee', .05, 3)
     for z in (9.35, 7.10, 4.85): i.box((.22, 8.9, 2.17), (-.10, 0, z), '#ffffff', .05, 3); i.box((.30, .30, .16), (.12, -3.2, z), '#a7b3b0', .02, 1); i.box((.30, .30, .16), (.12, 3.2, z), '#a7b3b0', .02, 1)
     return i.done()
-def heads():
-    """ひまそうな顔・よろこぶ顔"""
-    out = []
-    for nm in ('p_headB', 'p_headJ'):
-        h = Item(nm); h.surf(loft(*zip(*[(z, r * 1.02, r * .98, 0) for z, r in [(1.02 + .40 * (1 - math.cos(math.pi * k / 16)) / 2, .215 * math.sin(math.pi * k / 16) ** .82) for k in range(1, 16)]]), None, 2.3, 40, True, True, 3), SKIN)
-        for s in (-1, 1):
-            if nm == 'p_headB': h.pipe([(s * .075 - .034, -.206, 1.214), (s * .075, -.212, 1.209), (s * .075 + .034, -.206, 1.214)], .0085, '#2a211c', 8)
-            else: h.pipe([(s * .075 - .032, -.208, 1.205), (s * .075 - .017, -.213, 1.226), (s * .075, -.214, 1.232), (s * .075 + .017, -.213, 1.226), (s * .075 + .032, -.208, 1.205)], .0085, '#2a211c', 8)
-            h.ball(1, (s * .125, -.185, 1.150), '#f4a58e', 14, (.030, .010, .018)); h.ball(1, (s * .212, .0, 1.185), SKIN, 14, (.026, .035, .045))
-        if nm == 'p_headB': h.pipe([(-.026, -.219, 1.128), (0, -.221, 1.131), (.026, -.219, 1.128)], .0068, '#a4503c', 6)
-        else: h.ball(1, (0, -.207, 1.128), '#8f3d33', 18, (.042, .020, .028))
-        h.ball(.020, (0, -.218, 1.175), '#eebb98', 12); h.cyl(.062, .16, (0, .004, .985), '#efc29d', 20, 'Z', .02); out.append(h.done())
-    return out
-def wear():
-    """スーツの衿とネクタイ・名札、めがね、手に持つ表"""
-    t = Item('p_tie'); t.box((.115, .03, .22), (0, -.120, .845), '#ffffff', .012, 2, (-9, 0, 0)); t.box((.040, .02, .20), (0, -.139, .830), '#ff8a3d', .008, 2, (-9, 0, 0)); t.box((.050, .025, .040), (0, -.112, .938), '#ff8a3d', .010, 2)
-    for s in (-1, 1): t.box((.060, .02, .20), (s * .070, -.128, .845), '#22364f', .008, 1, (-9, 0, s * -16))
-    t.box((.075, .012, .045), (.105, -.137, .775), '#ffffff', .006, 1); t = t.done()
-    b = Item('p_badge'); b.box((.080, .012, .050), (.095, -.137, .78), '#ffffff', .006, 1); b.box((.060, .014, .010), (.095, -.139, .787), TEAL, .002, 1); b = b.done()
-    g = Item('p_glasses')
-    for s in (-1, 1): a = [(s * .082 + .056 * math.cos(k / 20 * 2 * math.pi), -.222 - .004 * abs(math.cos(k / 20 * 2 * math.pi)), 1.213 + .054 * math.sin(k / 20 * 2 * math.pi)) for k in range(20)]; g.pipe(a, .0085, INK, 8, True); g.rod((s * .138, -.218, 1.222), (s * .214, -.02, 1.225), .007, INK, 6)
-    g.rod((-.028, -.226, 1.218), (.028, -.226, 1.218), .007, INK, 6); g = g.done()
-    s = Item('p_sheet'); s.box((.40, .022, .29), (0, 0, 0), '#ffffff', .012, 2); s.box((.40, .024, .055), (0, 0, .1175), TEAL, .010, 1)
-    for k in range(4): s.box((.34, .026, .008), (0, 0, .055 - k * .048), '#c3d3cf', .002, 1)
-    s.box((.07, .028, .165), (.115, 0, -.02), '#ffe08a', .004, 1); s = s.done()
-    hp = Item('p_hpin'); hp.box((.085, .030, .028), (0, 0, 0), YEL, .010, 2); hp = hp.done()
-    c = Item('p_cup'); c.cyl(.035, .085, (0, 0, .043), '#ffffff', 18, 'Z', .008); c = c.done()
-    return [t, b, g, s, hp, c]
-
 FONT = None
 def to_mesh(o):
     dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); n = bpy.data.objects.new(o.name + 'm', me); link(n); n.matrix_world = o.matrix_world.copy(); bpy.data.objects.remove(o); return n
@@ -240,7 +210,7 @@ def tP():
 
 PIT = [pit, toolbox, tires, cone, turntable]
 LOT = [psign, wstop, idcard, navi, seatF, brief, tP]
-DEAL = [shop, counter, chair, monitor, clock, nobori, pstand, board, mboard, phone, island, heart, balloon, numstand, gantry, heads, wear, texts]
+DEAL = [shop, counter, chair, monitor, clock, nobori, pstand, board, mboard, phone, island, heart, balloon, numstand, gantry, texts]
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'show'; M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
     for nm, fns in (('pit', PIT), ('deal', DEAL), ('lot', LOT)):

@@ -175,7 +175,7 @@ body{margin:0;background:#a9def8}
 
 <div class="tp"><section id="top"><div class="{{fvCls}}">
 <svg class="cl" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl b" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg><svg class="cl c" viewBox="0 0 170 62" aria-hidden="true"><path d="M26 60a22 22 0 0 1 2-44 34 34 0 0 1 62-6 26 26 0 0 1 40 14 18 18 0 0 1 12 36z"></path></svg>
-<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/66ac771144f0459cb5f5b4d8f2e7b684" /><img src="/_blob/f6935929b5df66fb3a28c791d63d24f1" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
+<div class="po"><picture><source media="(max-width: 860px)" srcset="/_blob/66ac771144f0459cb5f5b4d8f2e7b684" /><img src="/_blob/8a5b6395ccd8a0a099e11003392fe314" alt="" width="1440" height="826" fetchpriority="high" /></picture></div>
 <canvas role="img" aria-label="家具の置かれた部屋と、道に停まった引っ越しトラックの3D。家具を押すと、ことりが荷台まで運びます"></canvas>
 <div class="ttl"><h1><span>家具を押すと、</span><span>料金がわかる。</span></h1><p>ことりが荷台に積んで、<br />トラックの大きさと料金の目安を出します。</p></div>
 <div class="bub {{bump}}" aria-hidden="true"><p>{{say}}</p></div>
@@ -292,7 +292,7 @@ class Component extends DCLogic {
     };
     // 3Dが止まったとき（アプリを切り替えて戻ったときなど）は静止画にして、戻ったら作り直す
     cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.setState({ v3d: 'off' }); }); cv.addEventListener('webglcontextrestored', () => { if (this._v) { this._v.dispose(); this._v = null; } this._demo = false; go(); });
-    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/ae2256c8543f166f9c5e567c8f050ae5'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
+    const boot = () => { const s = document.createElement('script'); s.src = '/_blob/466ede3e1b54fbf348962330509b1cba'; s.async = true; s.onload = go; s.onerror = () => this.setState({ v3d: 'off', list: true }); document.head.appendChild(s); };
     if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 800 }); else setTimeout(boot, 250);
   }
   componentWillUnmount() { window.removeEventListener('scroll', this._on); window.removeEventListener('resize', this._size); window.removeEventListener('pointerup', this._dr); window.removeEventListener('pointercancel', this._dr); clearInterval(this._auto); (this._dm || []).forEach(clearTimeout); if (this._v) this._v.dispose(); }
