@@ -134,6 +134,24 @@ python3 pack.py             # 軽くして carlp/assets/ と blobs.json へ
 | `car3d/` | 前の形の HINATA（Three.js）と、縦型動画（`car3d/shorts/`、9:16・4:5）。いまの `/lp/car/` では使っていない |
 | `deck_car/project/` | ディーラー向け資料（Claude Slides）の元データ |
 
+## 広告の消費期限（/lp/kigen/ と /lp/kigen/check/）
+
+期限が切れた広告を毎朝さがして知らせるサービスの案内ページと、無料のチェッカーです。x-dc は使わず、できあがったHTMLをそのまま置きます（`build.js` が `kigen/build.py` を動かして `dist/lp/kigen/` へ写す）。
+
+```sh
+python3 kigen/build.py                 # kigen/site/（公開用）と kigen/out/（Google広告スクリプトなど）
+node kigen/test/engine.test.js         # 期限の読み取りのテスト（よくある書き方と、間違えやすい文）
+node kigen/test/gads.test.js           # Google広告スクリプトのテスト（まねた環境）
+python3 kigen/og.py && python3 kigen/build.py   # OGP画像を撮り直す
+```
+
+| 場所 | 中身 |
+|---|---|
+| `kigen/src/lp.html` | 案内ページ。料金と約束ごともここ（料金は `build.py` の `offer(...)` にも書いてある） |
+| `kigen/src/check.html` | チェッカーの画面。貼った内容は外に送らない |
+| `kigen/src/core.js` ・ `table.js` | 期限の読み取りと、表（CSV・TSV）の読み取り。チェッカーとスクリプトで同じ `core.js` を使う |
+| `kigen/src/gads.js` | Google広告スクリプト「期限の見張り」の元。`out/Google広告_期限の見張り.js` を管理画面に貼る |
+
 ## 制作サンプル（/samples/）
 
 5つのLP（`dealer` 新車ディーラー、`clinic` AGAクリニック、`ec` インソール通販、`moving` 引っ越し、`recruit` 採用）と一覧ページです。会社・商品・人物・金額はすべて架空です。

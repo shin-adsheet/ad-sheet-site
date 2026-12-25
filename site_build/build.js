@@ -704,6 +704,9 @@ const PHONE_CSS = fs.readFileSync(path.join(__dirname, 'src', 'phone.css'), 'utf
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(file, dest);
   }
+  // 広告の消費期限（/lp/kigen/ と /lp/kigen/check/）：できあがったHTMLをそのまま置く
+  execFileSync('python3', [path.join(W, 'kigen', 'build.py')]);
+  fs.cpSync(path.join(W, 'kigen', 'site'), path.join(DIST, 'lp', 'kigen'), { recursive: true });
   execFileSync('python3', ['-c', `
 from PIL import Image
 m = Image.open('${W}/adsheet/logo_mark.png').convert('RGBA')
@@ -757,7 +760,7 @@ m.save(d + '/favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
   write('.nojekyll', '');
   write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ['/', '/check/', ...(BOOKING_URL ? ['/shindan/'] : []), '/lp/car/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
+  const urls = ['/', '/check/', ...(BOOKING_URL ? ['/shindan/'] : []), '/lp/car/', '/lp/kigen/', '/lp/kigen/check/', '/samples/', '/tool/', '/how-to-use/', '/faq/', '/inquiry/', '/tos/', '/privacy/', '/tokusho/'];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
   // SSR：ブラウザで初回描画した結果をHTMLに焼き込む
