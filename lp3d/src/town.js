@@ -2,12 +2,13 @@
 import * as THREE from 'three';
 import { Stage, clamp, lerp, smooth, ease, easeOut, easeBack, rng } from './core.js';
 import { loadGlb, parts } from './glb.js';
-import { makeHinata, innerCovers } from './hinata.js';
-import { Kit, clay, walk } from './toy.js';
+import { makeHinata, innerCovers, splitMirrors } from './hinata.js';
+import { Kit } from './toy.js';
 import streetBytes from '../models/street.glb';
 import movingBytes from '../models/moving.glb';
 import dealBytes from '../models/deal.glb';
 import pitBytes from '../models/pit.glb';
+import lotBytes from '../models/lot.glb';
 
 export { THREE, clamp, lerp, smooth, ease, easeOut, easeBack, rng };
 const C = (h) => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -65,16 +66,5 @@ export function panel(w, h, px, draw, o = {}) {
 export const F = (w, s) => `${w} ${s}px "Noto Sans CJK JP","Noto Sans JP",sans-serif`;
 export function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
 
-export async function kits() { const [a, b, c, d] = await Promise.all([streetBytes, movingBytes, dealBytes, pitBytes].map(loadGlb)); return new Kit(Object.assign({}, parts(b), parts(a), parts(c), parts(d))); }
-// 人：スーツの営業さん／しん（緑のパーカー・めがね）／お客さん
-export function actor(K, kind, o = {}) {
-  const P = { staff: { hair: 'M', top: '#22364f', leg: '#22364f', shoe: '#1b2230', hairColor: '#2c211b', hairTop: '#1c1512' }, staffF: { hair: 'F', top: '#22364f', leg: '#22364f', shoe: '#1b2230' }, shin: { hair: 'M', hairColor: '#a9cf9f', hairTop: '#b7dcab', top: '#2c7a55', sleeve: '#f1ebe2', leg: '#3b3a3f', shoe: '#f3f6ef' }, dad: { hair: 'M', hairTop: '#1c1512', top: '#4c86c6', leg: '#d9c7a3', shoe: '#7a5a43' }, mom: { hair: 'F', top: '#f3efe6', leg: '#6f8f7b', shoe: '#c98a6b' }, boy: { hair: 'M', hairTop: '#1c1512', top: '#ff8a5c', leg: '#3f6db0', shoe: '#ffffff', scale: .72 }, girl: { hair: 'F', top: '#ffd257', leg: '#e98ba0', shoe: '#ffffff', scale: .68 }, gran: { hair: 'F', hairColor: '#ffffff', hairTop: '#e6e2dc', top: '#b98ad0', leg: '#5a6470', shoe: '#6b5a50' } }[kind];
-  const p = K.person(Object.assign({}, P, o)), u = p.userData, hin = u.head.children[0];
-  const swap = (n) => { hin.children[0].visible = false; const h = K.get(n); hin.add(h); return h; };
-  if (/staff/.test(kind)) { u.tie = K.get('p_tie'); u.body.add(u.tie); }
-  if (kind === 'shin') { hin.add(K.get('p_glasses')); const hp = K.get('p_hpin'); hp.position.set(.115, 1.355, .15); hp.rotation.set(-.5, .35, -.5); hin.add(hp); }
-  if (o.face) swap(o.face); u.swap = swap; u.kind = kind; return p;
-}
-// 腕を上げる・手に表を持つ・首をかしげる
-export const arm = (p, s, rx, rz = 0) => { const a = p.userData.arm[s > 0 ? 1 : 0]; a.rotation.x = rx; a.rotation.z = s * (.10 + rz); };
-export { Stage, makeHinata, innerCovers, Kit, clay, walk, C, V };
+export async function kits() { const L = await Promise.all([movingBytes, streetBytes, dealBytes, pitBytes, lotBytes].map(loadGlb)); return new Kit(Object.assign({}, ...L.map(parts))); }
+export { Stage, makeHinata, innerCovers, splitMirrors, C, V };

@@ -3,10 +3,11 @@
 import sys, json, os, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); SRC = open(D + '/../video_line/audio.py', encoding='utf-8').read(); exec(SRC.split('# ---- 曲 ----')[0].replace('LEN = 91.0', 'LEN = 64.0').replace('((m - 69) / 12)', '((m - 66) / 12)')); SFXS = json.load(open(sys.argv[1]))
 exec([l for l in SRC.split('\n') if l.startswith('CH = {')][0]); S16 = BEAT / 4; NB = 32; SW = .026
-PART = [(0, 'light', 'G A'), (2, 'stop', 'Em Em'), (4, 'rise', 'A'), (5, 'full', 'G A F#m Bm G A Bm'), (12, 'light', 'G A F#m Bm'), (16, 'work', 'Bm G Em A Bm'), (21, 'night', 'Bm G D A'), (25, 'full', 'G A F#m'), (28, 'rise', 'A'), (29, 'full', 'G A'), (31, 'end', 'D')]
+PART = [(0, 'light', 'G A'), (2, 'stop', 'Em Em'), (4, 'rise', 'A'), (5, 'full', 'G A F#m Bm G A Bm'), (12, 'light', 'G A F#m Bm'), (16, 'work', 'Bm G Em A Bm'), (21, 'night', 'Bm G D A'), (25, 'full', 'G A F#m'), (28, 'rise', 'A A'), (30, 'full', 'D'), (31, 'end', 'D')]
 part = lambda b: [p for p in PART if p[0] <= b][-1]
 def chord(b): s, z, c = part(b); c = c.split(); return c[(b - s) % len(c)]
 zone = lambda t: part(min(NB - 1, int(t / BAR + 1e-6)))[1]
+def rise_u(t): a = part(min(NB - 1, int(t / BAR + 1e-6)))[0]; z = min([p[0] for p in PART if p[0] > a] + [NB]); return (t / BAR - a) / (z - a) # もり上がりの進みぐあい 0→1
 UK = {'G': ['D4', 'G4', 'B4', 'F#5'], 'A': ['E4', 'A4', 'C#5', 'G5'], 'F#m': ['C#4', 'F#4', 'A4', 'E5'], 'Bm': ['D4', 'F#4', 'B4', 'A5'], 'Em': ['E4', 'G4', 'B4', 'E5'], 'D': ['D4', 'F#4', 'A4', 'E5']}
 def nyl(fr, d=.8, mute=False): # ナイロン弦をはじく音
     t = T(d); x = sum(np.sin(2 * np.pi * fr * k * (1 + .0002 * k * k) * t + k) / k ** 1.25 * np.exp(-t * (2.4 + 1.35 * k) * (6 if mute else 1)) for k in range(1, 8) if fr * k < 15000); return np.minimum(1, t / .0015) * (x * .42 + bp(rng.standard_normal(len(t)), 1800, 5200) * np.exp(-t / .0035) * .28)
@@ -25,7 +26,7 @@ for i in range(NB * 16):
     if z in ('light', 'night') and s in (4, 12): dr.add(rim, tt, .34, .2)
     if z == 'work': (s % 8 == 4 and dr.add(C, tt, .26)); (s in (2, 10) and dr.add(RT, tt, .20, .35)); (s in (6, 7, 14) and dr.add(rim, sw, .22, -.3))
     if fill: dr.add(tom([196, 165, 147, 123][s - 12]), sw, .30 + .04 * (s - 12), -.35 + .22 * (s - 12))
-    if z == 'rise': u = (tt % 2) / 2; dr.add(tom(110 + 60 * u), sw, .10 + .30 * u, .25 * (-1) ** s); (s % 4 == 0 and dr.add(C, tt, .10 + .24 * u))
+    if z == 'rise': u = rise_u(tt); dr.add(tom(110 + 60 * u), sw, .10 + .30 * u, .25 * (-1) ** s); (s % 4 == 0 and dr.add(C, tt, .10 + .24 * u))
     elif z != 'end': dr.add(SK, sw, {0: .09, 2: .17, 1: .045, 3: .06}[s % 4] * (.75 if z == 'night' else 1), .3 if s % 4 == 2 else -.2)
     if z == 'full' and s % 4 == 2: dr.add(H[i % 6], tt, .15, -.15)
     if z == 'full' and s == 14 and b % 2: dr.add(HO[i % 3], tt, .10, .1)
@@ -41,7 +42,7 @@ MEL = {'G': [(0, .30, 'B5'), (3, .18, 'D6'), (6, .32, 'F#6'), (10, .16, 'E6'), (
 for b in range(NB):
     c = chord(b); root, vo = CH[c]; t0 = b * BAR; r = f(m(root)); z = part(b)[1]; ns = UK[c]
     B = {'light': [(0, .34, 0), (8, .34, 7), (14, .2, 12)], 'full': [(0, .3, 0), (3, .14, 0), (6, .22, 12), (8, .3, 7), (11, .14, 7), (14, .2, 12)], 'work': [(0, .13, 0), (3, .10, 0), (4, .13, 12), (7, .10, 0), (8, .13, 0), (11, .10, 7), (12, .13, 12), (14, .10, 7)], 'night': [(0, .8, 0), (10, .5, 7)], 'rise': [(k, .1, 0) for k in range(0, 16, 2)], 'end': [(0, 1.5, 0)], 'stop': []}[z]
-    for st, d, o in B: bs.add(bass(r * 2 ** (o / 12), d), t0 + st * S16 + (SW if st % 2 else 0), .54 * (.55 + .45 * st / 14 if z == 'rise' else 1))
+    for st, d, o in B: bs.add(bass(r * 2 ** (o / 12), d), t0 + st * S16 + (SW if st % 2 else 0), .54 * (.55 + .45 * rise_u(t0 + st * S16) if z == 'rise' else 1))
     P = {'light': [(0, 0, 0), (4, 0, 0), (6, 1, 0), (10, 1, 0), (12, 0, 0), (14, 1, 0)], 'full': [(0, 0, 0), (3, 1, 1), (4, 0, 0), (6, 1, 0), (7, 0, 1), (10, 1, 0), (12, 0, 0), (14, 1, 0), (15, 0, 1)], 'work': [(k, k % 4 == 2, 1) for k in range(0, 16, 2)] + [(14, 1, 0)], 'night': [(0, 0, 0), (8, 0, 0)], 'rise': [(k, k % 2, 1) for k in range(12)] + [(12, 0, 0), (14, 1, 0)], 'end': [(0, 0, 0)], 'stop': [(0, 0, 0)] if b == 2 else []}[z]
     for st, up, mu in P: strum(ns, t0 + st * S16 + (SW if st % 2 else 0) + (.12 if z == 'stop' else 0), {'light': .26, 'full': .24, 'work': .22, 'night': .20, 'rise': .16 + .010 * st, 'end': .34, 'stop': .20}[z] * (.8 if up else 1), up, bool(mu), 2.0 if z in ('end', 'stop', 'night') else .9)
     if z in ('night', 'light', 'end', 'rise', 'full'):
@@ -55,29 +56,33 @@ for b in range(NB):
         for st in range(0, 16, 1 if z == 'night' else 2): ar.add(pluck(f(m(sq[st % 8]) + 12), .36, .6), t0 + st * S16 + (SW if st % 2 else 0), (.07 if z == 'night' else .08) * (1.15 if st % 4 == 0 else .85), np.sin(st * 1.3) * .6)
     if z == 'work':
         for k, st in enumerate((0, 3, 6, 8, 11, 14)): ar.add(marimba(f(m(vo[(k * 2 + b) % 4]) + 12), .4), t0 + st * S16 + (SW if st % 2 else 0), .11, -.3 + .12 * k)
-for t1, d in ((10.02, 1.9), (58.02, 1.9), (41.98, .9)): tt = T(d); pd.add(np.stack([hp(rng.standard_normal(len(tt)), 1500)] * 2) * (tt / d) ** 2.6 * .5, t1 - d, .11)
+for t1, d in ((10.02, 1.9), (59.86, 3.2), (41.98, .9)): tt = T(d); pd.add(np.stack([hp(rng.standard_normal(len(tt)), 1500)] * 2) * (tt / d) ** 2.6 * .5, t1 - d, .11)
 bs.b *= side(.40); bs.b = lp(bs.b, 2000); pd.b = hp(lp(pd.b, 1700), 220) * side(.5); uk.b = hp(uk.b, 170) * side(.18); dl = ar.b * .9 + ld.b * .55
 for k, (tm, g) in enumerate([(.375, .30), (.75, .17), (1.125, .09)]): i = int(tm * SR); x = lp(dl, 4000); ar.b[k % 2, i:] += x[(k + 1) % 2, :-i] * g; ar.b[(k + 1) % 2, i:] += x[k % 2, :-i] * g * .3
 GN = dict(dr=.60, bs=.62, uk=1.55, pd=.85, ar=2.7, ld=1.75); music = lp(dr.b * GN['dr'] + bs.b * GN['bs'] + uk.b * GN['uk'] + pd.b * GN['pd'] + ar.b * GN['ar'] + ld.b * GN['ld'], 14000)
 q = np.arange(N) / SR; gate = np.ones(N); 
-for a, b_ in ((3.80, 4.10),): gate *= 1 - np.clip((q - a) / .08, 0, 1) * np.clip((b_ - q) / .02, 0, 1)
+for a, b_ in ((3.80, 4.10), (59.80, 59.995)): gate *= 1 - np.clip((q - a) / .08, 0, 1) * np.clip((b_ - q) / .02, 0, 1)
 music *= gate
 # ---- 効果音 ----
-own = {'tock', 'sigh', 'beep', 'engine', 'brake', 'lid', 'hop', 'cheer', 'mark'}; MINE = [s for s in SFXS if s['k'] in own]; SFXS = [s for s in SFXS if s['k'] not in own]
+own = {'tock', 'wind', 'beep', 'engine', 'brake', 'lid', 'hop', 'party', 'horn', 'mark'}; MINE = [s for s in SFXS if s['k'] in own]; SFXS = [s for s in SFXS if s['k'] not in own]
 exec(SRC.split('# ---- 効果音 ----\n')[1].split('# 表紙の終わりの盛り上がり')[0].replace("json.load(open(sys.argv[1]))", 'SFXS'))
 for s in MINE:
     t, k, v = s['t'], s['k'], s['v']; x = s.get('x', 0)
     if k == 'tock': tt = T(.09); fr = 1180 if v >= 1 else 940; put((np.sin(2 * np.pi * fr * tt) * np.exp(-tt / .014) + .4 * bp(rng.standard_normal(len(tt)), 1500, 5000) * np.exp(-tt / .004)), t, .52, .35, .9)
-    elif k == 'sigh': tt = T(1.0); e = np.sin(np.pi * np.minimum(1, tt / 1.0)) ** 1.5; ph = 2 * np.pi * np.cumsum(420 * 2 ** (-tt * .9)) / SR; put(lp(bp(rng.standard_normal(len(tt)), 500, 2400) * .5 + np.sin(ph) * .30, 2600) * e, t, .30, -.3, .4)
+    elif k == 'wind': # 風と、ころがる草（右から左へ）
+        tt = T(3.4); u = tt / 3.4; e = np.sin(np.pi * u) ** 1.2 * (.75 + .25 * np.sin(2 * np.pi * .9 * tt)); w = rng.standard_normal(len(tt)); x = bp(w, 260, 700) * (1 - u) + bp(w, 420, 1150) * np.sin(np.pi * u) + bp(w, 260, 620) * u; q = .5 + .5 * (1 - 2 * u) * .8; put(np.stack([x * e * np.sqrt(1 - q), x * e * np.sqrt(q)]) * 1.3, t, .20, 0, .35)
+        for j in range(1, 5): put(bp(rng.standard_normal(int(.12 * SR)), 1800, 6500) * np.exp(-np.arange(int(.12 * SR)) / SR / .03), t - .05 + 3.4 * j * np.pi / 15, .11, .8 - .35 * j, .25)
     elif k == 'beep': tt = T(.09); put(np.tanh(np.sin(2 * np.pi * 2090 * tt) * 1.6) * np.minimum(1, tt / .002) * np.where(tt < .065, 1, np.exp(-(tt - .065) / .006)), t, .15, .1, .3)
     elif k == 'engine': tt = T(1.5); u = np.minimum(1, tt / .9); fr = 48 + 62 * u ** .7; ph = 2 * np.pi * np.cumsum(fr) / SR; z = lp(sawtooth(ph) * .6 + sawtooth(ph * 2.01) * .3 + bp(rng.standard_normal(len(tt)), 90, 700) * .5 * (1 + np.sin(ph)), 620); put(z * np.minimum(1, tt / .06) * np.clip((1.5 - tt) / .9, 0, 1) ** 1.3, t, .62 * v, -.1, .1)
     elif k == 'brake': tt = T(.5); put(lp(bp(rng.standard_normal(len(tt)), 260, 1500), 1500) * np.sin(np.pi * tt / .5) ** 1.2, t, .26 * v, 0, .2)
     elif k == 'lid': tt = T(.26); put(np.sin(2 * np.pi * (240 * tt + 1500 * tt ** 2)) * np.exp(-tt / .06), t, .55, 0, .3); put(noise_sweep(.55, 500, 3600, 1500), t + .02, .26, 0, .3)
     elif k == 'hop': tt = T(.55); ph = 2 * np.pi * np.cumsum(330 * 2 ** (1.55 * tt / .4) * (1 + .03 * np.sin(2 * np.pi * 17 * tt))) / SR; put(np.sin(ph) * np.minimum(1, tt / .01) * np.exp(-tt / .20), t, .34, .3, .35)
     elif k == 'mark': n = ('B4', 'D5', 'E5', 'F#5', 'A5', 'B5', 'D6', 'E6')[int(x) % 8]; put(marimba(f(m(n) + 12), .4), t, .40, -.3 + .085 * x, .4); put(ratch(4), t - .05, .22, -.3 + .085 * x, .1)
-    elif k == 'cheer':
-        tt = T(3.2); e = np.minimum(1, tt / .25) * np.exp(-tt / 1.5); put(np.stack([sum(bp(rng.standard_normal(len(tt)), a, b_) * (1 + .5 * np.sin(2 * np.pi * r_ * tt + p)) for a, b_, r_, p in ((500, 900, 3.1, 0), (900, 1500, 4.3, 1), (1500, 2600, 5.2, 2))) for _ in range(2)]) * e, t, .10, 0, .5)
-        for j in range(70): tj = t + .05 + 2.6 * rng.random() ** 1.3; put(clap() * rng.uniform(.4, 1), tj, .13 * np.exp(-(tj - t) / 1.6), rng.uniform(-.8, .8), .3)
+    elif k == 'party': # クラッカーと、紙ふぶき
+        for dt, pn in ((0, -.55), (.07, .55)): tt = T(.22); put(np.tanh(rng.standard_normal(len(tt)) * 1.6) * np.exp(-tt / .018) + np.sin(2 * np.pi * (170 * tt + 60 * np.exp(-tt / .02) * .02)) * np.exp(-tt / .05) * .9, t + dt, .36, pn, .4)
+        tt = T(2.6); e = np.minimum(1, tt / .10) * np.exp(-tt / .9); put(np.stack([hp(rng.standard_normal(len(tt)), 5200) * (rng.random(len(tt)) > .55) for _ in range(2)]) * e, t + .05, .050, 0, .4)
+    elif k == 'horn': # 車の、みじかいあいさつ「プップー」
+        for dt, d in ((0, .09), (.17, .24)): tt = T(d + .05); a = np.minimum(1, tt / .006) * np.where(tt < d, 1, np.exp(-(tt - d) / .012)); put(lp(sum(np.tanh(np.sin(2 * np.pi * f(m(n)) * tt) * 2.2) for n in ('D5', 'F#5')) * .5, 3600) * a, t + dt, .15, .15, .3)
 # ---- 響き・仕上げ ----
 L = int(1.5 * SR); tt = np.arange(L) / SR; ir = np.stack([hp(lp(rng.standard_normal(L), 6500), 300) for _ in range(2)]) * np.exp(-tt / .30) * np.minimum(1, tt / .012); ir /= np.sqrt((ir ** 2).sum(1, keepdims=True))
 send = dr.b * .04 + uk.b * .18 + ar.b * .5 + ld.b * .55 + pd.b * .1 + wet.b * .55; rev = np.stack([fftconvolve(send[c], ir[c])[:N] for c in range(2)])

@@ -118,7 +118,9 @@ python3 preview_page.py /tmp/preview car   # 公開前に、本人だけが開�
 
 ### 1分の動画と、ページの絵（`video_car/`）
 
-ミニチュアの街（`lp3d/src/town.js` ・ `cartown.js`、`node build.mjs town`）を、架空の車 HINATA がひと回りする64秒です。部品は `lp3d/blender/dealerkit.py` で作っています。
+ミニチュアの街（`lp3d/src/town.js` ・ `cartown.js`、`node build.mjs town`）を、架空の車 HINATA がひと回りする64秒です。部品は `lp3d/blender/dealerkit.py` で作っています（直したら `python3 lp3d/blender/dealerkit.py export lot` → `cd lp3d && NW=0.2 node glb.mjs models/lot_raw.glb models/lot.glb 0.0012` → `node build.mjs town`。`lot` は駐車場・社員証・ナビ・座席、`deal` はショールームと看板、`pit` は点検ピット）。
+
+**3Dの人は置きません。** お客さまの少なさとにぎわいは駐車場の案内板「空」「満」と車の数で、社内の人が押した“いいね”は社員証で、運転席（いまの代理店）と助手席（しん）は仕事かばんと道案内の画面で伝えます。
 
 ```sh
 cd video_car

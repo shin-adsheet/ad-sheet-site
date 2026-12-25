@@ -180,10 +180,70 @@ def texts():
     Y = '#ffffff'
     q = dict(depth=.19, bev=0, res=4, sp=1.10, two=True); return [text3d('t_2', [('2', 3.0, Y), ('倍以上', 1.6, Y)], **q), text3d('t_3', [('3', 3.0, Y), ('割以上', 1.6, Y)], **q), text3d('t_y2', [('約', 1.6, Y), ('2', 3.0, Y), ('倍', 1.6, Y)], **q), text3d('t_show', [('SHOWROOM', .74, Y)], .05, .006, 3, 1.16)]
 
+# ---- 駐車場・社員証・ナビ（人の代わりに、物で伝える） ----
+def plate(w, h, r, t, color, bev=.012, holes=(), seg=10, outline=None):
+    """角の丸い板（正面は -Y、まん中が原点）。holes=[(幅, 高さ, 角, x, z)…]、outline は [(x, z)…] の好きな形"""
+    def rrect(w, h, r, x=0, z=0): return [(x + sx * (w / 2 - r) + r * math.cos(a0 + k / seg * math.pi / 2), z + sz * (h / 2 - r) + r * math.sin(a0 + k / seg * math.pi / 2)) for sx, sz, a0 in ((1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi), (1, -1, math.pi * 1.5)) for k in range(seg + 1)]
+    cu = bpy.data.curves.new('pl', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
+    for pts in ([outline] if outline and not isinstance(outline[0], list) else (outline or [rrect(w, h, r)])) + [rrect(*q) for q in holes]:
+        sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1); sp.use_cyclic_u = True
+        for k, (x, y) in enumerate(pts): sp.points[k].co = (x, y, 0, 1)
+    cu.extrude = t / 2 - bev; cu.bevel_depth = bev; cu.bevel_resolution = 2; cu.offset = -bev; o = bpy.data.objects.new('pl', cu); link(o); bpy.context.view_layer.update(); o = to_mesh(o); o.data.materials.clear(); o.rotation_euler = (math.radians(90), 0, 0); bake_xf(o); paint(o, color); shade_smooth(o, 40); return o
+def psign():
+    """駐車場の案内板。文字の面は 1.30×.62（中心 z=2.52）、表示の面は 1.20×1.20（中心 z=1.42）。丸いPは立体"""
+    i = Item('psign'); i.box((2.0, .86, .16), (0, 0, .08), '#d4dedb', .05, 3); i.box((1.62, .46, .10), (0, 0, .20), INK, .02, 2)
+    i.box((1.60, .36, 3.62), (0, 0, 2.04), TEAL, .13, 6); i.box((1.44, .06, 3.40), (0, -.165, 2.04), '#ffffff', .028, 4)
+    i.cyl(.44, .10, (0, -.215, 3.23), TEAL, 56, 'Y', .03); i.cyl(.375, .05, (0, -.262, 3.23), '#ffffff', 56, 'Y', .015)
+    i.box((1.34, .08, 1.34), (0, -.20, 1.42), INK, .035, 4); i.box((1.42, .20, .055), (0, -.27, 2.115), INK, .02, 2)
+    for s in (-1, 1): i.box((.05, .13, 1.34), (s * .685, -.24, 1.42), INK, .018, 2)
+    return i.done()
+def wstop():
+    """車止め"""
+    i = Item('wstop'); i.box((.66, .17, .12), (0, 0, .06), '#eef1ef', .035, 4)
+    for s in (-1, 1): i.box((.10, .175, .124), (s * .19, 0, .061), '#fbbc04', .036, 4)
+    return i.done()
+def idcard():
+    """社員証の札。1.50×2.10、中心が原点。上に留め金と、首かけのひも"""
+    i = Item('idcard'); i.obs.append(plate(1.50, 2.10, .15, .085, '#ffffff', .022, [(.42, .085, .04, 0, .93)]))
+    i.box((.16, .13, .30), (0, 0, 1.03), '#b9c4c1', .03, 3); i.box((.11, .17, .07), (0, 0, .93), '#8d9b97', .02, 2); i.cyl(.10, .11, (0, 0, 1.24), '#b9c4c1', 28, 'Y', .03)
+    # ひも：しずくの形の輪（外と内の2本の線のあいだ）
+    def drop(k): return [(k * math.sin(a) * (1 - .55 * ((1 - math.cos(a)) / 2) ** 3) * .98, 1.24 + (1 + (math.cos(a) if a < math.pi else math.cos(a))) / 2 * (1.10 * (.6 + .4 * k)) + (0 if k == 1 else .0)) for a in [q / 56 * 2 * math.pi for q in range(56)]]
+    O = [(.56 * x, z) for x, z in drop(1)]; c = (0, 1.24 + .60); I = []
+    n = len(O)
+    for k in range(n):
+        a, b = O[k - 1], O[(k + 1) % n]; tx, tz = b[0] - a[0], b[1] - a[1]; L = math.hypot(tx, tz) or 1; nx, nz = tz / L, -tx / L; p = O[k]
+        if (c[0] - p[0]) * nx + (c[1] - p[1]) * nz < 0: nx, nz = -nx, -nz
+        I.append((p[0] + nx * .115, p[1] + nz * .115))
+    I = [(x if abs(x) > .02 else 0, z) for x, z in I if z > 1.24 + .16]
+    i.obs.append(plate(0, 0, 0, .035, TEAL, .008, outline=[O, I])); return i.done()
+def navi():
+    """道案内の画面（助手席にのる・たて長）。画面は .44×.62、中心が原点"""
+    i = Item('navi'); i.obs.append(plate(.60, .78, .090, .070, '#7fe3c8', .018)); i.obs.append(plate(.500, .680, .045, .084, INK, .008))
+    for s in (-1, 1): i.box((.11, .088, .11), (s * .250, 0, .340), TEAL, .034, 3); i.box((.11, .088, .11), (s * .250, 0, -.340), TEAL, .034, 3)
+    i.box((.30, .06, .34), (0, .045, -.02), '#33413e', .025, 3); return i.done()
+def seatF():
+    """前の席（車の中の席に、すっぽりかぶせる）。白で作って、色はあとで掛ける。前は +X"""
+    i = Item('seatF'); A, B = '#ffffff', '#cfcfcf'
+    i.box((.44, .40, .24), (0, 0, .42), INK, .03, 2); i.box((.56, .40, .17), (.005, 0, .610), A, .065, 5)
+    for s in (-1, 1): i.box((.55, .135, .215), (-.005, s * .212, .622), B, .060, 5); i.box((.205, .135, .62), (-.250, s * .212, .945), B, .060, 5, (0, -10, 0))
+    i.box((.165, .40, .68), (-.262, 0, .962), A, .070, 5, (0, -10, 0)); i.box((.165, .31, .21), (-.335, 0, 1.372), B, .065, 5, (0, -8, 0)); i.box((.03, .22, .120), (-.256, 0, 1.362), A, .014, 3, (0, -8, 0))
+    for x in (-.13, .02, .17): i.box((.012, .34, .012), (x, 0, .696), B, .004, 1)
+    return i.done()
+def brief():
+    """仕事かばん（運転席にのる）。正面は +X、底が原点"""
+    i = Item('brief'); N, L = '#c0763a', '#a35f2b'
+    i.box((.145, .46, .31), (0, 0, .165), N, .035, 4); i.box((.160, .475, .165), (.004, 0, .245), L, .035, 4)
+    for s in (-1, 1): i.box((.172, .050, .20), (.004, s * .135, .235), '#6d3d1c', .012, 2); i.box((.03, .070, .055), (.085, s * .135, .150), '#ffd257', .010, 2)
+    i.pipe([(0, -.095, .32), (0, -.090, .375), (0, -.055, .405), (0, .055, .405), (0, .090, .375), (0, .095, .32)], .018, '#6d3d1c', 10); return i.done()
+def tP():
+    return text3d('t_P', [('P', .80, TEAL)], .05, .008, 4)
+
 PIT = [pit, toolbox, tires, cone, turntable]
+LOT = [psign, wstop, idcard, navi, seatF, brief, tP]
 DEAL = [shop, counter, chair, monitor, clock, nobori, pstand, board, mboard, phone, island, heart, balloon, numstand, gantry, heads, wear, texts]
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'show'; M = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'models')
-    for nm, fns in (('pit', PIT), ('deal', DEAL)):
+    for nm, fns in (('pit', PIT), ('deal', DEAL), ('lot', LOT)):
+        if len(sys.argv) > 2 and nm not in sys.argv[2:]: continue
         reset(); obs = make_all(fns); print(nm, sum(tri_count([o]) for o in obs), [o.name for o in obs]); wins = [o for o in obs if o.name.endswith('_win')]; txt = [o for o in obs if o.name.startswith('t_') or o.name in ('heart', 'balloon')]; rest = [o for o in obs if o not in wins and o not in txt]
         big = [o for o in rest if o.name in ('shop', 'pit')]; rest = [o for o in rest if o not in big]; finish(rest, 28, .6, True, .75); finish(big, 16, .5, False, .16); finish(txt + wins, 4, .1, False, 0.0); export_glb(f'{M}/{nm}_raw.glb', obs)

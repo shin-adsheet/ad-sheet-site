@@ -44,15 +44,15 @@ rep = {'%SHF%': f'<div class="shf"><a class="btn" href="#c-book" data-go="book">
        '%HERO%': B['hero'], '%HEROPO%': B['hero_po'], '%HEROPC%': B['hero_pc'], '%HEROPCPO%': B['hero_pc_po'], '%MOVIE%': B['movie'], '%POSTER%': B['movie_po'], '%I1%': B['i1'], '%I2%': B['i2'], '%I3%': B['i3'], '%SEAT%': B['seat'], '%PIT%': B['pit'], '%AV%': B['ad_v'], '%AS%': B['ad_s'], '%AH%': B['ad_h'], '%AV0%': B['ad_v_po'], '%AS0%': B['ad_s_po'], '%AH0%': B['ad_h_po'], '%SIDE%': B['side'], '%ENDS%': B['end_s'], '%ENDP%': B['end_p']}
 SLOPE = '<svg viewBox="0 0 300 88" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88V74L300 38V88z" fill="#138275"></path><path d="M0 74L300 38" stroke="#7fe3c8" stroke-width="4" vector-effect="non-scaling-stroke"></path><path d="M8 82L300 50" stroke="#fff" stroke-opacity=".55" stroke-width="2.500" stroke-dasharray="12 11" vector-effect="non-scaling-stroke"></path></svg>'
 body = R('car_body.html').replace('%SHEETS%', R('car_sheets.html')); body = re.sub(r'(<div class="gb" aria-hidden="true">)(<i></i>)+', lambda m: m[1] + SLOPE, body)
+V = json.load(open(D + 'seat.json')); rep.update({f'%{k}{a}%': f'{V[n][i] * 10:.0f}' for k, n in (('SHIN', 'shin'), ('AG', 'ag')) for i, a in ((0, 'X'), (1, 'Y'))}); rep.update({f'%{k}%': f'{V[n][0] * 10:.0f} {V[n][1] * 10:.0f}' for k, n in (('SHIN', 'shin'), ('AG', 'ag'))}) # 席の札から、かばん・ナビへ引く線
 for _ in range(2):
     for k, v in rep.items(): body = body.replace(k, v)
 body = body.replace(' <wbr />', '<wbr />'); left = re.findall(r'%[A-Z][A-Z0-9]+%', body); assert not left, left
 # 動き：小窓を閉じる・1分の動画は、トップと同じものを使う
 tc = open(T + 'top_code.js', encoding='utf-8').read(); a = tc.index('  closeSheet(stay) {'); z = tc.index('  renderVals() {'); code = R('car_code.js').replace('%SHARED%\n', tc[a:z].rstrip() + '\n').replace('%JS3D%', B['js3d']).replace('%SPOTS%', json.dumps([[s[0], s[1], s[2]] for s in SP], ensure_ascii=False))
-H = json.load(open(D + 'heights.json')); FONT = re.search(r"FONT='([^']+)'", src)[1]; V = json.load(open(D + 'seat.json')) if os.path.exists(D + 'seat.json') else {}
+H = json.load(open(D + 'heights.json')); FONT = re.search(r"FONT='([^']+)'", src)[1]
 full = css.strip() + '\n' + R('car.css').strip()
-for k, v in V.items(): full = full.replace('var(' + k + ',', 'var(--none,', 0); body = body.replace('style="--ac: {{accent}}"', 'style="--ac: {{accent}}"')
-if V: body = body.replace('<section id="c-seat" class="seat">', '<section id="c-seat" class="seat" style="--sb: ' + V['bg'] + '">')
+body = body.replace('<section id="c-seat" class="seat">', '<section id="c-seat" class="seat" style="--sb: ' + V['bg'] + '">')
 page = f'''<!doctype html>
 <html lang="ja">
 <head>

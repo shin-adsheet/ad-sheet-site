@@ -86,6 +86,14 @@ export async function makeHinata(o = {}) {
   };
 }
 
+// ドアミラーを、車体から切り分ける（屋根を外して上からのぞくとき、ミラーが途中で切れないように）。分けた部品の一覧を返す
+export function splitMirrors(car) {
+  const out = [], v = new THREE.Vector3(); for (const m of [...car.G.body.children]) {
+    if (!m.isMesh || !m.geometry.index) continue; m.updateMatrix(); const g = m.geometry, p = g.attributes.position, ix = g.index.array, a = [], b = [];
+    for (let i = 0; i < ix.length; i += 3) { let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k++) { v.fromBufferAttribute(p, ix[i + k]).applyMatrix4(m.matrix); x += v.x / 3; y += v.y / 3; z += v.z / 3; } (Math.abs(z) > .862 && x > .72 && x < 1.0 && y > 1.0 && y < 1.32 ? a : b).push(ix[i], ix[i + 1], ix[i + 2]); }
+    if (!a.length) continue; const q = g.clone(); q.setIndex(a); const w = g.clone(); w.setIndex(b); m.geometry = w; const n = new THREE.Mesh(q, m.material.clone()); n.position.copy(m.position); n.quaternion.copy(m.quaternion); n.scale.copy(m.scale); n.castShadow = m.castShadow; car.G.inside.add(n); out.push(n);
+  } return out;
+}
 // 屋根を外して上からのぞくときだけ使う、内側のふた（後輪の出っぱりと、後ろのランプの裏）
 export function innerCovers(car) {
   const m = new THREE.MeshStandardMaterial({ color: '#cfc7b6', roughness: .95, side: THREE.DoubleSide }), g = new THREE.Group(), add = (geo, x, y, z, ry = 0, rx = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.rotation.set(rx, ry, 0, 'YXZ'); q.receiveShadow = true; g.add(q); };
