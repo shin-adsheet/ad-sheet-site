@@ -25,6 +25,7 @@ node qa.js      # 動作チェック
 ```
 
 `dist/` の中身を `main` ブランチのルートにコピーして push すると公開されます。
+公開の前に、かならず `git pull` で `source` と `main` の両方を新しくします（`/lp/kigen/` のように、別の作業で足されたページを消さないため。`main` にだけあるファイルが出たら、消さずに確かめる）。
 
 ## トップと「自分で見る」の直し方
 
@@ -179,7 +180,8 @@ python3 kigen/og.py && python3 kigen/build.py   # OGP画像を撮り直す
 
 直すときの順番：`Main.src.html` を編集 → `python3 samples/gen.py <名前>` → `cd site_build && node build.js && node smp_test.js <名前>`。
 3Dを直したときは、先に `cd lp3d && node build.mjs <名前>` → `python3 samples/tools/put.py <名前> js3d`。
-人形・家具・街の部品を直したときは、その前に `python3 lp3d/blender/toykit.py export`（引っ越し・倉庫）と `python3 lp3d/blender/streetkit.py export`（街）→ `glb.mjs`。
+家具・倉庫・街の部品を直したときは、その前に `python3 lp3d/blender/toykit.py export`（引っ越し・倉庫）と `python3 lp3d/blender/streetkit.py export`（街）→ `glb.mjs`。
+**3Dの人は置きません**（どのページも。人形の部品は、モデルからも外してある）。新車ディーラーはボールと荷物、引っ越しはことり、採用は商品・箱・帽子で見せます。人が要る所は写真（AIで作成したイメージ）を使います。クリニックの頭の模型とインソールの足は、説明の図なので残しています。
 見た目が変わったら、静止画（po など）と一覧の動画（`node film.js <名前>`）・サムネイル（`node smp_thumbs.js`）・OGP（`node og/render_samples.js`）も撮り直す。
 iPhone の Safari は canvas の `filter`（ぼかし）に対応していないので、3Dのテクスチャを作るときに使わない。
 
