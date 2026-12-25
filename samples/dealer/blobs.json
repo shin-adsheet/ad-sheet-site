@@ -1,6 +1,6 @@
 {
  "js3d": [
-  "74e1d950124fee1fb65b9867f49b8af5",
+  "11f6d6150ab7168aec021269a5e2392c",
   "lp3d/dist/dealer3d.js",
   "samples/dealer3d.74e1d950.js",
   "74e1d950124fee1fb65b9867f49b8af5"
@@ -12,25 +12,25 @@
   "f4c4437cf60629468f81d5ba55d7b8a2"
  ],
  "po1": [
-  "788216de1b28992bf21598ca1721912d",
+  "bcaf572ac8d03d03c6fa014c63cf31a5",
   "samples/dealer/assets/po1.webp",
   "samples/dealer/po1.788216.webp",
   "788216de1b28992bf21598ca1721912d"
  ],
  "po2": [
-  "7e80cac24b3a771942cbc4d6cd1c0492",
+  "8db338335d8ca4186afe09f3115ecccd",
   "samples/dealer/assets/po2.webp",
   "samples/dealer/po2.7e80ca.webp",
   "7e80cac24b3a771942cbc4d6cd1c0492"
  ],
  "po3": [
-  "f68301e1a404d0425125e310769b5301",
+  "a2ddd9bf281f051e1c7dfbb6b32f4b04",
   "samples/dealer/assets/po3.webp",
   "samples/dealer/po3.f68301.webp",
   "f68301e1a404d0425125e310769b5301"
  ],
  "po4": [
-  "f8baaef1b3c83579f02510308033c44e",
+  "89a40adb2d2364c79580079438f2fab7",
   "samples/dealer/assets/po4.webp",
   "samples/dealer/po4.f8baae.webp",
   "f8baaef1b3c83579f02510308033c44e"
@@ -108,25 +108,25 @@
   "fbad1d624dfcf77d491fcb3895193563"
  ],
  "po_sp1": [
-  "a876da9e4f32b732301b88f405f13439",
+  "6bbc9f2a26307cab3eb6a90906066f96",
   "samples/dealer/assets/po_sp1.webp",
   "samples/dealer/po_sp1.a876da.webp",
   "a876da9e4f32b732301b88f405f13439"
  ],
  "po_sp2": [
-  "0083bade345c115beaea6b4704d586c6",
+  "2ceddca93605555e5f498b3de22a474c",
   "samples/dealer/assets/po_sp2.webp",
   "samples/dealer/po_sp2.0083ba.webp",
   "0083bade345c115beaea6b4704d586c6"
  ],
  "po_sp3": [
-  "d6d3d355d6e9de5c803f1f11ce1e20ab",
+  "c22009da6bfd9ba3948fed2122a6f602",
   "samples/dealer/assets/po_sp3.webp",
   "samples/dealer/po_sp3.d6d3d3.webp",
   "d6d3d355d6e9de5c803f1f11ce1e20ab"
  ],
  "po_sp4": [
-  "55026d096f614828ab1491440155433c",
+  "f673b2b2f00c05361bae908998e4a9c8",
   "samples/dealer/assets/po_sp4.webp",
   "samples/dealer/po_sp4.55026d.webp",
   "55026d096f614828ab1491440155433c"

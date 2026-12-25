@@ -832,7 +832,7 @@ class Component extends DCLogic {
     const start = async () => {
       try {
         if (!window.LP3D || !window.LP3D.carPit) {
-          await new Promise((ok, ng) => { const s = document.createElement('script'); s.src = '/_blob/538e23192528b0c713d5e7242633f77e'; s.async = true; s.onload = ok; s.onerror = ng; document.head.appendChild(s); });
+          await new Promise((ok, ng) => { const s = document.createElement('script'); s.src = '/_blob/c5ce5630fe2e5e23f18129f7aa7af7e8'; s.async = true; s.onload = ok; s.onerror = ng; document.head.appendChild(s); });
         }
         if (!this._alive || !window.LP3D.ok()) return;
         const p = await window.LP3D.carPit(cv, { color: 'sun' });

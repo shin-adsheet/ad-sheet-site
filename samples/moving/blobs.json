@@ -1,6 +1,6 @@
 {
  "po": [
-  "8a5b6395ccd8a0a099e11003392fe314",
+  "86018ae5848888052ffe665f2aa8a2f2",
   "samples/moving/assets/po.webp",
   "samples/moving/po.8a5b63.webp",
   "8a5b6395ccd8a0a099e11003392fe314"
@@ -54,7 +54,7 @@
   "8866e509cc5318ac327923878d2f85cf"
  ],
  "js3d": [
-  "466ede3e1b54fbf348962330509b1cba",
+  "92ae6deefc29c5a24bc854265638748a",
   "lp3d/dist/moving3d.js",
   "samples/moving3d.466ede3e.js",
   "466ede3e1b54fbf348962330509b1cba"

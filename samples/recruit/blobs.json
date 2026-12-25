@@ -1,12 +1,12 @@
 {
  "po": [
-  "5c55187032c68ec29c584242f1ddb166",
+  "aa152842b0380a67b6e44364825b1a52",
   "samples/recruit/assets/po.webp",
   "samples/recruit/po.5c5518.webp",
   "5c55187032c68ec29c584242f1ddb166"
  ],
  "po_sp": [
-  "70caece2eac6ab620b740c898534b91f",
+  "4ed5f0ccb28b827eaacb7bbc5848ffa9",
   "samples/recruit/assets/po_sp.webp",
   "samples/recruit/po_sp.70caec.webp",
   "70caece2eac6ab620b740c898534b91f"
@@ -18,31 +18,31 @@
   "bae8d17eceabcdaf18ae6958746f5706"
  ],
  "job0": [
-  "5d600327f37d773a03aa251c8c81f005",
+  "e3dd82afce3abe1a8845d1678afb733a",
   "samples/recruit/assets/job0.webp",
   "samples/recruit/job0.5d6003.webp",
   "5d600327f37d773a03aa251c8c81f005"
  ],
  "job1": [
-  "8efdbffd047b30585d257e4b0a20253d",
+  "a73b94dd9d683370cd260406e209f173",
   "samples/recruit/assets/job1.webp",
   "samples/recruit/job1.8efdbf.webp",
   "8efdbffd047b30585d257e4b0a20253d"
  ],
  "job2": [
-  "c0a564546fca39184f1b6c8ef295d680",
+  "d150a9620ead3ca449aa75bd8bb20a63",
   "samples/recruit/assets/job2.webp",
   "samples/recruit/job2.c0a564.webp",
   "c0a564546fca39184f1b6c8ef295d680"
  ],
  "job3": [
-  "f3be3ef908dab838c9b57062fad9619f",
+  "4fb6123c35ddff131e3d9c6ad1767e95",
   "samples/recruit/assets/job3.webp",
   "samples/recruit/job3.f3be3e.webp",
   "f3be3ef908dab838c9b57062fad9619f"
  ],
  "job4": [
-  "dd37ae571a0a32dda3f6cf99d4fdae83",
+  "b9d5f92e857826c0cf65496c87b63ac3",
   "samples/recruit/assets/job4.webp",
   "samples/recruit/job4.dd37ae.webp",
   "dd37ae571a0a32dda3f6cf99d4fdae83"
@@ -90,7 +90,7 @@
   "3356750e8343c408d2c82d911d43ade7"
  ],
  "js3d": [
-  "2d314b30cc09dac1e4a1a45e04b18b19",
+  "b196e861a06c6c0c53ee1544a33701ca",
   "lp3d/dist/recruit3d.js",
   "samples/recruit3d.2d314b30.js",
   "2d314b30cc09dac1e4a1a45e04b18b19"
