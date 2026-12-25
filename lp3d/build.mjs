@@ -1,6 +1,6 @@
 // ページごとの3Dをまとめる:  node build.mjs [dealer clinic ec moving recruit]
 import * as esbuild from 'esbuild'; import fs from 'fs'; import zlib from 'zlib';
-const all = ['dealer', 'clinic', 'ec', 'moving', 'recruit']; const want = process.argv.slice(2).length ? process.argv.slice(2) : all;
+const all = ['dealer', 'clinic', 'ec', 'moving', 'recruit', 'town', 'carlp']; const want = process.argv.slice(2).length ? process.argv.slice(2) : all;
 fs.mkdirSync('dist', { recursive: true });
 for (const n of want) {
   if (!fs.existsSync(`src/entry_${n}.js`)) { console.log('まだない', n); continue; }

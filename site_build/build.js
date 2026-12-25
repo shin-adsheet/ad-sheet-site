@@ -201,21 +201,23 @@ function qrSvg() {
   const w = svg.match(/width="(\d+)"/)[1];
   return `<span class="lnqb" style="border: 0" role="img" aria-label="LINEの友だち追加のQRコード">${svg.replace(/ (width|height)="(\d+)"/g, '').replace('<svg ', `<svg viewBox="0 0 ${w} ${w}" `)}</span>`;
 }
-// トップ（/）と「自分で見る」（/check/）に共通の直し：LINEの有無、ボタンの行き先、下の帯のリンク
-function common(s, self) {
+// トップ（/）・「自分で見る」（/check/）・新車ディーラー版（/lp/car/）に共通の直し：LINEの有無、ボタンの行き先、下の帯のリンク
+function common(s, page) {
+  const self = page !== 'top', from = page === 'car' ? 'from=car' : '';
   if (LINE_URL) {
     s = cutOn(s, 'noline');
     s = s.replace(/href="#s-line"/g, `href="${LINE_URL}" target="_blank" rel="noopener"`);
-    s = must(s, '<span class="lnqb">QR</span>', qrSvg());
+    if (page !== 'car') s = must(s, '<span class="lnqb">QR</span>', qrSvg());
   } else {
     s = cutOn(s, 'line');
     s = must(s, '[data-on=noline]{display:none!important}', '');
     s = s.split('\n').filter((l) => !/^(\.(lnc|lnbtn|lnqr|lnqb|fv2|fbt\.ln)\b|\/\* LINE)/.test(l)).join('\n');
-    if (/s-line|LINE|lin\.ee/.test(s)) throw new Error('LINEの部分が残っています: ' + s.match(/.{0,40}(s-line|LINE|lin\.ee).{0,20}/)[0]);
+    const left = s.match(page === 'car' ? /.{0,40}(s-line|LINEで|lin\.ee).{0,20}/ : /.{0,40}(s-line|LINE|lin\.ee).{0,20}/); // クルマのページは「LINEの数え方」のように、媒体の名前としてのLINEが出てくる
+    if (left) throw new Error('LINEの部分が残っています: ' + left[0]);
   }
-  const book = BOOKING_URL ? '/shindan/' : '/inquiry/?type=shindan';
-  s = s.replace(/href="[^"]*" data-go="book"/g, `href="${book}" data-go="book"`).replace(/href="[^"]*" data-go="ask"/g, 'href="/inquiry/?type=soudan" data-go="ask"');
-  s = s.replace(/<p class="lk">.*?<\/p>/, () => '<p class="lk">' + [['/tokusho/', '特定商取引法に基づく表記'], ['/privacy/', 'プライバシーポリシー'], ['/inquiry/?type=soudan', 'お問い合わせ'], [self ? '/' : '/check/', self ? 'トップページ' : '自分で見る方法'], ['/lp/car/', '新車ディーラーの方へ'], ['/samples/', 'LP制作サンプル'], ['/tool/', '広告レポート自動化ツール「アドシート」']].map(([u, t]) => `<a href="${u}">${t}</a>`).join('') + '</p>');
+  const book = BOOKING_URL ? '/shindan/' + (from && '?' + from) : '/inquiry/?type=shindan' + (from && '&amp;' + from), ask = '/inquiry/?type=soudan' + (from && '&amp;' + from);
+  s = s.replace(/href="[^"]*" data-go="book"/g, `href="${book}" data-go="book"`).replace(/href="[^"]*" data-go="ask"/g, `href="${ask}" data-go="ask"`);
+  s = s.replace(/<p class="lk">.*?<\/p>/, () => '<p class="lk">' + [['/tokusho/', '特定商取引法に基づく表記'], ['/privacy/', 'プライバシーポリシー'], [ask, 'お問い合わせ'], ...(self ? [['/', 'トップページ']] : []), ...(page !== 'check' ? [['/check/', '自分で見る方法']] : []), ...(page !== 'car' ? [['/lp/car/', '新車ディーラーの方へ']] : []), ['/samples/', 'LP制作サンプル'], ['/tool/', '広告レポート自動化ツール「アドシート」']].map(([u, t]) => `<a href="${u}">${t}</a>`).join('') + '</p>');
   if (!s.includes('href="/tokusho/"')) throw new Error('下の帯のリンクが入っていません');
   return s;
 }
@@ -233,7 +235,7 @@ const MAIN = [
     og: 'og-top.png',
     fix(s) {
       if (process.env.CANVAS) return s; // 確認用：キャンバスと同じ中身で書き出す
-      s = common(s, false);
+      s = common(s, 'top');
       s = must(s, 'href="https://www.linkedin.com/"', `href="${LINKEDIN}"`);
       s = must(s, 'href="https://workspace.google.com/marketplace/app/%F0%9F%9F%A9%E3%82%A2%E3%83%89%E3%82%B7%E3%83%BC%E3%83%88%E5%BA%83%E5%91%8A%E8%87%AA%E5%8B%95%E6%9B%B8%E3%81%8D%E5%87%BA%E3%81%97%E3%83%84%E3%83%BC%E3%83%AB/761670620603" target="_blank" rel="noopener"', 'href="/tool/"');
       s = must(s, '<a class="self" href="Check.dc.html">', '<a class="self" href="/check/">');
@@ -252,7 +254,7 @@ const MAIN = [
     og: 'og-top.png',
     fix(s) {
       if (process.env.CANVAS) return s;
-      s = common(s, true);
+      s = common(s, 'check');
       return must(s, '<a class="brand" href="Main.dc.html">', '<a class="brand" href="/">');
     }
   },
@@ -290,7 +292,13 @@ const MAIN = [
     title: '新車ディーラーのWeb広告セカンドオピニオン｜代理店の広告を、来店につながる数字で無料点検',
     desc: '新車ディーラーの広告を5年以上運用している担当者が、代理店のレポートと広告アカウントを点検します。配信面・計測・自動の設定など8か所をチェック。代理店はそのままで、まずは無料点検から。',
     og: 'og-car.png',
-    fix(s) { return BOOKING_URL ? must(must(s, 'href="/inquiry/?type=shindan&amp;from=car"', 'href="/shindan/?from=car"', 2), 'href="#c-book"', 'href="/shindan/?from=car"', 4) : s; }
+    fix(s) {
+      if (process.env.CANVAS) return s;
+      s = common(s, 'car');
+      s = must(s, 'href="https://www.linkedin.com/"', `href="${LINKEDIN}"`);
+      s = must(s, 'href="https://www.ad-sheet.com/samples/dealer/"', 'href="/samples/dealer/"');
+      return must(s, '<a class="brand" href="https://www.ad-sheet.com/">', '<a class="brand" href="/">');
+    }
   }
 ];
 

@@ -85,3 +85,11 @@ export async function makeHinata(o = {}) {
     lights(on) { M.drl.emissiveIntensity = 1.2 + on * 5; M.tail.emissiveIntensity = 0.12 + on * 0.8; M.tailhot.emissiveIntensity = 1.0 + on * 3; }
   };
 }
+
+// 屋根を外して上からのぞくときだけ使う、内側のふた（後輪の出っぱりと、後ろのランプの裏）
+export function innerCovers(car) {
+  const m = new THREE.MeshStandardMaterial({ color: '#cfc7b6', roughness: .95, side: THREE.DoubleSide }), g = new THREE.Group(), add = (geo, x, y, z, ry = 0, rx = 0) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.rotation.set(rx, ry, 0, 'YXZ'); q.receiveShadow = true; g.add(q); };
+  const half = new THREE.CylinderGeometry(.47, .47, .27, 32, 1, false, Math.PI / 2, Math.PI), wall = new THREE.CircleGeometry(.54, 32, .34, Math.PI - .68), lamp = new THREE.BoxGeometry(.27, .50, .02);
+  for (const s of [-1, 1]) { add(half, -1.38, .33, s * .625, 0, Math.PI / 2); add(wall, -1.38, .33, s * .752); add(lamp, -1.885, .90, s * .640, -s * .80); }
+  car.G.inside.add(g); return g;
+}

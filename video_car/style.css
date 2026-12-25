@@ -1,0 +1,27 @@
+@font-face{font-family:LatoV;font-weight:900;src:url(../video_line/assets/lato900.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0f1d1b;--ac:#138275;--dk:#0b5a50;--mint:#7fe3c8;--ye:#FBBC04;--red:#EA4335}
+html,body{margin:0;background:#fff;width:1080px;height:1350px;overflow:hidden}
+#film{position:relative;width:1080px;height:1350px;overflow:hidden;background:#dff0ec;font-family:'Noto Sans CJK JP',sans-serif;font-weight:900;color:var(--ink);line-height:1.28;font-feature-settings:"palt";-webkit-font-smoothing:antialiased}
+canvas{display:block}#ov{position:absolute;inset:0;overflow:hidden}
+.num{font-family:LatoV,'Noto Sans CJK JP';font-feature-settings:normal}
+.hd{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;letter-spacing:.005em}
+.hd .ln{display:block}.hd .c{display:inline-block;will-change:transform}
+.hd.w{color:#fff;text-shadow:0 4px 26px rgba(4,20,17,.55)}
+.hd .t-m{position:relative;display:inline-block;color:var(--dk)}.hd .t-m .mk{position:absolute;left:-.06em;right:-.06em;bottom:.03em;height:.36em;background:#ffd95c;border-radius:.06em;transform-origin:0 50%}.hd .t-m .c{position:relative}
+.hd.w .t-m{color:var(--mint)}.hd.w .t-m .mk{background:rgba(127,227,200,.26)}
+.hd .t-r{color:var(--red)}
+/* 3Dの場所を指す札 */
+.lab{position:absolute;display:flex;flex-direction:column;padding:16px 34px 18px;border-radius:26px;background:#fff;box-shadow:0 18px 40px -16px rgba(9,40,34,.5);white-space:nowrap;line-height:1.3}
+.lab small{font-size:32px;color:var(--ac);font-weight:900}.lab b{font-size:54px}.lab.s{background:var(--ac);color:#fff}.lab.s small{color:#c9fff0}
+#wire{position:absolute;inset:0;width:1080px;height:1350px}
+/* 点検の印 */
+.pin{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:#fff;border:7px solid var(--ac);display:flex;align-items:center;justify-content:center;font:900 38px/1 LatoV;color:var(--dk);box-shadow:0 10px 24px -8px rgba(9,40,34,.55)}
+.pin i{position:absolute;inset:-7px;border-radius:50%;background:var(--ye);border:7px solid #fff;display:flex;align-items:center;justify-content:center;font:900 44px/1 LatoV;color:var(--ink)}
+.tk{position:absolute;left:90px;right:90px;bottom:84px;height:132px;border-radius:30px;background:#fff;box-shadow:0 18px 40px -16px rgba(9,40,34,.5);overflow:hidden}
+.tk div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:26px;font-size:58px}.tk em{font:900 46px/76px LatoV;width:76px;height:76px;border-radius:50%;background:var(--ac);color:#fff;text-align:center;font-style:normal}
+.tk .m3{gap:20px;font-size:40px}.tk .m3 span{display:flex;align-items:center;gap:12px;white-space:nowrap}.tk .m3 em{width:58px;height:58px;font-size:34px;line-height:58px;background:var(--ye);color:var(--ink)}
+.nl{position:absolute;left:0;right:0;top:408px;text-align:center;color:#fff;font-size:56px;text-shadow:0 4px 22px rgba(4,20,17,.6)}.nl small{display:block;font-size:34px;font-weight:700;margin-top:2px}
+.nt{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-size:25px;font-weight:700;color:#e2f3ee}
+.cta{position:absolute;left:160px;width:760px;top:318px;height:128px;border-radius:999px;background:var(--ac);color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center;gap:22px;box-shadow:0 26px 44px -18px rgba(8,70,60,.8)}.cta svg{width:52px;height:52px}
+.sm{position:absolute;left:0;right:0;top:466px;text-align:center;font-size:34px;color:var(--ink)}

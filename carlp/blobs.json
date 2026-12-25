@@ -1,18 +1,128 @@
 {
-  "side_body_mint": ["b648f1d8bba9ace7095969c1d75b60fd", "carlp/assets/side_body_mint.webp", "lp-car/side_body_mint.webp"],
-  "side_body_pearl": ["061e0afa170ede6a9d3a87183332c957", "carlp/assets/side_body_pearl.webp", "lp-car/side_body_pearl.webp"],
-  "side_body_sun": ["41f790d80f834117aea71b0a3fa4960c", "carlp/assets/side_body_sun.webp", "lp-car/side_body_sun.webp"],
-  "side_body_sky": ["a617731382037b316de24e54b343fc32", "carlp/assets/side_body_sky.webp", "lp-car/side_body_sky.webp"],
-  "wheel": ["93b72ae7189b8a7c54a40fc543c8704b", "carlp/assets/wheel.webp", "lp-car/wheel.webp"],
-  "side_full_mint": ["b64ee9482e18662419a28f8a25896bc7", "carlp/assets/side_full_mint.webp", "lp-car/side_full_mint.webp"],
-  "side_full_sun": ["53c03a7ae0a004fe110ba1a4d6c33f60", "carlp/assets/side_full_sun.webp", "lp-car/side_full_sun.webp"],
-  "spin_mint": ["f5a54ad074f1232d9f002193448991e4", "carlp/assets/spin_mint.webp", "lp-car/spin_mint.webp"],
-  "spin_pearl": ["5b445e3eecbccc5f1794481f19e11ec7", "carlp/assets/spin_pearl.webp", "lp-car/spin_pearl.webp"],
-  "spin_sun": ["4b72759954eaa9cee042e3df22c38797", "carlp/assets/spin_sun.webp", "lp-car/spin_sun.webp"],
-  "spin_sky": ["cb196501d374cd739135cc968416dac6", "carlp/assets/spin_sky.webp", "lp-car/spin_sky.webp"],
-  "poster_A": ["925bc1db94b9d2fccf5919c8a87ec009", "car3d/out/shorts/poster_A.webp", "lp-car/poster_A.webp"],
-  "poster_B": ["b612c8af5f340fa6f40f780903073ae7", "car3d/out/shorts/poster_B.webp", "lp-car/poster_B.webp"],
-  "char_thumbs": ["c71210e3284ab9f98d9758186bdf3485", "mob/chars/thumbs.webp", "chars/thumbs.webp"],
-  "video_A": ["8d6acf9551a30508d2ac2efd3dd7e309", "car3d/out/shorts/web_A.mp4", "lp-car/hinata_A.mp4"],
-  "video_B": ["fbb0b57826b3c33069ebc14f2f337c31", "car3d/out/shorts/web_B.mp4", "lp-car/hinata_B.mp4"]
+ "i1": [
+  "a44f0022a579ecacbe1459f006aff976",
+  "carlp/assets/i1.webp",
+  "lp-car/i1.d6eb56f0.webp",
+  "d6eb56f0493918c9a36fe978fc26e226"
+ ],
+ "i2": [
+  "50b5eda62b72d09a8d50f15f159a54a6",
+  "carlp/assets/i2.webp",
+  "lp-car/i2.c1a1a570.webp",
+  "c1a1a570dea59dc61a7607d5cddbb1b8"
+ ],
+ "i3": [
+  "d189a83c595a47516871ac0e6940aaf1",
+  "carlp/assets/i3.webp",
+  "lp-car/i3.08af49d2.webp",
+  "08af49d2df8b08a30b7da2267a5af442"
+ ],
+ "seat": [
+  "bd97727a197bda0b23d62117989be941",
+  "carlp/assets/seat.webp",
+  "lp-car/seat.10578f8b.webp",
+  "10578f8b11431b944ec99b7135bd23b8"
+ ],
+ "end_s": [
+  "c0d1b6399764d727eb48d59a457c7a6c",
+  "carlp/assets/end_s.webp",
+  "lp-car/end_s.d592ea4c.webp",
+  "d592ea4c82adf06d2158803b1156929c"
+ ],
+ "end_p": [
+  "560cb810857d0e5e5d4e9c753f026319",
+  "carlp/assets/end_p.webp",
+  "lp-car/end_p.5072e3ff.webp",
+  "5072e3fff274584373597f6eac031f18"
+ ],
+ "side": [
+  "865af2ddfc3d8458c15ad60adaaf30a9",
+  "carlp/assets/side.webp",
+  "lp-car/side.3bcdc558.webp",
+  "3bcdc558f79223571a87daf41b03c90a"
+ ],
+ "pit": [
+  "95949b6a81984a0e2d341a894784bc2b",
+  "carlp/assets/pit.webp",
+  "lp-car/pit.3f83e0e6.webp",
+  "3f83e0e6b9163df52c4506e989e84b79"
+ ],
+ "hero": [
+  "201f87a9896c85e348c1d5bd6e55d1e0",
+  "carlp/assets/hero.mp4",
+  "lp-car/hero.9b717254.mp4",
+  "9b7172545d2dc3308aadbcf163026495"
+ ],
+ "hero_po": [
+  "735a37b6a2c3968dffc9f6bff86f7296",
+  "carlp/assets/hero_po.webp",
+  "lp-car/hero_po.65c330f3.webp",
+  "65c330f34a1dfa09b1036a57f3f2e60a"
+ ],
+ "ad_v": [
+  "e926364da784628df4b58f3c409effbe",
+  "carlp/assets/ad_v.mp4",
+  "lp-car/ad_v.85da40f1.mp4",
+  "85da40f18a9b0965ce31a417d583319f"
+ ],
+ "ad_v_po": [
+  "5d572f267fee5849908acf9901cdc9ef",
+  "carlp/assets/ad_v_po.webp",
+  "lp-car/ad_v_po.e84bef2a.webp",
+  "e84bef2a3d8f09d9ea0db8afe194535f"
+ ],
+ "ad_s": [
+  "60cea1a533d9338052118f7820abd45c",
+  "carlp/assets/ad_s.mp4",
+  "lp-car/ad_s.bbc52138.mp4",
+  "bbc52138e6299a155d0e04e32d6a1ae8"
+ ],
+ "ad_s_po": [
+  "dddb32e91d62218cce25d85fec4b9f02",
+  "carlp/assets/ad_s_po.webp",
+  "lp-car/ad_s_po.7df8ddba.webp",
+  "7df8ddba894b4d6f27951169d0052c38"
+ ],
+ "ad_h": [
+  "a2dd46a36631c8d258457218b011f612",
+  "carlp/assets/ad_h.mp4",
+  "lp-car/ad_h.7b5c6cc5.mp4",
+  "7b5c6cc5f537e7fdc1d1bc68eddaa79e"
+ ],
+ "ad_h_po": [
+  "2150b031c6b864ad1d48b0aeb5f4e4d5",
+  "carlp/assets/ad_h_po.webp",
+  "lp-car/ad_h_po.17bb31f4.webp",
+  "17bb31f462d13d2ebd3d21ee72fa6d92"
+ ],
+ "movie": [
+  "0cc216ef81dcb579fd7aa8bc4c93edd8",
+  "carlp/assets/movie.mp4",
+  "lp-car/movie.747bf483.mp4",
+  "747bf483b7ae5a09c0d1dd3ffcc62fae"
+ ],
+ "movie_po": [
+  "34dd4b9c628d807e9e7aaaf8043e3d68",
+  "carlp/assets/movie_po.webp",
+  "lp-car/movie_po.4ff18ce2.webp",
+  "4ff18ce2eecc15383128d824990b5135"
+ ],
+ "js3d": [
+  "047a3168f1703b49dc3e93cf411abf2a",
+  "lp3d/dist/carlp3d.js",
+  "lp-car/js3d.c4c181a0.js",
+  "c4c181a0d3f3f6eae8e312804fe5a657"
+ ],
+ "hero_pc": [
+  "24968b5a40f169b00d620e4958a42541",
+  "carlp/assets/hero_pc.mp4",
+  "lp-car/hero_pc.baa71f49.mp4",
+  "baa71f492610adb9bfcdced897fd195c"
+ ],
+ "hero_pc_po": [
+  "d8285b15f43c23581d9933eaae77f7a2",
+  "carlp/assets/hero_pc_po.webp",
+  "lp-car/hero_pc_po.f95236dc.webp",
+  "f95236dc80e63ee7d5c3d33efd4e5a76"
+ ]
 }

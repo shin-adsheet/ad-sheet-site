@@ -99,14 +99,39 @@ BOOKING_URL=mock LINE_URL=https://lin.ee/xxxxxxx node build.js   # 日時の所�
 
 ## 新車ディーラー版（/lp/car/）
 
+トップと同じ「短く・絵で伝わる」形です（390×664 で約15画面。くわしい説明は「＋」の小窓の中）。見た目の土台は、トップの `lp2/parts/top.css` をそのまま使います。
+
+```sh
+cd carlp/parts
+python3 compose_car.py                 # ../project/Main.dc.html を作る（点検の8か所・よくある質問・動画の章もこの中）
+cd ../../site_build && node build.js && node car_qa.js
+python3 preview_page.py /tmp/preview car   # 公開前に、本人だけが開ける見本ページにするときのまとまり（クルマのページが最初に開く）
+```
+
 | 場所 | 中身 |
 |---|---|
-| `carlp/project/Main.src.html` | ページの元データ（画像は `__B_名前__` の置き換え前） |
-| `carlp/blobs.json` | 画像・動画の対応表（Claude Design のアセットID → 元ファイル → 公開パス） |
-| `car3d/src/car.js` | 架空の車「HINATA」の3Dモデル（Three.js） |
-| `car3d/src/shorts.js` | 縦型動画（9:16）の場面づくり |
-| `car3d/render_assets.js` ・ `render_shorts.js` | 360度・横向きの画像と、縦型動画の書き出し |
-| `car3d/shorts/` | 書き出した縦型動画（9:16・4:5） |
+| `carlp/parts/car_body.html` ・ `car.css` ・ `car_code.js` | 本文・見た目・動き |
+| `carlp/parts/car_sheets.html` | 「＋」で開く小窓（あと3つと直し方、8か所で見ること、車の広告で守っていること） |
+| `carlp/parts/put.py` ・ `carlp/blobs.json` | 画像・動画の登録と、対応表（Claude Design のアセットID → 元ファイル → 公開パス）。素材を替えたら `put.py` → キャンバスへ上げてIDを書き込む → `compose_car.py` |
+| `carlp/parts/pit_poster.py` | 点検の3Dの「止まった絵」と、印の場所（3Dが使えないとき用） |
+| `lp3d/src/pitcar.js` | 触れる点検の3D（`node build.mjs carlp` → `dist/carlp3d.js`）。番号ごとに、カメラが回りこんで部品が動く |
+
+### 1分の動画と、ページの絵（`video_car/`）
+
+ミニチュアの街（`lp3d/src/town.js` ・ `cartown.js`、`node build.mjs town`）を、架空の車 HINATA がひと回りする64秒です。部品は `lp3d/blender/dealerkit.py` で作っています。
+
+```sh
+cd video_car
+python3 film.py still out/look.jpg 3,12,28,36,45,54,62   # 下見（PR=.4 で3Dだけ粗く）
+bash all.sh                 # 8秒ごとに書き出し → つなぐ → 音 → out/car60.mp4（音つきの元）と out/web.mp4。1か所だけ直すときは、その out/s?.mp4 を消してから
+python3 stills.py hero hero_pc i1 i2 i3 seat end_s end_p   # 1画面目の動く絵（スマホ・PC）と、ページの絵
+python3 ad.py               # 縦・四角・横の、作り分けの見本（8秒）
+python3 pack.py             # 軽くして carlp/assets/ と blobs.json へ
+```
+
+| 場所 | 中身 |
+|---|---|
+| `car3d/` | 前の形の HINATA（Three.js）と、縦型動画（`car3d/shorts/`、9:16・4:5）。いまの `/lp/car/` では使っていない |
 | `deck_car/project/` | ディーラー向け資料（Claude Slides）の元データ |
 
 ## 制作サンプル（/samples/）
