@@ -99,6 +99,7 @@
 .gb{position:relative;margin-top:8px;height:88px}.gb svg{position:absolute;inset:0;width:100%;height:100%}
 .gb img{position:absolute;width:76px;height:auto;left:calc(100% - 92px);top:4px;transform:rotate(-6deg);transition:left 1.9s cubic-bezier(.4,.1,.3,1),top 1.9s cubic-bezier(.4,.1,.3,1)}
 .js .grow:not(.on) .gb img{left:2px;top:40px}
+.md{margin-top:16px}.md small{display:block;font-size:13px;font-weight:700;color:#cfe0dc}.md ul{margin-top:8px;display:flex;flex-wrap:wrap;gap:7px}.md li{padding:5px 13px 6px;border-radius:999px;background:rgba(127,227,200,.14);color:#bff0e2;font-size:14.5px;font-weight:900;line-height:1.5}
 /* 予約 */
 .cbk{position:relative;background:linear-gradient(#ffffff,#eaf5f2 40%,var(--eb,#d9f2ec) 66%);text-align:center;overflow:hidden}
 .cbt{position:relative;z-index:2;padding:72px 20px 0}
@@ -147,6 +148,7 @@
 .ckg > .ck3{grid-column:1/-1;padding:0;margin-top:36px;font-size:19px}.ck3 b{display:inline;font-size:26px;margin-right:.3em}.ckg > .more{grid-column:1/-1;width:auto;margin:28px auto 0}
 .cad .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 72px;align-items:center;grid-template-rows:1fr auto auto auto 1fr}
 .cad .h2{grid-column:1;grid-row:2;white-space:nowrap;font-size:clamp(34px,3.5vw,50px)}.cad .cap2{grid-column:1;grid-row:3;font-size:19px;margin-top:20px}.cad .note{grid-column:1;grid-row:4;margin-top:24px}.cad .more{grid-column:1;grid-row:5;align-self:start;margin:28px 0 0}.adg{grid-column:2;grid-row:1/-1;margin:0;gap:18px 24px}.adg figcaption{font-size:19px}.adg small{font-size:14px}.cad .h2 br.sp{display:inline}
+.md small{font-size:15px}.md li{font-size:16px;padding:6px 16px 7px}
 .grow{padding:22px 24px 18px}.grow small{font-size:15px}.grow b{font-size:19px}.grow .num{font-size:36px}.gb{height:120px}.gb img{width:108px;left:calc(100% - 128px)}.js .grow:not(.on) .gb img{top:58px}
 .cbt{padding-top:128px}.cbk .h2{font-size:clamp(48px,5vw,68px)}.cbk .btn{min-height:76px;font-size:22px}
 .fx b{font-size:18px}

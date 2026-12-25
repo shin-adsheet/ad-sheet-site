@@ -159,7 +159,7 @@ ${line ? `<div class="ln"><h2>LINEで決めたい方は、<wbr>「診断」と�
 </div></section>
 </main>
 <footer><div class="w"><p class="lk"><a id="back" href="/">トップページに戻る</a><a href="/tokusho/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a></p><p class="op">運営：アドシート（松崎 慎）</p></div></footer>
-<script>(function(){if(new URLSearchParams(location.search).get('from')!=='car')return;document.getElementById('home').href='/lp/car/';var b=document.getElementById('back');b.href='/lp/car/';b.textContent='新車ディーラー版のページに戻る'})();</script>
+<script>(function(){if(new URLSearchParams(location.search).get('from')!=='car')return;document.getElementById('home').href='/lp/car/';var b=document.getElementById('back');b.href='/lp/car/';b.textContent='新車ディーラー版のページに戻る';var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) if (/無料診断/.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/無料診断/g, '無料点検'); document.title = document.title.replace(/無料診断/g, '無料点検');})();</script>
 </body>
 </html>
 `;

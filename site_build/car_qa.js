@@ -45,7 +45,7 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(`${name}: 当てはまるものを押すと、計器の針とランプが動く`, g0.on === 0 && g1.n === '2' && g1.on === 2 && g1.m !== g0.m && g2.n === '1' && g2.on === 1, JSON.stringify([g0, g1, g2]));
     // 下から出る「くわしく」
     for (const [i, id] of ['d-issue', 'd-check', 'd-make'].entries()) {
-      const btn = page.locator(`[data-sheet=${id}]`); await btn.scrollIntoViewIfNeeded(); await page.waitForTimeout(250); const y0 = await page.evaluate(() => scrollY); await btn.click(); await page.waitForTimeout(420);
+      const btn = page.locator(`[data-sheet=${id}]`); await btn.scrollIntoViewIfNeeded(); await page.waitForTimeout(250); const y0 = await page.evaluate(() => scrollY); await btn.click(); await page.waitForTimeout(700);
       const st = await page.evaluate((q) => { const d = document.getElementById(q), s = d.querySelector('.shb'), r = d.getBoundingClientRect(); return { open: d.open, over: s.scrollWidth - s.clientWidth, in: r.left >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1, book: d.querySelector('.shf a').getAttribute('href') }; }, id);
       await page.screenshot({ path: path.join(OUT, `car_${id}_${W}.png`) });
       if (i === 0) await page.locator(`#${id} .shx`).click(); else if (i === 1) await page.keyboard.press('Escape'); else await page.goBack();

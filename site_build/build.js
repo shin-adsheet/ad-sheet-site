@@ -588,8 +588,8 @@ function inquiryPage() {
     embedded: 'true',
     usp: 'pp_url',
     'entry.1674989680': '__other_option__',
-    'entry.1674989680.other_option_response': '無料診断（セカンドオピニオン）の予約',
-    'entry.1665734970': '【無料診断の予約（新車ディーラー）】\n見てほしい広告媒体：\n月の広告費（だいたい）：\n店舗の数：\n気になっていること：\nご都合のよい日時（候補を2〜3つ）：'
+    'entry.1674989680.other_option_response': '無料点検（新車ディーラー版セカンドオピニオン）の予約',
+    'entry.1665734970': '【無料点検の予約（新車ディーラー）】\n見てほしい広告媒体：\n月の広告費（だいたい）：\n店舗の数：\n気になっていること：\nご都合のよい日時（候補を2〜3つ）：'
   }).toString();
   const prefill = new URLSearchParams({
     embedded: 'true',
@@ -655,6 +655,8 @@ function inquiryPage() {
   document.getElementById('gform-open').href = ${JSON.stringify(FORM + '?')} + pre.replace('embedded=true&', '');
   if (car) { var back = c.querySelector('.back'); if (back) { back.setAttribute('href', '/lp/car/'); back.textContent = '新車ディーラー版のページに戻る'; } }
   document.title = (ask ? '広告のご相談・ご質問' : '無料診断のご予約') + '｜しんのWeb広告セカンドオピニオン';
+  // 新車ディーラー版から来た人には、ページと同じ「無料点検」という言葉で見せる
+  if (car) { var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) if (/無料診断/.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/無料診断/g, '無料点検'); document.title = document.title.replace(/無料診断/g, '無料点検'); }
 })();
 </script>`;
   return docShell({ path: '/inquiry/', title: 'お問い合わせ｜アドシート', desc: 'アドシートと、Web広告のセカンドオピニオン（無料診断）へのお問い合わせはこちらのフォームからどうぞ。', h1: 'お問い合わせ', body, extra });
