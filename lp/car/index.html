@@ -27,410 +27,449 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://www.ad-sheet.com/#shin","name":"松崎 慎","jobTitle":"Web広告アドバイザー","url":"https://www.ad-sheet.com/","sameAs":["https://x.com/Shin_Adg","https://www.linkedin.com/in/%E6%85%8E-%E6%9D%BE%E5%B4%8E-8b23803ba/"]},{"@type":"Service","name":"新車ディーラーのWeb広告セカンドオピニオン","serviceType":"Web広告のセカンドオピニオン","url":"https://www.ad-sheet.com/lp/car/","audience":{"@type":"BusinessAudience","name":"新車ディーラーの販促・Web担当"},"provider":{"@id":"https://www.ad-sheet.com/#shin"},"areaServed":{"@type":"Country","name":"日本"},"offers":[{"@type":"Offer","name":"無料診断","price":"0","priceCurrency":"JPY"},{"@type":"Offer","name":"セカンドオピニオン監査","price":"100000","priceCurrency":"JPY","valueAddedTaxIncluded":false},{"@type":"Offer","name":"Web広告アドバイザー（月額・6か月から）","price":"400000","priceCurrency":"JPY","valueAddedTaxIncluded":false}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しんのWeb広告セカンドオピニオン","item":"https://www.ad-sheet.com/"},{"@type":"ListItem","position":2,"name":"新車ディーラー版","item":"https://www.ad-sheet.com/lp/car/"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Lato:wght@900&amp;family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&amp;family=Lato:wght@900&amp;family=Noto+Sans+JP:wght@500;700;900&amp;display=swap" rel="stylesheet" />
 <style>
 body{margin:0;background:#ffffff}
-a{color:#0c5e54}a:hover{color:#0f1d1b}
-.cp{--ink:#10201c;--sub:#475752;--line:#dde5e2;--bg2:#f3f7f5;--sun:#f2c14e;--sunl:#fcefc7;--road:#2b3532;--ac-dk:color-mix(in srgb,var(--ac) 70%,#000);--ac-lt:color-mix(in srgb,var(--ac) 9%,#fff);--ac-md:color-mix(in srgb,var(--ac) 28%,#fff);font-family:'Noto Sans JP',sans-serif;color:var(--ink);line-height:1.85;overflow-x:clip;background:#ffffff}
-.cp *{box-sizing:border-box}
-.cp h1,.cp h2,.cp h3,.cp p,.cp li,.cp dt,.cp dd,.cp button span,.cp a span{word-break:keep-all;overflow-wrap:anywhere}
-@media (max-width:560px){br.pc{display:none}}
-@media (min-width:561px){br.sp{display:none}}
-.mono{font-family:'IBM Plex Mono','Noto Sans JP',monospace}
-.num{font-family:'Lato','Noto Sans JP',sans-serif;font-weight:900}
-.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.lp,.lp *{box-sizing:border-box}
+.lp{--ink:#0f1d1b;--sub:#4b5b58;--line:#d3deda;--bg:#eff6f4;--ye:#FBBC04;--red:#EA4335;--ac-dk:color-mix(in srgb,var(--ac) 70%,#000);--ac-lt:color-mix(in srgb,var(--ac) 10%,#fff);--ac-md:color-mix(in srgb,var(--ac) 30%,#fff);--mint:color-mix(in srgb,var(--ac) 45%,#9ff5d2);min-height:100vh;background:#fff;color:var(--ink);font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:16px;line-height:1.9;letter-spacing:.02em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:where(.lp) :where(h1,h2,h3,p,ul,ol,li,dl,dt,dd,figure){margin:0;padding:0}
+:where(.lp) :where(ul,ol){list-style:none}
+.lp :is(h1,h2,h3,p,li,b,small,span,summary){word-break:keep-all;overflow-wrap:anywhere}
+.lp :is(button,a){font-family:inherit;letter-spacing:inherit}
+.lp :is(button,a,summary):focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+.lp :is(h1,h2,h3,summary),.is p,.ck,.pa p,.mvt b,.so,.end{font-feature-settings:"palt"}
+.num{font-family:'Lato','Noto Sans JP',sans-serif;font-weight:900;letter-spacing:-.01em}
+.mono{font-family:'IBM Plex Mono','Noto Sans JP',monospace;font-weight:600}
+@media (min-width:900px){.lp br.sp{display:none}}
+@media (max-width:899px){.lp br.pc{display:none}}
+.in{max-width:1080px;margin:0 auto}
+.sec{padding:72px 20px}
+.bgm{background:var(--bg)}
 
-/* ヘッダー */
-.hd{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.hdin{position:relative;max-width:1200px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink)}
-.brand:hover{color:var(--ink)}
-.bt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.bt b{font-size:clamp(14px,3.7vw,17px);font-weight:900;white-space:nowrap}
-.bt small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--sub);white-space:nowrap}
-.bt small i{font-style:normal;padding:1px 8px;border-radius:999px;background:var(--sun);color:#3a2b00;font-weight:900}
-.nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:700}
-.nav a{color:var(--ink);text-decoration:none}
-.nav a:hover{color:var(--ac-dk)}
-.hcta{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ac);color:#ffffff !important;font-size:14px;font-weight:900;text-decoration:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
-.hcta:hover{transform:translateY(-2px)}
-@media (max-width:980px){.nav{display:none}.hcta{margin-left:auto}}
-@media (max-width:430px){.hcta{display:none}}
-.prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:repeating-linear-gradient(90deg,#c4cfcb 0 12px,transparent 12px 22px);opacity:0}
-.prog i{position:absolute;top:-9px;left:0;width:30px;height:20px;display:block}
-@supports (animation-timeline: scroll()){
-.prog{opacity:1}
-.prog i{animation:progx linear both;animation-timeline:scroll(root)}
-}
-@keyframes progx{from{left:0}to{left:calc(100% - 30px)}}
-
-/* ボタン */
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:8px 28px;border-radius:999px;background:var(--ac);color:#ffffff !important;font-size:clamp(16px,1.8vw,18px);font-weight:900;letter-spacing:.03em;text-decoration:none;box-shadow:0 14px 26px -16px color-mix(in srgb,var(--ac) 80%,transparent);transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
-.cta:hover{transform:translateY(-2px)}
-.cta2{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:8px 24px;border-radius:999px;border:2px solid var(--ink);background:#ffffff;color:var(--ink) !important;font-size:15px;font-weight:900;text-decoration:none;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
-.cta2:hover{transform:translateY(-2px)}
-
-/* ファーストビュー */
-.fv{position:relative;padding:clamp(26px,5vw,64px) 0 clamp(36px,6vw,80px);background:linear-gradient(180deg,#f2f8f5 0%,#ffffff 78%)}
-.fvg{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(22px,4vw,52px);align-items:center}
-@media (max-width:920px){.fvg{grid-template-columns:minmax(0,1fr)}.fvg .scene{order:-1;aspect-ratio:16/9.6}}
-.chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid #cdd8d4;border-radius:999px;background:#ffffff;font-size:13px;font-weight:700}
-.chip svg{flex:none}
-.fvh{margin:18px 0 0;font-size:clamp(30px,8.4vw,60px);line-height:1.22;font-weight:900;letter-spacing:-.01em}
-.fvh .ln{display:block;animation:rise .8s cubic-bezier(.2,.9,.3,1.2) both}
-.fvh .ln:nth-child(2){animation-delay:.12s}
-.fvh .ln:nth-child(3){animation-delay:.24s}
-.fvh .q{color:var(--ac-dk)}
-.fvh .mk{background:linear-gradient(transparent 62%,var(--sunl) 62%)}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.lead{margin:20px 0 0;font-size:clamp(15px,1.8vw,18px);font-weight:700;color:var(--sub);line-height:1.95}
-.lead b{color:var(--ink)}
-.acts{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
-.trust{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.trust li{padding:12px 12px 10px;border:1px solid var(--line);border-radius:14px;background:#ffffff}
-.trust .v{display:block;font-size:clamp(20px,2.6vw,26px);line-height:1.1;color:var(--ink)}
-.trust .v small{font-size:13px;font-family:'Noto Sans JP',sans-serif;font-weight:900;margin-left:2px}
-.trust .k{display:block;margin-top:6px;font-size:12px;font-weight:700;color:var(--sub);line-height:1.5}
-.fvnote{margin:10px 0 0;font-size:11px;color:var(--sub)}
-
-/* 道路のシーン */
-.scene{position:relative;aspect-ratio:16/11;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#d9efe9 0%,#eef8f4 52%,#f7f3e7 100%);border:1px solid #d4e4de;box-shadow:0 30px 60px -40px rgba(16,32,28,.55)}
-.sunb{position:absolute;right:14%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffe7a3 0 45%,rgba(255,231,163,.35) 46% 62%,transparent 63%);animation:sunp 4s ease-in-out infinite alternate}
-@keyframes sunp{to{transform:scale(1.06)}}
-.cloud{position:absolute;height:9%;border-radius:999px;background:#ffffff;opacity:.9}
-.cloud::before,.cloud::after{content:"";position:absolute;bottom:30%;border-radius:50%;background:#ffffff}
-.cloud::before{left:18%;width:38%;aspect-ratio:1}
-.cloud::after{left:46%;width:30%;aspect-ratio:1}
-.c1{left:6%;top:14%;width:20%;animation:cl 26s linear infinite}
-.c2{left:44%;top:7%;width:14%;opacity:.7;animation:cl 34s linear infinite}
-.c3{left:70%;top:24%;width:12%;opacity:.6;animation:cl 30s linear infinite}
-@keyframes cl{from{transform:translateX(0)}to{transform:translateX(-160%)}}
-.town{position:absolute;left:0;right:0;bottom:24%;height:46%;overflow:hidden}
-.townIn{display:flex;width:200%;height:100%;animation:townx 16s linear infinite}
-.townIn svg{display:block;width:50%;height:100%}
-@keyframes townx{to{transform:translateX(-50%)}}
-.road{position:absolute;left:0;right:0;bottom:0;height:26%;background:var(--road)}
-.road::before{content:"";position:absolute;left:0;right:0;top:0;height:8%;background:#9aa6a1}
-.lane{position:absolute;left:0;right:0;top:52%;height:5%;background:repeating-linear-gradient(90deg,#ffffff 0 46px,transparent 46px 96px);animation:lanex .45s linear infinite}
-@keyframes lanex{to{background-position:-96px 0}}
-.car{position:absolute;left:9%;width:82%;bottom:5%;aspect-ratio:1600/660}
-.cbw{position:absolute;inset:0;animation:bob .42s ease-in-out infinite alternate}
-.cb{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease}
-.cb.on{opacity:1}
-.wh{position:absolute;top:61.83%;width:13%;height:auto;animation:spin .5s linear infinite}
-.wf{left:70.14%}
-.wr{left:16.86%}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-0.6%)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.sl{position:absolute;height:2px;border-radius:2px;background:rgba(255,255,255,.9);animation:slx 1s linear infinite}
-.s1{left:2%;top:40%;width:9%}
-.s2{left:0;top:52%;width:6%;animation-delay:.3s}
-.s3{left:3%;top:64%;width:7%;animation-delay:.6s}
-@keyframes slx{from{transform:translateX(40%);opacity:0}30%{opacity:1}to{transform:translateX(-120%);opacity:0}}
-.tg{position:absolute;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;border-radius:999px;background:#ffffff;color:var(--ink);font-size:clamp(11px,1.3vw,13px);font-weight:900;box-shadow:0 10px 20px -12px rgba(16,32,28,.5);white-space:nowrap;animation:tgin .6s cubic-bezier(.2,1.4,.4,1) both,tgf 3.2s ease-in-out infinite alternate}
-.tg svg{flex:none}
-.tg1{left:5%;top:7%;animation-delay:.5s,1.1s}
-.tg2{left:31%;top:17%;animation-delay:.8s,1.4s}
-.tg3{left:6%;top:29%;animation-delay:1.1s,1.7s}
-@keyframes tgin{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes tgf{to{translate:0 -6px}}
-.meter{position:absolute;right:4%;top:6%;width:30%;padding:8px 10px 6px;border-radius:16px;background:rgba(255,255,255,.92);box-shadow:0 10px 24px -14px rgba(16,32,28,.5);text-align:center}
-.meter svg{display:block;width:100%;height:auto}
-.meter p{margin:0;font-size:clamp(9px,1.05vw,11px);font-weight:900;line-height:1.35;color:var(--ink)}
-.ndl{transform-origin:60px 58px;animation:ndl 3.4s cubic-bezier(.5,0,.3,1) infinite alternate}
-@keyframes ndl{from{transform:rotate(-72deg)}to{transform:rotate(48deg)}}
-.paint{position:absolute;right:3%;bottom:30%;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 10px 20px -12px rgba(16,32,28,.5)}
-.paint span{font-size:10px;font-weight:900;color:var(--sub);padding:0 2px}
-.sw{width:28px;height:28px;border-radius:50%;border:3px solid #ffffff;background:var(--c);box-shadow:0 0 0 1px #cbd6d2;cursor:pointer;padding:0;transition:transform .2s ease}
-.sw.on{box-shadow:0 0 0 2px var(--ink);transform:scale(1.12)}
-.paintM{display:none}
-@media (max-width:560px){.scene{border-radius:20px}.meter{width:36%}.tg2{display:none}.scene .paint{display:none}.paintM{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 0}.paintM span{font-size:12px;font-weight:900;color:var(--sub);margin-right:2px}}
-
-/* セクション共通 */
-.sec{position:relative;padding:clamp(64px,8.5vw,120px) 0}
-.eb{margin:0;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ac-dk)}
-.h2{margin:14px 0 0;font-size:clamp(28px,4.6vw,52px);line-height:1.32;font-weight:900;letter-spacing:-.01em}
-.sub{margin:18px 0 0;font-size:clamp(15px,1.7vw,17px);font-weight:700;color:var(--sub);line-height:1.9}
-.note{margin:22px 0 0;font-size:12px;color:var(--sub);line-height:1.7}
-.dashline{height:14px;background:repeating-linear-gradient(90deg,#d5ded9 0 34px,transparent 34px 60px);background-size:60px 4px;background-repeat:repeat-x;background-position:0 50%}
+.h2{font-size:clamp(27px,8vw,34px);font-weight:900;line-height:1.42;letter-spacing:.01em}
+.mk{background:linear-gradient(transparent 64%,var(--ac-md) 64%)}
+.note{margin-top:14px;font-size:12px;line-height:1.8;color:var(--sub)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:68px;padding:8px 30px;border:0;border-radius:999px;background:var(--ac);color:#fff;font-size:18px;font-weight:900;line-height:1.4;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 18px 30px -18px color-mix(in srgb,var(--ac) 80%,#000);transition:transform .2s ease,filter .2s ease}
+.btn:hover{color:#fff;transform:translateY(-2px);filter:brightness(1.06)}
+.btn small{display:block;font-size:13px;font-weight:700;line-height:1.5}
+.btn svg{flex:none}
+.btn.wh{background:#fff;color:var(--ac-dk)}.btn.wh:hover{color:var(--ac-dk)}
+.more{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:24px;padding:8px 20px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font-size:16px;font-weight:900;line-height:1.5;text-decoration:none;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.more:hover{border-color:var(--ac);color:var(--ink)}
+.more i{flex:none;position:relative;width:24px;height:24px;border-radius:50%;background:var(--ac)}
+.more i::before,.more i::after{content:"";position:absolute;left:6px;right:6px;top:11px;height:2px;border-radius:2px;background:#fff}
+.more i::after{transform:rotate(90deg)}
+.dk .more{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);color:#fff}
+.hdr{position:relative;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.hdi{max-width:1200px;margin:0 auto;height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;color:var(--ink);text-decoration:none;font-size:clamp(14px,4.1vw,18px);font-weight:900;white-space:nowrap}
+.brand svg{flex:none;width:30px;height:30px}
+.brand b{color:var(--ac-dk)}
+.nav{display:none}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 10px;background:#fff;border:1.5px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:700;line-height:1.5}
+.pill i{display:inline-flex;gap:3px}
+.pill i em{width:8px;height:8px;border-radius:50%}
+.sel{position:relative;display:inline-block;isolation:isolate;padding:0 .04em;color:var(--ac-dk)}
+.sel::before{content:"";position:absolute;left:-.05em;right:-.05em;top:.04em;bottom:-.02em;border:.055em solid var(--ac);background:color-mix(in srgb,var(--ac) 11%,transparent);clip-path:inset(0 100% 100% 0);animation:selbox .6s cubic-bezier(.7,0,.2,1) .8s forwards;z-index:-1}
+.sel::after{content:"";position:absolute;right:-.12em;bottom:-.12em;width:.17em;height:.17em;background:var(--ac);border:.03em solid #fff;transform:scale(0);animation:pop .4s cubic-bezier(.2,1.7,.4,1) 1.3s forwards}
+.lead{margin-top:26px;font-size:clamp(18px,5.1vw,23px);font-weight:900;line-height:1.75}
+.acts{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.mini{margin-top:12px;font-size:14px;font-weight:700;color:var(--sub);line-height:1.6}
+.float{animation:float 4.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.mv{padding:40px 0 48px;background:var(--ink);color:#fff}
+.mvh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 16px 20px}
+.mvh .h2{font-size:clamp(20px,6.9vw,30px);white-space:nowrap}
+.mvh p{display:none}
+.mvf{position:relative;background:#e8f3f1;aspect-ratio:4/5;overflow:hidden}
+.mvf video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.mvs{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px 0 12px;border:2px solid rgba(255,255,255,.34);border-radius:999px;background:none;color:#fff;font-size:14px;font-weight:900;cursor:pointer}
+.mvs[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}.mvs .on{display:none}.mvs[aria-pressed=true] .on{display:inline}.mvs[aria-pressed=true] .off{display:none}
+.mvpl{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;border:0;background:rgba(15,29,27,.12);cursor:pointer}
+.mvpl span{display:flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;background:var(--ac);color:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.85),0 24px 44px -14px rgba(15,29,27,.6)}
+.mvf.stop .mvpl{display:flex}
+.mvf.end .mvpl{display:none}
+.mve{position:absolute;left:0;right:0;bottom:0;z-index:4;height:14%;display:none;align-items:center;justify-content:center;background:var(--ac-dk)}
+.mvf.end .mve{display:flex}
+.mvre{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:100%;border:0;background:none;color:#fff;font-size:16px;font-weight:900;cursor:pointer}
+.mvgo{position:absolute;left:10.2%;width:79.6%;top:47.4%;height:12.8%;z-index:3;display:none;border-radius:999px}
+.mvf.end .mvgo{display:block}
+.mvn{padding:14px 20px 0}
+.mvc{display:flex;gap:5px}
+.mvc li{flex:var(--w,8) 1 0;min-width:0}
+.mvc button{position:relative;display:block;width:100%;height:30px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.mvc .b{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:6px;background:rgba(255,255,255,.24);overflow:hidden}
+.mvc .b i{position:absolute;inset:0;background:var(--mint);transform:scaleX(0);transform-origin:0 50%}
+.mvc .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mvt{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mvt b{font-size:18px;font-weight:900;line-height:1.5}
+.mvt a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--mint);font-size:14px;font-weight:900;text-decoration:none}
+.cks{margin-top:26px;display:grid;gap:10px}
+.ck{display:flex;align-items:center;gap:14px;width:100%;min-height:66px;padding:10px 16px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-size:clamp(16px,4.5vw,18px);font-weight:900;line-height:1.55;text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s cubic-bezier(.2,1.6,.4,1)}
+.ck .bx{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:2.5px solid #8a9794;border-radius:9px;background:#fff;transition:background .2s ease,border-color .2s ease}
+.ck .bx svg{opacity:0;transform:scale(.3) rotate(-20deg);transition:transform .35s cubic-bezier(.2,1.7,.4,1),opacity .15s ease}
+.ck[aria-pressed=true]{border-color:var(--ac);background:var(--ac-lt)}
+.ck[aria-pressed=true] .bx{background:var(--ac);border-color:var(--ac)}
+.ck[aria-pressed=true] .bx svg{opacity:1;transform:none}
+.ckm{margin-top:14px;min-height:1.7em;font-size:15px;font-weight:700;line-height:1.7;color:var(--sub)}
+.ckm.hit{color:var(--ac-dk);font-weight:900}
+.h3{font-size:clamp(22px,6.4vw,28px);font-weight:900;line-height:1.5}
+.pls{margin-top:30px;display:grid;gap:12px}
+.pl{position:relative;padding:22px 20px;border:2px solid var(--line);border-radius:24px;background:#fff}
+.plh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
+.pl h3{font-size:clamp(15.5px,4.9vw,21px);font-weight:900;line-height:1.45}
+.pl .s{margin-top:3px;font-size:14px;font-weight:700;line-height:1.6;color:var(--sub)}
+.pr{display:flex;align-items:baseline;gap:3px;white-space:nowrap;font-size:17px;font-weight:900;line-height:1}
+.pr .num{font-size:46px;line-height:1}
+.tax{display:block;margin-top:6px;font-size:12px;font-weight:700;line-height:1.3;color:var(--sub);text-align:right}
+.pl .d{margin-top:12px;font-size:16px;font-weight:700;line-height:1.75}
+.pl.one{padding:26px 22px 24px;border-color:var(--ac);background:var(--ac);color:#fff}
+.pl.one .s{color:#fff}
+.pl.one h3{font-size:clamp(24px,6.8vw,28px)}
+.pl.one .pr{font-size:24px}.pl.one .pr .num{font-size:84px}
+.pl.one .btn{width:100%;margin-top:18px;padding:0 12px;min-height:62px;box-shadow:none}
+.plt{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 0 8px;font-size:17px;font-weight:900;color:var(--ac-dk)}
+.plt::before,.plt::after{content:"";flex:1;border-top:3px dotted var(--ac-md)}
+.plx{margin-top:14px;padding-top:14px !important;border-top:2px dotted var(--line);display:none;gap:8px;font-size:15px;font-weight:700;line-height:1.7}
+.plx li{display:flex;gap:10px}
+.plx li::before{content:"";flex:none;width:14px;height:8px;margin-top:.45em;border-left:3px solid var(--ac);border-bottom:3px solid var(--ac);transform:rotate(-45deg) scale(.9)}
+.pl.open .plx{display:grid}
+.plb{display:flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 -10px;padding:0;border:0;background:none;color:var(--ac-dk);font-size:15px;font-weight:900;cursor:pointer}
+.plb svg{transition:transform .25s ease}.pl.open .plb svg{transform:rotate(180deg)}
+.me{background:var(--ink);color:#fff}
+.mep{margin-top:28px;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:18px}
+.av{position:relative;width:92px;height:92px}
+.av svg{position:absolute;inset:0;width:100%;height:100%;animation:ring 14s linear infinite}
+@keyframes ring{to{transform:rotate(360deg)}}
+.av b{position:absolute;inset:8px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--ac);font-size:36px;font-weight:900}
+.mep .n{font-size:30px;font-weight:900;line-height:1.35}.mep .n small{margin-left:4px;font-size:15px;font-weight:700;color:#cfe0dc}
+.mep .r{margin-top:2px;font-size:14px;font-weight:700;line-height:1.65;color:var(--mint)}
+.mes{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mes li{padding:14px 8px 15px;border-radius:18px;background:rgba(255,255,255,.08);text-align:center;font-size:16px;font-weight:900;line-height:1.3;white-space:nowrap}
+.mes small{display:block;margin-bottom:7px;font-size:13px;font-weight:700;color:#cfe0dc}
+.mes .num{font-size:clamp(27px,8.7vw,34px);line-height:1}
+.sns{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sns a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border:2px solid rgba(255,255,255,.3);border-radius:999px;color:#fff;font-size:15px;font-weight:900;text-decoration:none;white-space:nowrap}
+.sns a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.res{margin-top:52px}
+.rs{margin-top:18px;border-top:2px solid rgba(255,255,255,.2)}
+.rs li{display:grid;grid-template-columns:clamp(128px,37vw,170px) minmax(0,1fr);align-items:center;gap:14px;padding:18px 0;border-bottom:2px solid rgba(255,255,255,.2)}
+.rs .v{white-space:nowrap;font-size:19px;font-weight:900;line-height:1;color:var(--mint)}
+.rs .v .num{font-size:clamp(54px,15.4vw,72px);line-height:1}
+.rs b{display:block;font-size:clamp(15px,4.35vw,17px);font-weight:900;line-height:1.55}
+.rs small{display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.6;color:#cfe0dc}
+.me .note{color:#a9bab6}
+.fqs{margin-top:26px;border-top:2px solid var(--line)}
+.fqs details{border-bottom:2px solid var(--line)}
+.fqs summary{position:relative;display:flex;align-items:center;min-height:68px;padding:12px 44px 12px 0;font-size:17px;font-weight:900;line-height:1.6;cursor:pointer;list-style:none}
+.fqs summary::-webkit-details-marker{display:none}
+.fqs summary::before,.fqs summary::after{content:"";position:absolute;right:6px;top:50%;width:20px;height:3px;margin-top:-1.5px;border-radius:3px;background:var(--ac);transition:transform .25s ease}
+.fqs summary::after{transform:rotate(90deg)}
+.fqs details[open] summary::after{transform:none}
+.fqs details p{padding:0 8px 24px 0;font-size:16px;line-height:1.95;color:#2c3b38}
+.fqm{display:none}.fqs.all .fqm{display:block}
+.fqs.all + .more{display:none}
+.b3{margin:26px auto 0;max-width:460px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.b3 li{padding:15px 4px 14px;border:2px solid var(--line);border-radius:18px;background:#fff;font-size:15px;font-weight:900;line-height:1.3;white-space:nowrap}
+.b3 .num{font-size:38px;line-height:1;color:var(--ac-dk)}
+.b3 small{display:block;margin-top:7px;font-size:13px;font-weight:700;color:var(--sub)}
+.ftr{padding:36px 20px 40px;background:var(--ink);color:#e6eeec}
+.ftr .brand{color:#fff;font-size:16px}
+.ftr .lk{margin-top:16px;display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px}
+.ftr .lk a{display:inline-block;padding:8px 0;color:#e6eeec}
+.ftr .own{margin-top:14px;font-size:12px;color:#a9bab6}
+.ftb{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 26px -14px rgba(15,29,27,.22);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s ease,visibility 0s}
+.js .ftb.hide{transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s}
+.ftbi{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 12px}
+.ftbl{display:none}
+.fbt{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:4px 6px;border-radius:14px;color:#fff;font-size:16px;font-weight:900;line-height:1.3;text-decoration:none;white-space:nowrap}
+.fbt:hover{color:#fff}
+.fbt svg{flex:none}
+.fbt.sd{flex-grow:1.25;background:var(--ac)}
+.fbt.qa,.fbt.qa:hover{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.lp{padding-bottom:72px}
+.sheet{width:100%;max-width:640px;max-height:none;height:92vh;height:92dvh;margin:auto auto 0;padding:0;border:0;border-radius:26px 26px 0 0;background:#fff;color:var(--ink);overflow:hidden}
+.sheet::backdrop{background:rgba(15,29,27,.62)}
+.sheet[open]{display:flex;flex-direction:column;animation:up .32s cubic-bezier(.2,.9,.3,1)}
+.sheet[open]::backdrop{animation:fade .3s ease}
+@keyframes up{from{transform:translateY(60%);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+.shh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px 14px 20px;border-bottom:1px solid var(--line)}
+.shh h2{font-size:19px;font-weight:900;line-height:1.5}
+.shx{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);cursor:pointer}
+.shb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:26px 20px 34px}
+.shf{flex:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.shf .btn{width:100%;min-height:58px;font-size:17px;box-shadow:none}
+.shb > * + h3{margin-top:44px}
+.shb h3{font-size:20px;font-weight:900;line-height:1.55}
+.shb .p{margin-top:10px;font-size:16px;line-height:1.95;color:#2c3b38}
+.cl{margin-top:18px;display:grid;gap:12px}
+.cl > li{padding:18px 20px;border:2px solid var(--line);border-radius:20px}
+.cl > li > b{font-size:18px;font-weight:900}
+.cl ul{margin-top:6px;display:grid;gap:4px}
+.cl ul li{position:relative;padding-left:18px;font-size:15.5px;font-weight:700;line-height:1.75;color:#2c3b38}
+.cl ul li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:2px;background:var(--ac)}
+.fx2{margin-top:18px;display:grid;gap:14px}
+.fx2 li{border-radius:18px;overflow:hidden;border:2px solid var(--line)}
+.fx2 p{padding:14px 18px;font-size:16px;font-weight:700;line-height:1.7}
+.fx2 p:first-child{background:#fdecea}
+.fx2 p:last-child{background:var(--ac-lt)}
+.fx2 em{display:block;font-style:normal;font-size:12.5px;font-weight:900;line-height:1.7}
+.fx2 p:first-child em{color:#b3261e}.fx2 p:last-child em{color:var(--ac-dk)}
+.mo{margin-top:18px;counter-reset:m;display:grid;gap:18px}
+.mo li{counter-increment:m;position:relative;min-height:38px;padding-left:54px;font-size:15px;line-height:1.75;color:#2c3b38}
+.mo li::before{content:counter(m);position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--ac);color:#fff;font:900 19px/1 'Lato',sans-serif}
+.mo b{display:block;font-size:18px;font-weight:900;line-height:1.6;color:var(--ink)}
+.gift{margin-top:44px;padding:26px 22px;border-radius:24px;background:var(--ink);color:#fff}
+.gift .tg{display:inline-block;padding:3px 14px;border-radius:999px;background:var(--ye);color:var(--ink);font-size:13px;font-weight:900}
+.gift h3{margin-top:12px;font-size:22px}
+.gift .p{color:#d5e2df}
+.gift ul{margin-top:16px;display:grid;gap:8px}
+.gift ul li{padding:12px 15px;border-radius:14px;background:rgba(255,255,255,.09);font-size:15.5px;font-weight:700;line-height:1.7}
+.gift .note{color:#a9bab6}
+.tbl{margin-top:16px;border-top:2px solid var(--line)}
+.tbl li{padding:14px 0;border-bottom:2px solid var(--line);font-size:16px;font-weight:700;line-height:1.7}
+.tbl b{display:block;font-size:17px;font-weight:900}
+.tbl em{font-style:normal;color:var(--ac-dk);font-weight:900}
 @supports (animation-timeline: view()){
-.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 34%}
-.pop{animation:pop linear both;animation-timeline:view();animation-range:entry 4% entry 30%}
+.rv{animation:rv cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 10% cover 30%}
+@keyframes rv{from{transform:translateY(34px)}}
 }
-@keyframes rv{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
-
-/* あるある */
-.aru{background:var(--bg2)}
-.aruG{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
-@media (max-width:900px){.aruG{grid-template-columns:minmax(0,1fr)}}
-.alist{display:flex;flex-direction:column;gap:10px}
-.ai{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:12px 16px;border:2px solid #d6e0dc;border-radius:16px;background:#ffffff;color:var(--ink);font:inherit;font-size:clamp(14px,1.6vw,16px);font-weight:700;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
-.ai:hover{transform:translateX(3px)}
-.ai .bx{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;border:2px solid #b9c7c2;background:#ffffff;color:transparent;transition:all .2s ease}
-.ai.on{border-color:var(--sun);background:#fffaf0}
-.ai.on .bx{border-color:#d29c16;background:var(--sun);color:#3a2b00}
-.dashb{position:sticky;top:96px;padding:24px 22px 22px;border-radius:28px;background:#13201c;color:#e7f0ec;box-shadow:0 30px 60px -36px rgba(16,32,28,.7)}
-.dtop{display:flex;align-items:center;gap:18px}
-.g1{position:relative;flex:none;width:46%}
-.g1 svg{display:block;width:100%;height:auto}
-.gnum{margin:2px 0 0;text-align:center;line-height:1}
-.gnum .num{font-size:clamp(34px,4.6vw,46px);color:#ffffff}
-.gnum small{font-size:14px;font-weight:900;color:#9fb4ad;margin-left:4px}
-.dmsg{margin:0;font-size:clamp(15px,1.7vw,18px);font-weight:900;line-height:1.6;color:#ffffff}
-.dmsg small{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#a8bab4;line-height:1.6;word-break:keep-all}
-.lamps{margin-top:20px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding-top:18px;border-top:1px solid #2a3a35}
-.lamp{display:flex;flex-direction:column;align-items:center;gap:6px;color:#52645e;transition:color .3s ease}
-.lamp svg{width:100%;max-width:34px;height:auto;filter:none;transition:filter .3s ease}
-.lamp small{font-size:10px;font-weight:700;line-height:1.3;text-align:center;color:#7f938c}
-.lamp.on{color:#ffc53d}
-.lamp.on svg{filter:drop-shadow(0 0 6px rgba(255,197,61,.85))}
-.lamp.on small{color:#f5e2b0}
-.dcta{margin-top:20px;display:flex;justify-content:center}
-.dcta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--sun);color:#3a2b00 !important;font-size:15px;font-weight:900;text-decoration:none}
-
-/* 現場で起きていること */
-.isG{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media (max-width:900px){.isG{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.isG{grid-template-columns:minmax(0,1fr)}}
-.isc{position:relative;padding:22px 22px 20px;border:1px solid var(--line);border-radius:20px;background:#ffffff;overflow:hidden}
-.isc::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(135deg,var(--sun) 0 14px,#13201c 14px 28px)}
-.ish{display:flex;align-items:center;gap:10px;margin-top:6px}
-.ish .no{font-size:13px;color:var(--ac-dk)}
-.ish h3{margin:0;font-size:18px;font-weight:900}
-.stamp{margin-left:auto;flex:none;padding:2px 10px;border:2px solid #c2410c;border-radius:8px;color:#b43c0b;font-size:12px;font-weight:900;transform:rotate(-6deg)}
-.isc dl{margin:14px 0 0}
-.isc dt{font-size:12px;font-weight:900;color:var(--sub);margin-top:10px}
-.isc dd{margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.75}
-.isc dd.fix{color:var(--ac-dk)}
-
-/* 点検する8か所 */
-.ck{background:linear-gradient(180deg,#ffffff 0%,#f3f7f5 100%)}
-.ckG{margin-top:clamp(28px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:center}
-@media (max-width:900px){.ckG{grid-template-columns:minmax(0,1fr)}}
-.ckCar{position:relative;padding:4% 2% 2%;border-radius:28px;background:#ffffff;border:1px solid var(--line);background-image:linear-gradient(#eef3f1 1px,transparent 1px),linear-gradient(90deg,#eef3f1 1px,transparent 1px);background-size:40px 40px}
-.ckStage{position:relative;aspect-ratio:1600/660}
-.ckImg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.spot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;padding:0;cursor:pointer}
-.spot span{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:auto;border-radius:50%;background:#ffffff;border:3px solid var(--ink);color:var(--ink);font-family:'Lato',sans-serif;font-size:14px;font-weight:900;transition:all .2s ease}
-.spot::before{content:"";position:absolute;inset:4px;border-radius:50%;background:color-mix(in srgb,var(--ac) 35%,transparent);animation:ping 2s ease-out infinite}
-.spot.on span{background:var(--ac);border-color:var(--ac);color:#ffffff;transform:scale(1.15)}
-@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
-.ckPanel{padding:26px 24px;border-radius:24px;background:#13201c;color:#e7f0ec}
-.ckPanel .pn{margin:0;font-size:12px;letter-spacing:.12em;color:#9fd6c7}
-.ckPanel h3{margin:8px 0 0;font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.4;color:#ffffff}
-.ckPanel .part{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:4px 12px;border-radius:999px;background:#22332d;font-size:13px;font-weight:700;color:#cfe3dc}
-.ckPanel ul{margin:16px 0 0;padding:0;list-style:none}
-.ckPanel li{position:relative;padding-left:22px;margin-top:8px;font-size:15px;font-weight:700;line-height:1.7}
-.ckPanel li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:3px;background:var(--sun)}
-.ckPanel .fd{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:#1d2b27;font-size:14px;font-weight:700;line-height:1.7;color:#f5e2b0}
-.ckNav{margin-top:18px;display:flex;gap:10px}
-.ckNav button{flex:1;min-height:46px;border-radius:999px;border:2px solid #3a4d47;background:transparent;color:#ffffff;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
-.ckNav button:hover{border-color:#9fd6c7}
-.ckChips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.ckChips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#ffffff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.ckChips button.on{border-color:var(--ac);background:var(--ac-lt);color:var(--ac-dk)}
-
-/* 実績 */
-.res{margin-top:clamp(28px,4vw,44px);padding:clamp(22px,3.4vw,40px);border-radius:28px;background:#13201c;color:#e7f0ec;overflow:hidden;position:relative}
-.resh{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.resh .tag{padding:4px 14px;border-radius:999px;background:var(--sun);color:#3a2b00;font-size:14px;font-weight:900}
-.resh span{font-size:14px;font-weight:700;color:#b9ccc5}
-.rh3{margin:16px 0 0;font-size:clamp(20px,2.6vw,28px);font-weight:900;line-height:1.5;color:#ffffff}
-.rroad{position:relative;margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:14px}
-.ry{text-align:center}
-.ry .bar{width:clamp(64px,9vw,110px);margin:0 auto;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,#2f6f62,#1f4d44)}
-.ry .bar.b1{height:clamp(84px,11vw,130px)}
-.ry .bar.b2{height:clamp(128px,16.8vw,198px);background:linear-gradient(180deg,var(--sun),#d29c16)}
-.ry .yv{display:block;margin-top:10px;font-size:clamp(22px,3vw,34px);line-height:1.1;color:#ffffff}
-.ry .yv small{font-size:14px;font-family:'Noto Sans JP',sans-serif;font-weight:900}
-.ry .yk{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#9fb4ad}
-.rtrack{position:relative;height:clamp(60px,7vw,84px);margin-bottom:clamp(54px,6vw,70px)}
-.rtrack::before{content:"";position:absolute;left:0;right:0;bottom:0;height:36%;border-radius:999px;background:#25342f}
-.rtrack::after{content:"";position:absolute;left:4%;right:4%;bottom:15%;height:4px;background:repeating-linear-gradient(90deg,#c9d4d0 0 18px,transparent 18px 34px)}
-.rcar{position:absolute;bottom:8%;left:calc(100% - 34%);width:34%;aspect-ratio:1600/660;z-index:1}
-.rcar img{display:block;width:100%;height:100%}
-@supports (animation-timeline: view()){
-.rcar{animation:drive linear both;animation-timeline:view();animation-range:entry 20% cover 55%}
+@media (max-width:380px){.fbt.qa svg{display:none}}
+@media (max-width:340px){.ftr .brand{font-size:14px}.fbt{font-size:15px;gap:5px}.rs li{grid-template-columns:118px minmax(0,1fr);gap:12px}}
+@media (min-width:561px) and (max-width:899px){.mvh,.mvn{max-width:460px;margin:0 auto;padding-left:0;padding-right:0}.mvf{max-width:460px;margin:0 auto;border-radius:22px}}
+@media (min-width:900px){
+.sec{padding:128px 40px;scroll-margin-top:72px}
+.h2{font-size:clamp(40px,4.1vw,54px)}
+.h3{font-size:32px}
+.more{width:auto;min-width:300px;margin:40px auto 0}
+.hdr{position:sticky;top:0;background:rgba(255,255,255,.95)}
+.hdi{height:72px;padding:0 40px}
+.brand{font-size:18px}.brand svg{width:34px;height:34px}
+.nav{display:flex;gap:30px;margin-left:auto;font-size:15px;font-weight:700}
+.nav a{color:var(--ink);text-decoration:none}.nav a:hover{color:var(--ac-dk)}
+.mv{padding:104px 40px 112px}
+.mvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-areas:"h f" "n f";grid-template-rows:auto 1fr;column-gap:72px;align-items:start}
+.mvh{grid-area:h;display:block;padding:8px 0 26px}.mvs{margin-top:20px;min-height:48px;padding:0 20px 0 16px;font-size:15px}.mvh .h2{font-size:clamp(40px,4.1vw,54px)}
+.mvh p{display:block;margin-top:14px;font-size:17px;color:#cfe0dc}
+.mvf{grid-area:f;border-radius:26px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.mvn{grid-area:n;padding:0}
+.mvc{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.18)}
+.mvc button{display:flex;align-items:center;gap:16px;height:54px;padding:0 10px;border-bottom:1px solid rgba(255,255,255,.18);font-size:17px;font-weight:900;text-align:left;transition:background .2s ease}
+.mvc button:hover{background:rgba(255,255,255,.06)}
+.mvc .b{top:auto;bottom:-2px;height:3px;border-radius:0;background:none}
+.mvc .t{position:static;width:auto;height:auto;overflow:visible;clip-path:none;display:flex;align-items:center;gap:16px;width:100%}
+.mvc .t::after{content:attr(data-m);margin-left:auto;font:600 13px/1 'IBM Plex Mono',monospace;color:#a9bab6}
+.mvc [aria-current] .t{color:var(--mint)}
+.mvt b{display:none}.mvt{margin-top:18px}.mvt a{font-size:16px}
+.ck{font-size:19px;min-height:72px;padding:10px 22px}
+.pls{margin-top:56px;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.pl,.pl.one{display:flex;flex-direction:column;padding:34px 30px 32px;border-radius:30px}
+.plh{grid-template-columns:minmax(0,1fr);gap:18px}
+.pl h3,.pl.one h3{font-size:24px;min-height:2.9em;display:flex;align-items:center}
+.pl .s{margin-top:0;font-size:15px}
+.pr{flex-wrap:wrap}.pr .num,.pl.one .pr .num{font-size:78px}.pl.one .pr,.pr{font-size:22px}
+.tax{text-align:left}
+.pl .d{margin-top:18px;min-height:5.3em}
+.plt{grid-column:1/-1;order:9;margin-top:8px;padding:0;font-size:24px}
+.plt::before,.plt::after{display:none}
+.plb{display:none}.plx{display:grid;margin-top:auto;padding-top:20px!important}
+.pl.one .plx{border-top-color:rgba(255,255,255,.4)}.pl.one .plx li::before{border-color:var(--ye)}
+.pl.one .btn{margin-top:auto}
+.meg{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:0 80px;align-items:start}
+.meg .h2{grid-column:1/-1}
+.mep{margin-top:52px;grid-template-columns:120px minmax(0,1fr);gap:26px}
+.av{width:120px;height:120px}.av b{font-size:48px;inset:10px}.mep .n{font-size:40px}.mep .r{font-size:15px}
+.mes .num{font-size:46px}.mes li{padding:20px 8px 21px}
+.res{margin-top:52px}
+.rs li{grid-template-columns:240px minmax(0,1fr);gap:28px;padding:24px 0}
+.rs .v{font-size:26px}.rs .v .num{font-size:92px}
+.rs b{font-size:21px}.rs small{font-size:16px}
+.fqw{max-width:800px;margin:0 auto}
+.fqw .h2{text-align:center}
+.fqs{margin-top:44px}.fqs summary{min-height:80px;font-size:19px}
+.b3{max-width:620px}.b3 li{padding:22px 4px 20px;font-size:18px}.b3 .num{font-size:54px}.b3 small{font-size:15px}
+.ftr{padding:48px 40px 52px}
+.ftr .in{max-width:1200px}
+.ftbi{gap:14px;padding:11px 40px}
+.ftbl{display:block;flex:1;font-size:18px;font-weight:900}
+.fbt,.fbt.sd{flex:0 0 260px;font-size:17px}
+.lp{padding-bottom:75px}
+.sheet{height:100vh;height:100dvh;max-width:620px;margin:0 0 0 auto;border-radius:30px 0 0 30px}
+@keyframes up{from{transform:translateX(30%);opacity:.4}}
+.shh{padding:18px 22px 18px 36px}.shh h2{font-size:22px}.shb{padding:34px 36px 44px}.shf{padding:14px 36px 18px}
 }
-@keyframes drive{from{left:0}to{left:calc(100% - 34%)}}
-.rarrow{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:13px;font-weight:900;color:#f5e2b0;white-space:nowrap}
-.kp{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:640px){.kp{grid-template-columns:minmax(0,1fr)}}
-.kpi{padding:18px 18px 16px;border-radius:18px;background:#1b2925}
-.kpi .k{margin:0;font-size:13px;font-weight:700;color:#9fb4ad}
-.kpi .v{margin:6px 0 0;display:flex;align-items:baseline;gap:6px;color:#ffffff}
-.kpi .v .num{font-size:clamp(40px,5vw,56px);line-height:1}
-.kpi .v small{font-size:16px;font-weight:900}
-.kpi .d{margin:8px 0 0;font-size:13px;font-weight:700;color:#cfe3dc;line-height:1.6}
-.odo{display:inline-flex;overflow:hidden;height:1em;line-height:1}
-.odo .dg{display:inline-block;height:1em;overflow:hidden}
-.odo .dg span{display:block;transform:translateY(calc(var(--d) * -1em))}
-.odo .dg span b{display:block;height:1em;font-weight:900}
-@supports (animation-timeline: view()){
-.odo .dg span{animation:odo linear both;animation-timeline:view();animation-range:entry 0% entry 80%;animation-timing-function:steps(var(--d),end)}
+@media (min-width:1101px){
+.pill{font-size:15px;padding:8px 18px 8px 14px}
+.lead{margin-top:36px;font-size:26px}
+.acts{margin-top:36px}.btn{min-height:74px;padding:8px 38px;font-size:20px}
+.mini{font-size:15px}
 }
-@keyframes odo{from{transform:translateY(0)}to{transform:translateY(calc(var(--d) * -1em))}}
-.doh{margin:clamp(40px,5vw,56px) 0 0;font-size:clamp(20px,2.4vw,26px);font-weight:900}
-.doG{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:700px){.doG{grid-template-columns:minmax(0,1fr)}}
-.doG li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#ffffff;font-size:15px;font-weight:700;line-height:1.7}
-.doG li .n{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--ac-lt);color:var(--ac-dk);font-size:14px}
-
-/* 縦型動画 */
-.vd{background:#13201c;color:#e7f0ec}
-.vd .eb{color:#9fd6c7}
-.vd .h2{color:#ffffff}
-.vd .sub{color:#b9ccc5}
-.vd .note{color:#9fb4ad}
-.vG{margin-top:clamp(32px,4.4vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,48px);max-width:860px;margin-left:auto;margin-right:auto}
-.ph{position:relative;margin:0 auto;width:100%;max-width:330px;padding:11px;border-radius:46px;background:#050807;box-shadow:0 0 0 2px #2c3b36,0 40px 60px -30px rgba(0,0,0,.8)}
-.ph::before{content:"";position:absolute;left:50%;top:20px;z-index:2;width:30%;height:22px;border-radius:999px;background:#050807;transform:translateX(-50%)}
-.ph video{display:block;width:100%;aspect-ratio:9/16;border-radius:36px;background:#fbf6ec;object-fit:cover}
-.vcap{margin:18px auto 0;max-width:330px}
-.vcap .t{margin:0;display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900;color:#ffffff}
-.vcap .t i{font-style:normal;padding:2px 10px;border-radius:999px;background:var(--sun);color:#3a2b00;font-size:12px}
-.vcap .f{margin:6px 0 0;font-size:13px;font-weight:700;color:#b9ccc5;line-height:1.7}
-.rules{margin:clamp(40px,6vw,64px) auto 0;max-width:960px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
-@media (max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
-.spinBox{position:relative;padding:18px 18px 16px;border-radius:26px;background:#f7f4ea;color:var(--ink)}
-.spinBox .st{margin:0;font-size:15px;font-weight:900}
-.spin{margin-top:6px;width:100%;aspect-ratio:582/299;background-size:600% 600%;background-repeat:no-repeat;background-position:0 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.spin:active{cursor:grabbing}
-.spinRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
-.spinRow .lbl{margin-left:auto;font-size:13px;font-weight:900;color:var(--ink)}
-.spinRow .hint{width:100%;margin:2px 0 0;font-size:12px;font-weight:700;color:var(--sub)}
-.rlist h3{margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:900;color:#ffffff}
-.rlist ul{margin:16px 0 0;padding:0;list-style:none}
-.rlist li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #2a3a35;font-size:15px;font-weight:700;line-height:1.7;color:#e7f0ec}
-.rlist li svg{flex:none;margin-top:3px;color:var(--sun)}
-
-/* 料金 */
-.plG{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
-@media (max-width:900px){.plG{grid-template-columns:minmax(0,1fr)}}
-.pl{position:relative;display:flex;flex-direction:column;padding:26px 24px 24px;border:1px solid var(--line);border-radius:24px;background:#ffffff}
-.pl.main{border:2px solid var(--ac);box-shadow:0 30px 50px -36px color-mix(in srgb,var(--ac) 80%,transparent)}
-.pl .stp{margin:0;font-size:12px;letter-spacing:.12em;color:var(--ac-dk)}
-.pl h3{margin:8px 0 0;font-size:20px;font-weight:900}
-.pl .pr{margin:14px 0 0;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
-.pl .pr .num{font-size:clamp(40px,4.4vw,52px);line-height:1}
-.pl .pr small{font-size:15px;font-weight:900}
-.pl .pr .pre{font-size:15px;font-weight:900;margin-right:4px}
-.pl .tm{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--sub)}
-.pl ul{margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;flex:1}
-.pl li{position:relative;padding-left:24px;margin-top:8px;font-size:14px;font-weight:700;line-height:1.7}
-.pl li svg{position:absolute;left:0;top:4px;color:var(--ac)}
-.pl .best{position:absolute;right:18px;top:-14px;padding:3px 12px;border-radius:999px;background:var(--ac);color:#ffffff;font-size:12px;font-weight:900}
-
-/* 担当 */
-.me{background:var(--bg2)}
-.meC{margin-top:clamp(28px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding:clamp(22px,3.4vw,40px);border-radius:28px;background:#ffffff;border:1px solid var(--line)}
-@media (max-width:700px){.meC{grid-template-columns:minmax(0,1fr)}}
-.av{position:relative;width:clamp(110px,14vw,150px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#13201c;color:#ffffff;font-size:clamp(44px,6vw,60px);font-weight:900}
-.av::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:6px solid transparent;border-top-color:#EA4335;border-right-color:#FBBC04;border-bottom-color:#34A853;border-left-color:#4285F4}
-.meC h3{margin:0;font-size:clamp(22px,2.8vw,30px);font-weight:900}
-.meC h3 small{font-size:15px;margin-left:6px;color:var(--sub)}
-.meC .ro{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--sub)}
-.meC .tx{margin:14px 0 0;font-size:15px;font-weight:700;line-height:1.9}
-.meS{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:560px){.meS{grid-template-columns:minmax(0,1fr);gap:0;border-radius:14px;overflow:hidden;background:var(--bg2)}.meS li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:0;background:transparent}.meS li + li{border-top:1px solid #dfe8e4}.meS .v{margin-top:0;font-size:19px}}
-.meS li{padding:12px 14px;border-radius:14px;background:var(--bg2)}
-.meS .k{display:block;font-size:12px;font-weight:700;color:var(--sub)}
-.meS .v{display:block;margin-top:2px;font-size:20px;line-height:1.2}
-.meS .v small{font-family:'Noto Sans JP',sans-serif;font-size:13px;font-weight:900}
-.meAd{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--bg2)}
-.meAd .k{margin:0;font-size:12px;font-weight:700;color:var(--sub)}
-.meAd ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.meAd li{padding:5px 11px;border-radius:999px;background:#ffffff;border:1px solid var(--line);font-size:13px;font-weight:700}
-.meAd .sm{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)}
-.snsb{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.sns{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:900;color:#ffffff !important;text-decoration:none;white-space:nowrap;transition:transform .2s ease}
-.sns:hover{transform:translateY(-2px)}
-.sns.x{background:#0f1419}
-.sns.li{background:#0A66C2}
-.sns.ad{background:#2f7d55}
-.lig{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:3px;background:#ffffff;color:#0A66C2;font-size:11px;font-weight:900;line-height:1;font-family:Arial,sans-serif}
-
-/* FAQ */
-.fqL{margin-top:clamp(28px,4vw,40px);border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#ffffff}
-.fqI + .fqI{border-top:1px solid var(--line)}
-.fqB{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:16px 20px;border:0;background:#ffffff;color:var(--ink);font:inherit;font-size:clamp(15px,1.7vw,17px);font-weight:900;text-align:left;cursor:pointer}
-.fqB .qn{flex:none;font-size:14px;color:var(--ac-dk)}
-.fqB .sg{margin-left:auto;flex:none;font-size:22px;color:var(--sub)}
-.fqA{margin:0;padding:0 20px 20px 54px;font-size:15px;font-weight:500;line-height:1.9;color:#2d3d38}
-.cp .fqA{word-break:normal;word-break:auto-phrase;line-break:strict}
-
+@media (min-width:1101px) and (max-height:830px){.top{padding:28px 40px 72px}.h1{margin-top:18px;font-size:clamp(54px,5.4vw,76px)}.lead{margin-top:24px}.acts{margin-top:24px}}
+@media (prefers-reduced-motion:reduce){.lp *,.lp *::before,.lp *::after{animation:none !important;transition:none!important}.sel::before{clip-path:none}.sel::after{transform:none}.js .s75 .hit{clip-path:none}.js .bars div:nth-child(2){height:50%}}
+/* ---- ここから、クルマ特化のページだけの決まり ---- */
+.brand small{display:inline-block;margin-left:9px;padding:2px 9px 3px;border-radius:999px;background:var(--ye);color:var(--ink);font-size:11.5px;font-weight:900;line-height:1.5;vertical-align:.12em}
+.dk{background:var(--ink);color:#fff}
+/* 1画面目 */
+.ctop{position:relative;background:linear-gradient(#e3ecea,#eef4f2 46%,#e7efec);overflow:hidden}
+.cth{position:relative;z-index:2;padding:18px 20px 0}
+.pill{gap:8px;padding:5px 14px 5px 11px;font-size:13px}.pill svg{flex:none;color:var(--ac)}
+.ch1{margin-top:13px;font-weight:900;line-height:1.24;letter-spacing:-.015em;font-size:clamp(39px,12vw,56px)}
+.ch1 .l{display:block;white-space:nowrap}
+.ch1 em{font-style:normal;color:var(--ac-dk)}
+.ch1 .w{margin-top:.08em;font-size:.765em;line-height:1.36;letter-spacing:-.02em}
+.cvs{position:relative;margin-top:-22px;height:clamp(236px,72vw,420px)}
+.cvs{-webkit-mask-image:linear-gradient(transparent 8px,rgba(0,0,0,.25) 40px,#000 88px);mask-image:linear-gradient(transparent 8px,rgba(0,0,0,.25) 40px,#000 88px)}
+.cvs img,.cvs video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.cvs video{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}.cvs video.on{opacity:1}
+.ctx{position:relative;z-index:2;padding:0 20px 34px;margin-top:-42px;text-align:center}
+.ctx .btn{width:100%;max-width:440px;border:4px solid #fff;box-shadow:0 20px 34px -18px color-mix(in srgb,var(--ac) 80%,#000)}
+.ctx .acts{margin-top:0;display:block}.ctx .mini{margin-top:10px}
+.ctx .lead{margin-top:20px;font-size:clamp(18px,5.1vw,23px)}
+.ctx{display:flex;flex-direction:column}.ctx .acts{order:-1}
+/* 動画：最後に出る予約ボタンの場所 */
+.mvgo{left:14.8%;width:70.4%;top:23.5%;height:9.6%}
+/* 計器 */
+.dash{--n:0;margin-top:18px;padding:24px 18px 20px;border-radius:28px;background:var(--ink);color:#fff}
+.gz{display:block;width:212px;height:auto;margin:0 auto}
+.gzv{stroke-dasharray:calc(var(--n)*25) 200;transition:stroke-dasharray .6s cubic-bezier(.3,1.2,.4,1)}
+.gzn{transform:rotate(calc(-88deg + var(--n)*44deg));transform-origin:160px 158px;transition:transform .75s cubic-bezier(.3,1.6,.4,1)}
+.lps{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lps li{display:grid;justify-items:center;gap:3px;color:#5b706b;transition:color .2s ease}
+.lps svg{width:32px;height:32px}.lps small{font-size:13px;font-weight:900;line-height:1.4}
+.lps li.on{color:var(--ye);animation:lamp .5s steps(2) 2}
+@keyframes lamp{50%{opacity:.25}}
+.dash .ckm{margin-top:12px;text-align:center;color:#cfe0dc;font-size:14.5px}.dash .ckm.hit{color:var(--ye)}
+/* 実際にあったこと */
+.cis{margin-top:26px;display:grid;gap:14px}
+.cis li{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 22px 44px -34px rgba(15,29,27,.55)}
+.cis img{display:block;width:100%;height:auto}
+.cis p{padding:13px 16px 16px;text-align:center;font-size:clamp(18px,5.1vw,21px);font-weight:900;line-height:1.55;font-feature-settings:"palt"}
+/* 助手席 */
+.seat{position:relative;background:var(--sb,#168273);color:#fff;overflow:hidden}
+.stx{position:relative;z-index:2;padding:68px 20px 0;text-align:center}
+.seat .so{font-size:21px;font-weight:900;letter-spacing:.06em}
+.seat .big{margin-top:6px;font-size:clamp(34px,10.4vw,48px);font-weight:900;line-height:1.3;letter-spacing:-.015em;font-feature-settings:"palt"}
+.seat .big span{display:block;white-space:nowrap}
+.stp{margin-top:16px;font-size:16.5px;font-weight:700;line-height:1.8}
+.stv{position:relative;max-width:560px;margin:-6px auto 0}
+.stv img{display:block;width:100%;height:auto}
+.sl{position:absolute;padding:8px 17px 10px;border-radius:16px;line-height:1.35;white-space:nowrap;box-shadow:0 16px 30px -14px rgba(3,40,34,.7)}
+.sl small{display:block;font-size:13px;font-weight:900}.sl b{font-size:20px;font-weight:900}
+.sl.a{right:7%;top:9%;background:var(--ye);color:var(--ink)}
+.sl.b{left:6%;bottom:11%;background:#fff;color:var(--ink)}.sl.b small{color:var(--ac-dk)}
+.slw{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:4;stroke-linecap:round}.slw path{vector-effect:non-scaling-stroke}.slw circle{stroke:none}
+/* 点検（触れる3D） */
+.ckz{padding:72px 0 60px;background:linear-gradient(#ffffff,#e9f5f1 30%,#dff0eb)}
+.ckg > .h2,.ckg > .ck3{padding:0 20px}.ckg > .more{width:calc(100% - 40px);margin-left:20px;margin-right:20px}
+.pit{margin-top:8px}
+.pcv{position:relative;height:clamp(268px,79vw,420px);overflow:hidden}
+.pcv canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s ease}
+.pit[data-on3d="1"] canvas{opacity:1}
+.pcv canvas,.ppo{-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.ppo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s ease}
+.pit[data-on3d="1"] .ppo{opacity:0}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pn{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer}
+.pn span{position:relative;display:flex;align-items:center;justify-content:center;width:31px;height:31px;border-radius:50%;background:#fff;border:3px solid var(--ac);color:var(--ac-dk);font:900 15px/1 'Lato',sans-serif;box-shadow:0 6px 14px -5px rgba(9,40,34,.6);transition:transform .3s cubic-bezier(.2,1.7,.4,1),background .2s ease}
+.pit[data-z="1"] .pn:not([aria-current]) span{transform:scale(.76)}
+.pn[aria-current]{z-index:3}
+.pn[aria-current] span{width:46px;height:46px;border:4px solid #fff;background:var(--ye);color:var(--ink);font-size:21px;transform:translateY(-58px);box-shadow:0 10px 20px -7px rgba(9,40,34,.75)}
+.pn[aria-current]::before{content:"";position:absolute;left:20px;bottom:24px;width:4px;height:40px;border-radius:4px;background:#fff;box-shadow:0 2px 5px rgba(9,40,34,.35)}
+.pn[aria-current]::after{content:"";position:absolute;left:14px;top:14px;width:16px;height:16px;box-sizing:border-box;border:4px solid #fff;border-radius:50%;background:var(--ac-dk);box-shadow:0 2px 6px rgba(9,40,34,.5)}
+.pcd{position:relative;z-index:2;margin:-6px 20px 0;padding:17px 18px 18px;border-radius:24px;background:#fff;box-shadow:0 24px 44px -30px rgba(15,60,52,.6)}
+.pch{display:flex;align-items:center;gap:11px}
+.pch em{flex:none;display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--ye);font-style:normal;font-size:20px;line-height:1}
+.pch b{font-size:clamp(20px,5.7vw,25px);font-weight:900;line-height:1.4;font-feature-settings:"palt"}
+.pcp{margin-top:7px;font-size:14px;font-weight:700;line-height:1.6;color:var(--sub)}.pcp span{color:var(--ac-dk);font-weight:900}
+.pcx{margin-top:11px;padding-top:12px;border-top:2px dotted var(--line);min-height:5.3em;font-size:17px;font-weight:900;line-height:1.6}
+.pcx small{display:block;font-size:13px;font-weight:900;color:#c62f22}
+.pcd.sw .pcx span,.pcd.sw .pch b{display:inline-block;animation:sw .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes sw{from{opacity:0;transform:translateX(18px)}}
+.pcb{margin:12px 20px 0;display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:8px}
+.pcb button{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border:2px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:17px;font-weight:900;cursor:pointer}
+.pcb .nx{padding:0 24px;background:var(--ink);border-color:var(--ink);color:#fff}
+.pcb p{text-align:center;font-size:15px;font-weight:900;color:var(--sub)}.pcb p b{font-size:24px;color:var(--ink)}
+.ck3{margin-top:34px;text-align:center;font-size:17px;font-weight:700;line-height:1.7}.ck3 b{display:block;font-size:clamp(20px,5.9vw,25px);font-weight:900}
+/* 作り分け */
+.cap2{margin-top:12px;font-size:16px;font-weight:700;line-height:1.8;color:#cfe0dc}
+.adg{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-areas:"a b" "a c";gap:12px 14px;align-items:start}
+.adg figure{margin:0}.v916{grid-area:a}.v11{grid-area:b}.v169{grid-area:c}
+.adv{position:relative;overflow:hidden;border-radius:16px;background:#1d302c;aspect-ratio:1;isolation:isolate}.v916 .adv{border-radius:20px;aspect-ratio:9/16}.v169 .adv{aspect-ratio:16/9}
+.adv img,.adv video{display:block;width:100%;height:100%;object-fit:cover}.adv video{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}.adv video.on{opacity:1}
+.adg figcaption{margin-top:7px;font-size:16px;font-weight:900;line-height:1.4}.adg small{display:block;font-size:12.5px;font-weight:700;color:#a9bab6}
+.cad .note{color:#a9bab6}
+/* 人：任されている広告費 */
+.mes .w{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 16px 13px}.mes .w small{margin:0}.mes .w .num{margin:0 1px}
+.grow{margin-top:10px;padding:16px 16px 14px;border-radius:18px;background:rgba(255,255,255,.08)}
+.grow p{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;line-height:1.4}
+.grow small{font-size:13px;font-weight:700;color:#cfe0dc}.grow b{font-size:16px;font-weight:900}.grow .num{font-size:27px}
+.gb{position:relative;margin-top:8px;height:88px}.gb svg{position:absolute;inset:0;width:100%;height:100%}
+.gb img{position:absolute;width:76px;height:auto;left:calc(100% - 92px);top:4px;transform:rotate(-6deg);transition:left 1.9s cubic-bezier(.4,.1,.3,1),top 1.9s cubic-bezier(.4,.1,.3,1)}
+.js .grow:not(.on) .gb img{left:2px;top:40px}
+.md{margin-top:16px}.md small{display:block;font-size:13px;font-weight:700;color:#cfe0dc}.md ul{margin-top:8px;display:flex;flex-wrap:wrap;gap:7px}.md li{padding:5px 13px 6px;border-radius:999px;background:rgba(127,227,200,.14);color:#bff0e2;font-size:14.5px;font-weight:900;line-height:1.5}
 /* 予約 */
-.bk{padding:clamp(64px,9vw,128px) 0;background:linear-gradient(180deg,#ffffff 0%,#eef6f2 100%)}
-.pit{position:relative;max-width:760px;margin:0 auto;aspect-ratio:760/230}
-.pit .gar{position:absolute;right:0;bottom:12%;width:44%;height:88%;border-radius:22px 22px 0 0;background:#13201c}
-.pit .gar::before{content:"PIT";position:absolute;left:50%;top:7%;transform:translateX(-50%);padding:0 12px;border-radius:6px;background:var(--sun);color:#3a2b00;font-family:'Lato',sans-serif;font-size:clamp(11px,1.6vw,15px);font-weight:900;letter-spacing:.2em}
-.pit .door{position:absolute;left:9%;right:9%;top:24%;bottom:0;background:repeating-linear-gradient(180deg,#d9e2de 0 10px,#c6d1cc 10px 12px);border-radius:6px 6px 0 0;transform-origin:top}
-.pit .grd{position:absolute;left:0;right:0;bottom:0;height:12%;background:var(--road);border-radius:6px}
-.pit .grd::after{content:"";position:absolute;left:4%;right:48%;top:44%;height:3px;background:repeating-linear-gradient(90deg,#ffffff 0 16px,transparent 16px 30px)}
-.pit .pcar{position:absolute;bottom:8%;left:46%;width:42%;aspect-ratio:1600/660}
-.pit .pcar img{display:block;width:100%;height:100%}
-@supports (animation-timeline: view()){
-.pit .door{animation:door linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
-.pit .pcar{animation:park linear both;animation-timeline:view();animation-range:entry 40% cover 52%}
+.cbk{position:relative;background:linear-gradient(#ffffff,#eaf5f2 40%,var(--eb,#d9f2ec) 66%);text-align:center;overflow:hidden}
+.cbt{position:relative;z-index:2;padding:72px 20px 0}
+.cbk .h2{font-size:clamp(32px,9.4vw,42px)}
+.cbk .btn{margin-top:24px;width:100%;max-width:460px;font-size:20px}
+.cbk .mini{margin-top:16px;line-height:1.8}
+.cbk .alt{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;color:var(--ink);font-size:15px;font-weight:900;text-underline-offset:5px}
+.cbi{display:block;width:100%;height:auto;margin-top:-10px;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
+/* 下の帯の上を、HINATAが走る（読んだ所まで） */
+.rd{display:none}
+@supports (animation-timeline: scroll()){
+.rd{display:block;position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:24px;pointer-events:none}
+.rd img{position:absolute;bottom:0;left:0;width:54px;height:auto;animation:drv linear both;animation-timeline:scroll(root)}
+@keyframes drv{from{transform:translateX(-8px)}to{transform:translateX(calc(100vw - 50px))}}
 }
-@keyframes door{from{transform:scaleY(1)}to{transform:scaleY(.08)}}
-@keyframes park{from{left:-44%}to{left:46%}}
-.bkC{margin:34px auto 0;max-width:760px;padding:clamp(28px,4vw,48px) clamp(20px,4vw,48px);border-radius:28px;background:#ffffff;border:1px solid var(--line);text-align:center;box-shadow:0 40px 60px -48px rgba(16,32,28,.6)}
-.bkC h2{margin:0;font-size:clamp(28px,4.4vw,46px);line-height:1.35;font-weight:900}
-.bkC h2 em{font-style:normal;color:var(--ac-dk)}
-.bkC .bl{margin:18px 0 0;font-size:16px;font-weight:700;color:var(--sub);line-height:1.9}
-.bk3{max-width:520px;margin:28px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:18px}
-.bk3 div{padding:16px 6px}
-.bk3 div + div{border-left:1px solid var(--line)}
-.bk3 .num{font-size:clamp(32px,4.6vw,42px);line-height:1}
-.bk3 .u{font-size:14px;font-weight:900}
-.bk3 p{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--sub);line-height:1.5}
-.bkC .cta{margin-top:30px;width:100%;max-width:460px;min-height:70px}
-.bk .chr{display:block;width:clamp(120px,16vw,160px);height:auto;margin:-10px auto 0;animation:flt 3s ease-in-out infinite alternate}
-@keyframes flt{to{transform:translateY(-10px)}}
-.bkS{margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;font-weight:700;color:var(--sub)}
-
-/* フッター・下のボタン */
-.ft{padding:40px 20px 110px;background:#0f1d1b;color:#e6eeec}
-.ftin{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 24px}
-.ft p{margin:0}
-.ft .fl{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px}
-.ft .fl a{color:#e6eeec}
-.ft .fo{width:100%;font-size:12px;color:#b8c6c2}
-.sbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.sbar p{margin:0;font-size:12px;font-weight:700;line-height:1.45;color:var(--sub)}
-.sbar p b{display:block;font-size:14px;color:var(--ink)}
-.sbar a{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:999px;background:var(--ac);color:#ffffff !important;font-size:15px;font-weight:900;text-decoration:none}
-@media (min-width:981px){.sbar{left:auto;right:20px;bottom:20px;border:1px solid var(--line);border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 20px 40px -24px rgba(16,32,28,.5)}}
-@media (prefers-reduced-motion:reduce){.cp *{animation:none !important;transition:none !important}}
-
-/* 仕上げ：スマホの並び */
-@media (max-width:560px){
-.trust{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:14px;background:#ffffff;overflow:hidden}
-.trust li{display:flex;align-items:baseline;gap:12px;padding:10px 14px;border:0;border-radius:0}
-.trust li + li{border-top:1px solid var(--line)}
-.trust .v{flex:none;min-width:5.4em}
-.trust .k{margin-top:0;font-size:13px}
-.trust .k br{display:none}
-.isG{display:flex;gap:12px;margin-left:-20px;margin-right:-20px;padding:6px 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;overscroll-behavior-x:contain;scrollbar-width:none}
-.isG::-webkit-scrollbar{display:none}
-.isG > .isc{flex:0 0 84%;scroll-snap-align:start;animation:none !important}
-.doG{gap:8px}
-.doG li{padding:12px 14px;gap:12px;font-size:14px}
-.doG li .n{width:30px;height:30px;font-size:13px}
-.ckChips button{min-height:38px;padding:0 12px}
+/* 小窓の中 */
+.fx{display:grid;gap:14px}.fx li{padding:18px 18px 19px;border-radius:20px;background:var(--bg)}
+.fx b{display:block;font-size:17px;font-weight:900;line-height:1.65}.fx p{position:relative;margin-top:10px;padding:12px 0 0 62px;border-top:2px dotted var(--line);font-size:16px;font-weight:700;line-height:1.7;color:var(--ac-dk)}
+.fx p::before{content:"直し方";position:absolute;left:0;top:14px;padding:1px 8px 2px;border-radius:999px;background:var(--ac);color:#fff;font-size:12px;font-weight:900;line-height:1.7}
+.ei{display:grid;gap:12px}.ei li{padding:18px 18px 19px;border-radius:20px;background:var(--bg)}
+.ei .t{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:900;line-height:1.45}.ei .t em{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ac);color:#fff;font-style:normal;font-size:18px}
+.ei small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:var(--sub)}
+.ei ul{margin-top:10px;display:grid;gap:5px;font-size:15.5px;font-weight:700;line-height:1.7}.ei ul li{padding:0 0 0 18px;border-radius:0;background:none;position:relative}.ei ul li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:3px;background:var(--ac)}
+.ei p{margin-top:10px;padding-top:10px;border-top:2px dotted var(--line);font-size:15px;font-weight:700;line-height:1.7}.ei p b{color:#c62f22;font-weight:900}
+.ok{display:grid;gap:10px}.ok li{position:relative;padding:16px 16px 17px 52px;border-radius:18px;background:var(--bg)}.ok li::before{content:"";position:absolute;left:20px;top:23px;width:17px;height:9px;border-left:4px solid var(--ac);border-bottom:4px solid var(--ac);transform:rotate(-45deg)}
+.ok b{display:block;font-size:17px;font-weight:900;line-height:1.6}.ok p{margin-top:2px;font-size:15px;line-height:1.75;color:#2c3b38}
+@media (max-width:560px){.brand small{display:none}}
+@media (min-width:900px) and (max-width:1139px){.brand small{display:none}}
+@media (max-width:380px){.pcb .nx{padding:0 18px;font-size:16px}}
+@media (max-width:340px){.mes small{font-size:12px;letter-spacing:-.05em}.pill{font-size:12px;padding:5px 12px 5px 9px;white-space:nowrap}.cvs{margin-top:-6px}}
+@media (max-width:560px) and (max-height:610px){.cth{padding-top:12px}.ch1{font-size:clamp(35px,10.6vw,42px)}.cvs{height:clamp(196px,58vw,234px)}.cvs img,.cvs video{object-position:50% 96%}}
+@media (min-width:561px) and (max-width:899px){.cth{text-align:center;padding-top:34px}.cvs{height:52vw}.cis{grid-template-columns:repeat(3,minmax(0,1fr))}.cis p{font-size:16px;padding:12px 8px 14px}.adg{max-width:560px}.pcd,.pcb{max-width:560px;margin-left:auto;margin-right:auto}}
+@media (min-width:900px){
+.mes .w{padding:14px 24px 17px}
+.brand small{font-size:13px;margin-left:12px;padding:3px 12px 4px}
+.arug{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0 72px;align-items:center}
+.dash{margin-top:0;padding:44px 36px 34px;border-radius:34px}.gz{width:320px}.lps{margin-top:26px}.lps svg{width:42px;height:42px}.lps small{font-size:15px}.dash .ckm{font-size:17px;margin-top:20px}
+.cis{margin-top:52px;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.cis li{border-radius:30px}.cis p{padding:20px 14px 24px;font-size:22px}
+.stg{max-width:1200px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center}
+.stx{padding:0;text-align:left}.seat .so{font-size:28px}.seat .big{font-size:clamp(52px,5.4vw,76px)}.stp{margin-top:26px;font-size:20px}
+.stv{max-width:none;margin:0 -30px 0 0}.sl{padding:12px 24px 15px;border-radius:20px}.sl small{font-size:15px}.sl b{font-size:26px}
+.ckz{padding:128px 40px 112px}.ckg{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);gap:0 48px}.ckg > .h2{grid-column:1/-1;padding:0;text-align:center}
+.pit{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);grid-template-rows:1fr auto auto 1fr;gap:0 44px;align-items:center;margin-top:20px}
+.pcv{grid-row:1/-1;height:520px}.pcv canvas,.ppo{-webkit-mask-image:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}.pcd{grid-column:2;grid-row:2;margin:0;padding:30px 30px 32px;border-radius:30px}.pcb{grid-column:2;grid-row:3;margin:18px 0 0}
+.pch em{width:46px;height:46px;font-size:24px}.pch b{font-size:27px}.pcp{font-size:16px;margin-top:12px}.pcx{font-size:19px;margin-top:18px;padding-top:18px}.pcx small{font-size:14px;margin-bottom:4px}
+.pn span{width:36px;height:36px;font-size:17px}.pn[aria-current] span{width:54px;height:54px;font-size:25px;transform:translateY(-64px)}
+.ckg > .ck3{grid-column:1/-1;padding:0;margin-top:36px;font-size:19px}.ck3 b{display:inline;font-size:26px;margin-right:.3em}.ckg > .more{grid-column:1/-1;width:auto;margin:28px auto 0}
+.cad .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 72px;align-items:center;grid-template-rows:1fr auto auto auto 1fr}
+.cad .h2{grid-column:1;grid-row:2;white-space:nowrap;font-size:clamp(34px,3.5vw,50px)}.cad .cap2{grid-column:1;grid-row:3;font-size:19px;margin-top:20px}.cad .note{grid-column:1;grid-row:4;margin-top:24px}.cad .more{grid-column:1;grid-row:5;align-self:start;margin:28px 0 0}.adg{grid-column:2;grid-row:1/-1;margin:0;gap:18px 24px}.adg figcaption{font-size:19px}.adg small{font-size:14px}.cad .h2 br.sp{display:inline}
+.md small{font-size:15px}.md li{font-size:16px;padding:6px 16px 7px}
+.grow{padding:22px 24px 18px}.grow small{font-size:15px}.grow b{font-size:19px}.grow .num{font-size:36px}.gb{height:120px}.gb img{width:108px;left:calc(100% - 128px)}.js .grow:not(.on) .gb img{top:58px}
+.cbt{padding-top:128px}.cbk .h2{font-size:clamp(48px,5vw,68px)}.cbk .btn{min-height:76px;font-size:22px}
+.fx b{font-size:18px}
 }
-.swh{display:none}
-@media (max-width:560px){.swh{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 0;font-size:12px;font-weight:700;color:var(--sub)}.swh svg{color:var(--ac);animation:nudge 1.6s ease-in-out infinite}}
-@keyframes nudge{50%{transform:translateX(4px)}}
-@supports (animation-timeline: view()){@media (max-width:560px){.isG{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 34%}}}
-
-/* 360度の色 */
-.spin.c-mint{background-image:url(/assets/img/lp-car/spin_mint.webp)}
-.spin.c-pearl{background-image:url(/assets/img/lp-car/spin_pearl.webp)}
-.spin.c-sun{background-image:url(/assets/img/lp-car/spin_sun.webp)}
-.spin.c-sky{background-image:url(/assets/img/lp-car/spin_sky.webp)}
+@media (min-width:1000px){
+.ctg{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);max-width:none;min-height:min(700px,calc(100vh - 150px));padding:0 max(40px,calc(50vw - 560px));align-items:center;align-content:center}
+.cth{grid-column:1;grid-row:1;padding:44px 0 0;align-self:end}.pill{font-size:15px;padding:8px 18px 8px 14px}
+.ch1{margin-top:24px;font-size:clamp(48px,4.95vw,80px)}.ch1 .w{font-size:.82em}
+.cvs{position:absolute;inset:0;left:max(0px,calc(50vw - 720px));height:auto;margin:0}.cvs img,.cvs video{object-position:82% 58%}.cvs{-webkit-mask-image:linear-gradient(90deg,transparent 28%,rgba(0,0,0,.12) 41%,#000 53%);mask-image:linear-gradient(90deg,transparent 28%,rgba(0,0,0,.12) 41%,#000 53%)}
+.ctx{grid-column:1;grid-row:2;margin:0;padding:0 0 56px;text-align:left;display:block;align-self:start}.ctx .lead{margin-top:24px;font-size:24px}.ctx .acts{margin-top:28px;display:flex;gap:22px;align-items:center}.ctx .btn{width:auto;min-height:74px;padding:8px 38px;font-size:20px;border:0}.ctx .mini{margin:0;font-size:15px}
+}
+@media (min-width:900px) and (max-width:999px){.cth{text-align:center;padding-top:40px}.cvs{height:52vw}}
 </style>
 <style>
 /* スマホ共通（トップ・ディーラー向け・アドシート・使い方など） */
@@ -452,324 +491,280 @@ a,button,label,select,summary{touch-action:manipulation;-webkit-tap-highlight-co
 </style>
 </head>
 <body>
-<div id="dc-root" data-k="car"><div class="cp" style="--ac: #138275">
+<div id="dc-root" data-k="car"><div class="lp cp" style="--ac: #138275">
 
-<header class="hd">
-<div class="hdin">
-<a class="brand" href="#c-top">
-<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true" style="flex: none"><g transform="rotate(-90 18 18)" fill="none" stroke-width="5"><circle cx="18" cy="18" r="14" stroke="#EA4335" stroke-dasharray="22 66"></circle><circle cx="18" cy="18" r="14" stroke="#FBBC04" stroke-dasharray="22 66" stroke-dashoffset="-22"></circle><circle cx="18" cy="18" r="14" stroke="#34A853" stroke-dasharray="22 66" stroke-dashoffset="-44"></circle><circle cx="18" cy="18" r="14" stroke="#4285F4" stroke-dasharray="22 66" stroke-dashoffset="-66"></circle></g><rect x="11.5" y="11.5" width="13" height="13" rx="3.5" fill="#34A853"></rect></svg>
-<span class="bt"><b>しんのWeb広告セカンドオピニオン</b><small><i>新車ディーラー版</i>Web広告アドバイザー｜アドシート</small></span>
-</a>
-<nav class="nav" aria-label="ページ内リンク"><a href="#c-aru">あるある</a><a href="#c-check">点検する場所</a><a href="#c-result">実績</a><a href="#c-video">縦型動画</a><a href="#c-plan">料金</a></nav>
-<a class="hcta" href="#c-book">無料点検を予約</a>
-<div class="prog" aria-hidden="true"><i><svg viewBox="0 0 30 20" width="30" height="20"><rect x="2" y="6" width="25" height="9" rx="4" style="fill: var(--ac)"></rect><path d="M8 6l3-4h8l4 4z" style="fill: var(--ac)"></path><circle cx="9" cy="16" r="3" fill="#10201c"></circle><circle cx="21" cy="16" r="3" fill="#10201c"></circle></svg></i></div>
+<header class="hdr">
+<div class="hdi">
+<a class="brand" href="/"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-90 18 18)" fill="none" stroke-width="5"><circle cx="18" cy="18" r="14" stroke="#EA4335" stroke-dasharray="22 66"></circle><circle cx="18" cy="18" r="14" stroke="#FBBC04" stroke-dasharray="22 66" stroke-dashoffset="-22"></circle><circle cx="18" cy="18" r="14" stroke="#34A853" stroke-dasharray="22 66" stroke-dashoffset="-44"></circle><circle cx="18" cy="18" r="14" stroke="#4285F4" stroke-dasharray="22 66" stroke-dashoffset="-66"></circle></g><rect x="11.5" y="11.5" width="13" height="13" rx="3.5" fill="#34A853"></rect></svg><span><b>しんの</b>Web広告セカンドオピニオン<small>新車ディーラー版</small></span></a>
+<nav class="nav" aria-label="ページ内リンク"><a href="#c-issue">実際にあったこと</a><a href="#c-check">点検する場所</a><a href="#c-plan">料金</a><a href="#c-me">見る人</a><a href="#c-faq">よくある質問</a></nav>
 </div>
 </header>
 
-<section id="c-top" class="fv">
-<div class="wrap fvg">
+<section id="c-top" class="ctop">
+<div class="ctg">
+<div class="cth">
+<p class="pill"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.200 16.500V11c0-.9.500-1.700 1.300-2.100l2.200-1.100 1.400-2.300c.5-.8 1.300-1.300 2.300-1.300h4.400c.9 0 1.700.4 2.200 1.200l1.700 2.600 1.600.9c.7.4 1.100 1.100 1.100 1.900v5.700c0 .6-.5 1-1 1h-.7a2.400 2.400 0 0 1-4.700 0H9.300a2.400 2.400 0 0 1-4.700 0h-.4c-.6 0-1-.4-1-1zM8.900 8.200h2.500V6.100h-.9c-.4 0-.7.2-.9.500zm4.300 0h3.600l-1.200-1.700c-.2-.3-.5-.4-.8-.4h-1.600z"></path></svg><span>新車ディーラーの<wbr>販促・Web担当の方へ</span></p>
+<h1 class="ch1" aria-label="広告は“好調”。なのに、ショールームは静か？"><span class="l">広告は<em>“好調”</em>。</span><span class="l">なのに、</span><span class="l w">ショールームは静か？</span></h1>
+</div>
+<div class="cvs" role="img" aria-label="壁の画面には「好調！」の広告レポート。でも、お客さまの駐車場の表示は「空」のまま、という静かなショールームの絵"><picture><source media="(min-width: 1000px)" srcset="/assets/img/lp-car/hero_pc_po.a0059c25.webp" width="1440" height="702"><img src="/assets/img/lp-car/hero_po.01dac284.webp" width="960" height="800" alt="" fetchpriority="high"></picture><video class="hv" muted="" playsinline="" loop="" preload="none" data-src="/assets/media/lp-car/hero.4e7ec103.mp4" data-pc="/assets/media/lp-car/hero_pc.00346cf0.mp4" aria-hidden="true" tabindex="-1"></video></div>
+<div class="ctx">
+<p class="lead">ディーラーの広告を<wbr>5年以上見てきた人が、<br><span class="mk">無料で点検します</span></p>
+<div class="acts"><a class="btn" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><span><small>代理店を替えずに</small>無料点検を予約</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><p class="mini">オンライン60分・0円</p></div>
+</div>
+</div>
+</section>
+
+<section id="c-movie" class="mv" aria-label="1分でわかる動画">
+<div class="in mvg">
+<div class="mvh"><h2 class="h2">1分でわかります</h2><p>HINATAといっしょに、街をひと回り。<br>音を出さなくても、文字で読めます。</p><button class="mvs" type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"></path><path class="on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"></path><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"></path></svg><span class="off">音を出す</span><span class="on">音を消す</span></button></div>
+<div class="mvf stop">
+<video muted="" playsinline="" preload="none" width="1080" height="1350" poster="/assets/img/lp-car/movie_po.091b454d.webp" src="/assets/media/lp-car/movie.abfff38b.mp4" aria-label="このページの内容をまとめた、約1分の動画"></video>
+<button class="mvpl" type="button" aria-label="動画を再生する"><span><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8c-.7-.5-1.6 0-1.6.8z"></path></svg></span></button>
+<a class="mvgo" href="/inquiry/?type=shindan&amp;from=car" data-go="book" aria-label="無料点検を予約"></a>
+<div class="mve"><button class="mvre" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v4.500h4.500"></path></svg>もう一度見る</button></div>
+</div>
+<div class="mvn">
+<ol class="mvc" data-len="64" aria-label="動画の場面">
+<li style="--w: 8"><button type="button" data-t="0" data-to="#c-aru"><span class="t" data-m="0:00">ショールームは静か？</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+<li style="--w: 15"><button type="button" data-t="8" data-to="#c-issue"><span class="t" data-m="0:08">実際にあったこと</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+<li style="--w: 9"><button type="button" data-t="23" data-to="#c-seat"><span class="t" data-m="0:23">代理店は、そのまま</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+<li style="--w: 9"><button type="button" data-t="32" data-to="#c-check"><span class="t" data-m="0:32">8か所を点検</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+<li style="--w: 8"><button type="button" data-t="41" data-to="#c-me"><span class="t" data-m="0:41">改善の実績</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+<li style="--w: 8"><button type="button" data-t="49" data-to="#c-plan"><span class="t" data-m="0:49">料金</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+<li style="--w: 7"><button type="button" data-t="57" data-to="#c-book"><span class="t" data-m="0:57">まずは、無料点検</span><span class="b" aria-hidden="true"><i></i></span></button></li>
+</ol>
+<p class="mvt"><b>ショールームは静か？</b><a href="#c-aru"><span>くわしく読む</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v13M6 12.500l6 6 6-6"></path></svg></a></p>
+</div>
+</div>
+</section>
+
+<section id="c-aru" class="sec">
+<div class="in arug">
 <div>
-<div class="paintM"><span>ボディカラー</span><button type="button" class="sw on" style="--c: #8fbfaa" aria-pressed="true" aria-label="ミストグリーン"></button><button type="button" class="sw " style="--c: #eeede7" aria-pressed="false" aria-label="パールホワイト"></button><button type="button" class="sw " style="--c: #e7b84e" aria-pressed="false" aria-label="ひだまりイエロー"></button><button type="button" class="sw " style="--c: #86aed3" aria-pressed="false" aria-label="スカイブルー"></button></div>
-<p class="chip" style="margin: 14px 0 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7A2 2 0 0 0 6.6 11.8L5 17z"></path><circle cx="8" cy="17.5" r="1.8"></circle><circle cx="16" cy="17.5" r="1.8"></circle></svg>新車ディーラーの 販促・Web担当の方へ</p>
-<h1 class="fvh"><span class="ln">広告は<span class="q">“好調”</span>。</span><span class="ln">なのに、</span><span class="ln"><span class="mk">ショールーム</span>は静か？</span></h1>
-<p class="lead">新車ディーラーの広告を<wbr><b>5年以上</b>運用している<wbr>担当者が、<br class="pc">代理店のレポートと<wbr>広告アカウントを点検します。<br>見るのは、<wbr><b>来店につながる数字</b>。<wbr>代理店は、そのままで。</p>
-<div class="acts">
-<a class="cta" href="#c-book">無料で広告を点検する<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a class="cta2" href="#c-check">点検する8か所を見る</a>
+<h2 class="h2">こんなこと、<br>ありませんか？</h2>
+<div class="cks">
+<button class="ck" type="button" aria-pressed="false" data-l="0"><i class="bx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></i><span>「好調です」なのに、<wbr>来店が増えない</span></button>
+<button class="ck" type="button" aria-pressed="false" data-l="1"><i class="bx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></i><span>フェアのたびに、<wbr>一から作っている</span></button>
+<button class="ck" type="button" aria-pressed="false" data-l="2"><i class="bx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></i><span>新型の発表に、<wbr>広告が間に合わない</span></button>
+<button class="ck" type="button" aria-pressed="false" data-l="3"><i class="bx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg></i><span>検索とSNSで、<wbr>代理店がちがう</span></button>
 </div>
-<ul class="trust">
-<li><span class="v num">2<small>倍以上</small></span><span class="k">広告からの<br>成果の数（CV）</span></li>
-<li><span class="v num">3<small>割以上 改善</small></span><span class="k">成果1件<br>あたりの費用</span></li>
-<li><span class="v num">約2<small>倍</small></span><span class="k">中古車の成約<br><span style="white-space: nowrap">（チラシだけの時と比べて）</span></span></li>
+</div>
+<div class="dash">
+<svg class="gz" viewBox="0 0 320 178" aria-hidden="true"><defs><linearGradient id="gz1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe3c8"></stop><stop offset=".55" stop-color="#FBBC04"></stop><stop offset="1" stop-color="#EA4335"></stop></linearGradient></defs><path d="M34 158a126 126 0 0 1 252 0" fill="none" stroke="#253733" stroke-width="22" stroke-linecap="round"></path><path class="gzv" d="M34 158a126 126 0 0 1 252 0" fill="none" stroke="url(#gz1)" stroke-width="22" stroke-linecap="round" pathLength="100"></path><g stroke="#7d918c" stroke-width="4" stroke-linecap="round"><path d="M66 158h-6"></path><path d="M93.500 91.500l-4.200-4.200"></path><path d="M160 64v-6"></path><path d="M226.500 91.500l4.200-4.200"></path><path d="M254 158h6"></path></g><g class="gzn"><path d="M160 158V74" stroke="#fff" stroke-width="8" stroke-linecap="round"></path></g><circle cx="160" cy="158" r="14" fill="#fff"></circle></svg>
+<ul class="lps" aria-hidden="true"><li data-l="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.200"></circle><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"></path><path d="M17 8h5M19.500 5.500v5"></path></svg><small>来店</small></li><li data-l="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.500"></rect><path d="M3 10h18M8 3v4M16 3v4M9 15.500a3 3 0 1 0 1-2.300M9 12.500v1.800h1.800"></path></svg><small>フェア</small></li><li data-l="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg><small>新型</small></li><li data-l="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9M12 12L5 5M12 12l7-7M5 5h4M5 5v4M19 5h-4M19 5v4"></path></svg><small>体制</small></li></ul>
+<p class="ckm" aria-live="polite">当てはまるものを、押してみてください</p>
+</div>
+</div>
+</section>
+
+<section id="c-issue" class="sec bgm">
+<div class="in">
+<h2 class="h2">ディーラーの広告で、<br>実際にあったこと</h2>
+<ul class="cis">
+<li class="rv"><img loading="lazy" decoding="async" src="/assets/img/lp-car/i1.314dd57f.webp" width="900" height="562" alt="横長の大きな看板の真ん中に、縦型の動画が小さく出ていて、左右が空いている絵"><p>縦型の動画が、<wbr>横長の枠に</p></li>
+<li class="rv"><img loading="lazy" decoding="async" src="/assets/img/lp-car/i2.c1a1a570.webp" width="900" height="562" alt="海や小島など、だれも見ない所に、車の広告の看板が勝手に増えている絵"><p>自動の設定で、<wbr>出したくない所に</p></li>
+<li class="rv"><img loading="lazy" decoding="async" src="/assets/img/lp-car/i3.a01a11da.webp" width="900" height="562" alt="いいねが128件ついた大きなスマホのまわりに、営業部・広報部・総務部などの社員証がならんでいる絵"><p>“いいね”の多くは、<wbr>社内の人</p></li>
 </ul>
-<p class="fvnote">※担当している新車ディーラーでの実績です。数字はおおよその値で、期間や条件は案件ごとに異なります。</p>
+<p class="note">※実際の運用で見かけた事例をもとに、<wbr>内容を一般化しています。</p>
+<button class="more" type="button" data-sheet="d-issue"><i aria-hidden="true"></i>あと3つと、直し方を見る</button>
 </div>
+</section>
 
-<div class="scene" role="img" aria-label="架空の車が街の中を走るアニメーション。広告の点検メーターと点検中のラベルが浮かんでいる">
-<span class="sunb" aria-hidden="true"></span>
-<span class="cloud c1" aria-hidden="true"></span><span class="cloud c2" aria-hidden="true"></span><span class="cloud c3" aria-hidden="true"></span>
-<div class="town" aria-hidden="true"><div class="townIn">
-<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice"><defs><pattern id="cpWin" width="20" height="24" patternUnits="userSpaceOnUse"><rect x="5" y="6" width="10" height="12" rx="2" fill="#ffffff" opacity=".8"></rect></pattern></defs><g fill="#cfe1da"><rect x="10" y="96" width="120" height="164" rx="8"></rect><rect x="150" y="40" width="96" height="220" rx="8"></rect><rect x="266" y="120" width="140" height="140" rx="8"></rect><rect x="900" y="70" width="110" height="190" rx="8"></rect><rect x="1030" y="130" width="160" height="130" rx="8"></rect></g><g fill="url(#cpWin)"><rect x="20" y="106" width="100" height="150"></rect><rect x="160" y="50" width="76" height="206"></rect><rect x="276" y="130" width="120" height="126"></rect><rect x="910" y="80" width="90" height="176"></rect><rect x="1040" y="140" width="140" height="116"></rect></g><g transform="translate(470 104)"><rect x="0" y="34" width="380" height="122" rx="12" fill="#ffffff" stroke="#9cc6b9" stroke-width="3"></rect><rect x="16" y="70" width="348" height="78" rx="6" fill="#d3ebf1"></rect><path d="M40 148l40-70h12l-40 70zM180 148l40-70h10l-40 70zM300 148l36-64h10l-36 64z" fill="#ffffff" opacity=".7"></path><rect x="96" y="6" width="188" height="40" rx="10" style="fill: var(--ac)"></rect><text x="190" y="33" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff" font-family="Lato, sans-serif" letter-spacing="3">SHOWROOM</text><path d="M-6 156V20M-6 22l30 10-30 10z" stroke="#6f7f79" stroke-width="3" fill="#f2c14e"></path><path d="M392 156V20M392 22l30 10-30 10z" stroke="#6f7f79" stroke-width="3" fill="#ee8c76"></path></g><g fill="#a8cf9f"><circle cx="440" cy="222" r="22"></circle><circle cx="880" cy="226" r="18"></circle><circle cx="1215" cy="224" r="20"></circle></g><g fill="#7b6a56"><rect x="438" y="238" width="4" height="22"></rect><rect x="878" y="238" width="4" height="22"></rect></g></svg>
-<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice"><g fill="#cfe1da"><rect x="10" y="96" width="120" height="164" rx="8"></rect><rect x="150" y="40" width="96" height="220" rx="8"></rect><rect x="266" y="120" width="140" height="140" rx="8"></rect><rect x="900" y="70" width="110" height="190" rx="8"></rect><rect x="1030" y="130" width="160" height="130" rx="8"></rect></g><g fill="url(#cpWin)"><rect x="20" y="106" width="100" height="150"></rect><rect x="160" y="50" width="76" height="206"></rect><rect x="276" y="130" width="120" height="126"></rect><rect x="910" y="80" width="90" height="176"></rect><rect x="1040" y="140" width="140" height="116"></rect></g><g transform="translate(470 104)"><rect x="0" y="34" width="380" height="122" rx="12" fill="#ffffff" stroke="#9cc6b9" stroke-width="3"></rect><rect x="16" y="70" width="348" height="78" rx="6" fill="#d3ebf1"></rect><path d="M40 148l40-70h12l-40 70zM180 148l40-70h10l-40 70zM300 148l36-64h10l-36 64z" fill="#ffffff" opacity=".7"></path><rect x="96" y="6" width="188" height="40" rx="10" style="fill: var(--ac)"></rect><text x="190" y="33" text-anchor="middle" font-size="20" font-weight="900" fill="#ffffff" font-family="Lato, sans-serif" letter-spacing="3">SHOWROOM</text><path d="M-6 156V20M-6 22l30 10-30 10z" stroke="#6f7f79" stroke-width="3" fill="#f2c14e"></path><path d="M392 156V20M392 22l30 10-30 10z" stroke="#6f7f79" stroke-width="3" fill="#ee8c76"></path></g><g fill="#a8cf9f"><circle cx="440" cy="222" r="22"></circle><circle cx="880" cy="226" r="18"></circle><circle cx="1215" cy="224" r="20"></circle></g><g fill="#7b6a56"><rect x="438" y="238" width="4" height="22"></rect><rect x="878" y="238" width="4" height="22"></rect></g></svg>
-</div></div>
-<div class="road" aria-hidden="true"><span class="lane"></span></div>
-<div class="car" aria-hidden="true">
-<span class="sl s1"></span><span class="sl s2"></span><span class="sl s3"></span>
-<div class="cbw">
-<img class="cb on" src="/assets/img/lp-car/side_body_mint.webp" alt="">
-<img class="cb " src="/assets/img/lp-car/side_body_pearl.webp" alt="">
-<img class="cb " src="/assets/img/lp-car/side_body_sun.webp" alt="">
-<img class="cb " src="/assets/img/lp-car/side_body_sky.webp" alt="">
+<section id="c-seat" class="seat" style="--sb: #0a7663">
+<div class="stg">
+<div class="stx">
+<p class="so">だから、</p>
+<h2 class="big"><span>代理店は、</span><span>そのままでいい</span></h2>
+<p class="stp">運転は、いまの代理店のまま。<br>しんは助手席で、<wbr>数字を見て道をお伝えします。</p>
 </div>
-<img class="wh wr" src="/assets/img/lp-car/wheel.webp" alt="">
-<img class="wh wf" src="/assets/img/lp-car/wheel.webp" alt="">
-</div>
-<span class="tg tg1" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" style="fill: var(--ac)"></circle><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>配信面を点検中</span>
-<span class="tg tg2" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f2c14e"></circle><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#3a2b00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>来店予約の数え方</span>
-<span class="tg tg3" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#10201c"></circle><path d="M7 12.5l3.2 3.2L17 8.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>自動の設定</span>
-<div class="meter" aria-hidden="true">
-<svg viewBox="0 0 120 70"><path d="M12 58a48 48 0 0 1 96 0" fill="none" stroke="#e3ebe8" stroke-width="10" stroke-linecap="round"></path><path d="M12 58a48 48 0 0 1 24-41.6" fill="none" stroke="#ee8c76" stroke-width="10" stroke-linecap="round"></path><path d="M84 16.4A48 48 0 0 1 108 58" fill="none" style="stroke: var(--ac)" stroke-width="10" stroke-linecap="round"></path><g class="ndl"><path d="M60 58L60 18" stroke="#10201c" stroke-width="4" stroke-linecap="round"></path></g><circle cx="60" cy="58" r="6" fill="#10201c"></circle></svg>
-<p>広告の点検メーター</p>
-</div>
-<div class="paint"><span>ボディカラー</span>
-<button type="button" class="sw on" style="--c: #8fbfaa" aria-pressed="true" aria-label="ミストグリーン"></button><button type="button" class="sw " style="--c: #eeede7" aria-pressed="false" aria-label="パールホワイト"></button><button type="button" class="sw " style="--c: #e7b84e" aria-pressed="false" aria-label="ひだまりイエロー"></button><button type="button" class="sw " style="--c: #86aed3" aria-pressed="false" aria-label="スカイブルー"></button>
-</div>
+<div class="stv" role="img" aria-label="屋根を外した車の絵。運転席にはいまの代理店の仕事かばん、助手席にはしんの道案内の画面がのっている">
+<img loading="lazy" decoding="async" src="/assets/img/lp-car/seat.e411fc22.webp" width="1000" height="1000" alt="">
+<svg class="slw" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M850 165L551 376" stroke="#FBBC04"></path><circle cx="551" cy="376" r="15" fill="#FBBC04"></circle><path d="M290 825L464 542" stroke="#ffffff"></path><circle cx="464" cy="542" r="15" fill="#ffffff"></circle></svg>
+<p class="sl a" aria-hidden="true"><small>助手席</small><b>しん</b></p><p class="sl b" aria-hidden="true"><small>運転席</small><b>いまの代理店</b></p>
 </div>
 </div>
 </section>
 
-<section id="c-aru" class="sec aru">
-<div class="wrap">
-<p class="eb mono rv">CHECK 01 / あるある</p>
-<h2 class="h2 rv">ディーラーの広告、<br>こんな“あるある”、<br class="sp">ありませんか？</h2>
-<p class="sub rv">当てはまる項目を、タップしてください。<br class="sp">メーターに点検ランプがつきます。</p>
-<div class="aruG">
-<div class="alist">
-<button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>週末のフェアのたびに、広告を一から作り直している</span></button><button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>「好調です」の報告と、来店・商談の数が合わない</span></button><button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>縦型の動画が、横長の枠に出ていた</span></button><button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>自動の配信で、出したくない場所にも出ている</span></button><button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>インスタで反応しているのが、社内の人ばかりかもしれない</span></button><button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>検索とSNSで代理店が違い、全体の予算を誰も見ていない</span></button><button type="button" class="ai " aria-pressed="false"><span class="bx"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span>新型の発表に、広告の準備が間に合わない</span></button>
+<section id="c-check" class="ckz">
+<div class="in ckg">
+<h2 class="h2">車と同じように、<br><span class="mk">8か所を点検</span></h2>
+<div class="pit" data-on3d="0" data-z="0">
+<div class="pcv"><img class="ppo" loading="lazy" decoding="async" src="/assets/img/lp-car/pit.44ece709.webp" width="1000" height="820" alt=""><canvas aria-hidden="true"></canvas><div class="pins"><button type="button" class="pn" data-i="0" style="left: 75.3%; top: 51.2%" aria-current="true" aria-label="1：配信面（ヘッドライト）"><span>1</span></button><button type="button" class="pn" data-i="1" style="left: 63.8%; top: 37.1%" aria-label="2：スマホで最初の画面（フロントガラス）"><span>2</span></button><button type="button" class="pn" data-i="2" style="left: 56.6%; top: 41.9%" aria-label="3：予算の舵取り（ハンドル）"><span>3</span></button><button type="button" class="pn" data-i="3" style="left: 61.8%; top: 60.7%" aria-label="4：計測（タイヤ）"><span>4</span></button><button type="button" class="pn" data-i="4" style="left: 41.2%; top: 45.0%" aria-label="5：自動の設定（スライドドア）"><span>5</span></button><button type="button" class="pn" data-i="5" style="left: 46.1%; top: 28.5%" aria-label="6：届け先（ルーフ）"><span>6</span></button><button type="button" class="pn" data-i="6" style="left: 23.4%; top: 44.0%" aria-label="7：予算の消化（給油口）"><span>7</span></button><button type="button" class="pn" data-i="7" style="left: 26.0%; top: 40.2%" aria-label="8：画像と動画（リアゲート）"><span>8</span></button></div></div>
+<div class="pcd" aria-live="polite"><p class="pch"><em class="num">1</em><b>配信面</b></p><p class="pcp">クルマで言うと、<span>ヘッドライト</span></p><p class="pcx"><small>よくある例</small><span>縦型の動画が、横長の枠にも出ていた</span></p></div>
+<div class="pcb"><button type="button" class="pv" aria-label="前の場所"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button><p><b class="num">1</b><span class="num"> / 8</span></p><button type="button" class="nx"><span>次の場所</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button></div>
 </div>
-<div class="dashb">
-<div class="dtop">
-<div class="g1">
-<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M20 104a80 80 0 0 1 160 0" fill="none" stroke="#24342f" stroke-width="16" stroke-linecap="round"></path><path d="M20 104a80 80 0 0 1 160 0" fill="none" stroke="#ffc53d" stroke-width="16" stroke-linecap="round" pathLength="100" style="stroke-dasharray: 0 100; transition: stroke-dasharray .6s cubic-bezier(.3,1.3,.4,1)"></path><g style="transform: rotate(-90deg); transform-origin: 100px 104px; transition: transform .7s cubic-bezier(.3,1.5,.4,1)"><path d="M100 104L100 40" stroke="#ffffff" stroke-width="5" stroke-linecap="round"></path></g><circle cx="100" cy="104" r="9" fill="#ffffff"></circle></svg>
-<p class="gnum"><span class="num">0</span><small>/ 7</small></p>
-</div>
-<p class="dmsg" aria-live="polite">点検ランプは、ついていません。<small>当てはまる項目を、​タップして​みてください。</small></p>
-</div>
-<div class="lamps" aria-hidden="true">
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M9 15.5a3 3 0 1 0 1-2.3M9 12.5v1.8h1.8"></path></svg><small>フェア</small></span>
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"></path></svg><small>来店</small></span>
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="8" height="15" rx="1.6"></rect><rect x="9" y="12" width="12" height="8" rx="1.6"></rect></svg><small>縦横</small></span>
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 16.5l3.5-9 3.5 9M9.8 13.4h4.4"></path></svg><small>自動</small></span>
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><circle cx="17.5" cy="9" r="2.5"></circle><path d="M16 14.2c2.9.3 5 2.6 5 5.8"></path></svg><small>社内</small></span>
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9M12 12L5 5M12 12l7-7M5 5h4M5 5v4M19 5h-4M19 5v4"></path></svg><small>体制</small></span>
-<span class="lamp "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg><small>新型</small></span>
-</div>
-<div class="dcta"><a href="#c-book">点検を予約する</a></div>
-</div>
-</div>
+<p class="ck3"><b>見直す点は、3つにしぼって</b>お伝えします</p>
+<button class="more" type="button" data-sheet="d-check"><i aria-hidden="true"></i>8か所で見ることを、ぜんぶ見る</button>
 </div>
 </section>
 
-<section id="c-issue" class="sec">
-<div class="wrap">
-<p class="eb mono rv">CHECK 02 / 現場</p>
-<h2 class="h2 rv">ディーラーの広告で、<br>実際に起きていること。</h2>
-<p class="sub rv">管理画面を見られないと、どれも気づけません。</p>
-<div class="isG">
-<article class="isc pop"><div class="ish"><span class="no mono">01</span><h3>配信面</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>縦型の動画が、横長の枠にも出ていた。</dd><dt>直し方</dt><dd class="fix">動画の形ごとに、出す面を分ける。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">02</span><h3>自動の設定</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>勝手にオンになる設定で、出したくない面にも出ていた。</dd><dt>直し方</dt><dd class="fix">アカウント単位で外して、出したい面だけに出す。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">03</span><h3>届け先</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>インスタで反応していたのは、社内の人が多かった。</dd><dt>直し方</dt><dd class="fix">反応を集めるだけの​配信を止めて、お客さまに寄せる。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">04</span><h3>計測</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>来店予約・電話・LINE・見積もりの数え方が、媒体ごとにバラバラ。</dd><dt>直し方</dt><dd class="fix">数え方をそろえて、店舗の数字と照らし合わせる。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">05</span><h3>体制</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>検索とSNSで代理店が違い、全体の予算を誰も見ていない。</dd><dt>直し方</dt><dd class="fix">媒体をまたいだ数字を、1枚のシートで見る。</dd></dl></article><article class="isc pop"><div class="ish"><span class="no mono">06</span><h3>制作</h3><span class="stamp">要調整</span></div><dl><dt>見つかったこと</dt><dd>車の写真の扱いのルールと、媒体ごとのサイズが​合っていない。</dd><dt>直し方</dt><dd class="fix">白抜きの車両画像の使い方と、縦横の作り分けをそろえる。</dd></dl></article>
+<section id="c-ad" class="sec cad dk">
+<div class="in">
+<h2 class="h2">動画も、<br class="sp">枠ごとに作り分け</h2>
+<p class="cap2">同じ車でも、<wbr>縦・四角・横で<wbr>組み方を変えます</p>
+<div class="adg">
+<figure class="v916"><div class="adv"><img loading="lazy" decoding="async" src="/assets/img/lp-car/ad_v_po.e84bef2a.webp" width="540" height="960" alt="縦型の動画広告の見本"><video muted="" playsinline="" loop="" preload="none" src="/assets/media/lp-car/ad_v.bdc78994.mp4" aria-hidden="true" tabindex="-1"></video></div><figcaption>縦<small>リール・ショート</small></figcaption></figure>
+<figure class="v11"><div class="adv"><img loading="lazy" decoding="async" src="/assets/img/lp-car/ad_s_po.7df8ddba.webp" width="600" height="600" alt="四角の動画広告の見本"><video muted="" playsinline="" loop="" preload="none" src="/assets/media/lp-car/ad_s.2591a4cd.mp4" aria-hidden="true" tabindex="-1"></video></div><figcaption>四角<small>フィード</small></figcaption></figure>
+<figure class="v169"><div class="adv"><img loading="lazy" decoding="async" src="/assets/img/lp-car/ad_h_po.17bb31f4.webp" width="800" height="450" alt="横長の動画広告の見本"><video muted="" playsinline="" loop="" preload="none" src="/assets/media/lp-car/ad_h.6bd7feae.mp4" aria-hidden="true" tabindex="-1"></video></div><figcaption>横<small>YouTube・バナー枠</small></figcaption></figure>
 </div>
-<p class="swh" aria-hidden="true"><span>横にスワイプして、6つの事例を見る</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></p>
-<p class="note">※実際の運用で見かけた事例をもとに、内容を一般化しています。</p>
-</div>
-</section>
-
-<section id="c-check" class="sec ck">
-<div class="wrap">
-<p class="eb mono rv">CHECK 03 / 8 POINTS</p>
-<h2 class="h2 rv">車の点検と同じように、<br>広告も8か所を見ます。</h2>
-<p class="sub rv">番号をタップすると、点検する中身が出ます。</p>
-<div class="ckG">
-<div class="ckCar">
-<div class="ckStage">
-<img class="ckImg" loading="lazy" decoding="async" src="/assets/img/lp-car/side_full_mint.webp" alt="架空の車を横から見た図。広告の点検ポイントを8つの番号で示している">
-<button type="button" class="spot on" style="left: 90%; top: 55%" aria-pressed="true" aria-label="1：配信面（ヘッドライト）"><span>1</span></button><button type="button" class="spot " style="left: 68%; top: 29%" aria-pressed="false" aria-label="2：スマホで最初に見える画面（フロントガラス）"><span>2</span></button><button type="button" class="spot " style="left: 52%; top: 37%" aria-pressed="false" aria-label="3：予算の舵取り（ハンドル）"><span>3</span></button><button type="button" class="spot " style="left: 76.6%; top: 77.6%" aria-pressed="false" aria-label="4：計測（タイヤ）"><span>4</span></button><button type="button" class="spot " style="left: 34%; top: 62%" aria-pressed="false" aria-label="5：自動の設定（スライドドア）"><span>5</span></button><button type="button" class="spot " style="left: 39%; top: 9%" aria-pressed="false" aria-label="6：届け方（ルーフ）"><span>6</span></button><button type="button" class="spot " style="left: 17%; top: 52%" aria-pressed="false" aria-label="7：予算の消化（給油口）"><span>7</span></button><button type="button" class="spot " style="left: 11%; top: 18%" aria-pressed="false" aria-label="8：クリエイティブ（リアゲート）"><span>8</span></button>
-</div>
-<div class="ckChips">
-<button type="button" class="on">1 配信面</button><button type="button" class="">2 スマホで最初に見える画面</button><button type="button" class="">3 予算の舵取り</button><button type="button" class="">4 計測</button><button type="button" class="">5 自動の設定</button><button type="button" class="">6 届け方</button><button type="button" class="">7 予算の消化</button><button type="button" class="">8 クリエイティブ</button>
-</div>
-</div>
-<div class="ckPanel" aria-live="polite">
-<p class="pn mono">POINT 1 / 8</p>
-<h3>配信面</h3>
-<p class="part"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14l-1.6-5.2A2 2 0 0 0 15.5 10.4h-7A2 2 0 0 0 6.6 11.8L5 17z"></path><circle cx="8" cy="17.5" r="1.8"></circle><circle cx="16" cy="17.5" r="1.8"></circle></svg>クルマで言うと：ヘッドライト</p>
-<ul><li>どのサイト・アプリ・​面に出ているか</li><li>配信する地域と時間帯</li><li>縦型と横型の動画の出し分け</li></ul>
-<p class="fd">よくある所見（例）：縦型の動画が、横長の枠にも出ていた。</p>
-<div class="ckNav"><button type="button">前へ</button><button type="button">次へ</button></div>
-</div>
-</div>
+<p class="note">※架空の車「HINATA」で作った見本です。</p>
+<button class="more" type="button" data-sheet="d-make"><i aria-hidden="true"></i>車の広告で、守っていること</button>
 </div>
 </section>
 
-<section id="c-result" class="sec">
-<div class="wrap">
-<p class="eb mono rv">RESULTS / 実績</p>
-<h2 class="h2 rv">5年以上、<br class="sp">新車ディーラーの<br>広告を任されています。</h2>
+<section id="c-plan" class="sec bgm">
+<div class="in">
+<h2 class="h2">まずは、<br class="sp">無料点検から</h2>
+<ul class="pls">
+<li class="pl one">
+<div class="plh"><h3>無料点検</h3><p class="pr"><span class="num">0</span>円</p></div>
+<p class="s">オンライン・60分</p>
+<p class="d">優先して見直す点を、<wbr>3つお伝えします。</p>
+<a class="btn wh" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><span>無料点検を予約</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</li>
+<li class="plt">続けるかは、そのあとで</li>
+<li class="pl">
+<div class="plh"><h3>セカンドオピニオン<wbr>監査</h3><div><p class="pr"><span class="num">10</span>万円</p><span class="tax">税別</span></div></div>
+<p class="s">1回だけ・約2週間</p>
+<p class="d">広告・計測・LP・体制を<wbr>まとめて点検。<wbr>直し方まで、<wbr>レポートにします。</p>
+<button class="plb" type="button" aria-expanded="false">くわしく<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"></path></svg></button>
+<ul class="plx"><li>来店予約・電話・LINEの数え方まで</li><li>優先度つきの改善案</li><li>代理店と共有できる資料</li></ul>
+</li>
+<li class="pl">
+<div class="plh"><h3>Web広告<wbr>アドバイザー</h3><div><p class="pr">月<span class="num">40</span>万円</p><span class="tax">税別・定額</span></div></div>
+<p class="s">顧問・6か月から</p>
+<p class="d">代理店との定例に同席。<wbr>毎月の判断を、<wbr>一緒にします。</p>
+<button class="plb" type="button" aria-expanded="false">くわしく<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"></path></svg></button>
+<ul class="plx"><li>車種・フェアごとの予算の配分</li><li>LP・バナー・縦型動画の改善案</li><li>毎朝、数字が届く</li></ul>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="c-me" class="sec me dk">
+<div class="in meg">
+<h2 class="h2">見るのは、ディーラーの<br>広告の現場の人です</h2>
+<div>
+<div class="mep">
+<div class="av" aria-hidden="true"><svg viewBox="0 0 36 36"><g transform="rotate(-90 18 18)" fill="none" stroke-width="2"><circle cx="18" cy="18" r="17" stroke="#EA4335" stroke-dasharray="26.7 80.1"></circle><circle cx="18" cy="18" r="17" stroke="#FBBC04" stroke-dasharray="26.7 80.1" stroke-dashoffset="-26.7"></circle><circle cx="18" cy="18" r="17" stroke="#34A853" stroke-dasharray="26.7 80.1" stroke-dashoffset="-53.4"></circle><circle cx="18" cy="18" r="17" stroke="#4285F4" stroke-dasharray="26.7 80.1" stroke-dashoffset="-80.1"></circle></g></svg><b>松</b></div>
+<div><p class="n">松崎 慎<small>（しん）</small></p><p class="r">Web広告アドバイザー<br>アドシート制作者</p></div>
+</div>
+<ul class="mes"><li><small>新車ディーラーを担当</small><span class="num">5</span>年以上</li><li><small>広告の運用歴</small><span class="num">7</span>年以上</li><li class="w"><small>最大の運用額</small><span>月<span class="num">2,000</span>万円</span></li></ul>
+<div class="grow"><p><small>任されている年間の広告費</small><b>5年で <span class="num">約1.5</span>倍</b></p><div class="gb" aria-hidden="true"><svg viewBox="0 0 300 88" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88V74L300 38V88z" fill="#138275"></path><path d="M0 74L300 38" stroke="#7fe3c8" stroke-width="4" vector-effect="non-scaling-stroke"></path><path d="M8 82L300 50" stroke="#fff" stroke-opacity=".55" stroke-width="2.500" stroke-dasharray="12 11" vector-effect="non-scaling-stroke"></path></svg><img loading="lazy" decoding="async" src="/assets/img/lp-car/side.3bcdc558.webp" width="280" height="118" alt=""></div></div>
+<div class="md"><small>対応できる広告</small><ul><li>Google</li><li>Yahoo!</li><li>Meta</li><li>Microsoft</li><li>TikTok</li><li>LINE</li></ul></div>
+<div class="sns"><a href="https://x.com/Shin_Adg" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>Xで発信中</a><a href="https://www.linkedin.com/in/%E6%85%8E-%E6%9D%BE%E5%B4%8E-8b23803ba/" target="_blank" rel="noopener">LinkedInで経歴</a></div>
+</div>
 <div class="res">
-<div class="resh"><span class="tag">新車ディーラー</span><span>運用5年以上・検索からSNS・動画まで</span></div>
-<p class="rh3">任されている​年間の​広告費が、<br class="sp">少しずつ増えてきました。</p>
-<div class="rroad">
-<div class="ry"><div class="bar b1"></div><span class="yv num">1<small>倍</small></span><span class="yk">2020年</span></div>
-<div class="rtrack"><span class="rarrow">5年で 約1.5倍</span><div class="rcar"><img loading="lazy" decoding="async" src="/assets/img/lp-car/side_full_sun.webp" alt=""></div></div>
-<div class="ry"><div class="bar b2"></div><span class="yv num">約1.5<small>倍</small></span><span class="yk">2025年</span></div>
-</div>
-<div class="kp">
-<div class="kpi"><p class="k">CV数</p><p class="v"><span class="num odo"><span class="dg" style="--d: 2"><span><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span></span><small>倍以上</small></p><p class="d">広告から生まれた成果の数。</p></div>
-<div class="kpi"><p class="k">CPA（成果1件の費用）</p><p class="v"><span class="num odo"><span class="dg" style="--d: 3"><span><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span></span><small>割以上 改善</small></p><p class="d">同じ予算で、より多くの成果に。</p></div>
-<div class="kpi"><p class="k">中古車の成約</p><p class="v"><small>約</small><span class="num odo"><span class="dg" style="--d: 2"><span><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span></span><small>倍</small></p><p class="d">短いキャンペーンで、チラシだけの時と比べて。</p></div>
-</div>
-</div>
-<h3 class="doh rv">現場で、大事にしていること</h3>
-<ul class="doG">
-<li class="pop"><span class="n num">01</span><span>新車フェアや週末の​イベントに合わせて、縦型の動画（9:16・4:5）を用意する</span></li><li class="pop"><span class="n num">02</span><span>車種ごと​（ミニバン・SUV・​コンパクトなど）に、​訴求と配信を分ける</span></li><li class="pop"><span class="n num">03</span><span>家族向けに、キッズコーナーや授乳室など、お店の強みを伝える</span></li><li class="pop"><span class="n num">04</span><span>自動の設定は外して、出したい面にだけ出す</span></li><li class="pop"><span class="n num">05</span><span>Threadsのような新しい面は、別のセットに分けて試す</span></li><li class="pop"><span class="n num">06</span><span>社内の人の反応が多い​届け先は、止める</span></li><li class="pop"><span class="n num">07</span><span>中古車は、在庫と連動したページで見せる</span></li><li class="pop"><span class="n num">08</span><span>毎朝の数字は、スプレッドシートで確認する</span></li>
+<h3 class="h3">改善の実績</h3>
+<ul class="rs">
+<li><p class="v"><span class="num">2</span>倍以上</p><div><b>広告からの成果の数</b><small>新車ディーラー</small></div></li>
+<li><p class="v"><span class="num">3</span>割以上</p><div><b>成果1件の費用を改善</b><small>新車ディーラー</small></div></li>
+<li><p class="v">約<span class="num">2</span>倍</p><div><b>中古車の成約</b><small>チラシだけの時と比べて</small></div></li>
 </ul>
-<p class="note">※担当した案件での実績です。数値は広告の管理画面と集計シートの値です。企業名は伏せています。期間や条件は案件ごとに異なります。</p>
-</div>
-</section>
-
-<section id="c-video" class="sec vd">
-<div class="wrap">
-<p class="eb mono rv">VIDEO / 縦型動画</p>
-<h2 class="h2 rv">縦型の動画も、<br>ディーラーの​現場向けに。</h2>
-<p class="sub rv">新型の登場、機能、月々のお支払い、週末のフェア。<br class="pc">ディーラーでよく使う形を、目的ごとに作り分けます。</p>
-<div class="vG">
-<div>
-<div class="ph"><video class="pv" src="/assets/media/lp-car/hinata_A.mp4" poster="/assets/img/lp-car/poster_A.webp" muted="" loop="" playsinline="" preload="none" aria-label="架空の車HINATAの縦型動画。カラー、荷室、小回り、安全、お店、試乗の順に紹介する"></video></div>
-<div class="vcap"><p class="t"><i>A</i>機能と家族</p><p class="f">カラー → 荷室 → 小回り → 安全 → お店 → 試乗</p></div>
-</div>
-<div>
-<div class="ph"><video class="pv" src="/assets/media/lp-car/hinata_B.mp4" poster="/assets/img/lp-car/poster_B.webp" muted="" loop="" playsinline="" preload="none" aria-label="架空の車HINATAの縦型動画。登場、新しいところ、月々のお支払い例、試乗の順に紹介する"></video></div>
-<div class="vcap"><p class="t"><i>B</i>新型と月々</p><p class="f">登場 → ここが新しい → 月々のお支払い例 → 試乗</p></div>
-</div>
-</div>
-<div class="rules">
-<div class="spinBox">
-<p class="st">ボディカラーも、ぐるっと。</p>
-<div class="spin " role="img" aria-label="架空の車HINATAを回して見られる360度ビュー。ドラッグで回せます"></div>
-<div class="spinRow">
-<button type="button" class="sw on" style="--c: #8fbfaa" aria-pressed="true" aria-label="ミストグリーン"></button><button type="button" class="sw " style="--c: #eeede7" aria-pressed="false" aria-label="パールホワイト"></button><button type="button" class="sw " style="--c: #e7b84e" aria-pressed="false" aria-label="ひだまりイエロー"></button><button type="button" class="sw " style="--c: #86aed3" aria-pressed="false" aria-label="スカイブルー"></button>
-<span class="lbl">ミストグリーン</span>
-<p class="hint">ドラッグ（スワイプ）で回せます</p>
-</div>
-</div>
-<div class="rlist">
-<h3>作るときに、守っていること</h3>
-<ul>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>車の写真の上に、文字を重ねない</span></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>車の写真は作り替えない​（切り抜き・拡大・移動だけ）</span></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>月々の金額は、支払いの条件と一緒に出す</span></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>運転支援は「図はイメージ」「作動には条件があります」を添える</span></li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>お店の設備は、店舗ページの書き方どおりに</span></li>
-</ul>
-</div>
-</div>
-<p class="note" style="text-align: center">※動画と360度ビューは、架空の車「HINATA」と​架空の販売店で作った​サンプルです。</p>
-</div>
-</section>
-
-<section id="c-plan" class="sec">
-<div class="wrap">
-<p class="eb mono rv">PLAN / 料金</p>
-<h2 class="h2 rv">まずは、<br class="sp">無料点検から。<br>続けるかは、そのあとで。</h2>
-<div class="plG">
-<div class="pl pop">
-<p class="stp mono">STEP 01</p>
-<h3>無料診断</h3>
-<p class="pr"><span class="num">0</span><small>円</small></p>
-<p class="tm">オンライン・60分</p>
-<ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>広告アカウントの閲覧権限だけで確認</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>見直す点を3つに絞ってお伝え</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>無理な営業はしません</li>
-</ul>
-</div>
-<div class="pl pop">
-<p class="stp mono">STEP 02</p>
-<h3>セカンドオピニオン監査</h3>
-<p class="pr"><span class="num">10</span><small>万円（税別）</small></p>
-<p class="tm">1回のみ・約2週間</p>
-<ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>広告・計測・LP・体制の<wbr>4つをまとめて点検</span></li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>来店予約・電話・LINEの​数え方まで確認</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>優先度つきの改善案と、代理店と共有できる資料</li>
-</ul>
-</div>
-<div class="pl main pop">
-<span class="best">おすすめ</span>
-<p class="stp mono">STEP 03</p>
-<h3>Web広告アドバイザー</h3>
-<p class="pr"><span class="pre">月額</span><span class="num">40</span><small>万円（税別）</small></p>
-<p class="tm">顧問契約・6か月から／広告費の額に<wbr>関係なく定額</p>
-<ul>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>代理店との定例に同席</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>月ごとの予算配分を判断​（車種・フェアごとの配分も）</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>LP・バナー・縦型動画の改善案</li>
-<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>毎朝、数字がスプレッドシートに届く</li>
-</ul>
-</div>
-</div>
-<p class="note">※料金はすべて税別です。顧問料は、広告費の規模にかかわらず月額40万円の定額です。<br>サービス全体のご説明は、<a href="/">しんのWeb広告セカンドオピニオン</a>のページにあります。</p>
-</div>
-</section>
-
-<section id="c-me" class="sec me">
-<div class="wrap">
-<p class="eb mono rv">ADVISOR / 担当</p>
-<h2 class="h2 rv">担当するのは、<br>ディーラーの広告の<br class="sp">現場にいる人です。</h2>
-<div class="meC">
-<div class="av" aria-hidden="true">松</div>
-<div>
-<h3>松崎 慎<small>（しん）</small></h3>
-<p class="ro">Web広告アドバイザー／アドシート制作者</p>
-<p class="tx">広告運用は7年以上。<wbr>そのうち新車ディーラーの広告を、<wbr>5年以上担当しています。<br class="pc">新車のフェア、​車種ごとの​訴求、​中古車まで。レポートを自動で作る​ツール​「アドシート」⁠も​自分で作りました。</p>
-<ul class="meS">
-<li><span class="k">最大月間運用額</span><span class="v num">2,000<small>万円</small></span></li>
-<li><span class="k">広告運用歴</span><span class="v num">7<small>年以上</small></span></li>
-<li><span class="k">新車ディーラーの担当</span><span class="v num">5<small>年以上</small></span></li>
-</ul>
-<div class="meAd"><p class="k">対応できる広告</p><ul><li>Google広告</li><li>Yahoo!広告</li><li>Meta広告​（Instagram・Facebook）</li><li>Microsoft広告</li><li>TikTok広告</li><li>LINE広告</li></ul><p class="sm">検索・ディスプレイ・SNS・動画まで、一通り運用できます。</p></div>
-<div class="snsb">
-<a class="sns x" href="https://x.com/Shin_Adg" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg><span>Xで広告の話を発信中</span></a>
-<a class="sns li" href="https://www.linkedin.com/in/%E6%85%8E-%E6%9D%BE%E5%B4%8E-8b23803ba/" target="_blank" rel="noopener"><span class="lig" aria-hidden="true">in</span><span>詳しい経歴はLinkedIn</span></a>
-<a class="sns ad" href="/tool/"><span>アドシートを見る</span></a>
-</div>
-</div>
+<p class="note">※担当している新車ディーラーでの実績です。<wbr>数字はおおよその値で、<wbr>期間や条件は案件ごとに異なります。</p>
 </div>
 </div>
 </section>
 
 <section id="c-faq" class="sec">
-<div class="wrap" style="max-width: 900px">
-<p class="eb mono rv">FAQ</p>
-<h2 class="h2 rv">よくある質問</h2>
-<div class="fqL">
-<div class="fqI"><button class="fqB" type="button" aria-expanded="true"><span class="qn num">Q1</span><span>メーカーや会社の​ルールがあっても、大丈夫ですか？</span><span class="sg" aria-hidden="true">−</span></button><p class="fqA">はい。車の写真の扱いなど、決まっているルールに沿って点検と改善案を出します。</p></div><div class="fqI"><button class="fqB" type="button" aria-expanded="false"><span class="qn num">Q2</span><span>代理店に知られずに、相談できますか？</span><span class="sg" aria-hidden="true">+</span></button></div><div class="fqI"><button class="fqB" type="button" aria-expanded="false"><span class="qn num">Q3</span><span>店舗がいくつもあります。</span><span class="sg" aria-hidden="true">+</span></button></div><div class="fqI"><button class="fqB" type="button" aria-expanded="false"><span class="qn num">Q4</span><span>中古車の広告も、見てもらえますか？</span><span class="sg" aria-hidden="true">+</span></button></div><div class="fqI"><button class="fqB" type="button" aria-expanded="false"><span class="qn num">Q5</span><span>対応している媒体は？</span><span class="sg" aria-hidden="true">+</span></button></div><div class="fqI"><button class="fqB" type="button" aria-expanded="false"><span class="qn num">Q6</span><span>広告の知識がなくても、大丈夫ですか？</span><span class="sg" aria-hidden="true">+</span></button></div>
+<div class="in fqw">
+<h2 class="h2">よくある質問</h2>
+<div class="fqs">
+<details><summary>メーカーや会社のルールが<wbr>あっても、<wbr>大丈夫ですか？</summary><p>はい。<wbr>車の写真の扱いなど、<wbr>決まっているルールに沿って、<wbr>点検と改善案を出します。</p></details>
+<details><summary>代理店に知られずに<wbr>相談できますか？</summary><p>無料点検と監査は、<wbr>広告アカウントを見るための権限が<wbr>あればできます。<wbr>顧問として定例に同席するときは、<wbr>代理店へのご紹介をお願いしています。</p></details>
+<details><summary>店舗がいくつもあります。</summary><p>店舗ごとの配信エリアや、<wbr>予算の分け方も点検します。</p></details>
+<details><summary>中古車の広告も、<wbr>見てもらえますか？</summary><p>はい。<wbr>新車と中古車を分けて点検します。</p></details>
+<details class="fqm"><summary>対応している媒体は？</summary><p>Google広告、Yahoo!広告、<wbr>Meta広告、Microsoft広告、<wbr>TikTok広告、LINE広告など、<wbr>検索からSNS・動画まで<wbr>対応しています。</p></details>
+<details class="fqm"><summary>広告の知識がなくても<wbr>大丈夫ですか？</summary><p>はい。<wbr>専門用語は使わずに、<wbr>何が起きていて、<wbr>何を決めればいいかを説明します。</p></details>
 </div>
-</div>
-</section>
-
-<section id="c-book" class="bk">
-<div class="wrap">
-<div class="pit pop" aria-hidden="true"><div class="gar"><div class="door"></div></div><div class="grd"></div><div class="pcar"><img loading="lazy" decoding="async" src="/assets/img/lp-car/side_full_mint.webp" alt=""></div></div>
-<div class="bkC">
-<h2>まずは、<br class="sp"><em>広告の​無料点検</em>から。</h2>
-<p class="bl">広告アカウントの閲覧権限だけで、<br class="sp">すぐに点検できます。<br>無理な営業はしません。</p>
-<div class="bk3">
-<div><span class="num">3</span><span class="u">つ</span><p>見直す点を<br>3つに絞る</p></div>
-<div><span class="num">1</span><span class="u">枚</span><p>結果は<br>シート1枚</p></div>
-<div><span class="num">60</span><span class="u">分</span><p>オンラインで<br>解説</p></div>
-</div>
-<a class="cta" href="/inquiry/?type=shindan&amp;from=car">無料点検を予約する<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<p class="bkS"><span>相談・点検は無料</span><span>オンライン・60分</span><span>代理店はそのまま</span></p>
-</div>
-<img class="chr" loading="lazy" decoding="async" width="352" height="640" src="/assets/img/chars/thumbs.webp" alt="親指を立てるスプレッドシート担当のキャラクター">
+<button class="more" type="button" data-allfaq=""><i aria-hidden="true"></i>ほかの質問も見る</button>
 </div>
 </section>
 
-<footer class="ft">
-<div class="ftin">
-<p style="font-weight: 900">しんのWeb広告セカンドオピニオン<wbr><span style="white-space: nowrap">（新車ディーラー版）</span></p>
-<p class="fl"><a href="/">サービス全体</a><a href="/tool/">アドシート</a><a href="/tokusho/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/inquiry/?type=shindan&amp;from=car">お問い合わせ</a></p>
-<p class="fo">運営：アドシート（松崎 慎）　※ページ内の車「HINATA」⁠と​販売店は、説明のための架空のものです。</p>
+<section id="c-book" class="cbk">
+<div class="cbt">
+<h2 class="h2">まずは、広告の<br><span class="mk">無料点検</span>から</h2>
+<ul class="b3"><li><span class="num">0</span>円<small>無料点検</small></li><li><span class="num">60</span>分<small>オンライン</small></li><li><span class="num">3</span>つ<small>見直す点</small></li></ul>
+<a class="btn" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><span>無料点検を予約する</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p class="mini">見るための権限だけで、点検できます。<br>無理な営業はしません。</p>
+<a class="alt" href="/inquiry/?type=soudan&amp;from=car" data-go="ask">先に、相談・質問する</a>
+</div>
+<picture><source media="(min-width: 900px)" srcset="/assets/img/lp-car/end_p.30cda0f1.webp" width="1920" height="760"><img class="cbi" loading="lazy" decoding="async" src="/assets/img/lp-car/end_s.72843049.webp" width="1000" height="860" alt="いろいろな色の車で、お客さまの駐車場の表示が「満」になった、にぎやかなショールームの絵"></picture>
+</section>
+
+<footer class="ftr">
+<div class="in">
+<p class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><g transform="rotate(-90 18 18)" fill="none" stroke-width="5"><circle cx="18" cy="18" r="14" stroke="#EA4335" stroke-dasharray="22 66"></circle><circle cx="18" cy="18" r="14" stroke="#FBBC04" stroke-dasharray="22 66" stroke-dashoffset="-22"></circle><circle cx="18" cy="18" r="14" stroke="#34A853" stroke-dasharray="22 66" stroke-dashoffset="-44"></circle><circle cx="18" cy="18" r="14" stroke="#4285F4" stroke-dasharray="22 66" stroke-dashoffset="-66"></circle></g><rect x="11.5" y="11.5" width="13" height="13" rx="3.5" fill="#34A853"></rect></svg><span>しんのWeb広告セカンドオピニオン</span></p>
+<p class="lk"><a href="/tokusho/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a><a href="/inquiry/?type=soudan&amp;from=car">お問い合わせ</a><a href="/">トップページ</a><a href="/check/">自分で見る方法</a><a href="/samples/">LP制作サンプル</a><a href="/tool/">広告レポート自動化ツール「アドシート」</a></p>
+<p class="own">運営：アドシート（松崎 慎）<br>※車「HINATA」と、絵の中のお店や社員証は、説明のための架空のものです。</p>
 </div>
 </footer>
 
-<div class="sbar">
-<p><b>広告の無料点検</b>閲覧権限だけ・オンライン60分</p>
-<a href="#c-book">予約する<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<nav class="ftb hide" aria-label="相談と予約">
+<div class="rd" aria-hidden="true"><img src="/assets/img/lp-car/side.3bcdc558.webp" width="280" height="118" alt=""></div>
+<div class="ftbi">
+<p class="ftbl">代理店は、そのままで。</p>
+<a class="fbt qa" href="/inquiry/?type=soudan&amp;from=car" data-go="ask" data-on="noline"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h16v11H4zM4 7.500l8 6 8-6"></path></svg><span>相談・質問する</span></a>
+<a class="fbt sd" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"></path></svg><span>無料点検を予約</span></a>
 </div>
+</nav>
+
+<dialog class="sheet" id="d-issue" aria-labelledby="t-issue">
+<div class="shh"><h2 id="t-issue">実際にあったことと、直し方</h2><button class="shx" type="button" aria-label="閉じる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="shb">
+<ul class="fx">
+<li><b>縦型の動画が、<wbr>横長の枠にも出ていた</b><p>動画の形ごとに、<wbr>出す面を分ける。</p></li>
+<li><b>勝手にオンになる設定で、<wbr>出したくない面にも出ていた</b><p>アカウント単位で外して、<wbr>出したい面だけに出す。</p></li>
+<li><b>インスタで反応していたのは、<wbr>社内の人が多かった</b><p>反応を集めるだけの配信を止めて、<wbr>お客さまに寄せる。</p></li>
+<li><b>来店予約・電話・LINE・見積もりの<wbr>数え方が、<wbr>媒体ごとにバラバラ</b><p>数え方をそろえて、<wbr>店舗の数字と照らし合わせる。</p></li>
+<li><b>検索とSNSで代理店が違い、<wbr>全体の予算を<wbr>誰も見ていない</b><p>媒体をまたいだ数字を、<wbr>1枚のシートで見る。</p></li>
+<li><b>車の写真の扱いのルールと、<wbr>媒体ごとのサイズが<wbr>合っていない</b><p>車両画像の使い方と、<wbr>縦横の作り分けをそろえる。</p></li>
+</ul>
+<p class="note">※実際の運用で見かけた事例をもとに、<wbr>内容を一般化しています。</p>
+</div>
+<div class="shf"><a class="btn" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><span>無料点検を予約</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</dialog>
+
+<dialog class="sheet" id="d-check" aria-labelledby="t-check">
+<div class="shh"><h2 id="t-check">点検する8か所</h2><button class="shx" type="button" aria-label="閉じる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="shb">
+<ol class="ei">
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">1</em><span>配信面<small>クルマで言うと：ヘッドライト</small></span></p><ul><li>どのサイト・アプリ・<wbr>面に出ているか</li><li>配信する地域と時間帯</li><li>縦型と横型の動画の<wbr>出し分け</li></ul><p><b>よくある例</b>　縦型の動画が、横長の枠にも出ていた</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">2</em><span>スマホで最初の画面<small>クルマで言うと：フロントガラス</small></span></p><ul><li>広告から飛んだ先の、<wbr>最初の画面</li><li>来店予約・試乗予約までの<wbr>タップの数</li><li>表示の速さ</li></ul><p><b>よくある例</b>　予約のボタンが、2回スクロールした先にあった</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">3</em><span>予算の舵取り<small>クルマで言うと：ハンドル</small></span></p><ul><li>予算を決めるときに<wbr>見ている数字</li><li>媒体ごと・車種ごとの配分</li><li>フェアの前後の増やし方</li></ul><p><b>よくある例</b>　予算を「使い切ること」が目的になっていた</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">4</em><span>計測<small>クルマで言うと：タイヤ</small></span></p><ul><li>成果の数え方と、<wbr>二重の計上</li><li>来店予約・電話・LINEの記録</li><li>店舗の数字との<wbr>照らし合わせ</li></ul><p><b>よくある例</b>　1件の予約が、2件として数えられていた</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">5</em><span>自動の設定<small>クルマで言うと：スライドドア</small></span></p><ul><li>勝手にオンになる設定</li><li>配信面の自動の拡張</li><li>地域の広げすぎ</li></ul><p><b>よくある例</b>　自動の拡張で、出す面が広がっていた</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">6</em><span>届け先<small>クルマで言うと：ルーフ</small></span></p><ul><li>地域・車種・家族向けの<wbr>届け方</li><li>年代や興味の絞り込み</li><li>除外の設定</li></ul><p><b>よくある例</b>　社内の人ばかりに届いていた</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">7</em><span>予算の消化<small>クルマで言うと：給油口</small></span></p><ul><li>月末の駆け込み</li><li>入札単価の吊り上げ</li><li>日ごとの使い方のムラ</li></ul><p><b>よくある例</b>　月末に単価を上げて、予算を使い切っていた</p></li>
+<li><p class="t" style="margin: 0; padding: 0; border: 0"><em class="num">8</em><span>画像と動画<small>クルマで言うと：リアゲート</small></span></p><ul><li>車種ごとの訴求</li><li>縦横サイズの作り分け</li><li>車の写真の扱い</li></ul><p><b>よくある例</b>　同じ画像を、全部の面で使い回していた</p></li>
+</ol>
+<p class="note">※「よくある例」は、実際の運用で見かけた事例をもとに、<wbr>内容を一般化しています。</p>
+</div>
+<div class="shf"><a class="btn" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><span>無料点検を予約</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</dialog>
+
+<dialog class="sheet" id="d-make" aria-labelledby="t-make">
+<div class="shh"><h2 id="t-make">車の広告で、守っていること</h2><button class="shx" type="button" aria-label="閉じる"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="shb">
+<ul class="ok">
+<li><b>車の写真の上に、<wbr>文字を重ねない</b></li>
+<li><b>車の写真は作り替えない</b><p>切り抜き・拡大・移動だけにします。</p></li>
+<li><b>月々の金額は、<wbr>支払いの条件と一緒に出す</b></li>
+<li><b>運転支援は、<wbr>条件も書く</b><p>「図はイメージ」<wbr>「作動には条件があります」を添えます。</p></li>
+<li><b>お店の設備は、<wbr>店舗ページの書き方どおりに</b></li>
+</ul>
+<h3>ディーラーでよく使う形</h3>
+<ul class="tbl"><li><b>機能と家族</b>カラー → 荷室 → 小回り → 安全 → お店 → 試乗</li><li><b>新型と月々</b>登場 → ここが新しい → 月々のお支払い例 → 試乗</li></ul>
+<h3>架空の販売店で作った、<wbr>試乗予約のLP</h3>
+<p class="p">車が3Dの街を走る、<wbr>スマホ向けの制作サンプルです。</p>
+<a class="more" href="/samples/dealer/">制作サンプルを見る</a>
+</div>
+<div class="shf"><a class="btn" href="/inquiry/?type=shindan&amp;from=car" data-go="book"><span>無料点検を予約</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</dialog>
+
 
 </div></div>
 <script src="/assets/js/dc-lite.js?v=1f3726c646" defer></script>
-<script src="/assets/js/car.js?v=da4d9ac864" defer></script>
+<script src="/assets/js/car.js?v=3b8e151c2a" defer></script>
 </body>
 </html>
