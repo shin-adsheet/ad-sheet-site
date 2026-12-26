@@ -2,7 +2,8 @@
  * 広告の期限の見張り（Google広告スクリプト）
  *
  * 毎朝動かすと、次のものを見つけてメールで知らせます。広告は読むだけで、変更も停止もしません。
- *   ・期限が過ぎた文、季節外れの言葉、古い年号
+ *   ・期限が過ぎた文、予定のまま過ぎた文、曜日のまちがい、季節外れの言葉、古い年号
+ *   ・リンク先のページに新しい期限が出ていれば、それに合わせた文の例
  *   ・もうすぐ切れる期限
  *   ・開けないリンク先
  *   ・期限切れの広告に、直近7日で使った費用
@@ -133,22 +134,27 @@ function watch() {
         if (code === 404 || code === 410 || code >= 500) { broken.push(u + '（' + code + '）'); return; }
         if (code >= 400) return; // 機械の閲覧を断るページ。壊れているとは限らない
         const text = res.getContentText().replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-        pages[u] = Kigen.scan(text, { base, start: null, soon: 400 }).filter(f => f.date && (f.kind === 'soon' || f.kind === 'ok')).map(f => md(f.date));
+        pages[u] = Kigen.scan(text, { base, start: null, soon: 400 }).filter(f => f.date && (f.kind === 'soon' || f.kind === 'ok')).map(f => f.date);
       } catch (e) { broken.push(u + '（開けませんでした）'); }
     });
     items.forEach(i => {
       const dates = [].concat.apply([], (i.urls || []).map(u => pages[clean(u)] || []));
-      i.page = dates.filter((x, n) => dates.indexOf(x) === n && x !== (i.date && md(i.date))).slice(0, 3);
+      i.page = dates.filter((x, n) => dates.findIndex(d => +d === +x) === n && !(i.date && +x === +i.date)).slice(0, 3);
     });
   }
-  const order = { over: 0, season: 1, year: 2, check: 3, soon: 4 };
+  // 直した文の例。日付を延ばす例は、リンク先のページに新しい期限が出ているときだけ作る
+  items.forEach(i => {
+    const to = i.page && i.page[0], dated = i.fix && (i.fix.type === 'date' || i.fix.type === 'month');
+    if (i.fix && (!dated || to) && i.kind !== 'soon' && i.kind !== 'check') i.fixed = Kigen.fixText(i.text, [i], to);
+  });
+  const order = { over: 0, plan: 1, wday: 2, season: 3, year: 4, check: 5, soon: 6 };
   items.sort((a, b) => order[a.kind] - order[b.kind] || b.cost - a.cost);
   return { name: account.getName() || account.getCustomerId(), base, items, broken, failed, ads: count(texts), currency: account.getCurrencyCode() };
 }
 
 /* 結果を文にして送る */
 function report(results) {
-  const LABEL = { over: '期限が過ぎている', season: '季節外れ', year: '古い年号', check: '期限かどうか確認', soon: 'もうすぐ切れる' };
+  const LABEL = { over: '期限が過ぎている', plan: '予定のまま過ぎている', wday: '曜日のまちがい', season: '季節外れ', year: '古い年号', check: '期限かどうか確認', soon: 'もうすぐ切れる' };
   const day = results.length ? results[0].base : new Date();
   const total = results.reduce((n, r) => n + r.items.length + r.broken.length, 0);
   const lines = [];
@@ -164,10 +170,11 @@ function report(results) {
         const more = [];
         if (i.kind === 'soon') more.push(i.days === 0 ? '今日まで' : 'あと' + -i.days + '日');
         else if (i.days > 0) more.push(i.days + '日すぎ');
-        if (i.guessed && (i.kind === 'over' || i.kind === 'check')) more.push('年の記載なし。来年の期限でないかも確認');
-        if (i.page && i.page.length) more.push('リンク先には「' + i.page.join('」「') + '」までの表示');
+        if (i.guessed && (i.kind === 'check' || (i.kind === 'over' && i.days > 60))) more.push('年の記載なし。来年の期限でないかも確認');
+        if (i.page && i.page.length) more.push('リンク先には「' + i.page.map(md).join('」「') + '」までの表示');
         if (i.cost) more.push((/^group/.test(i.key) ? 'アセットグループ' : 'この広告') + 'の直近7日の費用 ' + yen(i.cost, r.currency));
         if (more.length) lines.push('　' + more.join('　／　'));
+        if (i.fixed) lines.push('　直す例：' + i.fixed + (i.part === '見出し' && half(i.fixed) > (i.name === 'P-MAX' ? 90 : 30) && half(i.text) <= 30 ? '（半角30字をこえます）' : ''));
       });
       if (list.length > 60) lines.push('　ほかに' + (list.length - 60) + '件');
     });
@@ -189,11 +196,12 @@ const add = (list, value, info) => [].concat(value || []).forEach(v => { const t
 const count = texts => Object.keys(texts.reduce((o, t) => { if (!/^asset/.test(t.key)) o[t.key] = 1; return o; }, {})).length;
 const clean = u => /^https?:\/\//.test(u || '') ? u.split('#')[0].replace(/[?&][^=&]+=\{[^}]*\}/g, '') : '';
 const md = d => (d.getMonth() + 1) + '月' + d.getDate() + '日';
+const half = s => Array.from(s).reduce((n, c) => n + (/[\x20-\x7e\uff61-\uff9f]/.test(c) ? 1 : 2), 0);
 const yen = (n, code) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ',') + (code === 'JPY' ? '円' : ' ' + code);
 
 /* ここから下は、文から期限を読み取る部分。変えなくて大丈夫です */
 const Kigen = (function () {
 /*CORE*/
 const toDay = v => { const t = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return t ? mk(+t[1], +t[2], +t[3]) : null; };
-return { scan, norm, days, mk, toDay };
+return { scan, fixText, norm, days, mk, toDay };
 })();

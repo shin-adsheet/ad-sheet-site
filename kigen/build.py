@@ -13,7 +13,7 @@ def wr(p, s):
     os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf8').write(s)
 
 core, table = rd('core.js'), rd('table.js')
-PUB = 'scan, check, parseTable, toDate, norm, days, mk'
+PUB = 'scan, fixText, fixParts, check, lookAt, siblings, pageLimits, group, toDate, norm, days, mk, endOfMonth, addDays'
 engine_web = "window.Kigen = (function () {\n'use strict';\n" + core + '\n' + table + '\nreturn { ' + PUB + ' };\n})();'
 wr(os.path.join(OUT, 'engine.node.js'), "module.exports = (function () {\n'use strict';\n" + core + '\n' + table + '\nreturn { Kigen: { ' + PUB + ' } };\n})();')
 wr(os.path.join(OUT, 'Google広告_期限の見張り.js'), rd('gads.js').replace('/*CORE*/', core))
@@ -21,7 +21,8 @@ wr(os.path.join(OUT, 'Google広告_期限の見張り.js'), rd('gads.js').replac
 dot = base64.b64encode(open(os.path.join(SRC, 'dot.woff2'), 'rb').read()).decode()
 tiles = lambda c, n: f'<i class="{c}"></i>' * n
 lp = rd('lp.html').replace('DOTFONT', dot).replace('TILES108', tiles('d', 49) + tiles('r', 59)).replace('TILES53', tiles('n', 53)).replace('TILES5', tiles('k', 5))
-check = rd('check.html').replace('/*ENGINE*/', engine_web)
+ocr_size = sum(os.path.getsize(os.path.join(SRC, 'ocr', n)) for n in ('parts.wasm', 'dict.txt'))  # 読み込みの進み具合に使う
+check = rd('check.html').replace('DOTFONT', dot).replace('/*ENGINE*/', engine_web).replace('/*FILES*/', rd('files.js')).replace('/*APP*/', rd('check.js').replace('0/*OCR_ALL*/', str(ocr_size)))
 
 def head(title, desc, url, ld):
     """公開用の <head> の前半。site_build/build.js の headCommon と同じ並び"""
@@ -41,7 +42,7 @@ def head(title, desc, url, ld):
 
 def site(html, title, desc, url, ld):
     html, n = re.subn(r'<meta charset="utf-8">[\s\S]*?<meta name="claude:search"[^>]*>', lambda m: head(title, desc, url, ld), html, count=1); assert n == 1
-    html = html.replace('CHECKER', '/lp/kigen/check/').replace(f'href="{O}/', 'href="/').replace('src="img/', 'src="/lp/kigen/img/')
+    html = html.replace('CHECKER', '/lp/kigen/check/').replace(f'href="{O}/', 'href="/').replace('src="img/', 'src="/lp/kigen/img/').replace("ASSET = 'img/'", "ASSET = '/lp/kigen/img/'").replace("OCR = 'ocr/worker.js'", "OCR = '/lp/kigen/check/ocr/worker.js'").replace('href="ocr/', 'href="/lp/kigen/check/ocr/')
     assert 'claude.ai' not in html, 'Claude の中だけのリンクが残っている'
     return html
 
@@ -50,17 +51,18 @@ offer = lambda name, price: {'@type': 'Offer', 'name': name, 'price': price, 'pr
 if len(sys.argv) > 1 and sys.argv[1] == 'artifact':
     A = os.path.join(OUT, 'artifact'); shutil.rmtree(A, ignore_errors=True)
     wr(A + '/lp/index.html', lp.replace('CHECKER', os.environ.get('CHECKER', O + '/lp/kigen/check/'))); shutil.copytree(SRC + '/img', A + '/lp/img'); wr(A + '/check/index.html', check)
+    for d in ('img', 'ocr'): shutil.copytree(os.path.join(SRC, d), os.path.join(A, 'check', d))
     print('見本ページ用を書き出しました：', A)
 else:
     shutil.rmtree(SITE, ignore_errors=True)
     wr(SITE + '/index.html', site(lp, '期限が切れた広告を、毎朝さがして知らせます｜' + NAME,
-        'ページの期限は延ばしたのに、広告は先月のまま。Meta・Google・Yahoo!の広告に残った古い期限と、リンク先のページとの食い違いを毎朝さがして、その日のうちに知らせます。広告は見るだけで、変更はしません。', '/lp/kigen/',
+        'ページの期限は延ばしたのに、広告は先月のまま。Meta・Google・LINEヤフーの広告に残った古い期限と、リンク先のページとの食い違いを毎朝さがして、その日のうちに知らせます。広告は見るだけで、変更はしません。', '/lp/kigen/',
         {'@context': 'https://schema.org', '@type': 'Service', 'name': '広告の期限の見張り', 'serviceType': 'Web広告の点検', 'url': O + '/lp/kigen/', 'areaServed': 'JP', 'provider': SHIN,
          'offers': [offer('一度だけの点検（税別）', 30000), offer('毎朝の見張り・月額（税別）', 29800), offer('多店舗・代理店・月額（税別）', 98000)]}))
     wr(SITE + '/check/index.html', site(check, '広告の消費期限チェッカー（無料）｜' + NAME,
-        '広告の一覧を貼るだけで、過ぎた期限、もうすぐ切れる期限、季節外れの言葉を見つける無料の道具です。貼った内容は、ページの外に送りません。', '/lp/kigen/check/',
+        '広告の文、CSV・Excelの一覧、バナー画像や動画を入れると、過ぎた期限を見つけて、直した文まで作る無料の道具です。Meta・Google・LINEヤフーのCSVのもらい方つき。入れた内容は、ページの外に送りません。', '/lp/kigen/check/',
         {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': '広告の消費期限チェッカー', 'url': O + '/lp/kigen/check/', 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any', 'offers': offer('無料', 0), 'author': SHIN}))
-    shutil.copytree(SRC + '/img', SITE + '/img')
+    shutil.copytree(SRC + '/img', SITE + '/img'); shutil.copytree(SRC + '/ocr', SITE + '/check/ocr')
     for a, b in (('og.png', 'og.png'), ('og_check.png', 'check/og.png')):
         if os.path.exists(os.path.join(SRC, a)): shutil.copy(os.path.join(SRC, a), os.path.join(SITE, b))
     print('公開用を書き出しました：', SITE)

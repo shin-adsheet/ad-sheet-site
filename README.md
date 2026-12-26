@@ -151,8 +151,10 @@ python3 kigen/og.py && python3 kigen/build.py   # OGP画像を撮り直す
 | 場所 | 中身 |
 |---|---|
 | `kigen/src/lp.html` | 案内ページ。料金と約束ごともここ（料金は `build.py` の `offer(...)` にも書いてある） |
-| `kigen/src/check.html` | チェッカーの画面。貼った内容は外に送らない |
-| `kigen/src/core.js` ・ `table.js` | 期限の読み取りと、表（CSV・TSV）の読み取り。チェッカーとスクリプトで同じ `core.js` を使う |
+| `kigen/src/check.html` ・ `check.js` | チェッカーの画面と動き。入れた内容は外に送らない。「CSVのもらい方」の文と手順は `check.js` の `GUIDE`（媒体の公式ヘルプで確かめたもの） |
+| `kigen/src/core.js` ・ `table.js` | 期限の読み取りと直した文、表（CSV・TSV）の読み取り。チェッカーとスクリプトで同じ `core.js` を使う |
+| `kigen/src/files.js` | Excel（.xlsx）・ZIP・文字コードの読み取り |
+| `kigen/src/ocr/` | 画像と動画の中の文字の読み取り。画像を入れたときだけ読み込む（約13MB）。`parts.wasm` は `ocr_pack.py` で3つの部品をまとめたもの。ライセンスは `LICENSE.txt` |
 | `kigen/src/gads.js` | Google広告スクリプト「期限の見張り」の元。`out/Google広告_期限の見張り.js` を管理画面に貼る |
 
 ## 制作サンプル（/samples/）

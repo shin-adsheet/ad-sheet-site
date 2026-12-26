@@ -14,7 +14,7 @@ function run({ now = '2026-12-27T23:31:00Z', mcc = false, settings = {}, failTyp
     if (/cost_micros FROM ad_group_ad/.test(q)) return [{ adGroupAd: { ad: { id: 11 } }, metrics: { costMicros: '7000000000' } }, { adGroupAd: { ad: { id: 11 } }, metrics: { costMicros: '5340000000' } }];
     if (/cost_micros FROM asset_group /.test(q)) return [{ assetGroup: { id: 31 }, metrics: { costMicros: '98000000000' } }];
     if (/'RESPONSIVE_SEARCH_AD'/.test(q)) return [
-      { campaign: C(1, '冬の入会'), adGroup: { name: '駅前' }, adGroupAd: { ad: { id: 11, finalUrls: ['https://ok.example/ekimae?utm_source=g&utm_term={keyword}'], responsiveSearchAd: { headlines: T('公式サイト', '11/30まで入会金0円', '１２月３１日まで月会費０円'), descriptions: T('24時間営業。駅から3分') } } } },
+      { campaign: C(1, '冬の入会'), adGroup: { name: '駅前' }, adGroupAd: { ad: { id: 11, finalUrls: ['https://ok.example/ekimae?utm_source=g&utm_term={keyword}'], responsiveSearchAd: { headlines: T('公式サイト', '11/30まで入会金0円', '１２月３１日まで月会費０円', '1/15(木)まで受付', '12月1日オープン予定'), descriptions: T('24時間営業。駅から3分') } } } },
       { campaign: C(2, '終わったキャンペーン'), adGroup: { name: 'x' }, adGroupAd: { ad: { id: 12, finalUrls: ['https://ok.example/old'], responsiveSearchAd: { headlines: T('10月31日まで半額'), descriptions: [] } } } }];
     if (/'RESPONSIVE_DISPLAY_AD'/.test(q)) return [{ campaign: C(1, 'リタゲ'), adGroup: { name: '全体' }, adGroupAd: { ad: { id: 13, finalUrls: ['https://ng.example/404'], responsiveDisplayAd: { headlines: T('見学受付中'), longHeadline: { text: 'サマーセール開催中' }, descriptions: T('お気軽に') } } } }];
     if (/'DEMAND_GEN_CAROUSEL_AD'/.test(q)) return [{ campaign: C(1, 'DG'), adGroup: { name: 'カルーセル' }, adGroupAd: { ad: { id: 14, finalUrls: ['https://deny.example/403'], demandGenCarouselAd: { headline: { text: '年内納車のご相談' }, description: { text: '2027年11月30日まで有効' } } } } }];
@@ -49,6 +49,9 @@ has(!/コールアウト/.test(t), '掲載期間が終わったアセットは�
 has(/404/.test(t) && !/403/.test(t), '404だけを「開けない」とする');
 has(/リンク先には「12月31日」/.test(t), 'リンク先の今の期限を添える');
 has(!/「1月1日」/.test(t), 'スクリプトの中の文字は見ない');
+has(/曜日のまちがい】1件/.test(t) && /直す例：1\/15\(金\)まで受付/.test(t), '曜日のまちがいと、直す例');
+has(/予定のまま過ぎている】1件/.test(t) && /直す例：12月1日オープン(?!予定)/.test(t), '予定のまま過ぎた文');
+has(/直す例：12\/31まで入会金0円/.test(t), 'リンク先の期限に合わせた例');
 const b = run({ failType: 'demand_gen_video_responsive_ad' }); has(/読めなかったもの：デマンドジェネレーション（動画）/.test(b.mails[0][2]), '1種類が読めなくても続ける');
 const c = run({ empty: true }); has(c.mails.length === 0, '何もない日は送らない（日本時間の月曜）');
 const d = run({ empty: true, now: '2027-01-07T23:31:00Z' }); has(d.mails.length === 1 && /直したい所なし（1月8日）/.test(d.mails[0][1]), '何もない金曜は本数だけ送る：' + (d.mails[0] || [])[1]);

@@ -4,245 +4,233 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>広告の消費期限チェッカー</title>
-<meta name="claude:search" content="広告の一覧（CSVや表のコピー）を貼ると、過ぎた期限、まもなく切れる期限、季節外れの言葉、古い年号が残っている広告を見つける日本語の道具。食品の消費期限ラベルのような札に、いちばん古い期限が出る。結果は報告文としてコピーでき、CSVでも保存できる。">
+<meta name="claude:search" content="広告の文、CSV・Excelの一覧、バナー画像、動画を入れると、過ぎた期限、まもなく切れる期限、曜日のまちがい、季節外れの言葉、古い年号を見つけて、直した文まで作る日本語の道具。リンク先ページの期限との食い違いも調べる。報告文、差し替えの依頼文、CSV、カレンダーで渡せる。Meta・Google・LINEヤフー・TikTokのCSVのもらい方つき。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
-@font-face{font-family:Dot;src:url(data:font/woff2;base64,d09GMgABAAAAAAQYABAAAAAACkAAAAPBAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGYFWGyAcIAZgADwRCAqIbIdOATYCJAMkCyIABCAFg2AHIBckGCIbawgongV2w3URjrgMizAoLLfwbcXD11r5fncvzc5RAEhGogKyQFge9FVUZIRcIwPsE0VY/vT1/3/sve83R0WR7UwweQYDnf+5bH9OFsAx/uRKSn8vqO0OfGn1x2YxAo0k+oqMk6yl1EZsJf83372q/5JtC4N5RxJKMMARGusy1rK97icbbLeitb0pgAEql+vlvjJ0qd0FYE0Jn3efTqDvqjGc7u695bLIL92dH4rz2vnWgTivrx3vifzW2vGayG+vXR6LEwEkxQpicmoEkBWtSVRMqCryIagiaooFcDcuba+b6cufJvyb85Oj40XZ1qOXHSHhdGljGT600HcjKVD/AdT9Jb+JJzqkx+k4cKhzZZxljt0gpYFSPOxp77FiSYKE3Pl+hTIdqwAEpGXYuQBWISAhYx6ssLg4m0DXH5JOrI5F6Grqj/pRLCqMuuZnJgFWAfNBjIj3gALrsJA6IHGydE0py6jt7hbraHODtL2gRrTHlHJqTHtsqGlMhy+hCR5rOpDcMhRLFwDiok77CE251cSwq6MYVWA1XExVsaihgdT4IXkKhwHfpKEE6WgvZXGSEKkyeUybNE1JCzuOS4MnRfZLaZdeaGPsUtQbH3bTllNKoaGkS7pZ1TYs2ZkqCtRMJHTOQRr126Q2s+IfubJelt6kQvmQyYPYQ+Y4QEAxvEebSvu8mTYkAkBOkzDBMEngwQ7piY6QPzykwZAJ568h+UCCfkKkmwcBEORFsRIv5/lAPOZyhZiCEe5mXaa05pVhvKOaPSZotAsXm3+AVvcg3kcKG9ujw+R5DNCPy/PTnIZato3556N0IhoPzA1B/HCBKlWG5RWLHZZav6iWpyP02KVy/DIdOCq6Q4b+SYEQGCc7QxzA/fbwmDEPTNU1Q9i27X6ctUCzeO0qEUHs8kcnRKB8L61cVTd2FxCIxe97h3PRysiO//4w/4fPF9ns/CJ/wt/Ux/w/3we6EgjK9Ox38n/qV/4vlCgBdz2IGWwXwMX11gQYTXXaj8CkD/NgMqWPhUDPSVhRBnjGAAwL/MJk3CeY7fAHiw2xCnYsib27dW2I8yIOjl7OVhaWroTMjA2fUHUYzEqjDq4S2VuXViZM7ISKzg7WZib8QMgN13pwdiGk1L3r6ujCzcBgYWW95GZMb+Jgx2DuYO9QH2gTWHTAOheGTaxjoIL/ImUzCzdbI2cmeiZGRh5xDRkVHv4cXTAMVpQwUDc7tmG18SnhsuNYyoFVyqxPtuqNSUAzs+38/7NJEyC+Qr6fDqW3Vuol9jgMAA==) format('woff2')}/* DotGothic16（SIL OFL 1.1）の数字だけ */
-:root{color-scheme:light;--ac:#138275;--dk:#0c5e54;--ink:#10201c;--sub:#475752;--line:#dde5e2;--bg2:#f3f7f5;--sun:#f2c14e;--night:#13201c;--red:#b93a0a}
+@font-face{font-family:Dot;src:url(data:font/woff2;base64,DOTFONT) format('woff2')}/* DotGothic16（SIL OFL 1.1）の数字だけ */
+:root{color-scheme:light;--ac:#138275;--dk:#0c5e54;--acl:#dff1ec;--ink:#10201c;--sub:#475752;--mut:#5f6f69;--line:#dde5e2;--edge:#a9bab4;--bg2:#f3f7f5;--sun:#f2c14e;--sunl:#fcefc7;--night:#13201c;--red:#b93a0a;--redl:#fde6db;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 'Noto Sans JP',sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .w{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
-.dot{font-family:Dot,'Noto Sans JP',monospace}.num{font-family:Lato,'Noto Sans JP',sans-serif;font-weight:900}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dot{font-family:Dot,'Noto Sans JP',monospace;font-weight:400}.num{font-family:Lato,'Noto Sans JP',sans-serif;font-weight:900}
+.sm{font-size:13px;line-height:1.7;color:var(--sub);font-weight:500}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 16px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,transform .15s}
+.bt:hover{background:var(--bg2)}.bt:active{transform:scale(.98)}.bt:disabled{opacity:.45;cursor:default;transform:none}
+.bt.p{background:var(--ac);border-color:var(--ac);color:#fff}.bt.p:hover{background:var(--dk);border-color:var(--dk)}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--dk);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 上のバー */
+.hd{border-bottom:1px solid var(--line);background:#fff}
+.hd .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.br{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;line-height:1.3}
+.br i{display:inline-block;font-style:normal}.br b{display:block;font-size:15px;font-weight:900}.br small{font-size:13px;font-weight:700;color:var(--sub)}
+.hd nav{margin-left:auto;flex:none;display:flex;align-items:center;gap:20px}
+.hd nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+.hd nav .go{padding:0 16px;border-radius:12px;background:var(--ac);color:#fff}
+@media(max-width:640px){.hd nav a:not(.go){display:none}}
+@media(max-width:520px){.box .bt{padding-inline:12px}.box .rw{gap:8px}.hd .w{gap:8px}.hd nav .go{padding:0 12px;font-size:13px}.br b{font-size:13px}.br small{display:none}}
+
+/* 入れる所と、消費期限ラベル */
+.top{background:var(--sun)}
+.top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,408px);gap:24px clamp(24px,4vw,56px);padding-block:clamp(24px,3vw,40px) clamp(28px,3.6vw,48px);align-items:end}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.2;font-weight:900}h1 span{display:inline-block}
+.ld{margin-top:12px;max-width:36em;font-weight:500}.ld,.sum,.note,.nx p,.why li,.tipb p{text-wrap:pretty}
+.box{margin-top:20px;padding:16px;border-radius:16px;background:#fff;box-shadow:0 20px 32px -24px rgba(80,54,0,.7)}
+.fld{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:14px;font-weight:700}.fld small{font-size:13px;font-weight:500;color:var(--sub)}
+.box textarea{display:block;width:100%;margin-top:4px;padding:12px;border:2px dashed var(--edge);border-radius:10px;background:#fff;font-size:16px;line-height:1.6;resize:vertical;overflow:auto}
+.box textarea::placeholder{color:var(--mut);opacity:1}
+#src{height:108px}#page{height:52px;border:1px solid var(--edge)}#page:focus,#page.on{height:108px}
+.box.over #src{border-color:var(--ac);background:var(--acl)}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.box .rw{margin:12px 0 16px}
+.chips{display:grid;gap:8px;margin-top:8px;max-height:296px;overflow:auto;overscroll-behavior:contain}#prog{margin-top:8px;font-weight:700}.chips:empty{display:none}
+.chips li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:52px;padding:4px 4px 4px 8px;border-radius:10px;background:var(--bg2);font-size:14px;line-height:1.5}
+.chips li>canvas,.chips li>i{width:40px;height:40px;border-radius:6px;object-fit:cover;background:#fff}
+.chips li>i{display:grid;place-items:center;border:1px solid var(--line);font:900 11px/1 Lato,sans-serif;color:var(--sub);font-style:normal}
+.chips b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chips .sm{display:block;line-height:1.5}.chips .bad .sm{color:var(--red);font-weight:700}
+.chips button{width:44px;height:44px;border:0;border-radius:8px;background:none;cursor:pointer;display:grid;place-items:center}.chips button:hover{background:#fff}
+.pg{height:4px;margin-top:4px;border-radius:2px;background:var(--line);overflow:hidden}.pg i{display:block;height:100%;background:var(--ac);transform-origin:0 0;transition:transform .2s linear}
+
+.rt{position:relative;padding-top:132px}
+.mas{position:absolute;left:28px;top:0;width:auto;height:248px}
+.lb{position:relative;background:#fff;border-radius:10px;padding:16px 20px 16px;box-shadow:0 24px 36px -24px rgba(80,54,0,.8);transform:rotate(-1.4deg)}
+.lb dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:4px 12px;font-size:14px;line-height:1.5}
+.lb dt{color:var(--sub);font-weight:500}.lb dd{font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lb .dl{margin:12px 0 8px;padding:8px 0;border-block:2px solid var(--ink);display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.lb .dl span{font-size:14px;font-weight:700}.lb .dl b{font-size:clamp(40px,9vw,56px);line-height:1}
+.lb svg{display:block;width:100%;height:32px;margin-top:12px}
+.st{position:absolute;right:-6px;top:-10px;padding:4px 12px;border:3px solid var(--red);border-radius:8px;color:var(--red);background:#fff;font-size:20px;font-weight:900;line-height:1.35;transform:rotate(7deg);animation:st .24s var(--ease)}
+@keyframes st{from{opacity:0;transform:rotate(7deg) scale(1.3)}}
+.st.s{border-color:#8a6200;color:#7a5600}.st.g{border-color:var(--ac);color:var(--dk)}
+@media(max-width:920px){.top .w{grid-template-columns:minmax(0,1fr)}.rt{max-width:432px;width:100%;margin-inline:auto;padding-top:108px}.mas{height:216px}}
+
+/* 結果 */
+.out .w{padding-block:clamp(32px,4vw,56px) 24px}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.4;font-weight:900}
+.sum{margin-top:4px;font-weight:500}.sum b{font-weight:700}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fl button{display:flex;align-items:baseline;gap:8px;min-height:48px;padding:4px 16px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .15s,border-color .15s}
+.fl button[aria-pressed=false]:hover{background:var(--bg2)}.fl b{font-size:24px;line-height:1.5}.fl [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.fl .r b{color:var(--red)}.fl .r[aria-pressed=true] b{color:#ffb9a3}
+
+.tl{margin-top:24px;padding:16px 20px 12px;border:1px solid var(--line);border-radius:16px}
+.tl figcaption{display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline;justify-content:space-between}.tl figcaption b{font-size:16px}.tl figcaption span{font-size:13px;color:var(--sub)}.pl .z span{position:absolute;right:8px;top:4px;font-size:12px;line-height:16px;color:#5a4000;white-space:nowrap}
+.pl{position:relative;height:132px;margin-top:8px}
+.pl .z{position:absolute;top:20px;bottom:24px;background:var(--sunl);border-radius:4px 4px 0 0}
+.pl .ax{position:absolute;inset:auto 0 24px 0;height:1px;background:var(--edge)}
+.pl .tk{position:absolute;bottom:0;height:24px;padding-left:4px;border-left:1px solid var(--edge);font-size:12px;line-height:24px;color:var(--sub);white-space:nowrap}
+.pl .nw{position:absolute;top:0;bottom:24px;width:0;border-left:2px solid var(--ink)}.pl .nw span{position:absolute;top:-2px;left:6px;font-size:12px;font-weight:700;line-height:20px;white-space:nowrap}
+.pl .nw.l span{left:auto;right:6px}
+.pl button{position:absolute;bottom:24px;height:92px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}
+.pl button i{display:block;width:10px;border-radius:4px 4px 0 0;background:var(--ac)}.pl button.o i{background:var(--red)}
+.pl button:hover i,.pl button[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:1px}
+.pl .v{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:700;line-height:16px;pointer-events:none}
+.tip{position:absolute;z-index:3;bottom:calc(100% - 28px);max-width:264px;padding:8px 12px;border-radius:8px;background:var(--night);color:#fff;font-size:13px;line-height:1.55;pointer-events:none}.tip b{display:block;font-size:14px}
+
+.ctl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-top:24px}
+.ctl fieldset{margin:0;padding:0;border:0}.ctl legend,.ctl .q{padding:0;font-size:14px;font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.seg button,.in{min-height:44px;padding:4px 12px;border:1px solid var(--edge);border-radius:10px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ac);background:var(--acl);color:var(--dk)}.in{font-size:16px;font-weight:500}.seg .in.on{border-color:var(--ac);background:var(--acl)}
+.ctl .q input{display:block;margin-top:4px;width:200px}
+.opt{width:100%;margin-top:16px;border-top:1px solid var(--line)}.opt summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;cursor:pointer;color:var(--dk)}.opt[open]{border-bottom:1px solid var(--line);padding-bottom:16px}
+.opt summary::before{content:'';width:8px;height:8px;margin:0 12px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}.opt[open] summary::before{transform:rotate(45deg)}
+.opt summary::-webkit-details-marker{display:none}
+.opt div{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}.opt label{font-size:14px;font-weight:700}.opt .in{display:block;margin-top:4px}
+.ck{display:flex;align-items:center;gap:8px;min-height:44px}.ck input{width:20px;height:20px;margin:0;accent-color:var(--ac)}
+.day{display:flex;align-items:center;gap:12px;margin-top:16px;padding:4px 4px 4px 16px;border-radius:10px;background:var(--bg2);font-size:14px;font-weight:700}.day button{margin-left:auto}
+.note{margin-top:16px;padding:12px 16px;border-left:4px solid var(--sun);background:var(--bg2);font-size:14px;font-weight:500}
+
+.li{margin-top:16px;border-top:2px solid var(--ink)}
+.li>li{display:grid;grid-template-columns:128px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:4px 28px;padding:24px 0 16px;border-bottom:1px solid var(--line)}
+.lc,.fx{grid-row:1/span 2}.nw0,.dn{grid-column:2}.fx{grid-column:3}
+.lc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;font-weight:700}
+.lc .dot{font-size:28px;line-height:1.2}.lc .dot.t{font-size:22px}
+.k{padding:2px 8px;border-radius:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.k.over,.k.plan{background:var(--red);color:#fff}.k.gap,.k.wday,.k.season,.k.year{background:var(--redl);color:#7d2703}.k.soon{background:var(--sun);color:#3a2b00}.k.check{background:#e2eae7;color:#24332e}.k.ok{background:var(--acl);color:var(--dk)}
+.who{font-size:13px;line-height:1.6;color:var(--sub);font-weight:500;overflow-wrap:anywhere}.who summary{display:inline-flex;align-items:center;min-height:32px;touch-action:manipulation;cursor:pointer;color:var(--dk);font-weight:700;text-decoration:underline;text-underline-offset:4px}.who ul{padding:4px 0 8px 12px;border-left:2px solid var(--line)}
+.tx{margin-top:4px;font-size:16px;font-weight:500;line-height:1.75;overflow-wrap:anywhere}.tx.all{white-space:pre-line}
+mark{border-radius:4px;padding:1px 3px;font-weight:700;background:var(--redl);color:#7d2703}mark.y{background:var(--sunl);color:#5a4000}mark.g{background:var(--acl);color:var(--dk)}mark.n{background:#cdeae3;color:#0a4f46}
+.why{margin-top:8px;font-size:13px;line-height:1.7;color:var(--sub);font-weight:500}.why li{position:relative;padding-left:14px}.why li::before{content:'';position:absolute;left:2px;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--edge)}.why .h{color:var(--red);font-weight:700}.why .h::before{background:var(--red)}
+.pic{position:relative;display:block;width:fit-content;max-width:100%;margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid var(--line);line-height:0}.pic canvas{display:block;max-width:100%;max-height:300px;width:auto;height:auto}.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.fx{display:flex;flex-direction:column;align-self:start;margin-bottom:8px;padding:16px;border-radius:12px;background:var(--bg2)}
+.fx .hh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:14px;font-weight:700}
+.fx label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--sub)}.fx .in{min-height:44px;padding:4px 8px;font-size:16px}
+.fx .ft{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}.fx .bt{min-height:44px}.fx .bad{color:var(--red);font-weight:700}
+.dn{align-self:end;display:flex;flex-wrap:wrap;gap:0 20px}.li .off{opacity:.62}
+.more{display:block;margin:16px auto 0}
+.nil{margin-top:16px;padding:28px 24px;border-radius:16px;background:var(--bg2);font-weight:500}
+.give{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px;padding:12px 12px 12px 20px;border-radius:16px;background:var(--night);color:#fff;box-shadow:0 12px 28px -12px rgba(16,32,28,.55)}
+.give>b{margin-right:auto;font-size:14px}.give .bt{gap:0;border-color:#fff;padding-inline:14px}@media(max-width:760px){.give .bt span{display:none}}.give p{flex-basis:100%;font-size:13px;line-height:1.6}.give p:empty{display:none}
+@media(pointer:coarse){.who summary{min-height:44px}}
+@media(max-width:1000px){.li>li{grid-template-columns:112px minmax(0,1fr);grid-template-rows:none}.lc{grid-row:1/span 3}.fx{grid-column:2;grid-row:auto;margin:8px 0 0;align-self:stretch}}
+@media(max-width:640px){.li>li{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0 12px}.lc{grid-row:auto;flex-flow:row wrap;align-items:center;gap:4px 10px}.lc .dot{font-size:26px}.lc .dot.t{font-size:20px}.nw0,.fx,.dn{grid-column:1}.tl{padding:12px 12px 8px}
+.give{gap:4px;padding:8px}.give>b{display:none}.give .bt{flex:1 1 0;padding:4px 2px;font-size:13px;border-radius:10px}.ctl .q,.ctl .q input{width:100%}}
+
+/* CSVのもらい方 */
+.csv{background:var(--bg2);margin-top:56px;scroll-margin-top:0}.csv .w{padding-block:clamp(40px,5vw,64px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tabs button{min-height:44px;padding:4px 16px;border:1px solid var(--edge);border-radius:12px;background:#fff;font-size:14px;font-weight:700;cursor:pointer}.tabs [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px clamp(24px,4vw,56px);margin-top:16px;padding:clamp(20px,2.6vw,32px);border-radius:16px;background:#fff}
+.pn h3{font-size:18px;font-weight:700;line-height:1.5}.pn h3+p{margin-top:4px}
+.sp{counter-reset:s;margin-top:12px}.sp li{counter-increment:s;position:relative;padding:12px 0 12px 52px;border-top:1px solid var(--line);font-weight:500}.sp li:first-child{border-top:0}
+.sp li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:8px;background:var(--sun);display:grid;place-items:center;font:900 16px/1 Lato,sans-serif}
+kbd{display:inline-block;padding:0 8px;border:1px solid var(--edge);border-radius:6px;background:#fff;font:700 14px/1.75 'Noto Sans JP',sans-serif;box-shadow:0 1px 0 var(--edge)}
+.tipb{align-self:start;padding:16px 20px;border-radius:12px;background:var(--sunl);font-size:14px;font-weight:500}.tipb b{display:block;margin-bottom:4px;font-size:15px}.tipb p+p{margin-top:8px}.tipb a{color:#3a2b00}
+.mail{margin-top:12px;padding:16px;border:1px solid var(--line);border-radius:12px;white-space:pre-line;font-size:15px;line-height:1.8;overflow-wrap:anywhere}.mail+.bt{margin-top:12px}
+@media(max-width:860px){.pn{grid-template-columns:minmax(0,1fr)}}
+
+.nx .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding-block:clamp(40px,5vw,64px)}.nx p{margin-top:8px;max-width:44em}.nx .rw{gap:8px}
+@media(max-width:860px){.nx .w{grid-template-columns:minmax(0,1fr)}}
+.ft0{background:var(--night);color:#e6eeec;font-size:13px}.ft0 .w{padding-block:24px 28px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}.ft0 a{display:inline-flex;align-items:center;min-height:44px;color:#e6eeec}
 </style>
 </head>
 <body>
 
-<style>
-.hd{border-bottom:1px solid var(--line);background:#fff}
-.hd .w{display:flex;align-items:center;gap:12px;min-height:62px}
-.br{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;line-height:1.3}
-.br i{display:inline-block;font-style:normal}.br b{display:block;font-size:15px;font-weight:900}.br small{font-size:13px;font-weight:700;color:var(--sub)}
-.hd .go{margin-left:auto;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ac);color:#fff;font-size:14px;font-weight:900;text-decoration:none}
-@media(max-width:520px){.hd .w{gap:8px}.hd .go{padding:0 14px;font-size:13px}.br{gap:8px}.br b{font-size:13px}.br small{display:none}}@media(max-width:400px){.hd .w{gap:6px}.br{gap:7px;letter-spacing:-.03em}.br svg{width:26px;height:26px}.hd .go{padding:0 12px}}
-</style>
 <header class="hd"><div class="w">
 <a class="br" href="https://www.ad-sheet.com/">
 <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" style="flex:none"><g transform="rotate(-90 18 18)" fill="none" stroke-width="5"><circle cx="18" cy="18" r="14" stroke="#EA4335" stroke-dasharray="22 66"/><circle cx="18" cy="18" r="14" stroke="#FBBC04" stroke-dasharray="22 66" stroke-dashoffset="-22"/><circle cx="18" cy="18" r="14" stroke="#34A853" stroke-dasharray="22 66" stroke-dashoffset="-44"/><circle cx="18" cy="18" r="14" stroke="#4285F4" stroke-dasharray="22 66" stroke-dashoffset="-66"/></g><rect x="11.5" y="11.5" width="13" height="13" rx="3.5" fill="#34A853"/></svg>
 <span><b><i>しんのWeb広告</i><i>セカンドオピニオン</i></b><small>無料の道具</small></span></a>
-<a class="go" href="https://www.ad-sheet.com/inquiry/?type=soudan">相談する</a>
+<nav aria-label="このページ"><a href="#csv">CSVのもらい方</a><a class="go" href="https://www.ad-sheet.com/inquiry/?type=soudan">相談する</a></nav>
 </div></header>
 
-<style>
-.top{background:var(--sun)}
-.top .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,3.6vw,48px)}
-h1{font-size:clamp(30px,4.6vw,50px);line-height:1.16;font-weight:900;letter-spacing:-.01em}h1 span{display:inline-block}
-.top .ld{margin-top:16px;max-width:34em;font-weight:700}
-.lb{position:relative;background:#fff;border-radius:10px;padding:16px 18px 14px;box-shadow:0 22px 34px -22px rgba(80,54,0,.75);transform:rotate(-1.4deg)}
-.lb dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:3px 10px;font-size:14px;line-height:1.5}
-.lb dt{color:var(--sub);font-weight:700}.lb dd{margin:0;font-weight:700;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.lb .dl{margin:10px 0 8px;padding:8px 0;border-block:2px solid var(--ink);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.lb .dl span{font-size:14px;font-weight:900}.lb .dl b{font-size:clamp(38px,9vw,56px);line-height:1;font-weight:400;letter-spacing:.02em}
-.lb svg{display:block;width:100%;height:34px;margin-top:10px}
-.st{position:absolute;right:14px;top:12px;padding:3px 12px;border:3px solid var(--red);border-radius:9px;color:var(--red);background:rgba(255,255,255,.9);font-size:20px;font-weight:900;line-height:1.35;transform:rotate(7deg)}
-.st.s{border-color:#8a6200;color:#7a5600}.st.g{border-color:var(--ac);color:var(--dk)}
-@media(max-width:860px){.top .w{grid-template-columns:minmax(0,1fr)}.lb{max-width:430px;width:100%;margin-inline:auto}}
-</style>
+<main>
 <section class="top"><div class="w">
 <div>
 <h1><span>広告の</span><span>消費期限</span><span>チェッカー</span></h1>
-<p class="ld">広告の一覧を貼るだけで、過ぎた期限と、もうすぐ切れる期限を見つけます。貼った内容は、このページの外に送りません。</p>
+<p class="ld">過ぎた期限が残っている広告を見つけて、直した文まで作ります。文でも、一覧のファイルでも、バナー画像や動画でも調べられます。</p>
+<div class="box" id="box">
+<label class="fld" for="src">調べたい広告</label>
+<textarea id="src" spellcheck="false" placeholder="ここに広告の文や表を貼る。ファイルや画像は、落とすだけで入ります"></textarea>
+<p class="sm" id="prog" role="status" hidden></p><ul class="chips" id="chips"></ul>
+<div class="rw"><button class="bt p" id="pick" type="button">ファイル・画像を選ぶ</button><button class="bt" id="try" type="button">見本の画像で試す</button><button class="lk" id="clear" type="button" hidden>全部消す</button></div>
+<input id="file" type="file" multiple accept=".csv,.tsv,.txt,.xlsx,.zip,.gz,image/*,video/*" hidden>
+<label class="fld" for="page">リンク先ページの文<small>食い違いも調べたいとき</small></label>
+<textarea id="page" spellcheck="false" placeholder="ページの文を全部コピーして貼る"></textarea>
+<p class="sm" style="margin-top:8px">CSV・Excel・画像・動画・ZIPをまとめて入れられます。入れた内容は、このページの外に送りません。</p>
 </div>
+</div>
+<div class="rt">
+<img class="mas" id="mas" src="img/alert.webp" width="349" height="640" alt="">
 <div class="lb" aria-live="polite">
-<span class="st" id="st">期限切れ</span>
-<dl><dt>品名</dt><dd id="l-name" style="padding-right:104px">読み込み中</dd></dl>
+<dl><dt>品名</dt><dd id="l-name" style="margin-right:96px">読み込み中</dd></dl>
 <p class="dl"><span>消費期限</span><b class="dot" id="l-date">--.--.--</b></p>
 <dl><dt>表示</dt><dd id="l-hit"></dd><dt>状態</dt><dd id="l-days"></dd></dl>
-<svg viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><path id="bar" fill="#10201c"/></svg>
+<svg viewBox="0 0 300 32" preserveAspectRatio="none" aria-hidden="true"><path id="bar" fill="#10201c"/></svg>
+<span class="st" id="st">期限切れ</span>
+</div>
 </div>
 </div></section>
 
-<style>
-.main .w{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:clamp(22px,3vw,40px);padding-block:clamp(24px,3.4vw,44px) 64px;align-items:start}
-@media(max-width:980px){.main .w{grid-template-columns:minmax(0,1fr)}}
-.in{border:1px solid var(--line);border-radius:20px;background:var(--bg2);padding:18px}
-.in h2,.out h2{font-size:20px;font-weight:900;line-height:1.4}
-#src{display:block;width:100%;height:230px;margin-top:12px;padding:12px;border:2px dashed #b4c4be;border-radius:12px;background:#fff;font-size:14px;line-height:1.6;resize:vertical;white-space:pre;overflow:auto}
-#src.over{border-color:var(--ac);background:#eef8f5}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-size:14px;font-weight:900;cursor:pointer}
-.bt.p{background:var(--ac);border-color:var(--ac);color:#fff}.bt:disabled{opacity:.45;cursor:default}
-.rw{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.op label{font-size:14px;font-weight:700}.op input[type=date],.op select{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid #b4c4be;border-radius:10px;background:#fff;font-size:16px}
-.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-size:14px;font-weight:700}.ck input{width:20px;height:20px;accent-color:var(--ac)}
-.in details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}.in summary{cursor:pointer;font-weight:900;padding:10px 0;min-height:44px}
-.in details p{margin-top:6px;color:var(--sub)}.sm{font-size:13px;color:var(--sub);font-weight:700}
-</style>
-<main class="main"><div class="w">
-<section class="in">
-<h2>1. 広告の一覧を貼る</h2>
-<textarea id="src" spellcheck="false" aria-label="広告の一覧"></textarea>
-<div class="rw"><button class="bt p" id="pick" type="button">ファイルを選ぶ</button><button class="bt" id="clear" type="button">消す</button><button class="bt" id="demo" type="button">見本に戻す</button></div>
-<input id="file" type="file" accept=".csv,.tsv,.txt" hidden>
-<p class="sm" id="srcnote" style="margin-top:10px"></p>
-<div class="op">
-<label>調べる日<input type="date" id="base"></label>
-<label>何日前から知らせるか<select id="soon"><option value="7">7日前から</option><option value="14" selected>14日前から</option><option value="30">30日前から</option></select></label>
+<section class="out" id="out"><div class="w">
+<h2>調べた結果</h2>
+<p class="sum" id="sum"></p>
+<div class="fl" id="fl" role="group" aria-label="結果のしぼりこみ"></div>
+<figure class="tl" id="tl"><figcaption><b id="tlh"></b><span>棒を押すと、その日の期限だけを出します</span></figcaption><div class="pl" id="pl"></div></figure>
+<div class="ctl" id="ctl">
+<fieldset><legend>直した文に入れる期限</legend><div class="seg" id="seg"></div></fieldset>
+<label class="q" id="qw" hidden>広告の名前や文でさがす<input class="in" type="search" id="q"></label>
 </div>
+<details class="opt" id="opt"><summary>調べ方を変える</summary><div>
+<label>調べる日<input class="in" type="date" id="base"></label>
+<label>何日前から知らせるか<select class="in" id="soon"><option value="7">7日前から</option><option value="14" selected>14日前から</option><option value="30">30日前から</option></select></label>
 <label class="ck"><input type="checkbox" id="all">止めている広告も調べる</label>
-<details><summary>どんな一覧を貼ればいい？</summary>
-<p>広告の管理画面やエディターから書き出したCSV、またはスプレッドシートの表のコピーを、そのまま入れられます。</p>
-<p>1行目に「広告名・本文・見出し」などの列名があれば読み取れます。「掲載開始日」の列もあると、期限を過ぎてから出した広告まで分かります。</p>
-<p>列名のない文章だけでも大丈夫です。1行を1本の広告として調べます。</p></details>
-</section>
-
-<style>
-.fl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.fl button{display:flex;align-items:baseline;gap:8px;min-height:50px;padding:6px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:14px;font-weight:900;cursor:pointer}
-.fl button b{font-size:26px;line-height:1.2}.fl button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
-.fl .r b{color:var(--red)}.fl .r[aria-pressed=true] b{color:#ffb9a3}
-.li{list-style:none;padding:0;margin-top:16px;border-top:2px solid var(--ink)}
-.li li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.li .k{align-self:start;justify-self:start;padding:3px 10px;border-radius:7px;font-size:13px;font-weight:900;white-space:nowrap}
-.k.over{background:var(--red);color:#fff}.k.soon{background:var(--sun);color:#3a2b00}.k.season,.k.year{background:#e6dcf3;color:#43246b}.k.check{background:#dfe8e4;color:#24332e}
-.li .t{font-size:16px;font-weight:700;line-height:1.65;overflow-wrap:anywhere}.li mark{background:#ffe5dc;color:#8d2a05;font-weight:900;border-radius:4px;padding:1px 3px}
-.li .soon-m mark{background:#fcefc7;color:#5a4000}.li .m{font-size:13px;color:var(--sub);font-weight:700;line-height:1.7;margin-top:2px}
-.li .m b{color:var(--red)}.li .d{font-size:13px;font-weight:900;margin-top:6px;grid-column:1}
-@media(max-width:560px){.li li{grid-template-columns:minmax(0,1fr)}.li .kd{display:flex;align-items:center;gap:10px}.li .d{margin:0}}
-.nil{margin-top:16px;padding:26px 20px;border-radius:16px;background:var(--bg2);font-weight:700}
-.nx{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px;padding:18px 20px;border-radius:16px;background:#fcefc7}.nx p{flex:1 1 260px;font-size:14px;line-height:1.75}.nx b{display:block;font-size:16px}.nx .ls{display:flex;flex-wrap:wrap;gap:8px}.nx .bt{text-decoration:none;color:var(--ink)}
-.ft{background:var(--night);color:#e6eeec;font-size:13px}.ft .w{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px}.ft{align-items:center}.ft a{color:#e6eeec;padding:11px 0}
-</style>
-<section class="out">
-<h2 id="sum">2. 結果</h2>
-<div class="fl" id="fl"></div>
-<div class="rw"><button class="bt" id="copy" type="button">報告文をコピー</button><button class="bt" id="save" type="button">CSVで保存</button></div>
-<p class="sm" id="msg" role="status" style="min-height:1.8em;margin-top:6px"></p>
-<ul class="li" id="li"></ul>
+</div></details>
+<div class="lst"><p class="note" id="note">直した文は、期限を本当に延ばしたときだけ使ってください。特典が終わっているなら、差し替えずにその広告を止めます。</p>
+<p class="day" id="day" hidden><span></span><button class="lk" type="button">全部の日に戻す</button></p>
+<ol class="li" id="li"></ol>
 <p class="nil" id="nil" hidden></p>
-<div class="nx"><p><b>この道具で分からないこと</b>リンク先のページの期限と合っているか。画像や動画の中の文字。どちらも、人の目での点検が必要です。</p><div class="ls"><a class="bt" href="https://www.ad-sheet.com/lp/kigen/">毎朝の見張りを見る</a><a class="bt" href="https://www.ad-sheet.com/inquiry/?type=soudan&amp;from=kigen">点検を相談する</a></div></div>
-</section>
-</div></main>
-<footer class="ft"><div class="w"><span>運営：アドシート（松崎 慎）</span><a href="https://www.ad-sheet.com/">しんのWeb広告セカンドオピニオン</a><span>判定は目安です。画像や動画の中の文字は読めません。法律の判断はしません。</span></div></footer>
+<button class="bt more" id="more" type="button" hidden></button>
+<div class="give" id="give"><b>結果を渡す</b><button class="bt" id="o-rep" type="button" aria-label="報告文をコピー">報告文<span>をコピー</span></button><button class="bt" id="o-req" type="button" aria-label="差し替えの依頼文をコピー">依頼文<span>をコピー</span></button><button class="bt" id="o-csv" type="button" aria-label="CSVで保存">CSV<span>で保存</span></button><button class="bt" id="o-ics" type="button" aria-label="これから切れる期限をカレンダーに入れる">カレンダー<span>に入れる</span></button><p id="msg" role="status"></p></div></div>
+</div></section>
+
+<section class="csv" id="csv"><div class="w">
+<h2>CSVのもらい方</h2>
+<p class="sum">広告の管理画面から一覧を書き出して、そのファイルをこのページに入れます。加工はいりません。</p>
+<div class="tabs" role="tablist" aria-label="媒体" id="tabs"></div>
+<div id="pns"></div>
+</div></section>
+
+<section class="nx"><div class="w">
+<div><h2>この道具で分からないこと</h2><p>調べられるのは、いま入れた広告だけです。来週切れる期限や、だれかが来月足す広告は、入れ直すまで分かりません。飾りの強い文字や、一瞬だけ映る文字は、読みまちがえることもあります。毎朝の見張りでは、配信中の広告とリンク先ページを平日の毎朝くらべて、食い違ったその日に知らせます。</p></div>
+<div class="rw"><a class="bt p" href="https://www.ad-sheet.com/lp/kigen/">毎朝の見張りを見る</a><a class="bt" href="https://www.ad-sheet.com/inquiry/?type=soudan&amp;from=kigen">点検を相談する</a></div>
+</div></section>
+</main>
+<footer class="ft0"><div class="w"><span>運営：アドシート（松崎 慎）</span><a href="https://www.ad-sheet.com/">しんのWeb広告セカンドオピニオン</a><a href="ocr/LICENSE.txt">画像を読む部品のライセンス</a><span>判定は目安です。法律の判断はしません。</span></div></footer>
 
 <script>
 /*ENGINE*/
 </script>
 <script>
-{
-const $=i=>document.getElementById(i),K=window.Kigen;
-const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const sl=d=>`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`;
-const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
-const jp=d=>`${d.getMonth()+1}月${d.getDate()}日`;
-const LAB={over:'過ぎている',season:'季節外れ',year:'古い年号',check:'要確認',soon:'まもなく'};
-let isDemo=true,flt='all',res=null;
-
-function demo(b){
-  const le=new Date(b.getFullYear(),b.getMonth(),0),m=b.getMonth()+1;
-  const sea=m<=4?'クリスマス限定クーポンを配布中':m<=8?'ホワイトデーのギフトを予約受付中':'サマーセール開催中。人気のプランが割引に';
-  const R=[['キャンペーン名','広告の名前','配信ステータス','掲載開始日','メインテキスト','見出し','リンクの説明'],
-  ['入会キャンペーン','入会_動画A','アクティブ',sl(add(b,-Math.min(17,Math.max(1,b.getDate()-1)))),'24時間営業、駅から徒歩3分。手ぶらで通えるジムです。',`入会金0円、${jp(add(b,5))}まで`,`${jp(le)}までのご入会で入会金無料`],
-  ['完成見学会','見学_カルーセル','アクティブ',sl(add(b,-52)),`${jp(add(b,-58))}から${jp(add(b,-26))}まで、完成見学会を開催します。`,'予約制でゆっくり見学','詳しくはこちら'],
-  ['体験レッスン','体験_静止画B','アクティブ',sl(add(b,-60)),'平日15時までのご予約で、初回1,000円。',`体験は${jp(add(b,9))}まで`,'はじめての方も安心'],
-  ['セール','セール_動画','アクティブ',sl(add(b,-150)),sea,'いまだけの特別価格','オンラインショップ'],
-  ['料金ページ','料金_検索','アクティブ',sl(add(b,-400)),'料金とプランをまとめて比較できます。',`${b.getFullYear()-1}年最新版の料金表`,'3分で分かる'],
-  ['通年','通年_動画','アクティブ',sl(add(b,-90)),'はじめての方も、スタッフがていねいにご案内します。','見学はいつでも','予約はウェブから'],
-  ['旧キャンペーン','旧_静止画','停止中',sl(add(b,-200)),`${jp(add(b,-120))}までの特典です。`,'終了しました','']];
-  return R.map(r=>r.join('\t')).join('\n');
-}
-const base=()=>{const m=$('base').value.match(/^(\d+)-(\d+)-(\d+)$/);return m?new Date(+m[1],+m[2]-1,+m[3]):today()};
-const opt=()=>({base:base(),soon:+$('soon').value,all:$('all').checked});
-const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const dayText=i=>i.kind==='soon'?(i.days===0?'今日まで':`あと${-i.days}日`):i.days!=null?`${i.days}日すぎ`:'';
-const why=i=>{
-  const a=[];
-  if(i.kind==='year')a.push(`${i.year}年のまま`);
-  if(i.kind==='season')a.push(`「${i.season}」の時期は過ぎています`);
-  if(i.date&&i.kind!=='season')a.push(`期限 ${sl(i.date)}`);
-  if(i.start)a.push(`掲載開始 ${sl(i.start)}`);
-  if(i.kind==='soon'&&i.noStop)a.push('終了日の設定がないので、期限のあとも流れ続けます');
-  else if(i.kind==='soon'&&i.stop)a.push(`配信は ${sl(i.stop)} まで続く設定`);
-  if(i.relative&&!i.date)a.push('毎日の見直しが必要な書き方です');
-  if(i.guessed&&(i.kind==='check'||(i.kind==='over'&&(i.after||!i.start))))a.push('年の記載がないので、来年の期限でないかも確認');
-  return a.join('　')};
-const inF=i=>flt==='all'||(flt==='season'?i.kind==='season'||i.kind==='year':i.kind===flt);
-
-function draw(){
-  res=K.check($('src').value,opt());
-  const n=k=>res.items.filter(i=>k.includes(i.kind)).length;
-  const F=[['all','すべて',res.items.length],['over','過ぎている',n(['over'])],['soon','まもなく',n(['soon'])],['season','季節外れ・古い年号',n(['season','year'])],['check','要確認',n(['check'])]].filter(f=>f[0]==='all'||f[0]==='over'||f[2]);
-  if(!F.some(f=>f[0]===flt))flt='all';
-  $('fl').replaceChildren(...F.map(([k,t,c])=>{const b=el('button',k==='over'&&c?'r':'');b.type='button';b.setAttribute('aria-pressed',flt===k);b.append(el('span','',t),el('b','num',c));b.onclick=()=>{flt=k;draw()};return b}));
-  $('sum').textContent=`2. 結果（広告${res.ads}本を確認${res.skipped?`、停止中の${res.skipped}本は対象外`:''}）`;
-  $('li').replaceChildren(...res.items.filter(inF).slice(0,300).map(i=>{
-    const l=el('li'),kd=el('div','kd'),d=el('div',i.kind==='soon'?'soon-m':'');
-    kd.append(el('span','k '+i.kind,LAB[i.kind]),el('div','d',dayText(i)));
-    const t=el('p','t');t.append(i.clip.pre,el('mark','',i.clip.hit),i.clip.post);
-    const m=el('p','m',`${i.name.join(' ＞ ')}　／　${i.col}`),m2=el('p','m');
-    if(i.after)m2.append(el('b','',i.kind==='season'?'時期を過ぎてから出稿':'期限を過ぎてから出稿'),'　');m2.append(why(i));
-    d.append(t,m,m2);l.append(kd,d);return l}));
-  const cut=res.items.filter(inF).length-300;if(cut>0)$('li').append(el('li','sm',`ほかに${cut}件あります。全部はCSVで保存して見てください。`));
-  const none=!res.items.length;$('li').hidden=none;$('nil').hidden=!none;
-  $('nil').textContent=res.ads?'過ぎた期限も、まもなく切れる期限も見つかりませんでした。画像や動画の中の文字は、目で確かめてください。':'広告の一覧を貼ると、ここに結果が出ます。';
-  $('copy').disabled=$('save').disabled=none;
-  label(res.items[0]);
-  $('srcnote').textContent=isDemo?'いま入っているのは、架空のお店の見本です。':'貼った内容は保存しません。ページを閉じると消えます。';
-}
-function label(i){
-  const s=$('st');
-  if(!i){s.textContent=res.ads?'問題なし':'未確認';s.className='st g';$('l-name').textContent=res.ads?`広告${res.ads}本`:'広告の一覧を貼ってください';$('l-date').textContent='--.--.--';$('l-hit').textContent='なし';$('l-days').textContent=res.ads?'過ぎた期限はありません':'';bars('0');return}
-  s.textContent=i.kind==='soon'?'まもなく':i.kind==='check'?'要確認':i.kind==='season'?'季節外れ':i.kind==='year'?'古い年号':'期限切れ';
-  s.className='st'+(i.kind==='soon'||i.kind==='check'?' s':'');
-  $('l-name').textContent=i.name[i.name.length-1];
-  $('l-date').textContent=i.date?`${String(i.date.getFullYear()).slice(2)}.${String(i.date.getMonth()+1).padStart(2,'0')}.${String(i.date.getDate()).padStart(2,'0')}`:i.year?`${i.year}年`:'日付なし';
-  $('l-hit').textContent=`${i.col}に「${i.clip.hit}」`;
-  $('l-days').textContent=(dayText(i)||LAB[i.kind])+(i.after?'。期限を過ぎてから出稿':'');
-  bars(i.name.join('')+i.clip.hit);
-}
-function bars(t){let h=7;for(const c of t)h=(h*31+c.codePointAt(0))>>>0;let x=0,p='';while(x<296){h=(h*1103515245+12345)>>>0;const a=1+(h>>>16)%4,g=1+(h>>>20)%4;p+=`M${x} 0h${a}v34h-${a}z`;x+=a+g}$('bar').setAttribute('d',p)}
-function report(){
-  const L=[`広告の期限チェック（${sl(base())} 時点）`,`確認した広告：${res.ads}本　見つかった点：${res.items.length}件`,''];
-  ['over','season','year','check','soon'].forEach(k=>{const a=res.items.filter(i=>i.kind===k);if(!a.length)return;L.push(`■ ${LAB[k]}（${a.length}件）`);a.forEach((i,n)=>L.push(`${n+1}. ${i.name.join(' ＞ ')}`,`   ${i.col}：「${i.clip.hit}」${dayText(i)?'　'+dayText(i):''}${i.after?'（期限を過ぎてから出稿）':''}`,why(i)?`   ${why(i)}`:'' ));L.push('')});
-  return L.filter((x,n,a)=>!(x===''&&a[n-1]==='')).join('\n').trim();
-}
-let tm;const say=t=>{$('msg').textContent=t;clearTimeout(tm);tm=setTimeout(()=>$('msg').textContent='',5000)};
-$('copy').onclick=async()=>{const t=report();try{await navigator.clipboard.writeText(t);say('報告文をコピーしました。')}catch{const a=el('textarea');a.value=t;document.body.append(a);a.select();const k=document.execCommand('copy');a.remove();say(k?'報告文をコピーしました。':'コピーできませんでした。')}};
-$('save').onclick=async()=>{
-  const q=v=>{const s=String(v??'');return `"${(typeof v==='string'&&/^[=+\-@\t]/.test(s)?"'"+s:s).replace(/"/g,'""')}"`};
-  const csv='\ufeff'+[['状態','広告','欄','文言','期限','日数','掲載開始日','期限後に出稿','リンク先'],...res.items.map(i=>[LAB[i.kind],i.name.join(' > '),i.col,i.clip.pre+i.clip.hit+i.clip.post,i.date?sl(i.date):'',i.days??'',i.start?sl(i.start):'',i.after?'はい':'',i.url])].map(r=>r.map(q).join(',')).join('\r\n');
-  const name=`期限チェック_${iso(base())}.csv`;
-  try{const d=window.claude?.use?await window.claude.use('downloads'):null;
-    if(d)await d.save({filename:name,data:new Blob([csv],{type:'text/csv'})});
-    else{const a=el('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-    say('CSVを保存しました。')}catch{say('保存は行われませんでした。')}
-};
-async function load(f){
-  const u=new Uint8Array(await f.arrayBuffer());let t;
-  if(u[0]===0xFF&&u[1]===0xFE)t=new TextDecoder('utf-16le').decode(u);
-  else if(u[0]===0xFE&&u[1]===0xFF)t=new TextDecoder('utf-16be').decode(u);
-  else try{t=new TextDecoder('utf-8',{fatal:true}).decode(u)}catch{t=new TextDecoder('shift_jis').decode(u)}
-  if(/^PK/.test(t)){say('エクセルのファイルは読めません。CSVで保存し直すか、表をコピーして貼ってください。');return}
-  $('src').value=t;isDemo=false;flt='all';draw();say(`「${f.name}」を読み込みました。`);
-}
-$('pick').onclick=()=>$('file').click();
-$('file').onchange=e=>{const f=e.target.files[0];if(f)load(f);e.target.value=''};
-$('clear').onclick=()=>{$('src').value='';isDemo=false;draw();$('src').focus()};
-$('demo').onclick=()=>{isDemo=true;flt='all';$('src').value=demo(base());draw()};
-let ti;$('src').oninput=()=>{isDemo=false;clearTimeout(ti);ti=setTimeout(draw,200)};
-$('base').onchange=()=>{if(isDemo)$('src').value=demo(base());draw()};$('soon').onchange=$('all').onchange=draw;
-const S=$('src');['dragenter','dragover'].forEach(v=>S.addEventListener(v,e=>{e.preventDefault();S.classList.add('over')}));['dragleave','drop'].forEach(v=>S.addEventListener(v,()=>S.classList.remove('over')));
-S.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){e.preventDefault();load(f)}});
-const start=d=>{$('base').value=d.base||iso(today());if(d.soon)$('soon').value=d.soon;$('all').checked=!!d.all;isDemo=d.isDemo!==false;$('src').value=isDemo?demo(base()):d.src||'';draw()};
-const h=window.claude?.hot;h?.snapshot?.(()=>({src:isDemo?'':$('src').value,base:$('base').value,soon:$('soon').value,all:$('all').checked,isDemo}));
-start({});h?.ready?.(d=>{if(d&&d.base)start(d)});
-}
+/*FILES*/
+/*APP*/
 </script>
 </body>
 </html>
